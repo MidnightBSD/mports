@@ -150,6 +150,7 @@
     SUBDIR += linuxsampler
     SUBDIR += lv2
     SUBDIR += madplay
+    SUBDIR += mate-media
     SUBDIR += mikmod
     SUBDIR += miniaudio
     SUBDIR += moc
