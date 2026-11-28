@@ -1279,7 +1279,6 @@
     SUBDIR += php-composer
     SUBDIR += php82-gettext
     SUBDIR += php82-intl
-    SUBDIR += php82-json
     SUBDIR += php82-pcntl
     SUBDIR += php82-readline
     SUBDIR += php82-shmop
@@ -1289,7 +1288,6 @@
     SUBDIR += php82-tokenizer
     SUBDIR += php83-gettext
     SUBDIR += php83-intl
-    SUBDIR += php83-json
     SUBDIR += php83-pcntl
     SUBDIR += php83-readline
     SUBDIR += php83-shmop

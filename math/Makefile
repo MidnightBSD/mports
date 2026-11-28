@@ -2,7 +2,6 @@
 
     SUBDIR += Imath
     SUBDIR += R
-    SUBDIR += R-cran-DBI
     SUBDIR += R-cran-FNN
     SUBDIR += R-cran-Formula
     SUBDIR += R-cran-RcppArmadillo
@@ -11,14 +10,10 @@
     SUBDIR += R-cran-assertthat
     SUBDIR += R-cran-backports
     SUBDIR += R-cran-bdsmatrix
-    SUBDIR += R-cran-cachem
     SUBDIR += R-cran-date
-    SUBDIR += R-cran-dbplyr
     SUBDIR += R-cran-deldir
     SUBDIR += R-cran-dplyr
-    SUBDIR += R-cran-dtplyr
     SUBDIR += R-cran-expm
-    SUBDIR += R-cran-fastmap
     SUBDIR += R-cran-forcats
     SUBDIR += R-cran-geepack
     SUBDIR += R-cran-geometry

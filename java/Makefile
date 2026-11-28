@@ -22,12 +22,6 @@
     SUBDIR += intellij-fsnotifier
     SUBDIR += intellij-pty4j
     SUBDIR += jai
-    SUBDIR += jakarta-commons-cli
-    SUBDIR += jakarta-commons-codec
-    SUBDIR += jakarta-commons-httpclient
-    SUBDIR += jakarta-commons-lang
-    SUBDIR += jakarta-commons-logging
-    SUBDIR += jakarta-commons-primitives
     SUBDIR += jakarta-oro
     SUBDIR += java-zoneinfo
     SUBDIR += java3d
