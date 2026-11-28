@@ -45,7 +45,6 @@
     SUBDIR += gstreamer1-plugins-mplex
     SUBDIR += gstreamer1-plugins-msdk
     SUBDIR += gstreamer1-plugins-openh264
-    SUBDIR += gstreamer1-plugins-qt
     SUBDIR += gstreamer1-plugins-resindvd
     SUBDIR += gstreamer1-plugins-rust
     SUBDIR += gstreamer1-plugins-smoothstreaming

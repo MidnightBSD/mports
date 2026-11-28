@@ -148,7 +148,6 @@
     SUBDIR += icoutils
     SUBDIR += igt-gpu-tools
     SUBDIR += image-editing
-    SUBDIR += image-editor
     SUBDIR += imageviewer
     SUBDIR += imlib2
     SUBDIR += inkscape
