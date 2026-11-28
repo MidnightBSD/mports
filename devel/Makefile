@@ -689,6 +689,7 @@
     SUBDIR += mage
     SUBDIR += makedepend
     SUBDIR += marisa-trie
+    SUBDIR += mate-common
     SUBDIR += mdds
     SUBDIR += mercurial
     SUBDIR += meson
