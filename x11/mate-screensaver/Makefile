@@ -8,12 +8,10 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	MATE screen saver and locker
 WWW=		https://mate-desktop.org/
 
-LICENSE=	gpl2 lgpl20
+LICENSE=	gpl2 lgpl
 LICENSE_COMB=	dual
-LICENSE_NAME_lgpl20=	GNU Library General Public License version 2.0
 LICENSE_FILE_gpl2=	${WRKSRC}/COPYING
-LICENSE_FILE_lgpl20=	${WRKSRC}/COPYING.LIB
-LICENSE_PERMS_lgpl20=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE_FILE_lgpl=	${WRKSRC}/COPYING.LIB
 
 LIB_DEPENDS=	libdbus-1.so:devel/dbus \
 		libdbus-glib-1.so:devel/dbus-glib \
