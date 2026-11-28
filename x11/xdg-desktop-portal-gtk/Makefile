@@ -1,6 +1,6 @@
 PORTNAME=	xdg-desktop-portal-gtk
 DISTVERSION=	1.15.3
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11
 
 MAINTAINER=	ports@MidnightBSD.org
