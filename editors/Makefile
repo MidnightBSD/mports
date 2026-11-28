@@ -34,6 +34,7 @@
     SUBDIR += nvi2
     SUBDIR += openoffice-4
     SUBDIR += pico-alpine
+    SUBDIR += pluma
     SUBDIR += py-editorconfig
     SUBDIR += slime
     SUBDIR += tea
