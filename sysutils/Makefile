@@ -163,6 +163,7 @@
     SUBDIR += mate-polkit
     SUBDIR += mate-power-manager
     SUBDIR += mate-settings-daemon
+    SUBDIR += mate-system-monitor
     SUBDIR += mcelog
     SUBDIR += mcron
     SUBDIR += mdf2iso
