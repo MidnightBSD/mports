@@ -137,6 +137,7 @@
     SUBDIR += lumina
     SUBDIR += lumina-core
     SUBDIR += lumina-coreutils
+    SUBDIR += mate
     SUBDIR += mate-applets
     SUBDIR += mate-base
     SUBDIR += mate-desktop
