@@ -8,11 +8,8 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Editor for the freedesktop.org menu specification
 WWW=		https://mate-desktop.org/
 
-LICENSE=	lgpl20+
-LICENSE_GROUPS=	FSF GPL OSI
-LICENSE_NAME=	GNU Lesser General Public License version 2.0 (or later)
+LICENSE=	lgpl
 LICENSE_FILE=	${WRKSRC}/COPYING
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 RUN_DEPENDS=	${LOCALBASE}/bin/mate-desktop-item-edit:x11/mate-panel
 
