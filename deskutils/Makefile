@@ -83,6 +83,7 @@ SUBDIR += lumina-textedit
 SUBDIR += mate-notification-daemon
 SUBDIR += mbox-importer
 SUBDIR += menumaker
+SUBDIR += mozo
 SUBDIR += notification-daemon
 SUBDIR += notify-osd
 SUBDIR += owncloudclient
