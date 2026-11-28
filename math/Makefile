@@ -123,6 +123,7 @@
     SUBDIR += libqalculate
     SUBDIR += libtommath
     SUBDIR += lp_solve
+    SUBDIR += mate-calc
     SUBDIR += mathex
     SUBDIR += matio
     SUBDIR += mesquite
