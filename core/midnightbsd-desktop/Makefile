@@ -1,11 +1,11 @@
 PORTNAME=	midnightbsd-desktop
-PORTVERSION=	2.6.7
-PORTREVISION=	4
+PORTVERSION=	2.6.8
+PORTREVISION=	0
 CATEGORIES=	core
 MASTER_SITES=	# none
 DISTFILES=	# none
 
-MAINTAINER=	luke@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	MidnightBSD desktop environment
 WWW=		http://www.midnightbsd.org/
 
@@ -19,7 +19,6 @@ RUN_DEPENDS=	${LOCALBASE}/bin/iconv:converters/libiconv \
 		abiword:editors/abiword \
 		file-roller:archivers/file-roller \
 		bash:shells/bash \
-		${LOCALBASE}/etc/rc.d/bsdstats:sysutils/bsdstats \
 		${LOCALBASE}/share/backgrounds/midnightbsd/mnbsd_bg_gray.png:x11-themes/midnightbsd-backgrounds \
 		evince:graphics/evince \
 		raphael:www/raphael \
@@ -40,10 +39,10 @@ RUN_DEPENDS=	${LOCALBASE}/bin/iconv:converters/libiconv \
 		update-desktop-database:devel/desktop-file-utils \
 		gconftool-2:devel/gconf2 \
 		dialog4ports:ports-mgmt/dialog4ports \
-		evolution>=0:mail/evolution \
 		gnumeric:math/gnumeric \
 		xdg-utils>=0:devel/xdg-utils \
-		xconfig>=0:x11/xconfig
+		xconfig>=0:x11/xconfig \
+		mterm>=0:x11/mterm
 
 USES=		perl5 python:run
 
@@ -57,6 +56,7 @@ NO_BUILD=	YES
 # www/firefox is ONLY_FOR_ARCHS=amd64; i386 is no longer supported.
 .if ${ARCH} == amd64
 RUN_DEPENDS+=	firefox:www/firefox
+RUN_DEPENDS+=	thunderbird:mail/thunderbird
 .endif
 
 do-install:
