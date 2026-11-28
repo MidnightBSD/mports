@@ -14,6 +14,7 @@
     SUBDIR += cabextract
     SUBDIR += deb2targz
     SUBDIR += draco
+    SUBDIR += engrampa
     SUBDIR += fastjar
     SUBDIR += file-roller
     SUBDIR += freetar
