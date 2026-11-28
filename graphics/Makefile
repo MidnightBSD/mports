@@ -42,6 +42,7 @@
     SUBDIR += agg
     SUBDIR += argyllcms
     SUBDIR += artcraft
+    SUBDIR += atril
     SUBDIR += cairo
     SUBDIR += cairomm
     SUBDIR += cairomm11
