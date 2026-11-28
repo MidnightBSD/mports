@@ -5,6 +5,7 @@ SUBDIR += akonadi-import-wizard
 SUBDIR += akonadiconsole
 SUBDIR += akregator
 SUBDIR += appwrapper
+SUBDIR += caja-extensions
 SUBDIR += baobab
 SUBDIR += calibre
 SUBDIR += cartotheque
