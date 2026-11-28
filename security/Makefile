@@ -138,6 +138,7 @@
     SUBDIR += mbedtls3
     SUBDIR += mcrypt
     SUBDIR += mhash
+    SUBDIR += mate-pam-helper
     SUBDIR += minisign
     SUBDIR += munge
     SUBDIR += nebula

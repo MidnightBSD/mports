@@ -1,6 +1,6 @@
---- gnome-session/gsm-consolekit.c.orig	2026-09-24 04:27:02 UTC
+--- gnome-session/gsm-consolekit.c.orig	2024-12-30 10:33:10 UTC
 +++ gnome-session/gsm-consolekit.c
-@@ -0,0 +1,784 @@
+@@ -0,0 +1,972 @@
 +/* -*- Mode: C; tab-width: 8; indent-tabs-mode: nil; c-basic-offset: 8 -*-
 + *
 + * Copyright (C) 2008 Jon McCann <jmccann@redhat.com>
@@ -273,6 +273,128 @@
 +}
 +
 +static void
++emit_restart_complete (GsmConsolekit *manager,
++                       GError     *error)
++{
++        GError *call_error;
++
++        call_error = NULL;
++
++        if (error != NULL) {
++                call_error = g_error_new_literal (GSM_SYSTEM_ERROR,
++                                                  GSM_SYSTEM_ERROR_RESTARTING,
++                                                  error->message);
++        }
++
++        g_signal_emit_by_name (G_OBJECT (manager),
++                               "request_completed", call_error);
++
++        if (call_error != NULL) {
++                g_error_free (call_error);
++        }
++}
++
++static void
++emit_stop_complete (GsmConsolekit *manager,
++                    GError     *error)
++{
++        GError *call_error;
++
++        call_error = NULL;
++
++        if (error != NULL) {
++                call_error = g_error_new_literal (GSM_SYSTEM_ERROR,
++                                                  GSM_SYSTEM_ERROR_STOPPING,
++                                                  error->message);
++        }
++
++        g_signal_emit_by_name (G_OBJECT (manager),
++                               "request_completed", call_error);
++
++        if (call_error != NULL) {
++                g_error_free (call_error);
++        }
++}
++
++static void
++restart_done (GObject      *source,
++              GAsyncResult *result,
++              gpointer      user_data)
++{
++        GDBusProxy *proxy = G_DBUS_PROXY (source);
++        GsmConsolekit *manager = user_data;
++        GError *error = NULL;
++        GVariant *res;
++
++        res = g_dbus_proxy_call_finish (proxy, result, &error);
++
++        if (!res) {
++                g_warning ("Unable to restart system: %s", error->message);
++                emit_restart_complete (manager, error);
++                g_error_free (error);
++        } else {
++                emit_restart_complete (manager, NULL);
++                g_variant_unref (res);
++        }
++}
++
++static void
++gsm_consolekit_attempt_restart (GsmSystem *system)
++{
++        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
++
++        /* Use Restart instead of Reboot because it will work on
++         * both CK and CK2 */
++        g_dbus_proxy_call (manager->priv->ck_proxy,
++                           "Restart",
++                           g_variant_new ("()"),
++                           0,
++                           G_MAXINT,
++                           NULL,
++                           restart_done,
++                           manager);
++}
++
++static void
++stop_done (GObject      *source,
++           GAsyncResult *result,
++           gpointer      user_data)
++{
++        GDBusProxy *proxy = G_DBUS_PROXY (source);
++        GsmConsolekit *manager = user_data;
++        GError *error = NULL;
++        GVariant *res;
++
++        res = g_dbus_proxy_call_finish (proxy, result, &error);
++
++        if (!res) {
++                g_warning ("Unable to stop system: %s", error->message);
++                emit_stop_complete (manager, error);
++                g_error_free (error);
++        } else {
++                emit_stop_complete (manager, NULL);
++                g_variant_unref (res);
++        }
++}
++
++static void
++gsm_consolekit_attempt_stop (GsmSystem *system)
++{
++        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
++
++        /* Use Stop insetad of PowerOff because it will work with
++         * Ck and CK2. */
++        g_dbus_proxy_call (manager->priv->ck_proxy,
++                           "Stop",
++                           g_variant_new ("()"),
++                           0,
++                           G_MAXINT,
++                           NULL,
++                           stop_done,
++                           manager);
++}
++
++static void
 +gsm_consolekit_set_session_idle (GsmSystem *system,
 +                              gboolean   is_idle)
 +{
@@ -359,7 +481,7 @@
 +        return ret > 0;
 +}
 +
-+static GsmActionAvailability
++static gboolean
 +gsm_consolekit_can_restart (GsmSystem *system)
 +{
 +        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
@@ -376,13 +498,13 @@
 +        if (!res) {
 +                g_warning ("Calling CanRestart failed. Check that ConsoleKit is "
 +                           "properly installed.");
-+                return GSM_ACTION_UNAVAILABLE;
++                return FALSE;
 +        }
 +
 +        g_variant_get (res, "(b)", &can_restart);
 +        g_variant_unref (res);
 +
-+        return can_restart ? GSM_ACTION_AVAILABLE : GSM_ACTION_UNAVAILABLE;
++        return can_restart;
 +}
 +
 +static gboolean
@@ -409,12 +531,6 @@
 +        g_variant_unref (res);
 +
 +        return can_stop;
-+}
-+
-+static GsmActionAvailability
-+gsm_consolekit_can_shutdown (GsmSystem *system)
-+{
-+        return gsm_consolekit_can_stop (system) ? GSM_ACTION_AVAILABLE : GSM_ACTION_UNAVAILABLE;
 +}
 +
 +/* returns -1 on failure, 0 on success */
@@ -468,7 +584,7 @@
 +        return ret;
 +}
 +
-+static GsmActionAvailability
++static gboolean
 +gsm_consolekit_can_suspend (GsmSystem *system)
 +{
 +        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
@@ -486,7 +602,7 @@
 +        if (!res) {
 +                g_warning ("Calling CanSuspend failed. Check that ConsoleKit is "
 +                           "properly installed.");
-+                return GSM_ACTION_UNAVAILABLE;
++                return FALSE;
 +        }
 +
 +        g_variant_get (res, "(s)", &rv);
@@ -497,7 +613,39 @@
 +
 +        g_free (rv);
 +
-+        return can_suspend ? GSM_ACTION_AVAILABLE : GSM_ACTION_UNAVAILABLE;
++        return can_suspend;
++}
++
++static gboolean
++gsm_consolekit_can_hibernate (GsmSystem *system)
++{
++        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
++        gchar *rv;
++        GVariant *res;
++        gboolean can_hibernate;
++
++        res = g_dbus_proxy_call_sync (manager->priv->ck_proxy,
++                                      "CanHibernate",
++                                      NULL,
++                                      0,
++                                      G_MAXINT,
++                                      NULL,
++                                      NULL);
++        if (!res) {
++                g_warning ("Calling CanHibernate failed. Check that ConsoleKit is "
++                           "properly installed.");
++                return FALSE;
++        }
++
++        g_variant_get (res, "(s)", &rv);
++        g_variant_unref (res);
++
++        can_hibernate = g_strcmp0 (rv, "yes") == 0 ||
++                        g_strcmp0 (rv, "challenge") == 0;
++
++        g_free (rv);
++
++        return can_hibernate;
 +}
 +
 +static void
@@ -520,6 +668,25 @@
 +}
 +
 +static void
++hibernate_done (GObject      *source,
++                GAsyncResult *result,
++                gpointer      user_data)
++{
++        GDBusProxy *proxy = G_DBUS_PROXY (source);
++        GError *error = NULL;
++        GVariant *res;
++
++        res = g_dbus_proxy_call_finish (proxy, result, &error);
++
++        if (!res) {
++                g_warning ("Unable to hibernate system: %s", error->message);
++                g_error_free (error);
++        } else {
++                g_variant_unref (res);
++        }
++}
++
++static void
 +gsm_consolekit_suspend (GsmSystem *system)
 +{
 +        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
@@ -531,6 +698,21 @@
 +                           G_MAXINT,
 +                           NULL,
 +                           suspend_done,
++                           manager);
++}
++
++static void
++gsm_consolekit_hibernate (GsmSystem *system)
++{
++        GsmConsolekit *manager = GSM_CONSOLEKIT (system);
++
++        g_dbus_proxy_call (manager->priv->ck_proxy,
++                           "Hibernate",
++                           g_variant_new ("(b)", TRUE),
++                           0,
++                           G_MAXINT,
++                           NULL,
++                           hibernate_done,
 +                           manager);
 +}
 +
@@ -711,14 +893,20 @@
 +gsm_consolekit_system_init (GsmSystemInterface *iface)
 +{
 +        iface->can_switch_user = gsm_consolekit_can_switch_user;
-+        iface->can_shutdown = gsm_consolekit_can_shutdown;
++        iface->can_stop = gsm_consolekit_can_stop;
 +        iface->can_restart = gsm_consolekit_can_restart;
 +        iface->can_suspend = gsm_consolekit_can_suspend;
++        iface->can_hibernate = gsm_consolekit_can_hibernate;
++        iface->attempt_stop = gsm_consolekit_attempt_stop;
++        iface->attempt_restart = gsm_consolekit_attempt_restart;
 +        iface->suspend = gsm_consolekit_suspend;
++        iface->hibernate = gsm_consolekit_hibernate;
 +        iface->set_session_idle = gsm_consolekit_set_session_idle;
++        iface->is_login_session = gsm_consolekit_is_login_session;
 +        iface->set_inhibitors = gsm_consolekit_set_inhibitors;
 +        iface->prepare_shutdown = gsm_consolekit_prepare_shutdown;
 +        iface->complete_shutdown = gsm_consolekit_complete_shutdown;
++        iface->is_last_session_for_user = gsm_consolekit_is_last_session_for_user;
 +}
 +
 +GsmConsolekit *

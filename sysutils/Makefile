@@ -161,6 +161,7 @@
     SUBDIR += lxterminal
     SUBDIR += mate-control-center
     SUBDIR += mate-polkit
+    SUBDIR += mate-power-manager
     SUBDIR += mate-settings-daemon
     SUBDIR += mcelog
     SUBDIR += mcron

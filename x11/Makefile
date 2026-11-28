@@ -138,11 +138,14 @@
     SUBDIR += lumina-core
     SUBDIR += lumina-coreutils
     SUBDIR += mate
+    SUBDIR += mate-applets
     SUBDIR += mate-base
     SUBDIR += mate-desktop
     SUBDIR += mate-menus
     SUBDIR += mate-panel
+    SUBDIR += mate-screensaver
     SUBDIR += mate-session-manager
+    SUBDIR += mate-terminal
     SUBDIR += menu-cache
     SUBDIR += menulibre
     SUBDIR += mkcomposecache
