@@ -1,0 +1,10 @@
+[
+{ type: install
+  message: <<EOM
+Congratulations! MATE has been installed on your system.
+For information about the MATE desktop environment, see:
+
+                       https://mate-desktop.org/
+EOM
+}
+]
