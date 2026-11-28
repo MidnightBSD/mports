@@ -1,7 +1,7 @@
 PORTNAME=	gnome-session
-PORTVERSION=	50.1
+PORTVERSION=	47.0.1
 PORTREVISION=	0
-PORTEPOCH=	1
+PORTEPOCH=	2
 CATEGORIES=	x11 gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -9,7 +9,6 @@ DIST_SUBDIR=	gnome
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Session component for the GNOME desktop
 WWW=		https://www.gnome.org/
-PORTSCOUT=	limit:^50\.
 
 LICENSE=	gpl2+
 LICENSE_FILE=	${WRKSRC}/COPYING
@@ -21,6 +20,8 @@ LIB_DEPENDS=	libjson-glib-1.0.so:devel/json-glib \
 RUN_DEPENDS=	consolekit2>0:sysutils/consolekit2 \
 		dbus-daemon:devel/dbus \
 		zenity:x11/zenity
+
+PORTSCOUT=	limit:^47\.
 
 USES=		compiler:c11 gettext gl gnome localbase:ldflags meson \
 		pkgconfig python:build tar:xz xorg
@@ -40,7 +41,7 @@ GLIB_SCHEMAS=	org.gnome.SessionManager.gschema.xml
 
 post-patch:
 # Avoid lots of warnings in gdm log
-.for f in gnome.desktop.in.in
+.for f in gnome-wayland.desktop.in.in gnome.desktop.in.in
 	${REINPLACE_CMD} -e 's|/gnome-session|/gnome-session --disable-acceleration-check|g' \
 		${WRKSRC}/data/${f}
 .endfor
