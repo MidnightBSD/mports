@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 
 FLAVORS=	default libtls
 FLAVOR?=	${FLAVORS:[1]}
-libtls_DESCR=	pkg-descr-libtls
+libtls_DESCR=	${.CURDIR}/pkg-descr-libtls
 libtls_PKGNAMESUFFIX=	-libtls
 libtls_PLIST=	pkg-plist-libtls
 
