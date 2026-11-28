@@ -71,6 +71,7 @@
     SUBDIR += eglexternalplatform
     SUBDIR += eog
     SUBDIR += eog-plugins
+    SUBDIR += eom
     SUBDIR += evas_generic_loaders-svg
     SUBDIR += evince
     SUBDIR += exif
