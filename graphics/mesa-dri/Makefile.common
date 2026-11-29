@@ -68,6 +68,9 @@ CONFIGURE_ENV+=	LLVM_CONFIG=${LLVM_CONFIG}
 .if exists(${LOCALBASE}/include/libelf.h)
 LIB_DEPENDS+=	libelf.so:devel/elfutils
 MESON_ARGS+=	-Dlibelf=enabled
+# Prefer elfutils' libelf.so.1 over a stale /usr/lib/libelf.so.1 left
+# behind by old base systems; libgallium needs its ELFUTILS_1.0 symbols.
+LDFLAGS+=	-Wl,-rpath=${LOCALBASE}/lib
 .else
 MESON_ARGS+=	-Dlibelf=disabled
 .endif
