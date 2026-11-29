@@ -1922,6 +1922,7 @@
     SUBDIR += py-testfixtures
     SUBDIR += py-testpath
     SUBDIR += py-testrepository
+    SUBDIR += py-testresources
     SUBDIR += py-testscenarios
     SUBDIR += py-testtools
     SUBDIR += py-threadpoolctl
