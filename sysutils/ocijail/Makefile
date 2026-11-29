@@ -1,0 +1,27 @@
+PORTNAME=	ocijail
+DISTVERSIONPREFIX=	v
+DISTVERSION=	0.6.1
+CATEGORIES=	sysutils
+
+MAINTAINER=	ports@MidnightBSD.org
+COMMENT=	Experimental, proof-of-concept OCI-compatible runtime for jails
+WWW=		https://github.com/dfr/ocijail
+
+LICENSE=	bsd2
+LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BUILD_DEPENDS=	bazel:devel/bazel5 bash:shells/bash
+
+USE_GITHUB=	yes
+GH_ACCOUNT=	dfr
+
+PLIST_FILES=	bin/ocijail
+
+# Build happens in the //:install rule
+NO_BUILD=	yes
+BAZEL_OPTS=	--batch --output_user_root=${WRKDIR}/bazel_out
+
+do-install:
+	cd ${WRKSRC} && bazel ${BAZEL_OPTS} run --experimental_repository_disable_download //:install -- ${PREFIX}/bin
+
+.include <bsd.port.mk>

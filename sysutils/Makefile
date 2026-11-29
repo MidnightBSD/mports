@@ -183,6 +183,7 @@
     SUBDIR += nvclock
     SUBDIR += nvme-cli
     SUBDIR += obliterate
+    SUBDIR += ocijail
     SUBDIR += openipmi
     SUBDIR += opensbi
     SUBDIR += openupsd
