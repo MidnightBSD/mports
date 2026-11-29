@@ -53,6 +53,7 @@
     SUBDIR += conmon
     SUBDIR += consolehm
     SUBDIR += consolekit2
+    SUBDIR += containers-common
     SUBDIR += coreutils
     SUBDIR += cpu-microcode
     SUBDIR += cpu-microcode-amd
