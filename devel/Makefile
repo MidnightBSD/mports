@@ -209,6 +209,7 @@
     SUBDIR += b2
     SUBDIR += basu
     SUBDIR += bats-core
+    SUBDIR += bazel5
     SUBDIR += benchmark
     SUBDIR += bglibs
     SUBDIR += binutils
