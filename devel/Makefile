@@ -1553,6 +1553,7 @@
     SUBDIR += py-icecream
     SUBDIR += py-id
     SUBDIR += py-identify
+    SUBDIR += py-immutables
     SUBDIR += py-importlib-metadata
     SUBDIR += py-importlib-resources
     SUBDIR += py-incremental
@@ -1747,6 +1748,7 @@
     SUBDIR += py-pyproject-api
     SUBDIR += py-pyproject-hooks
     SUBDIR += py-pyproject-metadata
+    SUBDIR += py-pypugjs
     SUBDIR += py-pyquery
     SUBDIR += py-pyrfc3339
     SUBDIR += py-pyright
@@ -1920,6 +1922,7 @@
     SUBDIR += py-testfixtures
     SUBDIR += py-testpath
     SUBDIR += py-testrepository
+    SUBDIR += py-testresources
     SUBDIR += py-testscenarios
     SUBDIR += py-testtools
     SUBDIR += py-threadpoolctl
@@ -1974,6 +1977,7 @@
     SUBDIR += py-uv-build012
     SUBDIR += py-uv-dynamic-versioning
     SUBDIR += py-uvloop
+    SUBDIR += py-validate-pyproject
     SUBDIR += py-validate-pyproject-schema-store
     SUBDIR += py-validators
     SUBDIR += py-vcrpy
