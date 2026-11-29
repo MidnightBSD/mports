@@ -39,6 +39,7 @@
     SUBDIR += gb2jis
     SUBDIR += gb2ps
     SUBDIR += gcin
+    SUBDIR += gcin-gtk2
     SUBDIR += gcin-gtk3
     SUBDIR += gcin-qt5
     SUBDIR += gydict
