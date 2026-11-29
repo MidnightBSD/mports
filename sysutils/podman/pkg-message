@@ -1,0 +1,37 @@
+[
+{
+  type: install
+  message: <<EOM
+The MidnightBSD port of the Podman container engine is experimental and should
+be used for evaluation and testing purposes only.
+
+$ sudo podman run --rm quay.io/dougrabson/hello
+
+Podman can restart containers after a host is rebooted. To enable this, use:
+
+$ sudo sysrc podman_enable=YES
+
+and start the container with a restart policy:
+
+$ sudo podman run -d --restart=always myimage
+
+It is possible to run many Linux container images using MidnightBSD's Linux
+emulation:
+
+$ sudo sysrc linux_enable=YES
+$ sudo service linux start
+$ sudo podman run --rm --os=linux alpine cat /etc/os-release | head -1
+NAME="Alpine Linux"
+
+Container networking uses PF for NAT (see the containernetworking-plugins
+message). If ipfw is also loaded, each container's VNET starts with only the
+ipfw default rule, which denies all traffic unless this is set in
+/boot/loader.conf:
+
+	net.inet.ip.fw.default_to_accept=1
+
+The host's own ipfw rules must also allow forwarded traffic from the
+container network (10.88.0.0/16 by default).
+EOM
+}
+]

@@ -225,6 +225,7 @@
     SUBDIR += plasma6-polkit-kde-agent-1
     SUBDIR += plasma6-powerdevil
     SUBDIR += plasma6-systemsettings
+    SUBDIR += podman
     SUBDIR += policykit
     SUBDIR += polkit
     SUBDIR += polkit-gnome
