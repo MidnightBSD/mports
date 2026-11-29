@@ -1747,6 +1747,7 @@
     SUBDIR += py-pyproject-api
     SUBDIR += py-pyproject-hooks
     SUBDIR += py-pyproject-metadata
+    SUBDIR += py-pypugjs
     SUBDIR += py-pyquery
     SUBDIR += py-pyrfc3339
     SUBDIR += py-pyright
