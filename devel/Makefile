@@ -1553,6 +1553,7 @@
     SUBDIR += py-icecream
     SUBDIR += py-id
     SUBDIR += py-identify
+    SUBDIR += py-immutables
     SUBDIR += py-importlib-metadata
     SUBDIR += py-importlib-resources
     SUBDIR += py-incremental
