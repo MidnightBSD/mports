@@ -9,7 +9,6 @@
     SUBDIR += auto-cn-l10n
     SUBDIR += auto-tw-l10n
     SUBDIR += autoconvert
-    SUBDIR += big5width
     SUBDIR += bsdconv-opencc
     SUBDIR += bug5
     SUBDIR += c2t
