@@ -45,6 +45,7 @@
     SUBDIR += gcin-gtk3
     SUBDIR += gcin-gtk4
     SUBDIR += gcin-qt5
+    SUBDIR += gcin-qt6
     SUBDIR += gydict
     SUBDIR += hc
     SUBDIR += ibus-array
