@@ -50,6 +50,7 @@
     SUBDIR += ciso-maker
     SUBDIR += cmocka
     SUBDIR += conan
+    SUBDIR += conmon
     SUBDIR += consolehm
     SUBDIR += consolekit2
     SUBDIR += coreutils
