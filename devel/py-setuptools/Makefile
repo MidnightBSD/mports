@@ -1,6 +1,6 @@
 PORTNAME=	setuptools
 PORTVERSION=	63.1.0
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -25,5 +25,11 @@ USE_PYTHON=	allflavors autoplist concurrent pep517 # pytest to return later
 CPE_VENDOR=	python
 
 NO_ARCH=	yes
+
+# version.py falls back to 'unknown' when no setuptools is installed;
+# setuptools plugins importing wheel>=0.45 then fail on int('unknown').
+post-patch:
+	@${REINPLACE_CMD} -e "s|__version__ = 'unknown'|__version__ = '${PORTVERSION}'|" \
+		${WRKSRC}/setuptools/version.py
 
 .include <bsd.port.mk>
