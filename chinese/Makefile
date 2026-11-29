@@ -40,6 +40,7 @@
     SUBDIR += gb2ps
     SUBDIR += gcin
     SUBDIR += gcin-gtk3
+    SUBDIR += gcin-mcbopomofo
     SUBDIR += gcin-qt5
     SUBDIR += gydict
     SUBDIR += hc
