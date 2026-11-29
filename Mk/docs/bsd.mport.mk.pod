@@ -1093,6 +1093,14 @@ or "yes".  Implies USE_BINUTILS.
 
 Build with binutils from ports.
 
+=item USE_CSTD, USE_CXXSTD
+
+Override the C or C++ language standard, e.g. "gnu99" or "c++17".  Any
+-std= already in CFLAGS or CXXFLAGS is replaced by -std=${USE_CSTD} or
+-std=${USE_CXXSTD}, and CSTD or CXXSTD is passed in MAKE_ENV so builds
+that use the base system bsd.*.mk (which append their own -std=${CSTD})
+honour the same choice.
+
 =item USE_LDCONFIG
 
 Set to "yes" to register ${PREFIX}/lib with the run-time linker, or to a
