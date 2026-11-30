@@ -27,9 +27,9 @@ GH_TAGNAME=	${DRM_KMOD_GH_TAGNAME}
 
 .include <bsd.mport.options.mk>
 
-IGNORE_MidnightBSD_4.0=	Needs 4.1 or higher
-IGNORE_MidnightBSD_3.2=	Needs 4.1 or higher
-IGNORE_MidnightBSD_3.1=	Needs 4.1 or higher
+.if ${OSVERSION} < 402000
+IGNORE=		needs MidnightBSD 4.2 or higher
+.endif
 
 .if ${ARCH} == "amd64"
 PLIST_SUB+=	AMDGPU=""
