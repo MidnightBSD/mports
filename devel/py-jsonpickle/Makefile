@@ -40,6 +40,9 @@ CPE_VENDOR=	${PORTNAME}_project
 
 NO_ARCH=	yes
 
+# The sdist's embedded SCM metadata describes an older development snapshot.
+MAKE_ENV+=	SETUPTOOLS_SCM_PRETEND_VERSION_FOR_JSONPICKLE=${DISTVERSION}
+
 TEST_ARGS=	--doctest-modules ${FAKE_DESTDIR}${PYTHONPREFIX_SITELIBDIR}/jsonpickle tests
 
 .include <bsd.port.mk>
