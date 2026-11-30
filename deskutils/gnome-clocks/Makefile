@@ -1,6 +1,6 @@
 PORTNAME=	gnome-clocks
 PORTVERSION=	51.0
-PORTREVISION=	1
+PORTREVISION=	2
 PORTEPOCH=	1
 CATEGORIES=	deskutils gnome
 MASTER_SITES=	GNOME
@@ -18,7 +18,9 @@ BUILD_DEPENDS=	itstool:textproc/itstool \
 		update-desktop-database:devel/desktop-file-utils
 LIB_DEPENDS=	libgeoclue-2.so:net/geoclue \
 		libgeocode-glib-2.so:net/geocode-glib2 \
-		libgweather-4.so:net/libgweather4
+		libgweather-4.so:net/libgweather4 \
+		libicui18n.so:devel/icu \
+		libicuuc.so:devel/icu
 
 PORTSCOUT=	limitw:1,even
 
