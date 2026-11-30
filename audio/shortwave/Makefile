@@ -32,8 +32,4 @@ OPTIONS_DEFAULT=PULSEAUDIO
 
 PULSEAUDIO_USE=	GSTREAMER=pulse
 
-post-patch:
-	@${REINPLACE_CMD} -e 's|%%CARGO_BUILD_TARGET%%|${CARGO_BUILD_TARGET}|g' \
-		${WRKSRC}/src/meson.build
-
 .include <bsd.port.mk>

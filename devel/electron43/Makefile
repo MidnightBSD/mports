@@ -599,12 +599,9 @@ pre-build:
 		--verbose \
 		--verbose \
 		${CARGO_BUILD_ARGS}
-	# mports' cargo.mk always sets CARGO_BUILD_TARGET, so artifacts land in
-	# ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/<profile>/ rather than the
-	# ${CARGO_TARGET_DIR}/<profile>/ that FreeBSD's glob assumes.
 	(cd ${WRKSRC}/third_party/devtools-frontend/src/node_modules/@rollup && \
 		${MKDIR} rollup-freebsd && \
-		${CP} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/*/libbindings_napi.so \
+		${CP} ${CARGO_TARGET_DIR}/*/libbindings_napi.so \
 			rollup-freebsd/rollup.freebsd.node && \
 		${ECHO_CMD} '{ "main": "./rollup.freebsd.node" }' \
 			> rollup-freebsd/package.json)

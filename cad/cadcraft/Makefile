@@ -61,9 +61,9 @@ EGUI_FONTS_DIR=	${CARGO_VENDOR_DIR}/epaint_default_fonts-0.36.2/fonts
 WITHOUT_LTO=	yes
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/cadcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/cadcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/cadcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/cadcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor ${DOCSDIR}

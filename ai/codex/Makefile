@@ -266,7 +266,7 @@ post-build-COMPLETIONS-on:
 do-install:
 	@${MKDIR} ${PREFIX}/bin
 .for prog in ${PLIST_FILES:Mbin/*:T}
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/${prog} \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/${prog} \
 		${PREFIX}/bin
 .endfor
 

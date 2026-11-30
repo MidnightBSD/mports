@@ -34,10 +34,9 @@ post-patch:
 		${WRKSRC_crate_clang-sys}/build/common.rs \
 		${WRKSRC_crate_clang-sys}/src/support.rs
 # Make each cargo subcommand very verbose.
-# Fix CARGO_TARGET_DIR (outside source root) and insert CARGO_BUILD_TARGET
-# triple: cargo writes to target/<triple>/release/ when a target is set.
+# Fix CARGO_TARGET_DIR (outside source root).
 	@${REINPLACE_CMD} -e "s/'build',/ & '--verbose', '--verbose',/" \
-		-e "s|meson.global_source_root() / 'target' / 'release'|meson.global_source_root() / '..' / 'target' / '${CARGO_BUILD_TARGET}' / 'release'|" \
+		-e "s|meson.global_source_root() / 'target' / 'release'|meson.global_source_root() / '..' / 'target' / 'release'|" \
 		${WRKSRC}/meson.build
 
 .include <bsd.port.mk>

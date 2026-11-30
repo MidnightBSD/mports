@@ -52,9 +52,9 @@ CARGO_INSTALL=	no
 EGUI_FONTS_DIR=	${CARGO_VENDOR_DIR}/epaint_default_fonts-0.36.2/fonts
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/filmcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/filmcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/filmcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/filmcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor \

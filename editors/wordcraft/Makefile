@@ -59,9 +59,9 @@ EGUI_FONTS_DIR=	${CARGO_VENDOR_DIR}/epaint_default_fonts-0.36.2/fonts
 WITHOUT_LTO=	yes
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/wordcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/wordcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/wordcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/wordcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor ${DOCSDIR}

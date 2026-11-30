@@ -53,9 +53,9 @@ CARGO_ENV+=	CARGO_PROFILE_RELEASE_LTO=false \
 WITHOUT_LTO=	yes
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/effectcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/effectcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/effectcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/effectcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor ${DOCSDIR}

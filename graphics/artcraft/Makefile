@@ -65,7 +65,7 @@ pre-build:
 		${SETENV} HOME=${WRKDIR} npm run build --workspace artcraft)
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/artcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/artcraft \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications \
 		${PREFIX}/share/icons/hicolor/512x512/apps ${DOCSDIR}

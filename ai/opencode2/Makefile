@@ -84,7 +84,7 @@ CARGO_TEST=	no
 
 # Build only the fff C-ABI cdylib (not the nvim/python/mcp crates).
 CARGO_BUILD_ARGS=	--package fff-c
-FFF_SO=			${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/libfff_c.so
+FFF_SO=			${CARGO_TARGET_DIR}/release/libfff_c.so
 
 BUN=			${LOCALBASE}/bin/bun
 ZIG=			${LOCALBASE}/bin/zig
@@ -119,7 +119,7 @@ OPENTUI_ZIGDIR=	aarch64-freebsd
 OPENTUI_SO=		${OPENTUI_WRKSRC}/packages/native/lib/${OPENTUI_ZIGDIR}/libopentui.so
 OPENCODE_BIN=		${WRKSRC}/packages/cli/dist/cli-freebsd-${OPENTUI_ARCH}/bin/opencode
 # Built from source by this port and embedded into the executable (see do-build).
-OPENCODE_PTY_BIN=	${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/opencode-pty
+OPENCODE_PTY_BIN=	${CARGO_TARGET_DIR}/release/opencode-pty
 
 # Build the offline caches at fetch time.  The generated archives live in
 # DISTDIR but are deliberately not listed in DISTFILES, so `make checksum` does
@@ -223,7 +223,7 @@ do-build:
 		${CARGO} build --release --locked
 # The npm archive contains Linux binaries. Replace the library selected by
 # bun --compile with the native build for OpenCode's regular PTY endpoint.
-	${CP} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/librust_pty.so \
+	${CP} ${CARGO_TARGET_DIR}/release/librust_pty.so \
 		${WRKSRC}/packages/core/node_modules/bun-pty/rust-pty/target/release/librust_pty.so
 	@${ECHO_MSG} "===> Building the web UI and compiling the OpenCode binary"
 	@cd ${WRKSRC}/packages/cli && ${SETENV} \

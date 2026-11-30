@@ -526,7 +526,7 @@ CARGO_CRATES=	addr2line-0.17.0 \
 		zstd-sys-2.0.10+zstd.1.5.6
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/zellij \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/zellij \
 		${PREFIX}/bin/zellij
 
 .include <bsd.port.mk>
