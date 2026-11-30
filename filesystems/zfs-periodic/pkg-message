@@ -25,6 +25,18 @@ To get hourly snapshots you also need to add
 something like this to /etc/crontab:
 
 2       *       *       *       *       root    periodic hourly
+
+Quarter-hourly snapshots are also available (disabled by default):
+
+quarter_hourly_zfs_snapshot_enable="YES"
+quarter_hourly_zfs_snapshot_pools="tank"
+quarter_hourly_zfs_snapshot_keep=8
+
+with a matching /etc/crontab entry:
+
+*/15    *       *       *       *       root    periodic quarter_hourly
+
+Each type also accepts a *_zfs_snapshot_skip list of datasets to skip.
 EOM
 }
 ]
