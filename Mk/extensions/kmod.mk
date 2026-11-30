@@ -43,12 +43,20 @@ ${FAKE_DESTDIR}${KMODDIR}:
 
 post-install: kmod-post-install
 kmod-post-install:
+# mport 2.7.2 and later (first guaranteed at __MidnightBSD_version 400003)
+# handle @kld: kldxref runs after install and again after the module is
+# removed, and a KMODDIR other than /boot/modules is removed if empty.
+# Older mport releases had bugs here, so keep the explicit commands.
+.if ${OSVERSION} >= 400003
+	${ECHO_CMD} "@kld ${KMODDIR:S/${FAKE_DESTDIR}//}" >> ${TMPPLIST}
+.else
 	${ECHO_CMD} "@exec /usr/sbin/kldxref ${KMODDIR:S/${FAKE_DESTDIR}//}"  >> ${TMPPLIST}
 	${ECHO_CMD} "@unexec /usr/sbin/kldxref ${KMODDIR:S/${FAKE_DESTDIR}//}" >> ${TMPPLIST}
+.endif
 .if defined(NO_STAGE)
 	/usr/sbin/kldxref ${KMODDIR}
 .endif
-.if ${KMODDIR} != /boot/modules
+.if ${KMODDIR:S/${FAKE_DESTDIR}//} != /boot/modules && ${OSVERSION} < 400003
 	${ECHO_CMD} "@unexec rmdir ${KMODDIR:S/${FAKE_DESTDIR}//} 2>/dev/null || true" >> ${TMPPLIST}
 .endif
 
