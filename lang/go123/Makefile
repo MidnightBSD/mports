@@ -16,4 +16,7 @@ MASTERDIR=	${.CURDIR}/../go-devel
 WRKSRC=		${WRKDIR}/go
 DISTINFO_FILE=	${.CURDIR}/distinfo
 
+post-build:
+	${RM} ${WRKSRC}/src/*.bak
+
 .include "${MASTERDIR}/Makefile"
