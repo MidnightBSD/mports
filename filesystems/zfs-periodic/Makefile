@@ -1,6 +1,6 @@
 PORTNAME=	zfs-periodic
 PORTVERSION=	1.0.20130213
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	filesystems sysutils
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -25,7 +25,7 @@ PERIODIC_FILES=	etc/periodic/hourly/000.zfs-snapshot \
 		etc/periodic/monthly/000.zfs-snapshot
 
 PLIST_FILES=	${PERIODIC_FILES} bin/zfs-snapshot
-PLIST_DIRSTRY=	${PERIODIC_DIRS}
+PLIST_DIRS=	${PERIODIC_DIRS}
 
 post-extract:
 	${LN} -fs ${WRKDIR}/zfs-periodic-9ffa662 ${WRKSRC}
