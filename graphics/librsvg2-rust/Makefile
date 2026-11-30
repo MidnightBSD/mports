@@ -43,7 +43,6 @@ CONFIGURE_ENV+=	${CARGO_ENV}
 MAKE_ENV+=	${CARGO_ENV}
 
 MESON_ARGS=	-Dpixbuf-loader=enabled \
-		-Dtriplet=${CARGO_BUILD_TARGET} \
 		-Dtests=true
 
 OPTIONS_DEFINE=		DOCS VAPI

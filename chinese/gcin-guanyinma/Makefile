@@ -21,9 +21,7 @@ DISTINFO_FILE=	${.CURDIR}/distinfo
 BUILD_GCIN_LIST=	guanyinma
 CMAKE_ARGS+=	-DCMAKE_BUILD_WITH_INSTALL_RPATH:BOOL=ON
 ALL_TARGET=	guanyinma-module
-# gcin's CMakeLists expects cargo's output in <target-dir>/release, so do
-# not pass the explicit CARGO_BUILD_TARGET (it adds a <triple>/ level).
-MAKE_ENV+=	${CARGO_ENV:NCARGO_BUILD_TARGET=*}
+MAKE_ENV+=	${CARGO_ENV}
 
 CARGO_CARGOLOCK=	${WRKSRC}/keykey/Source/Guanyinma/Cargo.lock
 CARGO_CARGOTOML=	${WRKSRC}/keykey/Source/Guanyinma/Cargo.toml

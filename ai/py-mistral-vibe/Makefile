@@ -148,7 +148,7 @@ post-patch:
 pre-build:
 	@${CARGO_CARGO_RUN} rustc --manifest-path ${WRKSRC}/harness/core/Cargo.toml \
 		${CARGO_BUILD_ARGS} --package temporal_capi --lib --crate-type staticlib
-	@${CP} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/libtemporal_capi.a \
+	@${CP} ${CARGO_TARGET_DIR}/release/libtemporal_capi.a \
 		${TEMPORAL_CAPI_LIB}
 
 .include "Makefile.crates"

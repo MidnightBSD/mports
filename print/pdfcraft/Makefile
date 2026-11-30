@@ -73,9 +73,9 @@ post-patch:
 		${WRKSRC}/crates/ui-egui/src/system_fonts/fontconfig.rs
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/pdfcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/pdfcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/pdfcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/pdfcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor \

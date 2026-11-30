@@ -58,9 +58,9 @@ CARGO_ENV+=	CRAFT_FONTS_DIR=${WRKSRC_fonts} CRAFT_FONTS_REQUIRED=1 \
 WITHOUT_LTO=	yes
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/deckcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/deckcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/deckcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/deckcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor ${DOCSDIR}

@@ -28,7 +28,7 @@ CARGO_INSTALL=	no
 CARGO_TEST=	no
 
 # Meson invokes cargo itself and expects the native target output directory.
-MAKE_ENV=	${CARGO_ENV:NCARGO_BUILD_TARGET=*}
+MAKE_ENV=	${CARGO_ENV}
 
 GLIB_SCHEMAS=	org.gnome.Robots.gschema.xml
 

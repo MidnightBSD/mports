@@ -718,7 +718,7 @@ PLIST_FILES=	bin/${PORTNAME} \
 do-install:
 	@for bin in ${PORTNAME} ${PORTNAME}-server; do \
 		${INSTALL_PROGRAM} \
-			${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/$${bin} \
+			${CARGO_TARGET_DIR}/release/$${bin} \
 			${PREFIX}/bin; \
 	done
 

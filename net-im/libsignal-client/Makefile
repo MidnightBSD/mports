@@ -246,7 +246,7 @@ MAKE_ENV=		CARGO_PROFILE_RELEASE_LTO=thin \
 PLIST_FILES=		lib/libsignal_jni.so
 
 do-install:
-	${INSTALL_LIB} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/*/libsignal_jni.so \
+	${INSTALL_LIB} ${CARGO_TARGET_DIR}/*/libsignal_jni.so \
 		${PREFIX}/lib/
 
 .include <bsd.port.mk>

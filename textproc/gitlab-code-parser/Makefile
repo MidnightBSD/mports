@@ -35,11 +35,11 @@ PLIST_FILES=	bin/parser-cli \
 # update the crates file with: make cargo-crates > Makefile.crates
 
 do-install:
-	${INSTALL_DATA} ${CARGO_TARGET_DIR}/include/*.h ${STAGEDIR}${PREFIX}/include
-	${INSTALL_LIB} ${CARGO_TARGET_DIR}/release/*.so ${STAGEDIR}${PREFIX}/lib
-	${INSTALL_DATA} ${CARGO_TARGET_DIR}/release/*.a ${STAGEDIR}${PREFIX}/lib
-	${INSTALL_DATA} ${CARGO_TARGET_DIR}/release/*.rlib ${STAGEDIR}${PREFIX}/lib
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/parser-cli ${STAGEDIR}${PREFIX}/bin
+	${INSTALL_DATA} ${CARGO_TARGET_DIR}/include/*.h ${PREFIX}/include
+	${INSTALL_LIB} ${CARGO_TARGET_DIR}/release/*.so ${PREFIX}/lib
+	${INSTALL_DATA} ${CARGO_TARGET_DIR}/release/*.a ${PREFIX}/lib
+	${INSTALL_DATA} ${CARGO_TARGET_DIR}/release/*.rlib ${PREFIX}/lib
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/parser-cli ${PREFIX}/bin
 
 .include "Makefile.crates"
 .include <bsd.port.mk>

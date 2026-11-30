@@ -61,7 +61,7 @@ do-install:
 	@${MKDIR} ${PREFIX}/bin
 .for p in ${PROGS}
 	${INSTALL_PROGRAM} \
-		${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/${p} \
+		${CARGO_TARGET_DIR}/release/${p} \
 		${PREFIX}/bin
 .endfor
 

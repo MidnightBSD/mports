@@ -28,7 +28,7 @@ PLIST_FILES=	share/jetbrains/${PORTNAME}/restarter
 do-install:
 	${MKDIR} ${DATADIR}
 	${INSTALL_PROGRAM} \
-		${CARGO_TARGET_DIR}/x86_64-unknown-freebsd/*/restarter \
+		${CARGO_TARGET_DIR}/*/restarter \
 		${DATADIR}
 
 post-install:

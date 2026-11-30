@@ -25,6 +25,6 @@ CARGO_INSTALL=	no
 CARGO_TEST=	no
 
 # Meson invokes cargo itself and expects native-target artifacts.
-MAKE_ENV=	${CARGO_ENV:NCARGO_BUILD_TARGET=*}
+MAKE_ENV=	${CARGO_ENV}
 
 .include <bsd.port.mk>

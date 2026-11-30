@@ -22,7 +22,7 @@ MESON_ARGS=	-Dmodules_path=${LOCALBASE}/${APACHEMODDIR} \
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
-MAKE_ENV=	${CARGO_ENV:NCARGO_BUILD_TARGET=*}
+MAKE_ENV=	${CARGO_ENV}
 
 GLIB_SCHEMAS=	org.gnome.desktop.file-sharing.gschema.xml
 

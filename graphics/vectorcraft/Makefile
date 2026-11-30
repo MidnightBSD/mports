@@ -49,9 +49,9 @@ post-patch:
 		${WRKSRC}/crates/text/src/fontconfig.rs
 
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/vectorcraft \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/vectorcraft \
 		${PREFIX}/bin/
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/vectorcraft-cli \
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/vectorcraft-cli \
 		${PREFIX}/bin/
 	${MKDIR} ${PREFIX}/share/applications ${PREFIX}/share/mime/packages \
 		${PREFIX}/share/metainfo ${PREFIX}/share/icons/hicolor ${DOCSDIR}

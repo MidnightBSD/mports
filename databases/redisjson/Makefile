@@ -31,6 +31,6 @@ PLIST_FILES=	lib/librejson.so
 
 # Redis refuses to load modules without the execute bit.
 do-install:
-	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/${CARGO_BUILD_TARGET}/release/librejson.so ${PREFIX}/lib
+	${INSTALL_PROGRAM} ${CARGO_TARGET_DIR}/release/librejson.so ${PREFIX}/lib
 
 .include <bsd.port.mk>
