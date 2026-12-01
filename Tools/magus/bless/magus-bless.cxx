@@ -141,8 +141,8 @@ main(int argc, char *argv[])
 	    fileHash = NULL;
 	    try {
 
-		string ln = row[0].as(string()) + ": " + row[1].as(string()) + " " +  row[2].as(string()) + " " + row[3].as(string()) + " " + row[5].as(string()) + " " + row[4].as(string());
-		if (asprintf(&filePath, "%s/%s", argv[2], row[4].as(string()).c_str()) == -1)
+		string ln = (*row)[0].as(string()) + ": " + (*row)[1].as(string()) + " " +  (*row)[2].as(string()) + " " + (*row)[3].as(string()) + " " + (*row)[5].as(string()) + " " + (*row)[4].as(string());
+		if (asprintf(&filePath, "%s/%s", argv[2], (*row)[4].as(string()).c_str()) == -1)
 			errx(1, "Could not allocate file path");
 		fileHash = SHA256_File(filePath, NULL);
 		if (fileHash == NULL)
@@ -153,7 +153,7 @@ main(int argc, char *argv[])
 			continue;
 		}
 
-		if (row[6].as(bool()))
+		if ((*row)[6].as(bool()))
 		{
 			fprintf(stderr, "File %s is restricted and will be removed.\n", filePath);
 			unlink(filePath);
@@ -171,11 +171,11 @@ main(int argc, char *argv[])
                {
                    errx(1, "Could not prepare statement");
                }
-               sqlite3_bind_text(stmt, 1, row[0].as(string()).c_str(), row[0].as(string()).length(), SQLITE_TRANSIENT);
-               sqlite3_bind_text(stmt, 2, row[5].as(string()).c_str(), row[5].as(string()).length(), SQLITE_TRANSIENT);
-               sqlite3_bind_text(stmt, 3, row[2].as(string()).c_str(), row[2].as(string()).length(), SQLITE_TRANSIENT);
-               sqlite3_bind_text(stmt, 4, row[3].as(string()).c_str(), row[3].as(string()).length(), SQLITE_TRANSIENT);
-               sqlite3_bind_text(stmt, 5, row[4].as(string()).c_str(), row[4].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 1, (*row)[0].as(string()).c_str(), (*row)[0].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 2, (*row)[5].as(string()).c_str(), (*row)[5].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 3, (*row)[2].as(string()).c_str(), (*row)[2].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 4, (*row)[3].as(string()).c_str(), (*row)[3].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 5, (*row)[4].as(string()).c_str(), (*row)[4].as(string()).length(), SQLITE_TRANSIENT);
                sqlite3_bind_text(stmt, 6, fileHash, strlen(fileHash), SQLITE_TRANSIENT);
                sqlite3_bind_int(stmt, 7, 0); // TODO: handle system packages?
 
@@ -193,8 +193,8 @@ main(int argc, char *argv[])
                    errx(1, "Could not prepare statement");
                }
 
-               sqlite3_bind_text(stmt, 1, row[1].as(string()).c_str(), row[1].as(string()).length(), SQLITE_TRANSIENT);
-               sqlite3_bind_text(stmt, 2, row[0].as(string()).c_str(), row[0].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 1, (*row)[1].as(string()).c_str(), (*row)[1].as(string()).length(), SQLITE_TRANSIENT);
+               sqlite3_bind_text(stmt, 2, (*row)[0].as(string()).c_str(), (*row)[0].as(string()).length(), SQLITE_TRANSIENT);
 
                if (sqlite3_step(stmt) != SQLITE_DONE)
                    errx(1,"Could not execute query");
@@ -203,11 +203,11 @@ main(int argc, char *argv[])
 
                puts(ln.c_str());
 
-               load_depends(depends_stmt, C2, runid, row[0].as(string()).c_str(), row[5].as(string()).c_str());
+               load_depends(depends_stmt, C2, runid, (*row)[0].as(string()).c_str(), (*row)[5].as(string()).c_str());
            }
 	    } catch (const std::exception &e) {
 		fprintf(stderr, "Skipping port %s: %s\n",
-		    row[0].as(string()).c_str(), e.what());
+		    (*row)[0].as(string()).c_str(), e.what());
 		free(filePath);
 		free(fileHash);
 		continue;
@@ -228,9 +228,9 @@ main(int argc, char *argv[])
            {
                errx(1, "Could not prepare statement");
            }
-           string country = c[0].as(string());
+           string country = (*c)[0].as(string());
            cout << country << endl;
-           string url = c[1].as(string());
+           string url = (*c)[1].as(string());
            cout << url << endl;
            sqlite3_bind_text(stmt, 1, country.c_str(), country.length(), SQLITE_TRANSIENT);
            sqlite3_bind_text(stmt, 2, url.c_str(), url.length(), SQLITE_TRANSIENT);
@@ -253,12 +253,12 @@ main(int argc, char *argv[])
            {
                errx(1, "Could not prepare statement");
            }
-           string port = c[0].as(string());
+           string port = (*c)[0].as(string());
            cout << port << endl;
-           string moved_to = c[1].as(string());
+           string moved_to = (*c)[1].as(string());
            cout << moved_to << endl;
-           string why = c[2].as(string());
-           string date = c[3].as(string());
+           string why = (*c)[2].as(string());
+           string date = (*c)[3].as(string());
            sqlite3_bind_text(stmt, 1, port.c_str(), port.length(), SQLITE_TRANSIENT);
            sqlite3_bind_text(stmt, 2, moved_to.c_str(), moved_to.length(), SQLITE_TRANSIENT);
            sqlite3_bind_text(stmt, 3, why.c_str(), why.length(), SQLITE_TRANSIENT);
@@ -285,8 +285,8 @@ main(int argc, char *argv[])
             errx(1, "Could not prepare default version statement");
         }
 
-        string name = c[0].as(string());
-        string version = c[1].as(string());
+        string name = (*c)[0].as(string());
+        string version = (*c)[1].as(string());
         sqlite3_bind_text(stmt, 1, name.c_str(), name.length(), SQLITE_TRANSIENT);
         sqlite3_bind_text(stmt, 2, version.c_str(), version.length(), SQLITE_TRANSIENT);
 
@@ -313,8 +313,8 @@ main(int argc, char *argv[])
 				errx(1, "Could not prepare statement");
 			}
 
-			sqlite3_bind_text(stmt, 1, c[2].as(string()).c_str(), c[2].as(string()).length(), SQLITE_TRANSIENT);
-			sqlite3_bind_text(stmt, 2, c[1].as(string()).c_str(), c[1].as(string()).length(), SQLITE_TRANSIENT);
+			sqlite3_bind_text(stmt, 1, (*c)[2].as(string()).c_str(), (*c)[2].as(string()).length(), SQLITE_TRANSIENT);
+			sqlite3_bind_text(stmt, 2, (*c)[1].as(string()).c_str(), (*c)[1].as(string()).length(), SQLITE_TRANSIENT);
 
 			if (sqlite3_step(stmt) != SQLITE_DONE)
 				errx(1, "Could not execute query");
@@ -331,11 +331,11 @@ main(int argc, char *argv[])
     }
 
     printf("Mark run blessed\n");
-    N.exec0(
+    N.exec(
         "UPDATE runs "
         "SET blessed = true, status = 'complete' "
         "WHERE id = " +
-        pqxx::to_string(runid));
+        pqxx::to_string(runid)).no_rows();
 
     } catch (const std::exception &e) {
         fprintf(stderr, "magus-bless failed: %s\n", e.what());
@@ -489,8 +489,8 @@ load_depends(sqlite3_stmt *stmt, connection & C, int runid, const char *pkg_name
 			{
 					sqlite3_bind_text(stmt, 1, pkg_name, strlen(pkg_name), SQLITE_TRANSIENT);
 					sqlite3_bind_text(stmt, 2, version, strlen(version), SQLITE_TRANSIENT);
-					sqlite3_bind_text(stmt, 3, row[0].as(string()).c_str(), row[0].as(string()).length(), SQLITE_TRANSIENT);
-					sqlite3_bind_text(stmt, 4, row[1].as(string()).c_str(), row[1].as(string()).length(), SQLITE_TRANSIENT);
+					sqlite3_bind_text(stmt, 3, (*row)[0].as(string()).c_str(), (*row)[0].as(string()).length(), SQLITE_TRANSIENT);
+					sqlite3_bind_text(stmt, 4, (*row)[1].as(string()).c_str(), (*row)[1].as(string()).length(), SQLITE_TRANSIENT);
 
 					if (sqlite3_step(stmt) != SQLITE_DONE)
 						errx(1,"Could not execute query");
