@@ -22,8 +22,6 @@ USE_PYTHON=	autoplist concurrent pep517
 NO_ARCH=	yes
 NO_TEST=	yes
 
-DISTVERSION=	1.7.5
-
-DISTNAME=	${PORTNAME:C/-/_/}-${DISTVERSION}
+DISTNAME=	${PORTNAME:C/-/_/}-${PORTVERSION}
 
 .include <bsd.port.mk>
