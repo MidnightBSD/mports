@@ -1,4 +1,4 @@
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	misc devel
 PKGNAMESUFFIX=	-libuuid
 
@@ -8,6 +8,7 @@ LICENSE=	bsd3
 LICENSE_FILE=	${INSTALL_WRKSRC}/COPYING
 
 CONFLICTS=	ossp-uuid-[0-9]*
+CONFLICTS_INSTALL=	libuuid
 
 CONFIGURE_ARGS=	--enable-elf-shlibs --enable-libuuid
 
