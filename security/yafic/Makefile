@@ -22,6 +22,7 @@ CRYPTO_DESC=			Cryptographic support
 CRYPTO_USES=			ssl:build
 CRYPTO_CONFIGURE_ENABLE=	crypto
 CRYPTO_LDFLAGS=			-L${OPENSSLLIB}
+CRYPTO_LIBS=			-lpthread
 CRYPTO_CFLAGS=			-I${OPENSSLINC}
 
 PKGMESSAGE=	${WRKDIR}/pkg-message
