@@ -1,6 +1,6 @@
 PORTNAME=	jadetex
 PORTVERSION=	3.13
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	print
 MASTER_SITES=	FREEBSD_LOCAL/tex
 PKGNAMEPREFIX=	tex-
@@ -27,6 +27,11 @@ do-install:
 	${TAR} -Jxf ${DISTDIR}/${DIST_SUBDIR}/${DISTNAME}${EXTRACT_SUFX} \
 		-C ${PREFIX}/share \
 		--strip-components 1 --no-same-permission --no-same-owner
+
+post-fake:
+	${REINPLACE_CMD} -i '' -e 's|${FAKE_DESTDIR}||g' \
+		${FAKE_DESTDIR}${TRUE_PREFIX}/share/texmf-var/web2c/pdftex/jadetex.log \
+		${FAKE_DESTDIR}${TRUE_PREFIX}/share/texmf-var/web2c/pdftex/pdfjadetex.log
 
 .if defined(MAINTAINER_MODE)
 _EXTRACT_FILES= \
