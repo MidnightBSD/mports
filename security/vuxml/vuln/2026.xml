@@ -1,3 +1,38 @@
+  <vuln vid="aa33ed9c-372c-4c3e-8873-66b99ac81110">
+    <topic>OpenSSL -- multiple vulnerabilities in TLS, QUIC, cryptography and certificate processing</topic>
+    <affects>
+      <package><name>openssl</name><range><ge>3.5.0</ge><lt>3.5.10</lt></range></package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenSSL reports out-of-bounds reads, denial of service and
+	  memory safety issues in TLS, QUIC, PEM, CMS and certificate
+	  processing, and authentication failures in AES-SIV and
+	  AES-GCM-SIV under particular API usage.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-35190</cvename>
+      <cvename>CVE-2026-84785</cvename>
+      <cvename>CVE-2026-84786</cvename>
+      <cvename>CVE-2026-88822</cvename>
+      <cvename>CVE-2026-88823</cvename>
+      <cvename>CVE-2026-95691</cvename>
+      <cvename>CVE-2026-95692</cvename>
+      <cvename>CVE-2026-107493</cvename>
+      <cvename>CVE-2026-107494</cvename>
+      <cvename>CVE-2026-107496</cvename>
+      <cvename>CVE-2026-120666</cvename>
+      <cvename>CVE-2026-121482</cvename>
+      <cvename>CVE-2026-124709</cvename>
+      <url>https://openssl-library.org/news/secadv/20261110.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261117.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261124.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261201.txt</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-01</entry></dates>
+  </vuln>
+
   <vuln vid="aa75f0d0-e785-11f1-a976-bcfce7e895b1">
     <topic>expat -- multiple vulnerabilities</topic>
     <affects>
