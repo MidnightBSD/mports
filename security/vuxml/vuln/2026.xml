@@ -84,6 +84,34 @@
     <dates><discovery>2026-12-01</discovery><entry>2026-12-01</entry></dates>
   </vuln>
 
+  <vuln vid="9e4b4f0d-cdab-4213-b8e7-12f2a2388db9">
+    <topic>Django -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>py310-django52</name>
+	<name>py311-django52</name>
+	<name>py312-django52</name>
+	<range><ge>5.2</ge><lt>5.2.20</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Django reports file-write, SQL injection, cross-site scripting, cache poisoning, information disclosure and geometry handling vulnerabilities.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124827</cvename>
+      <cvename>CVE-2026-132092</cvename>
+      <cvename>CVE-2026-115868</cvename>
+      <cvename>CVE-2026-125673</cvename>
+      <cvename>CVE-2026-119642</cvename>
+      <cvename>CVE-2026-127929</cvename>
+      <cvename>CVE-2026-132809</cvename>
+      <url>https://docs.djangoproject.com/en/5.2/releases/5.2.20/</url>
+    </references>
+    <dates><discovery>2026-12-02</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="7fba302f-f9b2-4ebc-b522-6fc5a5a1ca67">
     <topic>OpenSSL -- multiple vulnerabilities in TLS, QUIC, cryptography and certificate processing</topic>
     <affects>
