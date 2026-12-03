@@ -1,5 +1,5 @@
 PORTNAME=	go
-DISTVERSION?=	g20261015
+DISTVERSION?=	g20261203
 PORTREVISION?=	0
 CATEGORIES=	lang
 MASTER_SITES?=	https://github.com/dmgk/go-bootstrap/releases/download/${BOOTSTRAP_TAG}/:bootstrap \
@@ -41,7 +41,7 @@ NO_SHLIB_REQUIRES_GLOB=	*
 .ifndef MASTERDIR
 USE_GITHUB=	yes
 GH_ACCOUNT=	golang
-GH_TAGNAME=	575e5cc903bd2c6b3d711e541a569104697794e3
+GH_TAGNAME=	1b7bab1ea8d5db8b3d22cdd3db7eb0d0df391287
 GO_BOOTSTRAP_ROOT=	${LOCALBASE}/go126
 SHEBANG_FILES=	lib/wasm/go_js_wasm_exec lib/wasm/go_wasip1_wasm_exec
 .endif
@@ -92,6 +92,7 @@ post-extract:
 post-patch:
 	@${REINPLACE_CMD} -e 's|type -ap |type |' ${WRKSRC}/src/make.bash
 	@${REINPLACE_CMD} -e 's|^if ulimit -T|false \&\& &|' ${WRKSRC}/src/run.bash
+	@${RM} ${WRKSRC}/src/make.bash.bak ${WRKSRC}/src/run.bash.bak
 
 pre-build:
  	# Check that the running kernel has COMPAT_FREEBSD11 required by lang/go{,-devel} post-ino64
