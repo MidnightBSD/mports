@@ -26,6 +26,27 @@
     <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
   </vuln>
 
+  <vuln vid="6d861985-14c3-4ef6-aaf4-a6c520a0e8bb">
+    <topic>Go development snapshot -- cgo linker injection and HTTP denial of service</topic>
+    <affects><package><name>go-devel</name><range><ge>g20261015</ge><lt>g20261016</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The Go project reports cgo build and linker injection vulnerabilities and a race that can crash HTTP/1 servers. The 2026-10-15 snapshot predates the fixes.</p></body></description>
+    <references>
+      <cvename>CVE-2026-97033</cvename>
+      <cvename>CVE-2026-97034</cvename>
+      <cvename>CVE-2026-97035</cvename>
+      <cvename>CVE-2026-97037</cvename>
+      <cvename>CVE-2026-97038</cvename>
+      <cvename>CVE-2026-97039</cvename>
+      <cvename>CVE-2026-97040</cvename>
+      <cvename>CVE-2026-97041</cvename>
+      <cvename>CVE-2026-97042</cvename>
+      <cvename>CVE-2026-97043</cvename>
+      <cvename>CVE-2026-97054</cvename>
+      <url>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="5d91b061-b0ad-45fa-81bc-7b31a4441f39">
     <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
     <affects>
