@@ -37,7 +37,6 @@
     SUBDIR += dillo2
     SUBDIR += dojo
     SUBDIR += drupal10
-    SUBDIR += drupal7
     SUBDIR += epiphany
     SUBDIR += fcgi
     SUBDIR += firefox
