@@ -15,6 +15,7 @@ LICENSE_FILE_Apache-2.0=	${WRKSRC}/../LICENSE.txt
 
 ONLY_FOR_ARCHS=	aarch64 amd64
 
+FETCH_DEPENDS=	${LOCALBASE}/bin/go${GO_SUFFIX}:lang/go${GO_SUFFIX}
 RUN_DEPENDS=	${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss \
 		mattermost-webapp>=${PORTVERSION}:www/mattermost-webapp
 
