@@ -91,6 +91,27 @@ Notes:
     <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
   </vuln>
 
+  <vuln vid="774b8fb4-5f5f-4f25-ba37-1c552cda9289">
+    <topic>Go -- cgo linker flag injection and HTTP server denial of service</topic>
+    <affects><package><name>go127</name><range><lt>1.27.4</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The Go project reports cgo build and linker injection vulnerabilities and a race that can crash HTTP/1 servers.</p></body></description>
+    <references>
+      <cvename>CVE-2026-97033</cvename>
+      <cvename>CVE-2026-97034</cvename>
+      <cvename>CVE-2026-97035</cvename>
+      <cvename>CVE-2026-97037</cvename>
+      <cvename>CVE-2026-97038</cvename>
+      <cvename>CVE-2026-97039</cvename>
+      <cvename>CVE-2026-97040</cvename>
+      <cvename>CVE-2026-97041</cvename>
+      <cvename>CVE-2026-97042</cvename>
+      <cvename>CVE-2026-97043</cvename>
+      <cvename>CVE-2026-97054</cvename>
+      <url>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="d9edb321-ac98-417e-9fba-775b5eea0a8b">
     <topic>Drupal -- bundled Symfony vulnerabilities</topic>
     <affects><package><name>drupal10</name><range><ge>10.6.0</ge><lt>10.6.21</lt></range></package></affects>

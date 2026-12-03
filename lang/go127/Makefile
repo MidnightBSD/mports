@@ -1,4 +1,4 @@
-DISTVERSION=	1.27.3
+DISTVERSION=	1.27.4
 # Always set PORTREVISION explicitly as otherwise they are inherited from lang/go-devel
 PORTREVISION=	0
 MASTER_SITES=	https://go.dev/dl/
