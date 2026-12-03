@@ -147,6 +147,10 @@ Notes:
 	<name>py310-django50</name>
 	<name>py311-django50</name>
 	<name>py312-django50</name>
+	<name>py313-django50</name>
+	<name>py313t-django50</name>
+	<name>py314-django50</name>
+	<name>py315-django50</name>
 	<range><ge>5.0</ge><lt>5.0.11</lt></range>
       </package>
     </affects>
@@ -169,6 +173,10 @@ Notes:
 	<name>py310-django50</name>
 	<name>py311-django50</name>
 	<name>py312-django50</name>
+	<name>py313-django50</name>
+	<name>py313t-django50</name>
+	<name>py314-django50</name>
+	<name>py315-django50</name>
 	<range><ge>5.0</ge><lt>5.0.13</lt></range>
       </package>
     </affects>
