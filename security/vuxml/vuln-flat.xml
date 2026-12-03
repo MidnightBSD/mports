@@ -168,6 +168,10 @@ Notes:
 	<name>py310-django52</name>
 	<name>py311-django52</name>
 	<name>py312-django52</name>
+	<name>py313-django52</name>
+	<name>py313t-django52</name>
+	<name>py314-django52</name>
+	<name>py315-django52</name>
 	<range><ge>5.2</ge><lt>5.2.20</lt></range>
       </package>
     </affects>
