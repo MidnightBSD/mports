@@ -75,6 +75,27 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="5e4676c4-3a38-4698-bda0-91f9994bb55e">
+    <topic>Go -- cgo linker flag injection and HTTP server denial of service</topic>
+    <affects><package><name>go123</name><name>go124</name><name>go125</name><name>go126</name><range><lt>1.26.11</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The Go project reports cgo build and linker injection vulnerabilities and a race that can crash HTTP/1 servers. The older Go 1.23, 1.24 and 1.25 branches are unsupported and have no fixed release.</p></body></description>
+    <references>
+      <cvename>CVE-2026-97033</cvename>
+      <cvename>CVE-2026-97034</cvename>
+      <cvename>CVE-2026-97035</cvename>
+      <cvename>CVE-2026-97037</cvename>
+      <cvename>CVE-2026-97038</cvename>
+      <cvename>CVE-2026-97039</cvename>
+      <cvename>CVE-2026-97040</cvename>
+      <cvename>CVE-2026-97041</cvename>
+      <cvename>CVE-2026-97042</cvename>
+      <cvename>CVE-2026-97043</cvename>
+      <cvename>CVE-2026-97054</cvename>
+      <url>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="9135852a-63e9-48e6-bb06-69d0e2335299">
     <topic>Drupal -- bundled Symfony vulnerabilities</topic>
     <affects><package><name>drupal10</name><range><ge>10.6.0</ge><lt>10.6.23</lt></range></package></affects>
