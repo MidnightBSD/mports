@@ -75,6 +75,208 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="9135852a-63e9-48e6-bb06-69d0e2335299">
+    <topic>Drupal -- bundled Symfony vulnerabilities</topic>
+    <affects><package><name>drupal10</name><range><ge>10.6.0</ge><lt>10.6.23</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The bundled Symfony HTTP kernel, routing and serializer components contain security vulnerabilities.</p></body></description>
+    <references>
+      <cvename>CVE-2026-133743</cvename>
+      <cvename>CVE-2026-133746</cvename>
+      <cvename>CVE-2026-133754</cvename>
+      <cvename>CVE-2026-133761</cvename>
+      <cvename>CVE-2026-133752</cvename>
+      <url>https://symfony.com/blog/symfony-6-4-51-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="d9edb321-ac98-417e-9fba-775b5eea0a8b">
+    <topic>Drupal -- bundled Symfony vulnerabilities</topic>
+    <affects><package><name>drupal10</name><range><ge>10.6.0</ge><lt>10.6.21</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The bundled Symfony HTTP Foundation component mishandles IPv4-mapped addresses in subnet checks.</p></body></description>
+    <references>
+      <cvename>CVE-2026-133748</cvename>
+      <url>https://symfony.com/blog/symfony-6-4-51-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="5d91b061-b0ad-45fa-81bc-7b31a4441f39">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133764</cvename>
+	<cvename>CVE-2026-133767</cvename>
+	<cvename>CVE-2026-133768</cvename>
+	<cvename>CVE-2026-133770</cvename>
+	<cvename>CVE-2026-133771</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="e878a213-be53-4c15-8036-553b196c1388">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.6.0</ge><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133763</cvename>
+	<cvename>CVE-2026-133772</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="e754e6cb-58a8-46ed-8f58-c9fe3d1561ce">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.6.9</ge><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133765</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="1b8b65bd-da61-4dd3-a8be-4cdf4cedd254">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.6.15</ge><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133766</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="390e8fd7-dfe4-47d3-a7be-e38e33833969">
+    <topic>Drupal -- CKEditor cross-site scripting</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.5.0</ge><lt>10.6.17</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CKEditor input handling may allow cross-site scripting against users of the editor.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-116688</cvename>
+      <url>https://www.drupal.org/sa-core-2026-013</url>
+      <url>https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-rh54-vffm-5fvp</url>
+    </references>
+    <dates><discovery>2026-09-16</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="f5645a25-1eb7-4a89-ae37-3d2a0742f66d">
+    <topic>Drupal -- cross-site scripting</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.19</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Link and other core modules may not sufficiently sanitize markup.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-108515</cvename>
+      <cvename>CVE-2026-108514</cvename>
+      <url>https://www.drupal.org/sa-core-2026-015</url>
+      <url>https://www.drupal.org/sa-core-2026-016</url>
+    </references>
+    <dates><discovery>2026-10-14</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="9dbe40d4-08f9-474c-86f7-278348c85193">
+    <topic>Drupal -- installer remote code execution and gadget chain</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.22</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>An accessible installer can permit site takeover, and a gadget chain can assist exploitation of separate unsafe deserialization.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-132165</cvename>
+      <cvename>CVE-2026-132166</cvename>
+      <url>https://www.drupal.org/sa-core-2026-017</url>
+      <url>https://www.drupal.org/sa-core-2026-018</url>
+    </references>
+    <dates><discovery>2026-11-18</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="60364db4-e3d8-4e9b-8fb1-0693a2af02a1">
+    <topic>Drupal -- installer access bypass</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Sites in certain incomplete installation states can remain vulnerable to takeover through the installer.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-136716</cvename>
+      <url>https://www.drupal.org/sa-core-2026-019</url>
+    </references>
+    <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="aa33ed9c-372c-4c3e-8873-66b99ac81110">
     <topic>OpenSSL -- multiple vulnerabilities in TLS, QUIC, cryptography and certificate processing</topic>
     <affects>
