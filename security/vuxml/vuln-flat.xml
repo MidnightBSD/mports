@@ -909,6 +909,58 @@ Notes:
     </dates>
   </vuln>
 
+  <vuln vid="0e14e998-84db-4c21-889f-d6d447c999c3">
+    <topic>Django -- Potential denial-of-service vulnerability in IPv6 validation</topic>
+    <affects>
+      <package>
+	<name>py310-django50</name>
+	<name>py311-django50</name>
+	<name>py312-django50</name>
+	<name>py313-django50</name>
+	<name>py313t-django50</name>
+	<name>py314-django50</name>
+	<name>py315-django50</name>
+	<range><ge>5.0</ge><lt>5.0.11</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in IPv6 validation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-56374</cvename>
+      <url>https://docs.djangoproject.com/en/5.0/releases/5.0.11/</url>
+    </references>
+    <dates><discovery>2025-01-14</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="3804d001-c909-4363-b4c5-3aa9cf117901">
+    <topic>Django -- Potential denial-of-service vulnerability in django.utils.text.wrap()</topic>
+    <affects>
+      <package>
+	<name>py310-django50</name>
+	<name>py311-django50</name>
+	<name>py312-django50</name>
+	<name>py313-django50</name>
+	<name>py313t-django50</name>
+	<name>py314-django50</name>
+	<name>py315-django50</name>
+	<range><ge>5.0</ge><lt>5.0.13</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in django.utils.text.wrap().</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-26699</cvename>
+      <url>https://docs.djangoproject.com/en/5.0/releases/5.0.13/</url>
+    </references>
+    <dates><discovery>2025-03-06</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="ff49d021-a5df-4b23-9f5c-e076584fd26e">
     <topic>OpenSSL 4.0 -- ECH verification bypass and memory vulnerabilities</topic>
     <affects>
