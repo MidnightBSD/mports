@@ -51,6 +51,40 @@ SELECT locks.* FROM locks,ports WHERE port=ports.id AND ports.run=? AND locks.ph
 END_OF_SQL
 
 sub get_ready_lock {
+  my ($class, $run, $limit) = @_;
+
+  die "Lock limit must be a positive integer\n"
+    unless defined($limit) && $limit =~ /\A[1-9][0-9]*\z/;
+
+  # Serialize the count and claim for this machine across builder processes.
+  # Session locks do not leave the transaction aborted when _get_lock retries
+  # a duplicate port claim. PostgreSQL releases them if the connection dies.
+  my $dbh = $class->db_Main;
+  my $machine_id = $Magus::Machine->id;
+  $dbh->do('SELECT pg_advisory_lock(?, ?)', undef, 1296123731, $machine_id);
+  my ($lock, $error);
+  eval {
+    my ($count) = $dbh->selectrow_array(
+      'SELECT COUNT(*) FROM locks WHERE machine = ?', undef, $machine_id,
+    );
+    $lock = $class->_get_ready_lock($run) if $count < $limit;
+    1;
+  } or $error = $@ || "Unknown error while claiming a lock\n";
+  my $released = eval {
+    my ($ok) = $dbh->selectrow_array(
+      'SELECT pg_advisory_unlock(?, ?)', undef, 1296123731, $machine_id,
+    );
+    die "Failed to release machine lock\n"
+      unless defined($ok) && ($ok eq '1' || $ok eq 't');
+    1;
+  };
+  my $release_error = $@ unless $released;
+  die $error if defined $error;
+  die $release_error unless $released;
+  return $lock;
+}
+
+sub _get_ready_lock {
   my ($class, $run) = @_;
 
   my @phases = $class->_worker_phases;

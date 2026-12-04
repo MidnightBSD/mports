@@ -72,6 +72,7 @@ Verbose mode, print lots of status information to stdout.
 =item -j <n>
 
 Test n ports in parallel.  Defaults to 1.
+Each node may hold at most twice this number of phase locks.
 
 =cut
 
@@ -179,10 +180,11 @@ sub main {
     }
 
     while ($Children < $opts{j}) {    
+      process_dead_children() if @DeadChildren;
       X();
       my $lock;
       my $run = get_current_run();
-      if (!$run || !($lock = Magus::Lock->get_ready_lock($run))) {
+      if (!$run || !($lock = Magus::Lock->get_ready_lock($run, 2 * $opts{j}))) {
         # there's no more ports to test, sleep for a while and check again.
         X();
         $Logger->debug("No Magus phase work available, sleeping $Magus::Config{DoneWaitPeriod} seconds.");
@@ -193,8 +195,11 @@ sub main {
      
       eval { start_child($lock); };
       if ($@) {
-        $Logger->debug("Unhandled child exception: $@\n");
+        my $error = $@;
+        $Logger->debug("Unhandled child exception: $error\n");
         exit(0) if $$ != $parentPID;
+        $lock->delete;
+        die $error;
       }
     }
       
@@ -245,6 +250,7 @@ sub start_child {
     ); 
     exit(0);
   } else {
+    $WorkerIDs{$worker_id} = 1;
     sigprocmask(SIG_SETMASK, $oldset);
     die "Couldn't fork: $!\n";
   }
