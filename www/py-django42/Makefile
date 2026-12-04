@@ -1,12 +1,11 @@
 PORTNAME=	django
-PORTVERSION=	4.2.16
-PORTREVISION=	1
+PORTVERSION=	4.2.30
 CATEGORIES=	www python
 MASTER_SITES=	PYPI \
 		https://media.djangoproject.com/releases/${PORTVERSION:R}/
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 PKGNAMESUFFIX=	42
-DISTNAME=	Django-${PORTVERSION}
+DISTNAME=	django-${PORTVERSION}
 DIST_SUBDIR=	python
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -16,12 +15,16 @@ WWW=		https://www.djangoproject.com/
 LICENSE=	bsd3
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>=40.8.0:devel/py-setuptools@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}wheel>=0:devel/py-wheel@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}asgiref>=3.6.0:www/py-asgiref@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sqlparse>=0.3.1:databases/py-sqlparse@${PY_FLAVOR}
 
 USES=		cpe python:3.8-3.12 shebangfix
+.if ${FLAVOR:U} == py38
+BUILD_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}setuptools<75.4.0:devel/py-setuptools@${PY_FLAVOR}
+.else
+USES+=		python-setuptools:78
+.endif
 USE_PYTHON=	allflavors autoplist pep517
 
 NO_ARCH=	yes

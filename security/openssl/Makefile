@@ -1,5 +1,5 @@
 PORTNAME=	openssl
-DISTVERSION=	3.5.9
+DISTVERSION=	3.5.10
 CATEGORIES=	security devel
 MASTER_SITES=	https://github.com/openssl/openssl/releases/download/${DISTNAME}/
 
