@@ -1,7 +1,7 @@
 PORTNAME=	libuuid
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.41.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	misc
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -16,6 +16,9 @@ USES=		bison meson pkgconfig tar:xz
 USE_GITHUB=	yes
 GH_ACCOUNT=	util-linux
 GH_PROJECT=	util-linux
+
+# misc/e2fsprogs-libuuid installs the same files (libuuid.so.1, uuid.h, uuid.pc, uuidgen, ...).
+CONFLICTS_INSTALL=	e2fsprogs-libuuid
 
 USE_LDCONFIG=	yes
 HAS_SYMBOL_VERSION=	${PREFIX}/lib/libuuid.so.1.3.0

@@ -47,7 +47,7 @@ GL_DEFAULT?=		mesa-libs
 # Possible values: 10
 GHOSTSCRIPT_DEFAULT?=	10
 # Possible values: 1.23, 1.24, 1.25, 1.26, 1.27
-GO_DEFAULT?=            1.24
+GO_DEFAULT?=            1.27
 # Possible values: 1.8, 2.2, 3.0
 GUILE_DEFAULT?=         2.2
 # Possible values: 8, 11, 13, 17, 18, 19, 20, 21

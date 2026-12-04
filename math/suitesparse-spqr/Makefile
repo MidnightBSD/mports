@@ -22,7 +22,7 @@ LIB_DEPENDS=	libamd.so:math/suitesparse-amd		\
 		libcholmod.so:math/suitesparse-cholmod
 
 USES=		localbase:ldflags
-CXXFLAGS+=	-D_POSIX_C_SOURCE=200809L
+CXXFLAGS+=	-D_XOPEN_SOURCE=700
 
 MPORTNAME=	SPQR
 USE_LDCONFIG=	yes

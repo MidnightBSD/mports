@@ -1,3 +1,870 @@
+  <vuln vid="5e4676c4-3a38-4698-bda0-91f9994bb55e">
+    <topic>Go -- cgo linker flag injection and HTTP server denial of service</topic>
+    <affects><package><name>go123</name><name>go124</name><name>go125</name><name>go126</name><range><lt>1.26.11</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The Go project reports cgo build and linker injection vulnerabilities and a race that can crash HTTP/1 servers. The older Go 1.23, 1.24 and 1.25 branches are unsupported and have no fixed release.</p></body></description>
+    <references>
+      <cvename>CVE-2026-97033</cvename>
+      <cvename>CVE-2026-97034</cvename>
+      <cvename>CVE-2026-97035</cvename>
+      <cvename>CVE-2026-97037</cvename>
+      <cvename>CVE-2026-97038</cvename>
+      <cvename>CVE-2026-97039</cvename>
+      <cvename>CVE-2026-97040</cvename>
+      <cvename>CVE-2026-97041</cvename>
+      <cvename>CVE-2026-97042</cvename>
+      <cvename>CVE-2026-97043</cvename>
+      <cvename>CVE-2026-97054</cvename>
+      <url>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="9135852a-63e9-48e6-bb06-69d0e2335299">
+    <topic>Drupal -- bundled Symfony vulnerabilities</topic>
+    <affects><package><name>drupal10</name><range><ge>10.6.0</ge><lt>10.6.23</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The bundled Symfony HTTP kernel, routing and serializer components contain security vulnerabilities.</p></body></description>
+    <references>
+      <cvename>CVE-2026-133743</cvename>
+      <cvename>CVE-2026-133746</cvename>
+      <cvename>CVE-2026-133754</cvename>
+      <cvename>CVE-2026-133761</cvename>
+      <cvename>CVE-2026-133752</cvename>
+      <url>https://symfony.com/blog/symfony-6-4-51-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="774b8fb4-5f5f-4f25-ba37-1c552cda9289">
+    <topic>Go -- cgo linker flag injection and HTTP server denial of service</topic>
+    <affects><package><name>go127</name><range><lt>1.27.4</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The Go project reports cgo build and linker injection vulnerabilities and a race that can crash HTTP/1 servers.</p></body></description>
+    <references>
+      <cvename>CVE-2026-97033</cvename>
+      <cvename>CVE-2026-97034</cvename>
+      <cvename>CVE-2026-97035</cvename>
+      <cvename>CVE-2026-97037</cvename>
+      <cvename>CVE-2026-97038</cvename>
+      <cvename>CVE-2026-97039</cvename>
+      <cvename>CVE-2026-97040</cvename>
+      <cvename>CVE-2026-97041</cvename>
+      <cvename>CVE-2026-97042</cvename>
+      <cvename>CVE-2026-97043</cvename>
+      <cvename>CVE-2026-97054</cvename>
+      <url>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="d9edb321-ac98-417e-9fba-775b5eea0a8b">
+    <topic>Drupal -- bundled Symfony vulnerabilities</topic>
+    <affects><package><name>drupal10</name><range><ge>10.6.0</ge><lt>10.6.21</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The bundled Symfony HTTP Foundation component mishandles IPv4-mapped addresses in subnet checks.</p></body></description>
+    <references>
+      <cvename>CVE-2026-133748</cvename>
+      <url>https://symfony.com/blog/symfony-6-4-51-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="6d861985-14c3-4ef6-aaf4-a6c520a0e8bb">
+    <topic>Go development snapshot -- cgo linker injection and HTTP denial of service</topic>
+    <affects><package><name>go-devel</name><range><ge>g20261015</ge><lt>g20261016</lt></range></package></affects>
+    <description><body xmlns="http://www.w3.org/1999/xhtml"><p>The Go project reports cgo build and linker injection vulnerabilities and a race that can crash HTTP/1 servers. The 2026-10-15 snapshot predates the fixes.</p></body></description>
+    <references>
+      <cvename>CVE-2026-97033</cvename>
+      <cvename>CVE-2026-97034</cvename>
+      <cvename>CVE-2026-97035</cvename>
+      <cvename>CVE-2026-97037</cvename>
+      <cvename>CVE-2026-97038</cvename>
+      <cvename>CVE-2026-97039</cvename>
+      <cvename>CVE-2026-97040</cvename>
+      <cvename>CVE-2026-97041</cvename>
+      <cvename>CVE-2026-97042</cvename>
+      <cvename>CVE-2026-97043</cvename>
+      <cvename>CVE-2026-97054</cvename>
+      <url>https://groups.google.com/g/golang-announce/c/iY8TY0wWgbM</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="5d91b061-b0ad-45fa-81bc-7b31a4441f39">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133764</cvename>
+	<cvename>CVE-2026-133767</cvename>
+	<cvename>CVE-2026-133768</cvename>
+	<cvename>CVE-2026-133770</cvename>
+	<cvename>CVE-2026-133771</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="e878a213-be53-4c15-8036-553b196c1388">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.6.0</ge><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133763</cvename>
+	<cvename>CVE-2026-133772</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="e754e6cb-58a8-46ed-8f58-c9fe3d1561ce">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.6.9</ge><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133765</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="1b8b65bd-da61-4dd3-a8be-4cdf4cedd254">
+    <topic>Drupal -- bundled Twig sandbox and escaping vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.6.15</ge><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The bundled Twig template engine contains sandbox bypass and escaping issues.</p>
+      </body>
+    </description>
+    <references>
+	<cvename>CVE-2026-133766</cvename>
+      <url>https://symfony.com/blog/twig-3-31-1-released</url>
+      <url>https://www.drupal.org/project/drupal/releases/10.6.23</url>
+    </references>
+    <dates><discovery>2026-11-24</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="390e8fd7-dfe4-47d3-a7be-e38e33833969">
+    <topic>Drupal -- CKEditor cross-site scripting</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><ge>10.5.0</ge><lt>10.6.17</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CKEditor input handling may allow cross-site scripting against users of the editor.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-116688</cvename>
+      <url>https://www.drupal.org/sa-core-2026-013</url>
+      <url>https://github.com/ckeditor/ckeditor5/security/advisories/GHSA-rh54-vffm-5fvp</url>
+    </references>
+    <dates><discovery>2026-09-16</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="f5645a25-1eb7-4a89-ae37-3d2a0742f66d">
+    <topic>Drupal -- cross-site scripting</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.19</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Link and other core modules may not sufficiently sanitize markup.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-108515</cvename>
+      <cvename>CVE-2026-108514</cvename>
+      <url>https://www.drupal.org/sa-core-2026-015</url>
+      <url>https://www.drupal.org/sa-core-2026-016</url>
+    </references>
+    <dates><discovery>2026-10-14</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="9dbe40d4-08f9-474c-86f7-278348c85193">
+    <topic>Drupal -- installer remote code execution and gadget chain</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.22</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>An accessible installer can permit site takeover, and a gadget chain can assist exploitation of separate unsafe deserialization.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-132165</cvename>
+      <cvename>CVE-2026-132166</cvename>
+      <url>https://www.drupal.org/sa-core-2026-017</url>
+      <url>https://www.drupal.org/sa-core-2026-018</url>
+    </references>
+    <dates><discovery>2026-11-18</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="60364db4-e3d8-4e9b-8fb1-0693a2af02a1">
+    <topic>Drupal -- installer access bypass</topic>
+    <affects>
+      <package>
+	<name>drupal10</name>
+	<range><lt>10.6.23</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Sites in certain incomplete installation states can remain vulnerable to takeover through the installer.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-136716</cvename>
+      <url>https://www.drupal.org/sa-core-2026-019</url>
+    </references>
+    <dates><discovery>2026-11-25</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="aa33ed9c-372c-4c3e-8873-66b99ac81110">
+    <topic>OpenSSL -- multiple vulnerabilities in TLS, QUIC, cryptography and certificate processing</topic>
+    <affects>
+      <package><name>openssl</name><range><ge>3.5.0</ge><lt>3.5.10</lt></range></package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenSSL reports out-of-bounds reads, denial of service and
+	  memory safety issues in TLS, QUIC, PEM, CMS and certificate
+	  processing, and authentication failures in AES-SIV and
+	  AES-GCM-SIV under particular API usage.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-35190</cvename>
+      <cvename>CVE-2026-84785</cvename>
+      <cvename>CVE-2026-84786</cvename>
+      <cvename>CVE-2026-88822</cvename>
+      <cvename>CVE-2026-88823</cvename>
+      <cvename>CVE-2026-95691</cvename>
+      <cvename>CVE-2026-95692</cvename>
+      <cvename>CVE-2026-107493</cvename>
+      <cvename>CVE-2026-107494</cvename>
+      <cvename>CVE-2026-107496</cvename>
+      <cvename>CVE-2026-120666</cvename>
+      <cvename>CVE-2026-121482</cvename>
+      <cvename>CVE-2026-124709</cvename>
+      <url>https://openssl-library.org/news/secadv/20261110.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261117.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261124.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261201.txt</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-01</entry></dates>
+  </vuln>
+
+  <vuln vid="8c1b7d3d-2ec3-438e-ab0e-33101e61c1cd">
+    <topic>Django -- Denial-of-service possibility in strip_tags()</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.17</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Denial-of-service possibility in strip_tags().</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-53907</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.17/</url>
+    </references>
+    <dates><discovery>2024-12-04</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="2bd27741-9116-430e-889d-8aa15266ab46">
+    <topic>Django -- Potential SQL injection via HasKey(lhs, rhs) on Oracle</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.17</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection via HasKey(lhs, rhs) on Oracle.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-53908</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.17/</url>
+    </references>
+    <dates><discovery>2024-12-04</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="037e7ea1-81fd-49df-9d4b-108fbe27f3dd">
+    <topic>Django -- Potential denial-of-service vulnerability in IPv6 validation</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.18</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in IPv6 validation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-56374</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.18/</url>
+    </references>
+    <dates><discovery>2025-01-14</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="f051463e-ae88-4781-bbdd-cbead32dddb3">
+    <topic>Django -- Potential denial-of-service vulnerability in django.utils.text.wrap()</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.20</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in django.utils.text.wrap().</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-26699</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.20/</url>
+    </references>
+    <dates><discovery>2025-03-06</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="40db8a01-fc75-4106-affd-2f7e4f80482d">
+    <topic>Django -- Denial-of-service possibility in strip_tags()</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.21</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Denial-of-service possibility in strip_tags().</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-32873</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.21/</url>
+    </references>
+    <dates><discovery>2025-05-07</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="7af23166-db0b-44cb-9b9a-db2c73b67404">
+    <topic>Django -- Potential log injection via unescaped request path</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.22</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential log injection via unescaped request path.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-48432</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.22/</url>
+    </references>
+    <dates><discovery>2025-06-04</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="facd6ba5-c203-4801-b4fe-fc2125150b19">
+    <topic>Django -- Potential SQL injection in FilteredRelation column aliases</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.24</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection in FilteredRelation column aliases.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-57833</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.24/</url>
+    </references>
+    <dates><discovery>2025-09-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="4de6fd61-f932-44ff-afdb-a8f523b6c84f">
+    <topic>Django -- Potential SQL injection in QuerySet.annotate(), alias(), aggregate(), and extra() on MySQL and MariaDB</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.25</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection in QuerySet.annotate(), alias(), aggregate(), and extra() on MySQL and MariaDB.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-59681</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.25/</url>
+    </references>
+    <dates><discovery>2025-10-01</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="3c26af64-15bb-4a94-b9be-2af53eafbde9">
+    <topic>Django -- Potential partial directory-traversal via archive.extract()</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.25</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential partial directory-traversal via archive.extract().</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-59682</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.25/</url>
+    </references>
+    <dates><discovery>2025-10-01</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="78a47b54-c229-46d7-835d-37e047da05d6">
+    <topic>Django -- Potential SQL injection via _connector keyword argument</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.26</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection via _connector keyword argument.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-64459</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.26/</url>
+    </references>
+    <dates><discovery>2025-11-05</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="5a266212-1890-442a-90c2-83968ad2b30b">
+    <topic>Django -- Potential SQL injection in FilteredRelation column aliases on PostgreSQL</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection in FilteredRelation column aliases on PostgreSQL.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-13372</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.27/</url>
+    </references>
+    <dates><discovery>2025-12-02</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="c9c3cc1d-d2ef-4e7f-b497-00b951c53316">
+    <topic>Django -- Potential denial-of-service vulnerability in XML Deserializer</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in XML Deserializer.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-64460</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.27/</url>
+    </references>
+    <dates><discovery>2025-12-02</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="d01cd908-21a0-4775-ba60-373630e2e65c">
+    <topic>Django -- Username enumeration through timing difference in mod_wsgi authentication handler</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.28</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Username enumeration through timing difference in mod_wsgi authentication handler.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-13473</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.28/</url>
+    </references>
+    <dates><discovery>2026-02-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="5a12fc6f-7b91-4c04-90d0-170829dec23c">
+    <topic>Django -- Potential denial-of-service vulnerability via repeated headers when using ASGI</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.28</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability via repeated headers when using ASGI.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-14550</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.28/</url>
+    </references>
+    <dates><discovery>2026-02-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="68e0e775-1ee7-4c5d-a241-40b5c4c3c06f">
+    <topic>Django -- Potential SQL injection via raster lookups on PostGIS</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.28</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection via raster lookups on PostGIS.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-1207</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.28/</url>
+    </references>
+    <dates><discovery>2026-02-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="5a7933f1-39bd-4e8e-bac3-cd521594c2c5">
+    <topic>Django -- Potential denial-of-service vulnerability in django.utils.text.Truncator HTML methods</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.28</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in django.utils.text.Truncator HTML methods.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-1285</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.28/</url>
+    </references>
+    <dates><discovery>2026-02-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="aad0839b-0143-4e63-8613-8d2a3e995c6d">
+    <topic>Django -- Potential SQL injection in column aliases via control characters</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.28</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection in column aliases via control characters.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-1287</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.28/</url>
+    </references>
+    <dates><discovery>2026-02-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="4fa8d19b-de2f-4d9d-ae17-26e4b94feb08">
+    <topic>Django -- Potential SQL injection via QuerySet.order_by and FilteredRelation</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.28</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential SQL injection via QuerySet.order_by and FilteredRelation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-1312</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.28/</url>
+    </references>
+    <dates><discovery>2026-02-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="fee60bf3-8305-4a5a-a538-cc394f6ae137">
+    <topic>Django -- Potential incorrect permissions on newly created file system objects</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.29</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential incorrect permissions on newly created file system objects.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-25674</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.29/</url>
+    </references>
+    <dates><discovery>2026-03-03</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="b2448c30-4114-46d5-8d2c-144068014031">
+    <topic>Django -- ASGI header spoofing via underscore/hyphen conflation</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>ASGI header spoofing via underscore/hyphen conflation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-3902</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.30/</url>
+    </references>
+    <dates><discovery>2026-04-07</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="f62c4758-dfa4-4b75-95ff-fe9f48bba641">
+    <topic>Django -- Privilege abuse in GenericInlineModelAdmin</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Privilege abuse in GenericInlineModelAdmin.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-4277</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.30/</url>
+    </references>
+    <dates><discovery>2026-04-07</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="cef2791d-5000-4919-bdd7-951b292099fa">
+    <topic>Django -- Privilege abuse in ModelAdmin.list_editable</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Privilege abuse in ModelAdmin.list_editable.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-4292</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.30/</url>
+    </references>
+    <dates><discovery>2026-04-07</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="7912cb1d-414d-4d89-8ac3-f6673fbe02b3">
+    <topic>Django -- Potential denial-of-service vulnerability in MultiPartParser via base64-encoded file upload</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in MultiPartParser via base64-encoded file upload.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-33033</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.30/</url>
+    </references>
+    <dates><discovery>2026-04-07</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="d0408fcd-e555-489d-9c2e-803a9b371fa0">
+    <topic>Django -- Potential denial-of-service vulnerability in ASGI requests via memory upload limit bypass</topic>
+    <affects>
+      <package>
+	<name>py38-django42</name>
+	<name>py39-django42</name>
+	<name>py310-django42</name>
+	<name>py311-django42</name>
+	<name>py312-django42</name>
+	<range><ge>4.2</ge><lt>4.2.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in ASGI requests via memory upload limit bypass.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-33034</cvename>
+      <url>https://docs.djangoproject.com/en/4.2/releases/4.2.30/</url>
+    </references>
+    <dates><discovery>2026-04-07</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
   <vuln vid="aa75f0d0-e785-11f1-a976-bcfce7e895b1">
     <topic>expat -- multiple vulnerabilities</topic>
     <affects>
@@ -26,6 +893,146 @@
       <discovery>2026-11-07</discovery>
       <entry>2026-11-23</entry>
     </dates>
+  </vuln>
+
+  <vuln vid="0e14e998-84db-4c21-889f-d6d447c999c3">
+    <topic>Django -- Potential denial-of-service vulnerability in IPv6 validation</topic>
+    <affects>
+      <package>
+	<name>py310-django50</name>
+	<name>py311-django50</name>
+	<name>py312-django50</name>
+	<name>py313-django50</name>
+	<name>py313t-django50</name>
+	<name>py314-django50</name>
+	<name>py315-django50</name>
+	<range><ge>5.0</ge><lt>5.0.11</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in IPv6 validation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-56374</cvename>
+      <url>https://docs.djangoproject.com/en/5.0/releases/5.0.11/</url>
+    </references>
+    <dates><discovery>2025-01-14</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="3804d001-c909-4363-b4c5-3aa9cf117901">
+    <topic>Django -- Potential denial-of-service vulnerability in django.utils.text.wrap()</topic>
+    <affects>
+      <package>
+	<name>py310-django50</name>
+	<name>py311-django50</name>
+	<name>py312-django50</name>
+	<name>py313-django50</name>
+	<name>py313t-django50</name>
+	<name>py314-django50</name>
+	<name>py315-django50</name>
+	<range><ge>5.0</ge><lt>5.0.13</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Potential denial-of-service vulnerability in django.utils.text.wrap().</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-26699</cvename>
+      <url>https://docs.djangoproject.com/en/5.0/releases/5.0.13/</url>
+    </references>
+    <dates><discovery>2025-03-06</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="ff49d021-a5df-4b23-9f5c-e076584fd26e">
+    <topic>OpenSSL 4.0 -- ECH verification bypass and memory vulnerabilities</topic>
+    <affects>
+      <package><name>openssl40</name><range><ge>4.0.0</ge><lt>4.0.4</lt></range></package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenSSL reports an ECH server name verification bypass, an
+	  ASN.1 re-encoding heap buffer overflow for very large items,
+	  and unbounded ECH transcript memory growth.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120665</cvename>
+      <cvename>CVE-2026-120667</cvename>
+      <cvename>CVE-2026-123780</cvename>
+      <url>https://openssl-library.org/news/secadv/20261201.txt</url>
+    </references>
+    <dates><discovery>2026-12-01</discovery><entry>2026-12-01</entry></dates>
+  </vuln>
+
+  <vuln vid="9e4b4f0d-cdab-4213-b8e7-12f2a2388db9">
+    <topic>Django -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>py310-django52</name>
+	<name>py311-django52</name>
+	<name>py312-django52</name>
+	<name>py313-django52</name>
+	<name>py313t-django52</name>
+	<name>py314-django52</name>
+	<name>py315-django52</name>
+	<range><ge>5.2</ge><lt>5.2.20</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Django reports file-write, SQL injection, cross-site scripting, cache poisoning, information disclosure and geometry handling vulnerabilities.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124827</cvename>
+      <cvename>CVE-2026-132092</cvename>
+      <cvename>CVE-2026-115868</cvename>
+      <cvename>CVE-2026-125673</cvename>
+      <cvename>CVE-2026-119642</cvename>
+      <cvename>CVE-2026-127929</cvename>
+      <cvename>CVE-2026-132809</cvename>
+      <url>https://docs.djangoproject.com/en/5.2/releases/5.2.20/</url>
+    </references>
+    <dates><discovery>2026-12-02</discovery><entry>2026-12-03</entry></dates>
+  </vuln>
+
+  <vuln vid="7fba302f-f9b2-4ebc-b522-6fc5a5a1ca67">
+    <topic>OpenSSL -- multiple vulnerabilities in TLS, QUIC, cryptography and certificate processing</topic>
+    <affects>
+      <package><name>openssl40</name><range><ge>4.0.0</ge><lt>4.0.4</lt></range></package>
+    </affects>
+    <description>
+	<body xmlns="http://www.w3.org/1999/xhtml">
+	<p>OpenSSL reports out-of-bounds reads, denial of service and
+	  memory safety issues in TLS, QUIC, PEM, CMS and certificate
+	  processing, and authentication failures in AES-SIV and
+	  AES-GCM-SIV under particular API usage.</p>
+	</body>
+    </description>
+    <references>
+      <cvename>CVE-2026-35190</cvename>
+      <cvename>CVE-2026-84785</cvename>
+      <cvename>CVE-2026-84786</cvename>
+      <cvename>CVE-2026-88822</cvename>
+      <cvename>CVE-2026-88823</cvename>
+      <cvename>CVE-2026-95691</cvename>
+      <cvename>CVE-2026-95692</cvename>
+      <cvename>CVE-2026-107493</cvename>
+      <cvename>CVE-2026-107494</cvename>
+      <cvename>CVE-2026-107496</cvename>
+      <cvename>CVE-2026-120666</cvename>
+      <cvename>CVE-2026-121482</cvename>
+      <cvename>CVE-2026-124709</cvename>
+      <url>https://openssl-library.org/news/secadv/20261110.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261117.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261124.txt</url>
+      <url>https://openssl-library.org/news/secadv/20261201.txt</url>
+    </references>
+    <dates><discovery>2026-11-10</discovery><entry>2026-12-01</entry></dates>
   </vuln>
 
   <vuln vid="c97163eb-e782-11f1-a976-bcfce7e895b1">

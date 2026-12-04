@@ -1994,6 +1994,7 @@
     SUBDIR += py-wheel
     SUBDIR += py-wheel044
     SUBDIR += py-wrapt
+    SUBDIR += py-wrapt1
     SUBDIR += py-wurlitzer
     SUBDIR += py-xdg
     SUBDIR += py-xmltodict

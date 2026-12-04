@@ -1,9 +1,9 @@
 %%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__init__.py
 %%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/py.typed
-%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__main__%%PYTHON_SOABI%%.pyc
-%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__init__%%PYTHON_SOABI%%.pyc
-%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__init__%%PYTHON_SOABI%%.opt-1.pyc
-%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__main__%%PYTHON_SOABI%%.opt-1.pyc
+%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__main__%%PYTHON_TAG%%.pyc
+%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__init__%%PYTHON_TAG%%.pyc
+%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
+%%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__pycache__/__main__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build/__main__.py
 %%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build-0.11.16.dist-info/RECORD
 %%PYTHON_LIBDIR%%/mports-uv-build/011/uv_build-0.11.16.dist-info/licenses/LICENSE-APACHE
