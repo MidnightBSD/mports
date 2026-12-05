@@ -26,7 +26,29 @@ EOM
 }
 { type: upgrade
   message: <<EOM
-Solr 9.11 changes the JWT Authentication Plugin's blockUnknown default
+Solr 10 requires Java 21 or newer.
+
+Solr 10 renamed several settings in solr.in.sh. Compare your
+%%LOCALBASE%%/etc/solr.in.sh with solr.in.sh.sample, in particular:
+  SOLR_PORT        -> SOLR_PORT_LISTEN (SOLR_PORT is no longer read)
+  SOLR_JETTY_HOST / -Djetty.host -> SOLR_HOST_BIND (default 127.0.0.1)
+
+Solr 10 starts in SolrCloud mode by default. The rc script starts Solr
+in standalone (user-managed) mode unless solr_standalone="NO" is set;
+SolrCloud users (ZK_HOST in solr.in.sh) must set solr_standalone="NO".
+
+An existing /var/db/solr/solr.xml is kept; compare it with
+/var/db/solr/solr.xml.sample, as some solr.xml settings were removed.
+
+The bin/post and bin/postlogs scripts were removed; use
+"bin/solr post" and "bin/solr postlogs" instead.
+
+Solr 10 can only read indexes originally created by Solr 9; indexes
+first created with Solr 8 or earlier must be reindexed. The deprecated
+analytics and hadoop-auth modules were removed. Review the upgrade notes:
+https://solr.apache.org/guide/solr/latest/upgrade-notes/major-changes-in-solr-10.html
+
+Solr 9.11 changed the JWT Authentication Plugin's blockUnknown default
 to true. Deployments using JWT authentication should review security.json
 and explicitly configure blockUnknown if anonymous access is required.
 
@@ -43,7 +65,7 @@ https://github.com/rohitbemax/dataimporthandler
 
 Make also sure to always check the manual if you need to modify your
 configs or schemas:
-https://solr.apache.org/guide/9_0/solr-upgrade-notes.html
+https://solr.apache.org/guide/solr/latest/upgrade-notes/solr-upgrade-notes.html
 
 Maybe you want also to check some examples:
 https://dovecot.org/pipermail/dovecot/2022-May/124701.html
