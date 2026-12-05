@@ -26,6 +26,7 @@
     SUBDIR += linux-sublime3
     SUBDIR += linux-wps-office
     SUBDIR += mg
+    SUBDIR += midnight-text-editor
     SUBDIR += mousepad
     SUBDIR += nano
     SUBDIR += neovim
