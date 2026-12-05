@@ -13,8 +13,8 @@
  #if defined(OPENSSL_THREADS) && !defined(CRYPTO_TDEBUG) && !defined(OPENSSL_SYS_WINDOWS)
  
  # if defined(OPENSSL_SYS_UNIX)
---- vendor/openssl-src-300.6.0+3.6.2/openssl/crypto/threads_pthread.c.orig
-+++ vendor/openssl-src-300.6.0+3.6.2/openssl/crypto/threads_pthread.c
+--- vendor/openssl-src-300.6.1+3.6.3/openssl/crypto/threads_pthread.c.orig
++++ vendor/openssl-src-300.6.1+3.6.3/openssl/crypto/threads_pthread.c
 @@ -79,4 +79,8 @@
   * See: https://github.com/llvm/llvm-project/commit/a4c2602b714e6c6edb98164550a5ae829b2de760
   */
