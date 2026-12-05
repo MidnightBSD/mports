@@ -1,6 +1,5 @@
 PORTNAME=	mercurial
-PORTVERSION=	6.9
-PORTREVISION=	1
+PORTVERSION=	7.2.6
 CATEGORIES=	devel python
 MASTER_SITES=	https://www.mercurial-scm.org/release/
 
@@ -11,9 +10,16 @@ WWW=		https://www.mercurial-scm.org/
 LICENSE=	gpl2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}setuptools-scm9>=9.2.2:devel/py-setuptools-scm9@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
+
 USES=		cpe python shebangfix
 SHEBANG_FILES=	contrib/hgweb.fcgi hgweb.cgi
-USE_PYTHON=	autoplist distutils
+USE_PYTHON=	autoplist pep517
+
+# setuptools-scm>=8.1 without conflicting with installed setuptools_scm7
+MAKE_ENV+=	PYTHONPATH=${PYTHONPREFIX_LIBDIR}/mports-setuptools-scm/9
 
 OPTIONS_DEFINE=		CA_BUNDLE DATA DOCS NLS
 OPTIONS_DEFAULT=	CA_BUNDLE DATA
@@ -23,7 +29,7 @@ CA_BUNDLE_DESC=		Install CA Certificates
 CA_BUNDLE_RUN_DEPENDS=	${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 DATA_SUB_FILES=		pkg-message
 NLS_EXTRA_PATCHES_OFF=	${FILESDIR}/extra-patch-setup.py
-NLS_USES=		gettext
+NLS_USES=		gettext-tools
 
 CONTRIB_FILES=	bash_completion \
 		casesmash.py \
@@ -61,7 +67,7 @@ PKGNAMEPREFIX=		${PYTHON_PKGNAMEPREFIX}
 post-install:
 	${INSTALL_MAN} ${WRKSRC}/doc/*.1 ${PREFIX}/share/man/man1/
 	${INSTALL_MAN} ${WRKSRC}/doc/*.5 ${PREFIX}/share/man/man5/
-	${FIND} ${FAKE_DESTDIR}${PYTHON_SITELIBDIR}/ -name '*.so' -exec ${STRIP_CMD} {} +
+	${FIND} ${FAKE_DESTDIR}${PYTHONPREFIX_SITELIBDIR}/ -name '*.so' -exec ${STRIP_CMD} {} +
 
 post-install-DATA-on:
 .for d in hgsh vim
