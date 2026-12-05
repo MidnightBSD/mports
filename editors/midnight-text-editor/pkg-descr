@@ -1,0 +1,8 @@
+Midnight Text Editor is a native desktop text editor for MidnightBSD,
+written in Rust using GTK 4 and GtkSourceView 5.
+
+Features include syntax highlighting for 100+ languages, UTF-8 by default
+with support for 15 encodings (including UTF-16, Shift_JIS, GBK and Big5),
+line numbers, multiple drag-reorderable tabs, find and replace, automatic
+session and tab restoration (including unsaved drafts), and preferences
+for font, color scheme, tab width and word wrap.
