@@ -1,6 +1,5 @@
 PORTNAME=	apache-ant
-DISTVERSION=	1.10.13
-PORTREVISION=	2
+DISTVERSION=	1.10.18
 CATEGORIES=	devel java
 MASTER_SITES=	APACHE/ant/binaries:bin \
 		https://deb.debian.org/debian/pool/main/a/ant/:man
@@ -21,7 +20,7 @@ CPE_PRODUCT=	ant
 
 ANT_DISTFILE=	${PORTNAME}-${DISTVERSION}-bin.tar.bz2
 MANPAGE_DISTFILE=	ant_${DISTVERSION}-${MANPAGE_VERSION}.debian.tar.xz
-MANPAGE_VERSION=	1
+MANPAGE_VERSION=	2
 
 DATADIR=	${JAVASHAREDIR}/${PORTNAME}
 NO_ARCH=	yes
