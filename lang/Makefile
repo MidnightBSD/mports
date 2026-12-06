@@ -136,7 +136,6 @@
     SUBDIR += rust-nightly-bun
     SUBDIR += rust-bootstrap
     SUBDIR += rust-nightly
-    SUBDIR += rust188
     SUBDIR += scala
     SUBDIR += smalltalk
     SUBDIR += spidermonkey128

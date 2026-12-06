@@ -702,3 +702,4 @@ lang/spidermonkey78|lang/spidermonkey140|2026-11-13|Removed unused version; no p
 lang/spidermonkey91|lang/spidermonkey140|2026-11-13|Removed unused version; no ports depend on it
 lang/spidermonkey102|lang/spidermonkey140|2026-11-13|Removed unused version; no ports depend on it
 x11-toolkits/wlroots|x11-toolkits/wlroots019|2026-11-15|Removed unversioned 0.14 series; no ports depend on it and its headers shadow the versioned wlroots ports
+lang/rust188|lang/rust|2026-12-05|Use new version
