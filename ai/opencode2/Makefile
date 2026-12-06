@@ -1,6 +1,6 @@
 PORTNAME=	opencode
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.2.6
+DISTVERSION=	2.4.5
 CATEGORIES=	ai
 MASTER_SITES=	https://registry.npmjs.org/@ff-labs/fff-bun/-/:fffbun
 PKGNAMESUFFIX=	2
@@ -23,7 +23,7 @@ ONLY_FOR_ARCHS_REASON=	Bun is currently available only for amd64 on MidnightBSD
 BUILD_DEPENDS=	bun>=1.4.4:lang/bun \
 		${LOCALBASE}/bin/node:www/node24 \
 		zig>=0.16.0:lang/zig \
-		zig017:lang/zig017 \
+		zig017>=0.17.1:lang/zig017 \
 		gmake:devel/gmake \
 		npm-node24>0:www/npm-node24
 # post-fetch warms the offline bun and Ghostty Zig caches, so both are needed.
@@ -54,13 +54,13 @@ GH_TUPLE=	anomalyco:opentui:v${OPENTUI_VERSION}:opentui \
 # embeds everything into a single `bun --compile` executable.  See
 # files/setup-*-freebsd.py, files/*.patch and files/webui-wasm-package.json.
 #
-# OpenTUI 0.8.1 only builds with Zig 0.17.0 (lang/zig017), while the pinned
+# OpenTUI 0.9.13 requires Zig 0.17.1 (lang/zig017), while the pinned
 # Ghostty revision used by opencode-pty still targets Zig 0.16 (lang/zig).
 #
 # OPENTUI_VERSION and FFF_VERSION must match the pinned @opentui/core and
 # @ff-labs/fff-bun releases (the root package.json catalog and
 # packages/core/package.json) or the native FFI ABI breaks.
-OPENTUI_VERSION=	0.8.1
+OPENTUI_VERSION=	0.9.13
 FFF_VERSION=		0.10.5
 BUN_PTY_VERSION=	0.4.11
 #
