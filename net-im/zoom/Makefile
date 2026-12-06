@@ -2,7 +2,7 @@
 
 PORTNAME=	zoom
 DISTVERSION=	5.3.465578.0920
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net-im net-p2p
 MASTER_SITES=	https://zoom.us/client/${DISTVERSION}/
 PKGNAMESUFFIX=	-video-conferencing-client
@@ -14,12 +14,8 @@ WWW=		https://zoom.us/
 
 LICENSE=	other
 
-RUN_DEPENDS=	linux-c7-xcb-util-image>0:x11/linux-c7-xcb-util-image \
-		linux-c7-xcb-util-keysyms>0:x11/linux-c7-xcb-util-keysyms \
-		linux-c7-xcb-util>0:x11/linux-c7-xcb-util
-
 USES=		cpe desktop-file-utils linux tar:xz
-USE_LINUX=	alsalib alsa-plugins-oss atk cairo-gobject dbuslibs fontconfig freetype gdkpixbuf2 gtk3 libdrm libglvnd pango xorglibs # pulseaudio-libs (asserts under the linux emulator)
+USE_LINUX=	alsalib alsa-plugins-oss atk cairo-gobject dbuslibs fontconfig freetype gdkpixbuf2 gtk3 libdrm libglvnd pango xcb-util xorglibs # pulseaudio-libs (asserts under the linux emulator)
 
 NO_BUILD=	yes
 
@@ -50,4 +46,13 @@ do-install:
 	${REINPLACE_CMD} -i '' -e 's|/usr/bin/zoom|${LOCALBASE}/bin/zoom|' ${PREFIX}/share/applications/Zoom.desktop
 	${INSTALL_DATA} ${WRKDIR}/usr/share/pixmaps/Zoom.png ${PREFIX}/share/pixmaps/Zoom.png
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+# CentOS 7 ships xcb-util-image and xcb-util-keysyms separately;
+# Rocky Linux 9's xcb-util package includes them.
+.if ${linux_ARGS} == c7
+RUN_DEPENDS+=	linux-c7-xcb-util-image>0:x11/linux-c7-xcb-util-image \
+		linux-c7-xcb-util-keysyms>0:x11/linux-c7-xcb-util-keysyms
+.endif
+
+.include <bsd.port.post.mk>
