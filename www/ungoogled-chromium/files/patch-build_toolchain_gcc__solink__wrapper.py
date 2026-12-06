@@ -1,6 +1,6 @@
---- build/toolchain/gcc_solink_wrapper.py.orig	2026-10-26 21:13:13 UTC
+--- build/toolchain/gcc_solink_wrapper.py.orig	2026-10-31 12:09:36 UTC
 +++ build/toolchain/gcc_solink_wrapper.py
-@@ -41,7 +41,7 @@
+@@ -41,7 +41,7 @@ def CollectDynSym(args):
      toc = ''
      nm = subprocess.Popen(
          wrapper_utils.CommandToRun(

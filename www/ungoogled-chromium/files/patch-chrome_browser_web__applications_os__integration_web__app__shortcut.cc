@@ -1,6 +1,6 @@
---- chrome/browser/web_applications/os_integration/web_app_shortcut.cc.orig	2026-10-26 21:13:13 UTC
+--- chrome/browser/web_applications/os_integration/web_app_shortcut.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/web_applications/os_integration/web_app_shortcut.cc
-@@ -228,7 +228,7 @@
+@@ -228,7 +228,7 @@ std::unique_ptr<ShortcutInfo> BuildShortcutInfoWithout
  
  // TODO(crbug.com/40257107): Implement tests on Linux for using shortcuts_menu
  // actions.
@@ -9,7 +9,7 @@
    const std::vector<WebAppShortcutsMenuItemInfo>& shortcuts_menu_item_infos =
        CreateShortcutsMenuItemInfos(state.shortcut_menus());
    DCHECK_LE(shortcuts_menu_item_infos.size(), kMaxApplicationDockMenuItems);
-@@ -404,7 +404,7 @@
+@@ -404,7 +404,7 @@ base::span<const int> GetDesiredIconSizesForShortcut()
  #if BUILDFLAG(IS_MAC)
    static constexpr int kDesiredIconSizesForShortcut[] = {16, 32, 128, 256, 512};
    return kDesiredIconSizesForShortcut;

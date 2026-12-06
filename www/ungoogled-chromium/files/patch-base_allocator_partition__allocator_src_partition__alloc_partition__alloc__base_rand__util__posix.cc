@@ -1,14 +1,20 @@
---- base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/rand_util_posix.cc.orig	2026-10-26 21:13:14 UTC
+--- base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/rand_util_posix.cc.orig	2026-10-31 12:09:36 UTC
 +++ base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/rand_util_posix.cc
-@@ -108,6 +108,11 @@
-     PA_MSAN_UNPOISON(output, output_length);
-     return;
-   }
+@@ -29,7 +29,7 @@
+ 
+ namespace {
+ 
+-#if !PA_BUILDFLAG(IS_APPLE)
++#if !PA_BUILDFLAG(IS_APPLE) && !PA_BUILDFLAG(IS_BSD)
+ 
+ #if PA_BUILDFLAG(IS_AIX)
+ // AIX has no 64-bit support for O_CLOEXEC.
+@@ -90,6 +90,8 @@ PA_UNSAFE_BUFFER_USAGE void RandBytes(void* output, si
+   PA_BASE_CHECK(getentropy(output, output_length) == 0);
+ #elif PA_BUILDFLAG(IS_APPLE)
+   PA_BASE_CHECK(CCRandomGenerateBytes(output, output_length) == kCCSuccess);
 +#elif PA_BUILDFLAG(IS_BSD)
-+  if (getentropy(output, output_length) == 0) {
-+    PA_MSAN_UNPOISON(output, output_length);
-+    return;
-+  }
- #endif  // PA_BUILDFLAG(IS_LINUX) || PA_BUILDFLAG(IS_CHROMEOS)
-   // If getrandom(2) above returned with an error and the /dev/urandom fallback
-   // took place on Linux/ChromeOS bots, they would fail with a CHECK in
++  PA_BASE_CHECK(getentropy(output, output_length) == 0);
+ #else
+ #if PA_BUILDFLAG(IS_LINUX) || PA_BUILDFLAG(IS_CHROMEOS)
+   // Use `syscall(__NR_getrandom...` to avoid a dependency on

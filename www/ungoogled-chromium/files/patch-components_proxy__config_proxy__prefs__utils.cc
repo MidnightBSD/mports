@@ -1,6 +1,6 @@
---- components/proxy_config/proxy_prefs_utils.cc.orig	2026-10-26 21:13:13 UTC
+--- components/proxy_config/proxy_prefs_utils.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/proxy_config/proxy_prefs_utils.cc
-@@ -64,7 +64,7 @@
+@@ -64,7 +64,7 @@ net::ProxyChain ProxyOverrideRuleProxyFromString(std::
  bool ProxyOverrideRulesAllowed(const PrefService* pref_service,
                                 policy::PolicyService* policy_service) {
    CHECK(pref_service);

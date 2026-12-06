@@ -1,6 +1,6 @@
---- remoting/host/ipc_desktop_environment.h.orig	2026-10-26 21:13:13 UTC
+--- remoting/host/ipc_desktop_environment.h.orig	2026-10-31 12:09:36 UTC
 +++ remoting/host/ipc_desktop_environment.h
-@@ -172,7 +172,7 @@
+@@ -172,7 +172,7 @@ class IpcDesktopEnvironmentFactory : public DesktopEnv
                                          ErrorCode error_code,
                                          const std::string& error_details,
                                          const SourceLocation& error_location);

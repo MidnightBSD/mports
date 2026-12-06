@@ -1,5 +1,5 @@
---- device/vr/openxr/openxr_platform.h.orig	2026-10-26 21:13:13 UTC
-+++ device/vr/openxr/openxr_platform.h	2026-10-29 12:07:37 UTC
+--- device/vr/openxr/openxr_platform.h.orig	2026-10-31 12:09:36 UTC
++++ device/vr/openxr/openxr_platform.h
 @@ -21,7 +21,7 @@
  #elif BUILDFLAG(IS_ANDROID)
  #include <EGL/egl.h>

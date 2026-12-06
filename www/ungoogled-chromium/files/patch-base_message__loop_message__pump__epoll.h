@@ -1,6 +1,6 @@
---- base/message_loop/message_pump_epoll.h.orig	2026-10-26 21:13:13 UTC
+--- base/message_loop/message_pump_epoll.h.orig	2026-10-31 12:09:36 UTC
 +++ base/message_loop/message_pump_epoll.h
-@@ -49,7 +49,11 @@
+@@ -49,7 +49,11 @@ namespace base {
  // Caveat: Since both we and the kernel need to walk the list of all fds at
  // every call, don't do it when we have too many FDs.
  BASE_FEATURE(kUsePollForMessagePumpEpoll,

@@ -1,6 +1,6 @@
---- build/linux/strip_binary.py.orig	2026-10-26 21:13:13 UTC
+--- build/linux/strip_binary.py.orig	2026-10-31 12:09:36 UTC
 +++ build/linux/strip_binary.py
-@@ -10,6 +10,7 @@
+@@ -10,6 +10,7 @@ import sys
  
  
  def main() -> int:

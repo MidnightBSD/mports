@@ -1,6 +1,6 @@
---- chrome/browser/supervised_user/supervised_user_browser_utils.h.orig	2026-10-26 21:13:13 UTC
-+++ chrome/browser/supervised_user/supervised_user_browser_utils.h	2026-10-29 12:43:39 UTC
-@@ -53,14 +53,14 @@
+--- chrome/browser/supervised_user/supervised_user_browser_utils.h.orig	2026-10-31 12:09:36 UTC
++++ chrome/browser/supervised_user/supervised_user_browser_utils.h
+@@ -53,14 +53,14 @@ std::string GetAccountGivenName(Profile& profile);
  void AssertChildStatusOfTheUser(Profile* profile, bool is_child);
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \

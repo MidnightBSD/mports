@@ -1,6 +1,6 @@
---- gpu/config/gpu_info_collector.cc.orig	2026-10-26 21:13:13 UTC
+--- gpu/config/gpu_info_collector.cc.orig	2026-10-31 12:09:36 UTC
 +++ gpu/config/gpu_info_collector.cc
-@@ -361,7 +361,7 @@
+@@ -361,7 +361,7 @@ void ReportWebGPUAdapterMetrics(dawn::native::Instance
  
  void ReportWebGPUSupportMetrics(dawn::native::Instance* instance) {
    static BASE_FEATURE(kCollectWebGPUSupportMetrics,

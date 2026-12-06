@@ -1,4 +1,4 @@
---- third_party/pdfium/core/fxge/linux/fx_linux_impl.cpp.orig	2026-10-26 21:13:13 UTC
+--- third_party/pdfium/core/fxge/linux/fx_linux_impl.cpp.orig	2026-10-31 12:09:36 UTC
 +++ third_party/pdfium/core/fxge/linux/fx_linux_impl.cpp
 @@ -18,7 +18,7 @@
  #include "core/fxge/fx_font.h"
@@ -9,7 +9,7 @@
  #error "Included on the wrong platform"
  #endif
  
-@@ -170,9 +170,8 @@
+@@ -170,9 +170,8 @@ class CLinuxPlatform : public CFX_GEModule::PlatformIf
          pInfo->AddPath(path);
        }
      } else {

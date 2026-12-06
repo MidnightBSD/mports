@@ -1,5 +1,5 @@
---- third_party/crashpad/crashpad/client/crashpad_client_posix.cc.orig	2026-10-29 00:41:06 UTC
-+++ third_party/crashpad/crashpad/client/crashpad_client_posix.cc	2026-10-29 10:21:11 UTC
+--- third_party/crashpad/crashpad/client/crashpad_client_posix.cc.orig	2026-10-31 12:09:36 UTC
++++ third_party/crashpad/crashpad/client/crashpad_client_posix.cc
 @@ -0,0 +1,41 @@
 +// Copyright 2017 The Crashpad Authors. All rights reserved.
 +//

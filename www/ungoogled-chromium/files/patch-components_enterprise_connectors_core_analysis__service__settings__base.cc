@@ -1,6 +1,6 @@
---- components/enterprise/connectors/core/analysis_service_settings_base.cc.orig	2026-10-29 00:40:24 UTC
+--- components/enterprise/connectors/core/analysis_service_settings_base.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/enterprise/connectors/core/analysis_service_settings_base.cc
-@@ -283,7 +283,7 @@
+@@ -283,7 +283,7 @@ void AnalysisServiceSettingsBase::ParseVerificationSig
    const char* verification_key = kKeyWindowsVerification;
  #elif BUILDFLAG(IS_MAC)
    const char* verification_key = kKeyMacVerification;

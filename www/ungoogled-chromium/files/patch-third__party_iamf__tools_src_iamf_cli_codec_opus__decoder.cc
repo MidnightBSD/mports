@@ -1,5 +1,5 @@
---- third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc.orig	2026-10-26 21:13:13 UTC
-+++ third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc	2026-10-29 04:40:20 UTC
+--- third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc.orig	2026-10-31 12:09:36 UTC
++++ third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.cc
 @@ -30,8 +30,8 @@
  #include "iamf/obu/decoder_config/opus_decoder_config.h"
  #include "iamf/obu/substream_channel_count.h"

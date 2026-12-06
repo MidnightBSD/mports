@@ -1,6 +1,6 @@
---- media/base/media_switches.cc.orig	2026-10-29 00:40:25 UTC
+--- media/base/media_switches.cc.orig	2026-11-17 11:49:09 UTC
 +++ media/base/media_switches.cc
-@@ -20,7 +20,7 @@
+@@ -21,7 +21,7 @@
  #include "ui/gl/gl_features.h"
  #include "ui/gl/gl_utils.h"
  
@@ -9,7 +9,7 @@
  #include "base/cpu.h"
  #include "components/system_media_controls/linux/buildflags/buildflags.h"
  #endif
-@@ -659,7 +659,7 @@
+@@ -659,7 +659,7 @@ BASE_FEATURE(kH264SkipUnspecifiedNalus,
  BASE_FEATURE(kHardwareMediaKeyHandling,
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC)
               base::FEATURE_ENABLED_BY_DEFAULT
@@ -18,7 +18,7 @@
  #if BUILDFLAG(USE_MPRIS)
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
-@@ -1129,7 +1129,7 @@
+@@ -1120,7 +1120,7 @@ BASE_FEATURE(kFileDialogsTuckPictureInPicture,
  
  // If enabled, users can request Media Remoting without fullscreen-in-tab.
  BASE_FEATURE(kMediaRemotingWithoutFullscreen,
@@ -27,7 +27,7 @@
               base::FEATURE_ENABLED_BY_DEFAULT
  #else
               base::FEATURE_DISABLED_BY_DEFAULT
-@@ -1465,7 +1465,7 @@
+@@ -1452,7 +1452,7 @@ BASE_FEATURE(kShowForceRespectUiGainsToggle, base::FEA
  
  #endif  // BUILDFLAG(IS_CHROMEOS)
  
@@ -36,7 +36,7 @@
  // Reduces the number of buffers needed in the output video frame pool to
  // populate the Renderer pipeline for hardware accelerated VideoDecoder in
  // non-low latency scenarios.
-@@ -1492,7 +1492,7 @@
+@@ -1479,7 +1479,7 @@ BASE_FEATURE(kFuchsiaMediacodecVideoEncoder, base::FEA
  
  #endif  // BUILDFLAG(IS_FUCHSIA)
  
@@ -45,31 +45,35 @@
  // Enable vaapi/v4l2 video decoding on linux. This is already enabled by default
  // on chromeos, but needs an experiment on linux.
  BASE_FEATURE(kAcceleratedVideoDecodeLinux,
-@@ -1517,6 +1517,23 @@
- // Enables system audio sharing using pulseaudio.
- BASE_FEATURE(kPulseaudioLoopbackForScreenShare,
-              base::FEATURE_DISABLED_BY_DEFAULT);
-+
-+BASE_FEATURE(kAudioBackend, "AudioBackend", base::FEATURE_ENABLED_BY_DEFAULT);
-+
-+constexpr base::FeatureParam<AudioBackend>::Option kAudioBackendOptions[] = {
-+    {AudioBackend::kAuto, "auto"},
-+    {AudioBackend::kPulseAudio, "pulseaudio"},
-+    {AudioBackend::kSndio, "sndio"},
-+    {AudioBackend::kAlsa, "alsa"}};
-+
-+const base::FeatureParam<AudioBackend> kAudioBackendParam{
-+    &kAudioBackend, "audio-backend",
-+#if BUILDFLAG(IS_OPENBSD)
-+    AudioBackend::kSndio,
-+#elif BUILDFLAG(IS_FREEBSD)
-+    AudioBackend::kAuto,
-+#endif
-+    &kAudioBackendOptions};
+@@ -1510,6 +1510,27 @@ BASE_FEATURE(kPulseaudioLoopbackForScreenShare,
+ // implementations.
+ BASE_FEATURE(kVaapiIgnoreDriverChecks, base::FEATURE_DISABLED_BY_DEFAULT);
  
- // Ignore the non-intel driver blacklist for VaapiVideoDecoder implementations.
- // Intended for manual usage only in order to gauge the status of newer driver
-@@ -1957,7 +1974,7 @@
++BASE_FEATURE(kAudioBackend,
++             "AudioBackend",
++             base::FEATURE_ENABLED_BY_DEFAULT);
++
++constexpr base::FeatureParam<AudioBackend>::Option
++    kAudioBackendOptions[] = {
++        {AudioBackend::kAuto,
++         "auto"},
++        {AudioBackend::kPulseAudio, "pulseaudio"},
++        {AudioBackend::kSndio, "sndio"},
++        {AudioBackend::kAlsa, "alsa"}};
++
++const base::FeatureParam<AudioBackend>
++    kAudioBackendParam{
++        &kAudioBackend, "audio-backend",
++#if BUILDFLAG(IS_OPENBSD)
++        AudioBackend::kSndio,
++#elif BUILDFLAG(IS_FREEBSD)
++        AudioBackend::kAuto,
++#endif
++        &kAudioBackendOptions};
+ #endif  // BUILDFLAG(IS_LINUX)
+ 
+ #if BUILDFLAG(IS_MAC)
+@@ -1951,7 +1972,7 @@ bool IsSystemLoopbackCaptureSupported() {
  #elif BUILDFLAG(IS_MAC)
    return (IsMacSckSystemLoopbackCaptureSupported() ||
            IsMacCatapSystemLoopbackCaptureSupported());
