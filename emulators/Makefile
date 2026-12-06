@@ -41,6 +41,7 @@ SUBDIR += vxtools
 SUBDIR += wine
 SUBDIR += wine-gecko
 SUBDIR += wine-mono
+SUBDIR += wine-proton
 SUBDIR += xhomer
 SUBDIR += xnp2
 SUBDIR += zsnes
