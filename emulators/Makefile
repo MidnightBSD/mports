@@ -9,6 +9,7 @@ SUBDIR += dosbox
 SUBDIR += extract-xiso
 SUBDIR += gearsystem
 SUBDIR += higan
+SUBDIR += libc6-shim
 SUBDIR += linux-c7
 SUBDIR += linux-rl9
 SUBDIR += linux_base-c7
