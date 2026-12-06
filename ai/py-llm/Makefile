@@ -26,7 +26,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}click-default-group>=1.2.3:devel/py-click-de
 		${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pydantic2>=2.0:devel/py-pydantic2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}python-ulid2>=1<3:textproc/py-python-ulid2@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}sqlite-migrate>=0.1a2:databases/py-sqlite-migrate@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}sqlite-migrate>=0:databases/py-sqlite-migrate@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sqlite-utils>=3.37:databases/py-sqlite-utils@${PY_FLAVOR}
 
 USES=		python:3.12+ shebangfix
