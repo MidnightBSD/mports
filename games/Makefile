@@ -122,6 +122,7 @@
     SUBDIR += linux-quake3-demo
     SUBDIR += linux-quake4
     SUBDIR += linux-quake4-demo
+    SUBDIR += linux-steam-utils
     SUBDIR += lskat
     SUBDIR += luanti
     SUBDIR += midnight-battle-zone
