@@ -1,67 +1,75 @@
---- components/device_signals/core/common/linux/platform_utils_linux.cc.orig	2026-10-26 21:13:13 UTC
+--- components/device_signals/core/common/linux/platform_utils_linux.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/device_signals/core/common/linux/platform_utils_linux.cc
-@@ -3,12 +3,21 @@
- // found in the LICENSE file.
+@@ -4,12 +4,23 @@
  
  #include "components/device_signals/core/common/platform_utils.h"
-+
-+#include "build/build_config.h"
  
++#include "build/build_config.h"
++
  #if defined(USE_GIO)
  #include <gio/gio.h>
  #endif  // defined(USE_GIO)
  #include <sys/stat.h>
 +#if !BUILDFLAG(IS_BSD)
  #include <sys/sysmacros.h>
-+#else
-+#include <ifaddrs.h>
-+#include <net/if_dl.h>
-+#include <sys/socket.h>
-+#include <sys/types.h>
 +#endif
  
++#if BUILDFLAG(IS_BSD)
++#include <sys/types.h>
++#include <sys/socket.h>
++#include <ifaddrs.h>
++#include <net/if_dl.h>
++#endif
++
  #include <algorithm>
  #include <optional>
-@@ -128,6 +137,8 @@
- #if BUILDFLAG(IS_CHROMEOS)
+ #include <string>
+@@ -129,6 +140,7 @@ SettingValue GetDiskEncrypted() {
    // ChromeOS user partitions are always encrypted via cryptohome.
    return SettingValue::ENABLED;
-+#elif BUILDFLAG(IS_BSD)
-+  return SettingValue::DISABLED;
  #else
++#if !BUILDFLAG(IS_BSD)
    struct stat info;
    // First figure out the device identifier. Fail fast if this fails.
-@@ -157,6 +168,29 @@
+   if (stat("/", &info) != 0) {
+@@ -151,12 +163,36 @@ SettingValue GetDiskEncrypted() {
+     }
+     return SettingValue::UNKNOWN;
+   }
++#endif
+   return SettingValue::DISABLED;
+ #endif
+ }
  
  std::vector<std::string> internal::GetMacAddressesImpl() {
    std::vector<std::string> result;
 +#if BUILDFLAG(IS_BSD)
 +  struct ifaddrs* ifa = nullptr;
++
 +  if (getifaddrs(&ifa) != 0)
 +    return result;
 +
-+  for (struct ifaddrs* interface = ifa; interface != nullptr;
-+       interface = interface->ifa_next) {
++  struct ifaddrs* interface = ifa;
++  for (; interface != nullptr; interface = interface->ifa_next) {
 +    if (interface->ifa_addr == nullptr ||
 +        interface->ifa_addr->sa_family != AF_LINK) {
 +      continue;
 +    }
-+    auto* sdl = reinterpret_cast<struct sockaddr_dl*>(interface->ifa_addr);
-+    if (sdl->sdl_alen != 6)
++    struct sockaddr_dl* sdl =
++        reinterpret_cast<struct sockaddr_dl*>(interface->ifa_addr);
++    if (!sdl || sdl->sdl_alen != 6)
 +      continue;
-+    const unsigned char* link_address =
-+        reinterpret_cast<const unsigned char*>(LLADDR(sdl));
++    char* link_address = static_cast<char*>(LLADDR(sdl));
 +    result.push_back(base::StringPrintf(
-+        "%02x:%02x:%02x:%02x:%02x:%02x", link_address[0],
-+        link_address[1], link_address[2], link_address[3], link_address[4],
-+        link_address[5]));
++        "%02x:%02x:%02x:%02x:%02x:%02x", link_address[0] & 0xff,
++        link_address[1] & 0xff, link_address[2] & 0xff, link_address[3] & 0xff,
++        link_address[4] & 0xff, link_address[5] & 0xff));
 +  }
-+  freeifaddrs(ifa);
 +#else
    base::DirReaderPosix reader("/sys/class/net");
    if (!reader.IsValid()) {
      return result;
-@@ -181,6 +215,7 @@
+@@ -181,6 +217,7 @@ std::vector<std::string> internal::GetMacAddressesImpl
                                &address);
      result.push_back(address);
    }

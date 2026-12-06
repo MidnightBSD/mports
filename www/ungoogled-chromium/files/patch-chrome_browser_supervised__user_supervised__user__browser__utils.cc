@@ -1,5 +1,5 @@
---- chrome/browser/supervised_user/supervised_user_browser_utils.cc.orig	2026-10-26 21:13:14 UTC
-+++ chrome/browser/supervised_user/supervised_user_browser_utils.cc	2026-10-29 12:43:39 UTC
+--- chrome/browser/supervised_user/supervised_user_browser_utils.cc.orig	2026-10-31 12:09:36 UTC
++++ chrome/browser/supervised_user/supervised_user_browser_utils.cc
 @@ -39,10 +39,10 @@
  #include "components/user_manager/user.h"
  #include "components/user_manager/user_type.h"
@@ -13,7 +13,7 @@
  #include "chrome/browser/supervised_user/supervised_user_verification_page_youtube.h"
  #endif
  #endif
-@@ -166,7 +166,7 @@
+@@ -166,7 +166,7 @@ void AssertChildStatusOfTheUser(Profile* profile, bool
  #endif
  }
  
@@ -22,7 +22,7 @@
  std::string CreateReauthenticationInterstitialForYouTube(
      content::NavigationHandle& navigation_handle) {
    content::WebContents* web_contents = navigation_handle.GetWebContents();
-@@ -194,7 +194,7 @@
+@@ -194,7 +194,7 @@ std::string CreateReauthenticationInterstitialForYouTu
  #endif
  
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \

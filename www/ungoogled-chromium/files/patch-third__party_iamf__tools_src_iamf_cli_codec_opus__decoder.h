@@ -1,5 +1,5 @@
---- third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h.orig	2026-10-26 21:13:13 UTC
-+++ third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h	2026-10-29 04:40:20 UTC
+--- third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h.orig	2026-10-31 12:09:36 UTC
++++ third_party/iamf_tools/src/iamf/cli/codec/opus_decoder.h
 @@ -23,7 +23,7 @@
  #include "iamf/cli/codec/decoder_base.h"
  #include "iamf/obu/decoder_config/opus_decoder_config.h"

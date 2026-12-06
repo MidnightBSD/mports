@@ -1,6 +1,6 @@
---- chrome/browser/sync/sync_service_factory.cc.orig	2026-10-29 00:40:24 UTC
+--- chrome/browser/sync/sync_service_factory.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/sync/sync_service_factory.cc
-@@ -140,7 +140,7 @@
+@@ -140,7 +140,7 @@ namespace {
  tab_groups::TabGroupSyncService* GetTabGroupSyncService(Profile* profile) {
    CHECK(profile);
  #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \

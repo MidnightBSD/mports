@@ -1,6 +1,6 @@
---- device/vr/openxr/openxr_swapchain_info.cc.orig	2026-10-26 21:13:13 UTC
-+++ device/vr/openxr/openxr_swapchain_info.cc	2026-10-29 12:07:37 UTC
-@@ -17,7 +17,7 @@
+--- device/vr/openxr/openxr_swapchain_info.cc.orig	2026-10-31 12:09:36 UTC
++++ device/vr/openxr/openxr_swapchain_info.cc
+@@ -17,7 +17,7 @@ OpenXrSwapchainInfo::OpenXrSwapchainInfo(ID3D11Texture
  #elif BUILDFLAG(IS_ANDROID)
  OpenXrSwapchainInfo::OpenXrSwapchainInfo(uint32_t texture)
      : openxr_texture(texture) {}

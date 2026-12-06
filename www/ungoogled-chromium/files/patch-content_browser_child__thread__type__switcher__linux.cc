@@ -1,4 +1,4 @@
---- content/browser/child_thread_type_switcher_linux.cc.orig	2026-10-26 21:13:14 UTC
+--- content/browser/child_thread_type_switcher_linux.cc.orig	2026-10-31 12:09:36 UTC
 +++ content/browser/child_thread_type_switcher_linux.cc
 @@ -9,6 +9,7 @@
  #include "base/containers/flat_map.h"
@@ -8,28 +8,37 @@
  #include "base/metrics/histogram_macros.h"
  #include "base/process/process_handle.h"
  #include "base/sequence_checker.h"
-@@ -33,6 +34,15 @@
- // Finding the thread for a namespaced id means reading
- // /proc/<pid>/task/*/status until one matches, so translations are remembered
- // and only re-validated (one status read) when used again.
+@@ -41,6 +42,9 @@ class ChildThreadTypeSwitcher::LauncherThreadState {
+ 
+   void SetThreadTypes(std::vector<mojom::ThreadTypeChangePtr> changes) {
+     DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 +#if BUILDFLAG(IS_BSD)
-+class ChildThreadTypeSwitcher::LauncherThreadState {
-+ public:
-+  explicit LauncherThreadState(base::ProcessId peer_pid) {}
-+  void SetThreadTypes(std::vector<mojom::ThreadTypeChangePtr> changes) {
 +    NOTIMPLEMENTED();
-+  }
-+};
 +#else
- class ChildThreadTypeSwitcher::LauncherThreadState {
-  public:
-   explicit LauncherThreadState(base::ProcessId peer_pid)
-@@ -112,6 +122,8 @@
-   SEQUENCE_CHECKER(sequence_checker_);
- };
+     bool refreshed = false;
+     for (const auto& change : changes) {
+       const pid_t ns_tid = change->platform_thread_id;
+@@ -61,6 +65,7 @@ class ChildThreadTypeSwitcher::LauncherThreadState {
+       }
+       SetThreadType(base::PlatformThreadId(peer_tid), change->thread_type);
+     }
++#endif
+   }
  
-+#endif  // BUILDFLAG(IS_BSD)
-+
- ChildThreadTypeSwitcher::ChildThreadTypeSwitcher() = default;
+  private:
+@@ -97,6 +102,7 @@ class ChildThreadTypeSwitcher::LauncherThreadState {
  
- ChildThreadTypeSwitcher::~ChildThreadTypeSwitcher() = default;
+   void SetThreadType(base::PlatformThreadId peer_tid,
+                      base::ThreadType thread_type) {
++#if !BUILDFLAG(IS_BSD)
+     if (peer_tid.raw() == peer_pid_ && !IsAllowedForMainThread(thread_type)) {
+       // TODO(crbug.com/40226692): Consider reporting with ReceivedBadMessage().
+       DLOG(WARNING) << "Changing main thread type to another value than "
+@@ -104,6 +110,7 @@ class ChildThreadTypeSwitcher::LauncherThreadState {
+       return;
+     }
+     base::PlatformThread::SetThreadType(peer_pid_, peer_tid, thread_type);
++#endif
+   }
+ 
+   const base::ProcessId peer_pid_;

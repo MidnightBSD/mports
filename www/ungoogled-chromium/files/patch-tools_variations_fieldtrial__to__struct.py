@@ -1,11 +1,11 @@
---- tools/variations/fieldtrial_to_struct.py.orig	2026-10-26 21:13:13 UTC
+--- tools/variations/fieldtrial_to_struct.py.orig	2026-10-31 12:09:36 UTC
 +++ tools/variations/fieldtrial_to_struct.py
-@@ -31,6 +31,8 @@
+@@ -31,6 +31,8 @@ _platforms = [
    'linux',
    'mac',
    'windows',
-+    'openbsd',
-+    'freebsd',
++  'openbsd',
++  'freebsd',
  ]
  
  _form_factors = [

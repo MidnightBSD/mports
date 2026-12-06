@@ -1,6 +1,6 @@
---- components/proxy_config/proxy_override_rules_policy_handler.cc.orig	2026-10-26 21:13:13 UTC
+--- components/proxy_config/proxy_override_rules_policy_handler.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/proxy_config/proxy_override_rules_policy_handler.cc
-@@ -28,7 +28,7 @@
+@@ -28,7 +28,7 @@ policy::PolicyErrorPath CreateNewPath(
    return path;
  }
  
@@ -9,7 +9,7 @@
  bool UnaffiliatedPolicyAllowed(const policy::PolicyMap& policies) {
    const base::Value* enable_for_all_users_value =
        policies.GetValue(policy::key::kEnableProxyOverrideRulesForAllUsers,
-@@ -49,7 +49,7 @@
+@@ -49,7 +49,7 @@ ProxyOverrideRulesPolicyHandler::ProxyOverrideRulesPol
            policy::key::kProxyOverrideRules,
            schema.GetKnownProperty(policy::key::kProxyOverrideRules),
            policy::SchemaOnErrorStrategy::SCHEMA_ALLOW_UNKNOWN)
@@ -18,7 +18,7 @@
        ,
        enabled_for_all_users_handler_(
            policy::key::kEnableProxyOverrideRulesForAllUsers,
-@@ -66,7 +66,7 @@
+@@ -66,7 +66,7 @@ ProxyOverrideRulesPolicyHandler::~ProxyOverrideRulesPo
  bool ProxyOverrideRulesPolicyHandler::CheckPolicySettings(
      const policy::PolicyMap& policies,
      policy::PolicyErrorMap* errors) {
@@ -27,7 +27,7 @@
    // This code should run to set errors for
    // `kEnableProxyOverrideRulesForAllUsers`, but the regular proxy override
    // rules policy might still be valid so we ignore the returned boolean.
-@@ -78,7 +78,7 @@
+@@ -78,7 +78,7 @@ bool ProxyOverrideRulesPolicyHandler::CheckPolicySetti
      return false;
    }
  
@@ -36,7 +36,7 @@
    const policy::PolicyMap::Entry* proxy_override_rules_policy =
        policies.Get(policy_name());
    if (proxy_override_rules_policy &&
-@@ -129,7 +129,7 @@
+@@ -129,7 +129,7 @@ void ProxyOverrideRulesPolicyHandler::ApplyPolicySetti
    prefs->SetValue(proxy_config::prefs::kProxyOverrideRules,
                    policy_value->Clone());
  

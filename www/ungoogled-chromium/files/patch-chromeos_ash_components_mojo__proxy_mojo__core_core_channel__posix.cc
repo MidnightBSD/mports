@@ -1,4 +1,4 @@
---- chromeos/ash/components/mojo_proxy/mojo_core/core/channel_posix.cc.orig	2026-10-26 21:13:13 UTC
+--- chromeos/ash/components/mojo_proxy/mojo_core/core/channel_posix.cc.orig	2026-10-31 12:09:36 UTC
 +++ chromeos/ash/components/mojo_proxy/mojo_core/core/channel_posix.cc
 @@ -28,7 +28,7 @@
  #include "build/build_config.h"
@@ -9,7 +9,7 @@
  #include "chromeos/ash/components/mojo_proxy/mojo_core/core/channel_linux.h"
  #endif
  
-@@ -574,7 +574,7 @@
+@@ -574,7 +574,7 @@ scoped_refptr<Channel> Channel::Create(
      ConnectionParams connection_params,
      HandlePolicy handle_policy,
      scoped_refptr<base::SingleThreadTaskRunner> io_task_runner) {

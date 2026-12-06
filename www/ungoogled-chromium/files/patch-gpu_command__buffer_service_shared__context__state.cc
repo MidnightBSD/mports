@@ -1,4 +1,4 @@
---- gpu/command_buffer/service/shared_context_state.cc.orig	2026-10-26 21:13:13 UTC
+--- gpu/command_buffer/service/shared_context_state.cc.orig	2026-10-31 12:09:36 UTC
 +++ gpu/command_buffer/service/shared_context_state.cc
 @@ -68,7 +68,7 @@
  #include "gpu/vulkan/vulkan_implementation.h"
@@ -9,7 +9,7 @@
  #include "gpu/command_buffer/service/external_semaphore_pool.h"
  #endif
  
-@@ -307,7 +307,7 @@
+@@ -307,7 +307,7 @@ SharedContextState::SharedContextState(
  #endif
    ) {
      if (vk_context_provider_) {
@@ -18,7 +18,7 @@
        external_semaphore_pool_ = std::make_unique<ExternalSemaphorePool>(this);
  #endif
      }
-@@ -347,7 +347,7 @@
+@@ -347,7 +347,7 @@ SharedContextState::~SharedContextState() {
      UnbindCacheFromCurrentOpenGLContext();
    }
  

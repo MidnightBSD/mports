@@ -1,5 +1,5 @@
---- device/vr/openxr/openxr_swapchain_info.h.orig	2026-10-26 21:13:13 UTC
-+++ device/vr/openxr/openxr_swapchain_info.h	2026-10-29 12:07:37 UTC
+--- device/vr/openxr/openxr_swapchain_info.h.orig	2026-10-31 12:09:36 UTC
++++ device/vr/openxr/openxr_swapchain_info.h
 @@ -19,7 +19,7 @@
  #include "ui/gl/scoped_egl_image.h"
  #endif
@@ -9,7 +9,7 @@
  #include <vulkan/vulkan_core.h>
  #endif
  
-@@ -32,7 +32,7 @@
+@@ -32,7 +32,7 @@ struct OpenXrSwapchainInfo {
    explicit OpenXrSwapchainInfo(ID3D11Texture2D*);
  #elif BUILDFLAG(IS_ANDROID)
    explicit OpenXrSwapchainInfo(uint32_t texture);
@@ -18,7 +18,7 @@
    explicit OpenXrSwapchainInfo(VkImage vk_image);
  #endif
    OpenXrSwapchainInfo();
-@@ -55,7 +55,7 @@
+@@ -55,7 +55,7 @@ struct OpenXrSwapchainInfo {
    // texture prior to submission.
    Microsoft::WRL::ComPtr<ID3D11Texture2D> d3d11_shared_texture = nullptr;
    Microsoft::WRL::ComPtr<ID3D11Fence> d3d11_fence;

@@ -1,6 +1,6 @@
---- components/proxy_config/proxy_config_pref_names.h.orig	2026-10-26 21:13:13 UTC
+--- components/proxy_config/proxy_config_pref_names.h.orig	2026-10-31 12:09:36 UTC
 +++ components/proxy_config/proxy_config_pref_names.h
-@@ -19,7 +19,7 @@
+@@ -19,7 +19,7 @@ inline constexpr char kUseSharedProxies[] = "settings.
  // Preference to store the value of the "ProxyOverrideRules" policy.
  inline constexpr char kProxyOverrideRules[] = "proxy_override_rules";
  

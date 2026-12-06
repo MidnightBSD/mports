@@ -1,6 +1,6 @@
---- build/config/linux/libdrm/BUILD.gn.orig	2026-10-26 21:13:13 UTC
+--- build/config/linux/libdrm/BUILD.gn.orig	2026-10-31 12:09:36 UTC
 +++ build/config/linux/libdrm/BUILD.gn
-@@ -15,7 +15,7 @@
+@@ -15,7 +15,7 @@ declare_args() {
  }
  
  if (use_system_libdrm) {
