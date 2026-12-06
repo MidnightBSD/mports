@@ -56,8 +56,13 @@ JAVA_DEFAULT?=          17
 IMAGEMAGICK_DEFAULT?=	7
 LAZARUS_DEFAULT?=	2.2.0
 LIBRSVG2_DEFAULT?=    rust
-# Possible values: c7
+# Possible values: c7, rl9
+# Rocky Linux 9 has no i386 build, so i386 stays on CentOS 7.
+.  if ${ARCH:Mi386}
 LINUX_DEFAULT?=		c7
+.  else
+LINUX_DEFAULT?=		rl9
+.  endif
 # Possible values: 15, 17, 18, 19  -devel (to be used when non-base compiler is required)
 LLVM_DEFAULT?=		19
 LUA_DEFAULT?=		5.4

@@ -2,8 +2,9 @@
 #
 # Feature:	linux:args
 # Usage:	USES=linux or USES=linux:args
-# Valid args:	c7	Depend on CentOS 7 packages (default)
-#		rl9	Depend on Rocky Linux 9 packages
+# Valid args:	c7	Depend on CentOS 7 packages (default on i386)
+#		rl9	Depend on Rocky Linux 9 packages (default elsewhere)
+#		Without an arg, an installed Linux base is matched first.
 # Additional variables:
 # USE_LINUX	List of Linux packages to depend on.
 # USE_LINUX_RPM	When defined, additional variables and targets useful to Linux
@@ -24,9 +25,11 @@ _INCLUDE_USES_LINUX_MK=	yes
 _USES_POST+=		linux
 
 .  if empty(linux_ARGS)
-.    if exists(${LINUXBASE}/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-7)
+# Match an already installed Linux base. linux_base-rl9 no longer
+# installs the Rocky GPG key, so probe the release files instead.
+.    if exists(${LINUXBASE}/etc/centos-release)
 linux_ARGS=		c7
-.    elif exists(${LINUXBASE}/etc/pki/rpm-gpg/RPM-GPG-KEY-Rocky-9)
+.    elif exists(${LINUXBASE}/etc/rocky-release)
 linux_ARGS=		rl9
 .    else
 linux_ARGS=		${LINUX_DEFAULT}
