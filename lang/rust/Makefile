@@ -1,5 +1,5 @@
 PORTNAME=	rust
-PORTVERSION?=	1.97.1
+PORTVERSION?=	1.99.1
 PORTREVISION?=	0
 CATEGORIES=	lang
 MASTER_SITES=	https://static.rust-lang.org/dist/:src \
@@ -79,9 +79,11 @@ SOURCES_VARS=		_COMPONENTS+=rust-src-${_PACKAGE_VERS} \
 WASM_VARS=		_COMPONENTS+="rust-analysis-${_PACKAGE_VERS}-wasm32-unknown-unknown rust-std-${_PACKAGE_VERS}-wasm32-unknown-unknown" \
 			_RUST_TARGETS+=wasm32-unknown-unknown
 
+EXTRACT_AFTER_ARGS=	--exclude .github --no-same-owner --no-same-permissions
+
 # See WRKSRC/src/stage0 for the date and version values
-BOOTSTRAPS_DATE?=		2026-05-28
-RUST_BOOTSTRAP_VERSION?=	1.96.0
+BOOTSTRAPS_DATE?=		2026-08-20
+RUST_BOOTSTRAP_VERSION?=	1.98.1
 
 _LLVM_VERSION=	21
 
@@ -105,12 +107,25 @@ _COMPONENTS+=		cargo-${_PACKAGE_VERS}-${_RUST_TARGET} \
 			rustc-${_PACKAGE_VERS}-${_RUST_TARGET} \
 			rustfmt-${_PACKAGE_VERS}-${_RUST_TARGET} \
 			rust-analysis-${_PACKAGE_VERS}-${_RUST_TARGET} \
-			rust-std-${_PACKAGE_VERS}-${_RUST_TARGET}
+			rust-std-${_PACKAGE_VERS}-${_RUST_TARGET} \
+			rustc-dev-${_PACKAGE_VERS}-${_RUST_TARGET}
 
 .include <bsd.port.pre.mk>
 
 .if ${OSVERSION} <= 400000
 IGNORE=	only for 4.x and higher
+.endif
+
+# cc-rs appends the target specific CFLAGS_<target> to CFLAGS, it does not
+# replace them.  Pass the flags per target only, so that the -march/-mtune/
+# -mcpu that CPUTYPE adds for the host do not reach the C code built for
+# wasm32 (compiler-builtins), where clang rejects them.
+_RUST_CC_ENV=	CFLAGS= CXXFLAGS= \
+		CFLAGS_${_RUST_TARGET:S/-/_/g}="${CFLAGS}" \
+		CXXFLAGS_${_RUST_TARGET:S/-/_/g}="${CXXFLAGS}"
+.if ${PORT_OPTIONS:MWASM}
+_RUST_CC_ENV+=	CFLAGS_wasm32_unknown_unknown="${CFLAGS:N-march=*:N-mtune=*:N-mcpu=*}" \
+		CXXFLAGS_wasm32_unknown_unknown="${CXXFLAGS:N-march=*:N-mtune=*:N-mcpu=*}"
 .endif
 
 .if ${ARCH} == powerpc
@@ -122,11 +137,8 @@ MAKE_ENV+=	RUSTFLAGS="-L/usr/local/lib/gcc${GCC_DEFAULT}"
 MAKE_ENV+=	RUST_BACKTRACE=1
 .endif
 
-# per https://rust-lang.github.io/rustup/concepts/components.html
-# rustc-dev is only usefull on nightly
-.if defined(NIGHTLY_DATE)
-_COMPONENTS+=	rustc-dev-${_PACKAGE_VERS}-${_RUST_TARGET}
-.endif
+# rustc-dev is installed unconditionally: crubit (used by the chromium
+# ports) links against the compiler internals (extern crate rustc_driver).
 
 .if ${PORT_OPTIONS:MWASM} && ${PORT_OPTIONS:MDOCS}
 _COMPONENTS+=	rust-docs-${_PACKAGE_VERS}-wasm32-unknown-unknown rust-docs-json-${_PACKAGE_VERS}-wasm32-unknown-unknown
@@ -258,6 +270,9 @@ do-configure:
 .if ${PORT_OPTIONS:MPORT_LLVM}
 	@${ECHO_CMD} 'llvm-config="${LOCALBASE}/bin/${LLVM_CONFIG}"' >> ${WRKSRC}/config.toml
 .endif
+.if ${_target} == "wasm32-unknown-unknown"
+	@${ECHO_CMD} 'profiler=false' >> ${WRKSRC}/config.toml
+.endif
 .endfor
 	@${ECHO_CMD} '[dist]' >> ${WRKSRC}/config.toml
 	@${ECHO_CMD} 'compression-formats=["xz"]' >> ${WRKSRC}/config.toml
@@ -265,7 +280,7 @@ do-configure:
 
 do-build:
 	@cd ${WRKSRC} && \
-		${SETENV} ${MAKE_ENV} ${PYTHON_CMD} x.py dist --jobs=${MAKE_JOBS_NUMBER}
+		${SETENV} ${MAKE_ENV} ${_RUST_CC_ENV} ${PYTHON_CMD} x.py dist --jobs=${MAKE_JOBS_NUMBER}
 
 do-install:
 	${RM} -r ${WRKDIR}/_extractdist
@@ -291,7 +306,7 @@ do-install:
 		${PREFIX}/lib/rustlib/rust-installer-version \
 		${PREFIX}/lib/rustlib/uninstall.sh
 	-${FIND} ${PREFIX}/bin ${PREFIX}/lib ${PREFIX}/libexec -exec ${FILE} -i {} + | \
-		${AWK} -F: '/executable|sharedlib/ { print $$1 }' | ${XARGS} ${STRIP_CMD}
+		${AWK} -F: '/executable|sharedlib/ { print $$1 }' | ${XARGS} ${STRIP_CMD} --strip-unneeded
 	-${FIND} ${PREFIX} -not -type d | \
 		${SED} -E -e 's,^${PREFIX}/,,' \
 			-e 's,(share/man/man[1-9]/.*\.[0-9]),\1.gz,' >> ${TMPPLIST}
@@ -310,6 +325,6 @@ post-install-SOURCES-on:
 # Note that make test does not work when rust is already installed.
 do-test:
 	@cd ${WRKSRC} && \
-		${SETENV} ${TEST_ENV} ${PYTHON_CMD} x.py test --jobs=${MAKE_JOBS_NUMBER}
+		${SETENV} ${TEST_ENV} ${_RUST_CC_ENV} ${PYTHON_CMD} x.py test --jobs=${MAKE_JOBS_NUMBER}
 
 .include <bsd.port.post.mk>

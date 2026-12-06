@@ -34,9 +34,9 @@
      not(feature = "https")
  ))]
  fn openssl_env_init() {}
---- vendor/git2-0.20.4/src/lib.rs.orig	2025-02-21 20:02:44 UTC
-+++ vendor/git2-0.20.4/src/lib.rs
-@@ -759,6 +759,7 @@ fn init() {
+--- vendor/git2-0.21.0/src/lib.rs.orig	2026-12-05 00:00:00 UTC
++++ vendor/git2-0.21.0/src/lib.rs
+@@ -777,6 +777,7 @@
      unix,
      not(target_os = "macos"),
      not(target_os = "ios"),
@@ -44,7 +44,7 @@
      feature = "https"
  ))]
  fn openssl_env_init() {
-@@ -880,6 +881,7 @@ fn openssl_env_init() {
+@@ -899,6 +900,7 @@
      windows,
      target_os = "macos",
      target_os = "ios",
