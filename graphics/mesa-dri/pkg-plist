@@ -36,7 +36,7 @@
 %%radeonsi%%lib/dri/radeonsi_drv_video.so
 %%X11%%lib/dri/rcar-du_dri.so
 %%X11%%lib/dri/repaper_dri.so
-%%X11%%%%panfrost%%lib/dri/rockchip_dri.so
+%%X11%%lib/dri/rockchip_dri.so
 %%X11%%lib/dri/rzg2l-du_dri.so
 %%X11%%lib/dri/ssd130x_dri.so
 %%X11%%lib/dri/st7586_dri.so

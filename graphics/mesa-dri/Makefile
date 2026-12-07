@@ -11,7 +11,8 @@ BUILD_DEPENDS+=	glslangValidator:graphics/glslang \
 RUN_DEPENDS+=	gcc14:lang/gcc14
 LIB_DEPENDS+=	libdisplay-info.so:sysutils/libdisplay-info \
 		libgallium-${MESAVERSION}.so:graphics/mesa-libs \
-		libgbm.so:graphics/mesa-libs
+		libgbm.so:graphics/mesa-libs \
+		libudev.so:devel/libudev-devd
 
 USES+=		llvm:lib,noexport
 
@@ -90,6 +91,7 @@ LDFLAGS_i386=		-Wl,-znotext
 MESA_PLATFORMS+=	x11
 USE_XORG+=		x11 xcb xdamage xext xfixes xorgproto xrandr xshmfence \
 			xv xxf86vm
+LIB_DEPENDS+=		libxcb-keysyms.so:x11/xcb-util-keysyms
 .else
 MESON_ARGS+=		-Dxlib-lease=disabled
 .endif
