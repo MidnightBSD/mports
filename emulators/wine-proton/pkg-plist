@@ -2476,6 +2476,8 @@ wine-proton/share/wine/fonts/vgasysr.fon
 wine-proton/share/wine/fonts/vgasyst.fon
 wine-proton/share/wine/fonts/webdings.ttf
 wine-proton/share/wine/fonts/wingding.ttf
+wine-proton/share/wine/gecko
+wine-proton/share/wine/mono
 wine-proton/share/wine/nls/c_037.nls
 wine-proton/share/wine/nls/c_10000.nls
 wine-proton/share/wine/nls/c_10001.nls
