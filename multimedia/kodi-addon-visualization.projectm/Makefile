@@ -3,7 +3,7 @@ PORTVERSION=	22.0.3.20260314
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	multimedia
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	ProjectM visualizer for Kodi
 WWW=		https://github.com/xbmc/visualization.projectm
 

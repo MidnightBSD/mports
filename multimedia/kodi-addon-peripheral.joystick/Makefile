@@ -3,7 +3,7 @@ DISTVERSION=	22.0.6.20260329
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	multimedia
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Joystick support for Kodi
 WWW=		https://github.com/xbmc/peripheral.joystick
 

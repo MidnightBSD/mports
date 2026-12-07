@@ -4,7 +4,7 @@ CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 DISTNAME=	Platform-${PORTVERSION}
 
-MAINTAINER=	don@na.rim.or.jp
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Hopefully robust platform sensing
 WWW=		https://github.com/berk/platform
 

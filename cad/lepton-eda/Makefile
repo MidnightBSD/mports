@@ -4,7 +4,7 @@ PORTREVISION=	4
 CATEGORIES=	cad
 MASTER_SITES=	https://github.com/lepton-eda/lepton-eda/releases/download/${PORTVERSION}-20220529/
 
-MAINTAINER=	graahnul.grom@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Lepton Electronic Design Automation
 WWW=		https://github.com/lepton-eda/lepton-eda
 

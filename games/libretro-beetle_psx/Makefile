@@ -2,7 +2,7 @@ PORTNAME=	libretro-beetle_psx
 DISTVERSION=	0.20260113
 CATEGORIES=	games
 
-MAINTAINER=	tilde@ultros.pro
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Standalone port/fork of Mednafen PSX to the Libretro API
 WWW=		https://github.com/libretro/beetle-psx-libretro
 

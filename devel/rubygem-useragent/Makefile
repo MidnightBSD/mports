@@ -3,7 +3,7 @@ DISTVERSION=	0.16.11
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	sirl33tname@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	HTTP User Agent parser
 WWW=		https://github.com/gshutler/useragent
 

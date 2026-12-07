@@ -4,7 +4,7 @@ CATEGORIES=	cad
 MASTER_SITES=	SF/ngspice/ng-spice-rework/${PORTVERSION}
 DISTNAME=	ngspice-${PORTVERSION}
 
-MAINTAINER=	kevinz5000@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Mixed-signal circuit simulator derived from Spice and Cider
 WWW=		https://ngspice.sourceforge.io/
 

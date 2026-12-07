@@ -5,7 +5,7 @@ PORTREVISION=	4
 CATEGORIES=	cad
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	ports@nicandneal.net
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Create and modify DXF drawings
 WWW=		https://ezdxf.mozman.at/
 

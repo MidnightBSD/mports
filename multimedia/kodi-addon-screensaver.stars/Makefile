@@ -3,7 +3,7 @@ PORTVERSION=	22.0.2.20260227
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	multimedia
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Starfield screensaver for Kodi
 WWW=		https://github.com/xbmc/screensaver.stars
 

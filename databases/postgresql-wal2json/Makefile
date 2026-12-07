@@ -4,7 +4,7 @@ DISTVERSION=	2_5
 CATEGORIES=	databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
 
-MAINTAINER=	daniel@morante.net
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	JSON output plugin for changeset extraction for PostgreSQL databases
 WWW=		https://github.com/getsentry/wal2json/
 

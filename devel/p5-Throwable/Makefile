@@ -5,7 +5,7 @@ MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:RJBS
 PKGNAMEPREFIX=	p5-
 
-MAINTAINER=	perl@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Easy-to-use class for error objects
 WWW=		https://metacpan.org/release/Throwable
 

@@ -4,7 +4,7 @@ PORTREVISION=	5
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	loic-freebsd@loicp.eu
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Command-line utilities to work with AMQP-compliant queues
 WWW=		https://github.com/dougbarth/amqp-utils
 

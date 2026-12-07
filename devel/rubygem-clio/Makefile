@@ -3,7 +3,7 @@ PORTVERSION=	0.3.0
 CATEGORIES=	devel rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	loic-freebsd@loicp.eu
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Make easier commandline parsing and console output
 WWW=		https://rubygems.org/gems/clio
 

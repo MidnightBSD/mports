@@ -2,7 +2,7 @@ PORTNAME=	isboot-kmod
 DISTVERSION=	0.2.15
 CATEGORIES=	net
 
-MAINTAINER=	john@jnielsen.net
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Kernel module enabling iSCSI/IBFT boot
 
 LICENSE=	bsd2

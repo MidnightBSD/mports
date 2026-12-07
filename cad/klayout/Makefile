@@ -4,7 +4,7 @@ PORTREVISION=	1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	cad
 
-MAINTAINER=	kevinz5000@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Qt-based chip mask layout viewing and editing tool
 WWW=		http://www.klayout.de/index.html
 

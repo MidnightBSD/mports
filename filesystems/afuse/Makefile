@@ -8,7 +8,7 @@ PKGNAMEPREFIX=	fusefs-
 PATCH_SITES=	https://github.com/pcarrier/afuse/commit/
 PATCHFILES=	30057222cc58ffe1f8c0889fce8da314d5364691.patch:-p1
 
-MAINTAINER=	portmaster@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	File system automounting implemented in user-space using FUSE
 WWW=		https://github.com/pcarrier/afuse
 

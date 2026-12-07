@@ -6,7 +6,7 @@ PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DISTNAME=	pyinstaller_hooks_contrib-${PORTVERSION}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 
-MAINTAINER=	bsd.hsw@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Community maintained hooks for pyinstaller
 WWW=		https://pypi.org/project/pyinstaller-hooks-contrib/
 

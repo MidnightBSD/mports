@@ -4,7 +4,7 @@ CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	jjachuf@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Library for collaborative, interactive, publication-quality graphs
 WWW=		https://plotly.com/python/
 

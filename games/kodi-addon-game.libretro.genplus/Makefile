@@ -3,7 +3,7 @@ PORTVERSION=	1.7.4.74.20260311
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	games
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Kodi game addon for Sega - MS/GG/MD/CD (Genesis Plus GX)
 WWW=		https://github.com/kodi-game/game.libretro.genplus
 
