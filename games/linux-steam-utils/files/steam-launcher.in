@@ -33,9 +33,14 @@ Install Steam for this account anyway?" 2>/dev/null || exit 0
 $(tail -n 20 "$LOG")"
 fi
 
+# Keep the whole session (Steam, Proton and game output) for debugging;
+# the previous session is kept as steam.log.old.
+STEAMLOG=$HOME/.steam/steam.log
+[ -f "$STEAMLOG" ] && mv -f "$STEAMLOG" "$STEAMLOG.old"
+
 # Requirement errors come first; awk drains the rest so Steam never blocks.
 set -o pipefail
-{ "$BIN/steam" "$@" 2>&1 >&3 3>&-; } 3>&1 | awk 'NR <= 50' >"$LOG"
+"$BIN/steam" "$@" 2>&1 | tee "$STEAMLOG" | awk 'NR <= 50' >"$LOG"
 status=$?
 if [ $status -ne 0 ] && grep -q '^Please, make sure' "$LOG"; then
 	fail "$(sed -n '/^Please, make sure/,$p' "$LOG")"
