@@ -11,7 +11,14 @@ LICENSE_FILE=	${WRKSRC}/docs/license.rst
 USES=		llvm:lib,noexport
 
 BUILD_DEPENDS=	libglvnd>=0:graphics/libglvnd \
-		${PYTHON_PKGNAMEPREFIX}ply>0:devel/py-ply@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}ply>0:devel/py-ply@${PY_FLAVOR} \
+		libclc-${LLVM_PORT:T}>0:devel/libclc@${LLVM_PORT:T} \
+		spirv-tools>0:graphics/spirv-tools \
+		spirv-llvm-translator-${LLVM_PORT:T}>0:devel/spirv-llvm-translator@${LLVM_PORT:T} \
+		libva>=0:multimedia/libva
+LIB_DEPENDS=	libdisplay-info.so:sysutils/libdisplay-info
+RUN_DEPENDS=	spirv-tools>0:graphics/spirv-tools \
+		spirv-llvm-translator-${LLVM_PORT:T}>0:devel/spirv-llvm-translator@${LLVM_PORT:T}
 
 OPTIONS_GROUP=		PLATFORM
 OPTIONS_GROUP_PLATFORM=	X11 WAYLAND
@@ -33,55 +40,35 @@ USE_LDCONFIG=		yes
 .include <bsd.mport.options.mk>
 .include "${.CURDIR:H:H}/graphics/mesa-dri/Makefile.common"
 
-MESON_ARGS+=	-Dandroid-libbacktrace=disabled \
-		-Dgallium-omx=disabled \
-		-Dgallium-va=disabled \
-		-Dgallium-xa=disabled \
-		-Dgallium-nine=false \
-		-Dlmsensors=disabled \
-		-Dmicrosoft-clc=disabled \
-		-Dosmesa=false \
-		-Dtools="" \
-		-Dvalgrind=disabled \
-		-Degl=enabled \
-		-Dgbm=enabled \
-		-Dvulkan-drivers="" \
-		-Dglvnd=enabled
+LDFLAGS_i386=	-Wl,-znotext
 
-# Since mesa 24.2 the gallium drivers are linked into a single
-# libgallium-${MESAVERSION}.so which libEGL_mesa, libGLX_mesa and libgbm
-# link directly, so this port owns it and must build the full driver set.
-# graphics/mesa-dri installs the lib/dri/*_dri.so loader shims on top.
-# Keep this list in sync with OPTIONS_GROUP_GALLIUM in graphics/mesa-dri.
-GALLIUM_DRIVERS=	crocus i915 iris panfrost r300 r600 radeonsi svga swrast zink
-.if ${ARCH} != aarch64
-GALLIUM_DRIVERS:=	${GALLIUM_DRIVERS:Npanfrost}
+# mesa-libs is the home of libgallium-${MESAVERSION}.so (the unified gallium
+# runtime introduced in mesa 25's "megalib" refactor). It must be built with
+# a real gallium driver set so install_megadrivers actually ships the lib;
+# the per-driver lib/dri/*_dri.so shims that fall out of this build are
+# stripped in post-install (they belong to graphics/mesa-dri).
+GALLIUM_DRIVERS=	crocus i915 iris llvmpipe panfrost r300 r600 radeonsi \
+			svga virgl zink
+.if ${ARCH} != amd64 && ${ARCH} != i386 && ${ARCH} != x86_64
+GALLIUM_DRIVERS:=	${GALLIUM_DRIVERS:Ncrocus:Ni915:Niris}
 .endif
-.if ${ARCH} != amd64 && ${ARCH} != i386
-GALLIUM_DRIVERS:=	${GALLIUM_DRIVERS:Ncrocus:Ni915:Niris:Nsvga}
+# Keep svga in sync with graphics/mesa-dri, which offers it on aarch64 too.
+.if ${ARCH} != amd64 && ${ARCH} != i386 && ${ARCH} != x86_64 && ${ARCH} != aarch64
+GALLIUM_DRIVERS:=	${GALLIUM_DRIVERS:Nsvga}
 .endif
 .if ${ARCH} == armv7
-GALLIUM_DRIVERS=	swrast
+# These require llvm to be compiled with the amdgpu backend, which is not default on armv7
+GALLIUM_DRIVERS:=       ${GALLIUM_DRIVERS:Nr600:Nradeonsi}
 .endif
+
 MESON_ARGS+=	-Dgallium-drivers=${GALLIUM_DRIVERS:ts,}
+MESON_ARGS+=	-Dvulkan-drivers=""
 
-.if ${GALLIUM_DRIVERS:Miris}
-BUILD_DEPENDS+=	libclc-${LLVM_PORT:T}>0:devel/libclc@${LLVM_PORT:T} \
-		spirv-tools>0:graphics/spirv-tools \
-		spirv-llvm-translator-${LLVM_PORT:T}>0:devel/spirv-llvm-translator@${LLVM_PORT:T}
-CONFIGURE_ENV+=	PKG_CONFIG_PATH="${LLVM_PREFIX}/libdata/pkgconfig"
-.endif
-
-# The VDPAU frontend is linked into libgallium too; the lib/vdpau/*.so
-# symlinks pointing at it are packaged by graphics/mesa-gallium-vdpau.
-.if ${PORT_OPTIONS:MX11} && (${GALLIUM_DRIVERS:Mr600} || ${GALLIUM_DRIVERS:Mradeonsi})
-BUILD_DEPENDS+=	libvdpau>=0:multimedia/libvdpau
-MESON_ARGS+=	-Dgallium-vdpau=enabled
-.else
-MESON_ARGS+=	-Dgallium-vdpau=disabled
-.endif
-
-PLIST_SUB+=	MESAVERSION=${MESAVERSION}
+MESON_ARGS+=	-Dandroid-libbacktrace=disabled \
+		-Dlmsensors=disabled \
+		-Dmicrosoft-clc=disabled \
+		-Dtools="" \
+		-Dvalgrind=disabled
 
 .if ${PORT_OPTIONS:MX11}
 MESA_PLATFORMS+=	x11
@@ -108,12 +95,14 @@ MESON_ARGS+=	-Dintel-rt=disabled # https://gitlab.freedesktop.org/mesa/mesa/-/is
 LDFLAGS+=-Wl,-z,notext
 .endif
 
+PLIST_SUB+=	MESAVERSION=${MESAVERSION}
+
 post-install:
 # Fallback if GLX_EXT_libglvnd is missing or vendor library doesn't exist
 	@${ECHO_CMD} "libGLX_indirect.so.0 libGLX_mesa.so.0" \
 		>${PREFIX}/etc/libmap.d/mesa.conf
-# The lib/dri/*_dri.so shims, dri.pc and dri_interface.h belong to
-# graphics/mesa-dri.
-	${RM} -r ${PREFIX}/lib/dri ${PREFIX}/lib/vdpau
+# Strip the per-hardware DRI shims; they are owned by graphics/mesa-dri.
+	${RM} -rf ${PREFIX}/lib/dri \
+		${PREFIX}/share/drirc.d
 
 .include <bsd.port.post.mk>

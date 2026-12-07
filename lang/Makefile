@@ -7,7 +7,6 @@
     SUBDIR += chaiscript
     SUBDIR += chez-scheme
     SUBDIR += cjs
-    SUBDIR += clover
     SUBDIR += cython
     SUBDIR += cython0
     SUBDIR += cython31

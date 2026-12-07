@@ -1,6 +1,6 @@
 PORTNAME=	xf86-video-vmware
 PORTVERSION=	13.3.0
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -15,8 +15,7 @@ ONLY_FOR_ARCHS_REASON=	vmware gfx protocol is only supported on x86-compatible a
 
 USES=		xorg-cat:driver
 
-LIB_DEPENDS+=	libdrm.so:graphics/libdrm \
-		libxatracker.so:graphics/mesa-gallium-xa
+LIB_DEPENDS+=	libdrm.so:graphics/libdrm
 
 CONFIGURE_ARGS=	--without-libudev
 

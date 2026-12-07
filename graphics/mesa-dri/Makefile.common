@@ -4,20 +4,14 @@
 #
 # Remember to upgrade the following ports everytime you bump MESAVERSION:
 #
-#    - graphics/libosmesa
 #    - graphics/mesa-dri
 #    - graphics/mesa-libs
-#    - lang/clover
 
-MESAVERSION=	24.2.8
+MESAVERSION=	26.2.2
 
 MASTER_SITES=	https://mesa.freedesktop.org/archive/
 
 DISTFILES=	mesa-${MESAVERSION}${EXTRACT_SUFX}
-
-PATCH_SITES=	https://gitlab.freedesktop.org/mesa/mesa/-/commit/
-PATCHFILES+=	4a253aae7ca437201d2a31d2a11a1a5434fe41f1.patch:-p1 # https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/26284
-PATCHFILES+=	5d48fb19553c15bbbac498afcb7cc8710a803716.patch:-p1 # https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/31931
 
 MAINTAINER=	ports@MidnightBSD.org
 
@@ -29,19 +23,16 @@ COMPONENT=	${PORTNAME:tl:C/^lib//:C/mesa-//}
 BUILD_DEPENDS+=	${PYTHON_PKGNAMEPREFIX}mako>0:textproc/py-mako@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pyyaml>0:devel/py-pyyaml@${PY_FLAVOR}
-.if ${COMPONENT} != clover
+
+LIB_DEPENDS+=	libdrm.so:graphics/libdrm \
+		libexpat.so:textproc/expat2
+
+USES+=		compiler:c++11-lib bison meson pathfix pkgconfig \
+		python:build shebangfix tar:xz
+
 .if ${PORT_OPTIONS:MX11}
 USES+=	xorg
 .endif
-.endif
-
-LIB_DEPENDS+=	libdrm.so:graphics/libdrm
-.if ${COMPONENT} != osmesa
-LIB_DEPENDS+=	libexpat.so:textproc/expat2
-.endif
-
-USES+=		compiler:c++11-lib bison llvm:noexport meson pathfix pkgconfig \
-		python:build shebangfix tar:xz
 
 # only have one port to check with portscout.
 .if ${PORTNAME} != mesa-dri
@@ -57,22 +48,24 @@ PKGHELP=	${.CURDIR}/pkg-help
 PKGINSTALL=	${.CURDIR}/pkg-install
 PKGDEINSTALL=	${.CURDIR}/pkg-deinstall
 
+LTO_UNSAFE=	Upstream recommends against LTO https://gitlab.freedesktop.org/mesa/mesa/-/commit/cb571550cc63f6bb22e0212dc681d8a2cd90926c
+
 .include <bsd.port.pre.mk>
 
 BINARY_ALIAS+=	python3=${PYTHON_VERSION}
 
-CONFIGURE_ENV+=	LLVM_CONFIG=${LLVM_CONFIG}
+CONFIGURE_ENV+=	LLVM_CONFIG=${LLVM_PREFIX}/bin/llvm-config
+# Needed to locate libclc
+CONFIGURE_ENV+=	PKG_CONFIG_PATH="${LLVM_PREFIX}/libdata/pkgconfig"
 
-# Deal with unclean env if the user have elfutils installed
-# and build the port directly without poudriere
+# mesa 25.x removed the -Dlibelf option; libelf is now auto-detected.
+# If the user has elfutils installed in LOCALBASE, propagate it as a
+# proper LIB_DEPENDS so the dependency is recorded.
 .if exists(${LOCALBASE}/include/libelf.h)
 LIB_DEPENDS+=	libelf.so:devel/elfutils
-MESON_ARGS+=	-Dlibelf=enabled
 # Prefer elfutils' libelf.so.1 over a stale /usr/lib/libelf.so.1 left
 # behind by old base systems; libgallium needs its ELFUTILS_1.0 symbols.
 LDFLAGS+=	-Wl,-rpath=${LOCALBASE}/lib
-.else
-MESON_ARGS+=	-Dlibelf=disabled
 .endif
 
 # Some symbols in mesa's linker version scripts are not always defined,
@@ -80,6 +73,13 @@ MESON_ARGS+=	-Dlibelf=disabled
 # these undefined symbols.
 LDFLAGS+=	-Wl,--undefined-version
 
-LDFLAGS+=	-Wl,-rpath=${LOCALBASE}/llvm${LLVM_VERSION}/lib
+LDFLAGS+=	-Wl,-rpath=${LLVM_PREFIX}/lib
 MESON_ARGS+=	-Dllvm=enabled \
-		-Dlibunwind=disabled
+		-Dlibunwind=disabled \
+		-Dgallium-mediafoundation=disabled
+
+# Enable all video codecs so RADV/ANV expose the full set of Vulkan Video
+# decode/encode extensions (H.264, H.265, AV1) and the gallium VA-API path
+# gets them too. Upstream default is 'all_free', which strips
+# patent-encumbered codecs.
+MESON_ARGS+=	-Dvideo-codecs=all
