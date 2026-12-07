@@ -3,7 +3,7 @@ PORTVERSION=	2.05.0.57.20260330
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	games
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Kodi game addon for Sega - MS/MD/CD/32X (PicoDrive)
 WWW=		https://github.com/kodi-game/game.libretro.picodrive
 

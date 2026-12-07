@@ -2,7 +2,7 @@ PORTNAME=	shairplay
 PORTVERSION=	0.9.0.20150921
 CATEGORIES=	audio
 
-MAINTAINER=	mickael.maillot@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Portable AirPlay server implementation
 WWW=		https://github.com/juhovh/shairplay
 

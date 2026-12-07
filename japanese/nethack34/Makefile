@@ -9,7 +9,7 @@ PATCH_SITES=	OSDN/jnethack
 PATCHFILES=	jnethack-${PORTVERSION}-0.11.diff.gz
 PATCH_DIST_STRIP=	-p1
 
-MAINTAINER=	CQG00620@nifty.ne.jp
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Japanized NetHack
 WWW=		https://sourceforge.jp/projects/jnethack/
 

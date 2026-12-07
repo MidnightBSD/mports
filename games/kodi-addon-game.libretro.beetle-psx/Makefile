@@ -3,7 +3,7 @@ PORTVERSION=	0.9.44.77.20260416
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	games
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Kodi game addon for Sony - PlayStation (Beetle PSX)
 WWW=		https://github.com/kodi-game/game.libretro.beetle-psx
 

@@ -5,7 +5,7 @@ CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	bsd.hsw@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Program to create standalone executables from Python scripts
 WWW=		https://www.pyinstaller.org/
 

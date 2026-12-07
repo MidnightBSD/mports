@@ -3,7 +3,7 @@ PORTVERSION=	0.10.17
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	voldern@hoeggen.net
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Unified Ruby API for popular databases
 WWW=		https://github.com/datamapper/do
 

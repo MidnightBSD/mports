@@ -4,7 +4,7 @@ CATEGORIES=	multimedia
 MASTER_SITES=	https://get.videolan.org/${PORTNAME}/ \
 		https://download.videolan.org/pub/videolan/${PORTNAME}/
 
-MAINTAINER=	yzrh@noema.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	UDF reader for media players
 WWW=		https://code.videolan.org/videolan/libudfread/
 

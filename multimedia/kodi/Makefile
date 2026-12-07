@@ -10,7 +10,7 @@ DISTFILES=	apache-groovy-binary-${GROOVY_VERSION}.zip \
 DIST_SUBDIR=	${PORTNAME}
 # do not forget to fix devel/kodi-platform when updating kodi
 
-MAINTAINER=	yzrh@noema.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Award winning media center application
 WWW=		https://kodi.tv/
 

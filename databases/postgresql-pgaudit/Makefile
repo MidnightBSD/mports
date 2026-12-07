@@ -4,7 +4,7 @@ PORTVERSION=	18.0
 CATEGORIES=		databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S|.||}-
 
-MAINTAINER=		gehaowu@bitmoe.com
+MAINTAINER=		ports@MidnightBSD.org
 COMMENT=		PostgreSQL Audit Extension
 WWW=			https://www.pgaudit.org/
 

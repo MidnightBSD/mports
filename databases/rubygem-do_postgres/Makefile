@@ -4,7 +4,7 @@ PORTREVISION=	2
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	voldern@hoeggen.net
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Ruby DataObjects driver for PostgreSQL
 WWW=		https://rubygems.org/gems/do_postgres
 

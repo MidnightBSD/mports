@@ -4,7 +4,7 @@ PORTREVISION=	2
 CATEGORIES=	multimedia audio
 MASTER_SITES=	https://github.com/altdesktop/${PORTNAME}/releases/download/v${DISTVERSION}/
 
-MAINTAINER=	aly@aaronly.me
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	MPRIS command-line controller and library
 WWW=		https://github.com/altdesktop/playerctl
 

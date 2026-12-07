@@ -3,7 +3,7 @@ PORTVERSION=	0.0.1.60.20260311
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	games
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Kodi game addon for NES / Famicom (FCEUmm)
 WWW=		https://github.com/kodi-game/game.libretro.fceumm
 

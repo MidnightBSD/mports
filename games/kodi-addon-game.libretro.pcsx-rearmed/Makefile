@@ -3,7 +3,7 @@ PORTVERSION=	25.0.0.72.20260330
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	games
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Kodi game addon for Sony - PlayStation (PCSX ReARMed)
 WWW=		https://github.com/kodi-game/game.libretro.pcsx-rearmed
 

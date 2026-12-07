@@ -3,7 +3,7 @@ PORTVERSION=	22.2.5.20260320
 DISTVERSIONSUFFIX=	-Piers
 CATEGORIES=	games
 
-MAINTAINER=	rozhuk.im@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Libretro compatibility layer for the Kodi Game API
 WWW=		https://github.com/kodi-game/game.libretro
 

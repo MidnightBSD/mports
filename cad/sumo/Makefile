@@ -5,7 +5,7 @@ CATEGORIES=	cad
 MASTER_SITES=	http://www.dlr.de/ts/en/Portaldata/16/Resources/projekte/sumo/
 DISTFILES=	${PORTNAME}-src-${DISTVERSIONFULL}${EXTRACT_SUFX}
 
-MAINTAINER=	enriquefynn@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Traffic simulation suite for road vehicles, public transportation, etc
 WWW=		http://sumo-sim.org
 

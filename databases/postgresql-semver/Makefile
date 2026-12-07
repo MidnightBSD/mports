@@ -4,7 +4,7 @@ DISTVERSIONPREFIX=	v
 CATEGORIES=	databases
 PKGNAMEPREFIX=	postgresql${PGSQL_VER:S/.//}-
 
-MAINTAINER=	ports@xanderio.de
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	SemVer 2.0.0 compatible datatype for PostgreSQL database
 WWW=		https://github.com/theory/pg-semver/
 

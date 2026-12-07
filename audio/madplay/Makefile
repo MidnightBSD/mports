@@ -5,7 +5,7 @@ CATEGORIES=	audio
 MASTER_SITES=	SF/mad/${PORTNAME}/${PORTVERSION} \
 		ftp://ftp.mars.org/pub/mpeg/
 
-MAINTAINER=	asa@gascom.ru
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Madplay MP3 player (part of MAD project)
 WWW=		https://www.underbit.com/products/mad/
 

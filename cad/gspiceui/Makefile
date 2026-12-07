@@ -5,7 +5,7 @@ CATEGORIES=	cad
 MASTER_SITES=	SF/${PORTNAME}/gSpiceUI/${PORTNAME}-v${PORTVERSION}
 DISTNAME=	${PORTNAME}-v${PORTVERSION}
 
-MAINTAINER=	kevinz5000@gmail.com
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	GUI for ngspice and gnucap circuit simulators
 WWW=		http://users.tpg.com.au/micksw012/gspiceui.html
 

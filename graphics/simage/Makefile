@@ -5,7 +5,7 @@ CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/coin3d/${PORTNAME}/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-${DISTVERSION}-src
 
-MAINTAINER=	florianmarx@free.fr
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Library with image format loaders and front-ends
 WWW=		https://github.com/coin3d/simage/
 

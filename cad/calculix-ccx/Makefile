@@ -8,7 +8,7 @@ DISTFILES=	${DIST_SOURCES}
 DIST_SUBDIR=	calculix
 EXTRACT_ONLY=	${DIST_SOURCES}
 
-MAINTAINER=	rsmith@xs4all.nl
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Three-Dimensional Structural Finite Element Program
 WWW=		http://www.calculix.de/
 
