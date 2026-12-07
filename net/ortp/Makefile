@@ -9,6 +9,8 @@ MASTER_SITES=	SAVANNAH/linphone/ortp/sources
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Real-time Transport Protocol (RTP) library
 
+PORTSCOUT=	ignore:1
+
 LICENSE=	lgpl2.1
 LICENSE_FILE=	${WRKSRC}/COPYING
 

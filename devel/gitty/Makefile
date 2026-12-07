@@ -6,6 +6,8 @@ CATEGORIES=	devel
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Smart terminal helper for git projects
 
+PORTSCOUT=	limit:^0\.[0-9]\. site:https://github.com/muesli/gitty/releases
+
 LICENSE=	mit
 LICENSE_FILE=	${WRKSRC}/LICENSE
 

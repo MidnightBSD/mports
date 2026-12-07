@@ -5,6 +5,8 @@ CATEGORIES=	mail
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Full Featured Email Transfer Class for PHP
+
+PORTSCOUT=	limit:^5\.
 WWW=		https://github.com/PHPMailer/PHPMailer
 
 LICENSE=	lgpl2.1

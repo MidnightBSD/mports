@@ -7,6 +7,8 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Test2 Harness designed for the Test2 event system
+
+PORTSCOUT=	skipv:2.000005,2.000009
 WWW=		https://metacpan.org/release/Test2-Harness
 
 LICENSE=	artistic gpl+

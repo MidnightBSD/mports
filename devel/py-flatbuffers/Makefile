@@ -6,6 +6,8 @@ PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	FlatBuffers serialization format for Python
 
+PORTSCOUT=	limit:^[0-9][0-9]\.[0-9][0-9]\.[0-9][0-9]$$
+
 LICENSE=	Apache-2.0
 #LICENSE_FILE=	Not packaged in PyPI sdist
 

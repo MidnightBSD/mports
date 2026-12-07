@@ -7,6 +7,8 @@ DISTNAME=		${PORTNAME}-boost-${PORTVERSION}${DISTVERSIONSUFFIX}
 
 MAINTAINER=		ports@MidnightBSD.org
 COMMENT?=		Multithreaded SQL database (server)
+
+PORTSCOUT=	limit:^8\.0\.
 WWW=		https://www.mysql.com/
 
 LICENSE=		gpl2

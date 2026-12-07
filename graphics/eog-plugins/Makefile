@@ -8,6 +8,8 @@ DIST_SUBDIR=	gnome
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Plug-ins for the Eye of GNOME image viewer application
 
+PORTSCOUT=	limitw:1,even
+
 LICENSE=	gpl2
 LICENSE_FILE=	${WRKSRC}/COPYING
 

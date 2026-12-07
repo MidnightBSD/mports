@@ -8,6 +8,8 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Add mro::* interface compatibility for Perls < 5.9.5
 
+PORTSCOUT=	limit:^[0-9\.]*$$
+
 LICENSE=	artistic gpl
 LICENSE_COMB=	dual
 

@@ -5,6 +5,8 @@ MASTER_SITES=	GNOME
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	GObject-based wrapper around Exiv2 library
+
+PORTSCOUT=	limitw:1,even
 WWW=		https://wiki.gnome.org/Projects/gexiv2
 
 LICENSE=	gpl2

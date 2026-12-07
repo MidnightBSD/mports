@@ -7,6 +7,8 @@ PKGNAMESUFFIX=	14
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Python SQL toolkit and Object Relational Mapper 1.4.x
+
+PORTSCOUT=	limit:^1\.4\.
 WWW=		https://www.sqlalchemy.org/ \
 		https://github.com/sqlalchemy/sqlalchemy
 

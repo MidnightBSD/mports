@@ -6,6 +6,8 @@ CATEGORIES=	security
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Replacement for inetd with better control and logging
+
+PORTSCOUT=	ignore:1
 WWW=		https://github.com/xinetd-org/xinetd
 
 LICENSE=	XINETD

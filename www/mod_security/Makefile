@@ -7,6 +7,8 @@ PKGNAMEPREFIX=	${APACHE_PKGNAMEPREFIX}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Intrusion detection and prevention engine
+
+PORTSCOUT=	limit:^2\.
 WWW=		https://www.modsecurity.org/
 
 LICENSE=	Apache-2.0

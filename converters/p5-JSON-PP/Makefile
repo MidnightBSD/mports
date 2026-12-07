@@ -8,6 +8,8 @@ PKGNAMEPREFIX=	p5-
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	JSON::XS compatible pure-Perl module
 
+PORTSCOUT=	limit:^[0-9\.]*$$
+
 LICENSE=	artistic gpl
 LICENSE_COMB=	dual
 

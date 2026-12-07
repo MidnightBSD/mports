@@ -8,6 +8,8 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	LaTeX to XML/HTML/MathML converter in Perl
+
+PORTSCOUT=	skipv:0.8.8_1
 WWW=		https://metacpan.org/release/LaTeXML
 
 LICENSE=	publicdom CC0-1.0

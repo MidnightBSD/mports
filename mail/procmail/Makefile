@@ -5,6 +5,8 @@ CATEGORIES=	mail
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Local mail delivery agent
+
+PORTSCOUT=	ignore:1
 WWW=		https://www.procmail.org/
 
 LICENSE=	gpl2

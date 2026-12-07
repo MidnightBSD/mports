@@ -5,6 +5,8 @@ MASTER_SITES=	SUDO
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Allow others to run commands as root
+
+PORTSCOUT=	ignore:1
 WWW=		https://www.sudo.ws/
 
 LICENSE=	sudo

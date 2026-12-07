@@ -8,6 +8,8 @@ DISTNAME=	VirtualBox-${PORTVERSION}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	VirtualBox additions for FreeBSD guests
+
+PORTSCOUT=	limit:^6\.
 WWW=		https://www.virtualbox.org/
 
 LICENSE=	gpl2

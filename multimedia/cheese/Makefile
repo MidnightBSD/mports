@@ -7,6 +7,8 @@ DIST_SUBDIR=	gnome
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Photobooth-inspired app for taking pictures and videos from webcam
+
+PORTSCOUT=	limitw:1,even
 WWW=		https://www.gnome.org/projects/cheese/
 
 LICENSE=	gpl2

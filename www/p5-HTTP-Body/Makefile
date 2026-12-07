@@ -7,6 +7,8 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	HTTP Body Parser
+
+PORTSCOUT=	limit:^[0-9\.]*$$
 WWW=		https://metacpan.org/release/HTTP-Body
 
 LICENSE=	artistic gpl+

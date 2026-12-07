@@ -7,6 +7,8 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Number of source filters for perl5 programs
+
+PORTSCOUT=	limit:^[0-9\.]*$$
 WWW=		https://metacpan.org/release/Filter
 
 LICENSE=	artistic gpl+
