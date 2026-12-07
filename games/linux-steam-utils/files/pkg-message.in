@@ -29,6 +29,9 @@ Steam setup:
 2. Start Steam from the application menu, or run `steam-launcher`.
    The first start downloads and installs Steam.
 
+Steam, Proton and game output is written to ~/.steam/steam.log
+(the previous session is kept as ~/.steam/steam.log.old).
+
 For the list of tested Linux games see
 https://github.com/shkhln/linuxulator-steam-utils/wiki/Compatibility.
 
