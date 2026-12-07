@@ -1,5 +1,6 @@
 PORTNAME=	wine-gecko
 DISTVERSION=	2.47.4
+PORTREVISION=	1
 CATEGORIES=	emulators
 MASTER_SITES=	https://dl.winehq.org/wine/wine-gecko/${DISTVERSION}/
 EXTRACT_SUFX=	.msi
@@ -20,17 +21,21 @@ DATADIR=	${PREFIX}/share/wine
 
 .include <bsd.port.pre.mk>
 
-.if ${ARCH} == i386
-DISTVERSIONSUFFIX=	-x86
-.else
-DISTVERSIONSUFFIX=	-x86_64
+# 32-bit programs need the x86 msi.  On amd64, wine (emulators/wine-proton
+# with new WoW64) runs them in the same prefix, so ship both there.
+GECKO_ARCHS=	x86
+.if ${ARCH} == amd64
+GECKO_ARCHS+=	x86_64
 .endif
 
-PLIST_FILES=	share/wine/gecko/${DISTNAME}.msi
+DISTFILES=	${GECKO_ARCHS:S|^|${PORTNAME}-${DISTVERSION}-|:S|$|${EXTRACT_SUFX}|}
+PLIST_FILES=	${GECKO_ARCHS:S|^|share/wine/gecko/${PORTNAME}-${DISTVERSION}-|:S|$|.msi|}
 PLIST_DIRSTRY=	share/wine/gecko share/wine
 
 do-install:
 	@${MKDIR} ${DATADIR}/gecko
-	${INSTALL_DATA} ${DISTDIR}/${DISTNAME}.msi ${DATADIR}/gecko
+.for a in ${GECKO_ARCHS}
+	${INSTALL_DATA} ${DISTDIR}/${PORTNAME}-${DISTVERSION}-${a}.msi ${DATADIR}/gecko
+.endfor
 
 .include <bsd.port.post.mk>
