@@ -6,6 +6,8 @@ PKGNAMESUFFIX?=		84-server
 
 MAINTAINER=		ports@MidnightBSD.org
 COMMENT?=		Multithreaded SQL database (server)
+
+PORTSCOUT=	limit:^8\.4\.
 WWW=		https://www.mysql.com/
 
 LICENSE=		gpl2

@@ -8,6 +8,8 @@ DISTNAME=	setuptools_scm-${DISTVERSION}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Private setuptools-scm 8.1 build provider
+
+PORTSCOUT=	ignore:1
 WWW=		https://github.com/pypa/setuptools-scm
 
 LICENSE=	mit

@@ -8,6 +8,8 @@ DISTFILES=	${PORTNAME:R:S/-/_/}-${DISTVERSION}${EXTRACT_SUFX}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Radically simple IT automation
+
+PORTSCOUT=	ignore:1
 WWW=		https://www.ansible.com/
 
 WRKSRC=		${WRKDIR}/${PORTNAME:R:S/-/_/}-${DISTVERSION}

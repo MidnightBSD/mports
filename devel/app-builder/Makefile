@@ -6,6 +6,8 @@ CATEGORIES=	devel
 
 MAINTAINER=	ports@midnightBSD.org
 COMMENT=	Generic helper tool to build app in a distributable format
+
+PORTSCOUT=	skipv:4.2.0
 WWW=		https://github.com/develar/app-builder
 
 LICENSE=	mit

@@ -7,6 +7,8 @@ DISTNAME=	VirtualBox-${PORTVERSION}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	VirtualBox kernel module for BSD
+
+PORTSCOUT=	limit:^6\.
 WWW=		https://www.virtualbox.org/
 
 LICENSE=	gpl2

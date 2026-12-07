@@ -6,6 +6,8 @@ PKGNAMESUFFIX=	62
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Persistent key-value database with built-in net interface
+
+PORTSCOUT=	limit:^6\.2
 WWW=		https://redis.io/
 
 LICENSE=	bsd3

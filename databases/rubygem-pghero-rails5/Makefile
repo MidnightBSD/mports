@@ -6,6 +6,8 @@ PKGNAMESUFFIX=	-rails5
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Performance dashboard for Postgres
+
+PORTSCOUT=	limit:^2\.
 WWW=		https://github.com/ankane/pghero
 
 LICENSE=	mit

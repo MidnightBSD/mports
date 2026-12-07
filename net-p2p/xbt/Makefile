@@ -4,6 +4,8 @@ CATEGORIES=	net-p2p
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	High-performance low-overhead BitTorrent tracker
+
+PORTSCOUT=	ignore:1
 WWW=		https://xbtt.sourceforge.net/
 
 LICENSE=	gpl3

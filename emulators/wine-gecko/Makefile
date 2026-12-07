@@ -8,6 +8,8 @@ EXTRACT_ONLY=
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Gecko Layout Engine for Wine (HTML support)
+
+PORTSCOUT=	ignore:1
 WWW=		https://wiki.winehq.org/Gecko
 
 LICENSE=	MPL20 gpl2 gpl3 lgpl2.1 lgpl3

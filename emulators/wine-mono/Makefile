@@ -8,6 +8,8 @@ EXTRACT_ONLY=
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Mono .NET implementation for Wine
+
+PORTSCOUT=	ignore:1
 WWW=		https://wiki.winehq.org/Mono
 
 LICENSE=	mit gpl2 lgpl

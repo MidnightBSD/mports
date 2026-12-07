@@ -5,6 +5,8 @@ MASTER_SITES=	GNOME
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	GNOME visual diff and merge tool
+
+PORTSCOUT=	limitw:1,even
 WWW=		https://meld.app/
 
 LICENSE=	gpl2+

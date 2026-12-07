@@ -7,6 +7,8 @@ DISTNAME=	gnash-2b3bdede0305c4fc3ad21a0a4197330606c9b880
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	GNU Flash movie player
+
+PORTSCOUT=	limit:^0\.
 WWW=		https://www.gnu.org/software/gnash/
 
 LICENSE=	gpl3

@@ -10,6 +10,8 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Functional, meta-programming aware language built on top of Erlang VM
 WWW=		https://elixir-lang.org/
 
+PORTSCOUT=	limit:^[0-9v.-]+$$
+
 LICENSE=	Apache-2.0
 
 FAKE_OPTS=	trueprefix

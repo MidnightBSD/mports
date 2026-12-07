@@ -11,6 +11,8 @@ EXTRACT_ONLY=	VirtualBox-${PORTVERSION}${EXTRACT_SUFX} \
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	General-purpose full virtualizer for x86 hardware
+
+PORTSCOUT=	limit:^6\.
 WWW=		https://www.virtualbox.org/
 
 LICENSE=	gpl2

@@ -8,6 +8,8 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Perl5 module containing a better/faster date parser for absolute dates
+
+PORTSCOUT=	limit:^[\d.]+$$
 WWW=		https://metacpan.org/release/TimeDate
 
 LICENSE=	artistic gpl+

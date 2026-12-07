@@ -8,6 +8,8 @@ PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Perl5 interface to the DNS resolver, and dynamic updates
+
+PORTSCOUT=	limit:^[0-9\.]*$$
 WWW=		https://metacpan.org/release/Net-DNS
 
 LICENSE=	mit

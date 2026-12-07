@@ -6,6 +6,8 @@ MASTER_SITES=	https://drive.google.com/uc?export=download&id=0B4y35FiV1wh7cENtOX
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Yet Another Part-of-Speech and Morphological Analyzer
+
+PORTSCOUT=	skipv:6.000
 WWW=		https://code.google.com/p/mecab/
 
 LICENSE=	bsd3 gpl2 lgpl2.1

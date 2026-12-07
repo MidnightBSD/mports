@@ -8,6 +8,8 @@ DISTNAME=	${PORTNAME}
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Afterstep clock with some language extensions
 
+PORTSCOUT=	limit:^1\.
+
 LICENSE=	bsd2
 
 CONFLICTS=	asclock-gtk-[0-9]* asclock-xlib-[0-9]*
