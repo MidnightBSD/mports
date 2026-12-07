@@ -4,7 +4,7 @@ DISTVERSION=	2.0.4
 PORTREVISION=	3
 CATEGORIES=	textproc
 
-MAINTAINER=	ports@MidnightBSD.og
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Converts Markdown into roff (man pages)
 WWW=		https://github.com/cpuguy83/go-md2man/
 

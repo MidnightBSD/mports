@@ -3,7 +3,7 @@ PORTVERSION=	2.6.0
 CATEGORIES=	devel mail
 MASTER_SITES=	SF/courier/${PORTNAME}/${PORTVERSION}
 
-MAINTAINER=	porgs@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Courier implementation of Unicode Standard related algorithms
 WWW=		https://www.courier-mta.org/unicode/
 

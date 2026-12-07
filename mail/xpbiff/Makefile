@@ -6,7 +6,7 @@ MASTER_SITES=	FREEBSD_LOCAL/sanpei
 DISTNAME=	xpbiff
 DISTFILES=	xpbiff-1.27-with-YOUBIN.tar.gz.uu
 
-MAINTAINER?=	ports@Midnight@BSD.org
+MAINTAINER?=	ports@MidnightBSD.org
 COMMENT?=	Replacement for xbiff that handles popup window with mail header
 
 LICENSE=	other

@@ -7,7 +7,7 @@ CATEGORIES=	ai python # machine-learning
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DISTNAME=	${PORTNAME:S/-/_/}-${DISTVERSION}
 
-MAINTAINER=	yuri@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Common utilities for Mistral AI models
 WWW=		https://github.com/mistralai/mistral-common
 

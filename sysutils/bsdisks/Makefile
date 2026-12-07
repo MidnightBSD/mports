@@ -2,7 +2,7 @@ PORTNAME=	bsdisks
 DISTVERSION=	0.31
 CATEGORIES=	sysutils
 
-MAINTAINER=	ports@MidnightBSD>org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	UDisks2 service implementation for SD
 WWW=		https://foss.heptapod.net/bsdutils/bsdisks
 

@@ -5,7 +5,7 @@ CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
 
-MAINTAINER=	ports@MidngihtBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Validate XML and XHTML
 WWW=		https://metacpan.org/release/Test-XML-Valid
 

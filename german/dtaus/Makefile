@@ -4,7 +4,7 @@ PORTREVISION=	1
 CATEGORIES=	german finance
 MASTER_SITES=	http://www.infodrom.org/projects/dtaus/download/
 
-MAINTAINER=	porst@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Belegloser DatenTraegerAUStausch
 WWW=		https://www.infodrom.org/projects/dtaus/
 

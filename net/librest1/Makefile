@@ -5,7 +5,7 @@ CATEGORIES=	net devel gnome
 MASTER_SITES=	GNOME
 PKGNAMESUFFIX=	1
 
-MAINTAINER=	ports@MidinghtBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	GNOME REST library
 WWW=		https://gitlab.gnome.org/GNOME/librest
 

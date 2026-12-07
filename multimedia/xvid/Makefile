@@ -5,7 +5,7 @@ CATEGORIES=	multimedia
 MASTER_SITES=	https://downloads.xvid.com/downloads/
 DISTNAME=	${PORTNAME}core-${PORTVERSION}
 
-MAINTAINER=	ports@MidnighBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Opensource MPEG-4 codec, based on OpenDivx
 WWW=		http://www.xvid.org/
 

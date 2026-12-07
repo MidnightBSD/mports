@@ -4,7 +4,7 @@ CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	skreuzer@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Various common humanization utilities
 WWW=		https://github.com/python-humanize/humanize
 

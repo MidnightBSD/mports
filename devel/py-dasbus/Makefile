@@ -4,7 +4,7 @@ CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	python@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	DBus library written in Python and based on GLib
 WWW=		https://github.com/dasbus-project/dasbus
 

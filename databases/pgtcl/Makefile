@@ -7,7 +7,7 @@ DISTNAME=	${PORTNAME}${PORTVERSION}
 DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
 EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
-MAINTAINER=	ports@MidnightBSD
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	TCL extension for accessing a PostgreSQL server (PGTCL-NG)
 WWW=		https://sourceforge.net/projects/pgtclng/
 

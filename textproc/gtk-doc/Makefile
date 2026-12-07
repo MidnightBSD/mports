@@ -5,7 +5,7 @@ CATEGORIES=	textproc
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
 
-MAINTAINER=	ports@MidnighBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Documentation generator for GLib/GTK based code
 WWW=		https://gitlab.gnome.org/GNOME/gtk-doc
 

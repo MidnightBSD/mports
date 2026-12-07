@@ -4,7 +4,7 @@ PORTREVISION=	1
 CATEGORIES=	chinese print
 MASTER_SITES=	SF
 
-MAINTAINER=	ports@FMidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Show you font info and add new 'name' and 'cmap' tables
 WWW=		https://sourceforge.net/projects/oto/
 

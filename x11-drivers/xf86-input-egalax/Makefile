@@ -3,7 +3,7 @@ PORTVERSION=	0.3
 PORTREVISION=	4
 CATEGORIES=	x11-drivers
 
-MAINTAINER=	porgs@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	eGalax touch screen input driver for X.Org
 
 LICENSE=	bsd2

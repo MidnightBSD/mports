@@ -3,7 +3,7 @@ PORTVERSION=	2.008
 DISTVERSIONPREFIX=	v
 CATEGORIES=	x11-fonts
 
-MAINTAINER=	ports@MidnightBSD>org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Serif typeface originally intended for literature
 
 LICENSE=	OFL11

@@ -4,7 +4,7 @@ CATEGORIES=	devel python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	ports@MidnightBSD.or
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	AST that abstracts the underlying Python version
 WWW=		https://github.com/serge-sans-paille/gast
 

@@ -4,7 +4,7 @@ CATEGORIES=	graphics python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	port@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	SVG path objects and parser
 WWW=		https://pypi.org/project/svg.path/
 

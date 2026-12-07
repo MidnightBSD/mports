@@ -3,7 +3,7 @@ PORTVERSION=	${QT5_VERSION}${QT5_KDE_PATCH}
 CATEGORIES=	x11-toolkits
 PKGNAMEPREFIX=	qt5-
 
-MAINTAINER=	ports@MidngihtBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Set of controls for building complete interfaces in Qt Quick3D
 WWW=		https://qt-project.org
 

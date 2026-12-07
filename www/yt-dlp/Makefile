@@ -6,7 +6,7 @@ MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}/releases/download/${DIS
 DISTNAME=	${PORTNAME}
 DIST_SUBDIR=	${PORTNAME}/${DISTVERSION}
 
-MAINTAINER=	ports@MidightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Command-line program for downloading videos from various platforms
 WWW=		https://github.com/yt-dlp/yt-dlp
 
