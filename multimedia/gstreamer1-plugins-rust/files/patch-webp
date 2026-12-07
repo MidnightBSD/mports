@@ -15,3 +15,17 @@ and the path can be omitted via PKG_CONFIG_SYSTEM_LIBRARY_PATH.
      {
          let mut config = pkg_config::Config::new();
          config.cargo_metadata(true);
+
+--- cargo-crates/libwebp-sys2-0.2.0/build.rs.orig	1970-01-01 00:00:00 UTC
++++ cargo-crates/libwebp-sys2-0.2.0/build.rs
+@@ -18,9 +18,7 @@ fn main() {
+         cfg!(feature = "static") || env::var("LIBWEBP_SYS_STATIC").unwrap_or(String::new()) == "1";
+     if !want_static &&
+        !target.contains("msvc") && // pkg-config just never works here
+-       !(host_and_target_contain("apple") ||
+-         host_and_target_contain("freebsd") ||
+-         host_and_target_contain("dragonfly"))
++       !host_and_target_contain("apple")
+     {
+         let mut config = pkg_config::Config::new();
+         config.cargo_metadata(true);
