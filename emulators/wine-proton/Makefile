@@ -34,6 +34,11 @@ LIB_DEPENDS+=	libwayland-client.so:graphics/wayland \
 
 # we are avoiding LIB_DEPENDS because find-lib.sh brings ffmpeg 6
 RUN_DEPENDS=	ffmpeg4>=0:multimedia/ffmpeg4
+# appwiz.cpl only looks for the exact wine-mono/wine-gecko versions below
+# (dlls/appwiz.cpl/addons.c) and only under wine-proton/share/wine, so pin
+# them and link the shared msi directories in post-install.
+RUN_DEPENDS+=	wine-mono>=10.4.1<10.4.2:emulators/wine-mono \
+		wine-gecko>=2.47.4<2.47.5:emulators/wine-gecko
 
 FLAVORS=	default pulse
 FLAVOR?=	default
@@ -149,6 +154,8 @@ post-install:
 	${ELFCTL} -e +noaslr	${PREFIX}/${PORTNAME}/bin/wine
 	${RM} -r ${PREFIX}/${PORTNAME}/include \
 		 ${PREFIX}/share/man
+	${LN} -sf ../../../share/wine/mono ${PREFIX}/${PORTNAME}/share/wine/mono
+	${LN} -sf ../../../share/wine/gecko ${PREFIX}/${PORTNAME}/share/wine/gecko
 	${MKDIR} ${DOCSDIR}
 	${INSTALL_DATA} ${ANNOUNCE.md AUTHORS README.md:L:S|^|${WRKSRC}/|} \
 		${DOCSDIR}
