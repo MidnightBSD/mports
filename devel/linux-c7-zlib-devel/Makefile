@@ -4,7 +4,7 @@ DISTVERSIONSUFFIX=	-18.el7
 CATEGORIES=	devel linux
 PKGNAMESUFFIX=	-devel
 
-MAINTAINER=	ports@MinightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Zlib headers (Linux CentOS ${LINUX_DIST_VER})
 WWW=		http://zlib.net/
 

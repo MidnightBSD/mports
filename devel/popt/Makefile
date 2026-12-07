@@ -4,7 +4,7 @@ CATEGORIES=	devel
 MASTER_SITES=	https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/ \
 		http://ftp.rpm.org/popt/releases/popt-1.x/
 
-MAINTAINER=	ports@MidnigghtBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Getopt(3) like library with a number of enhancements, from Redhat
 WWW=		https://github.com/rpm-software-management/popt
 

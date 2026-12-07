@@ -6,7 +6,7 @@ MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DISTNAME=	pydantic_extra_types-${PORTVERSION}
 
-MAINTAINER=	sunpoet@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Extra Pydantic types
 WWW=		https://docs.pydantic.dev/latest/concepts/types/ \
 		https://github.com/pydantic/pydantic-extra-types

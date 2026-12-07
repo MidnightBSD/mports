@@ -4,7 +4,7 @@ CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 PKGNAMEPREFIX=	p5-
 
-MAINTAINER=	ports@MidnightBSD>org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Additional B helpers to check COW status
 WWW=		https://metacpan.org/release/B-COW
 

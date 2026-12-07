@@ -3,7 +3,7 @@ PORTVERSION=	0.6.3
 DISTVERSIONPREFIX=	v
 CATEGORIES=	chinese converters
 
-MAINTAINER=	sunpoet@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Simplified-Traditional Chinese conversion tool
 WWW=		https://github.com/xiaoyjy/cconv
 

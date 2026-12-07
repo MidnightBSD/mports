@@ -3,7 +3,7 @@ PORTVERSION=	2.0.4
 CATEGORIES=	net rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	ports@MidinghtBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Twitter client for Rabbit
 WWW=		https://rabbit-shocker.org/en/rabbiter/
 

@@ -5,7 +5,7 @@ CATEGORIES=	math python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	poprts@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Piecewise linear interpolation in multiple dimensions
 
 LICENSE=	bsd3

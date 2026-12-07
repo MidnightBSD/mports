@@ -3,7 +3,7 @@ PORTVERSION=	1.1.0
 CATEGORIES=	databases
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
-MAINTAINER=	port@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Cache R Objects with Automatic Pruning
 WWW=		https://cran.r-project.org/web/packages/cachem/
 

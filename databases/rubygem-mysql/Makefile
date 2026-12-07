@@ -4,7 +4,7 @@ PORTREVISION=	5
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
-MAINTAINER=	port@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	MySQL API module for Ruby
 WWW=		https://github.com/luislavena/mysql-gem
 

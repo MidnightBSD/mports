@@ -4,7 +4,7 @@ CATEGORIES=	security python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	sunpoet@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Verify certificates using native system trust stores
 WWW=		https://truststore.readthedocs.io/en/latest/ \
 		https://github.com/sethmlarson/truststore

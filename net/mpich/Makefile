@@ -4,7 +4,7 @@ PORTREVISION=	1
 CATEGORIES=	net parallel
 MASTER_SITES=	https://github.com/pmodels/mpich/releases/download/v${DISTVERSION}/
 
-MAINTAINER=	ports@MidnightBSD>org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Portable implementation of MPI-1, MPI-2 and MPI-3
 WWW=		https://www.mpich.org/
 

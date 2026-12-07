@@ -6,7 +6,7 @@ DISTVERSIONSUFFIX=	0
 CATEGORIES=	x11-fonts
 MASTER_SITES=	http://scripts.sil.org/cms/scripts/render_download.php?&format=file&media_id=Mh_Padauk_zip&filename=/
 
-MAINTAINER=	ports@MidnightBSD>org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Unicode font supporting all the Myanmar characters
 
 LICENSE=	OFL11

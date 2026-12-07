@@ -6,7 +6,7 @@ MASTER_SITES=  # none
 DISTFILES=     # none
 EXTRACT_ONLY=  # none
 
-MAINTAINER=	portsMidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	X.org drivers meta-port
 WWW=		https://www.x.org/
 

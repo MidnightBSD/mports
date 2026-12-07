@@ -7,7 +7,7 @@ CATEGORIES=	games gnustep
 MASTER_SITES=	SAVANNAH/gap
 DISTNAME=	GShisen-${PORTVERSION}
 
-MAINTAINER=	ports@MinightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Shisen-sho puzzle game for GNUstep
 WWW=		https://gap.nongnu.org/gshisen/index.html
 

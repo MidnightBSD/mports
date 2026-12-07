@@ -4,7 +4,7 @@ DISTVERSIONSUFFIX=	-7.el7_9
 PORTREVISION=	4
 CATEGORIES=	devel
 
-MAINTAINER=	poprts@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	System call tracer (CentOS ${LINUX_DIST_VER})
 WWW=		https://sourceforge.net/projects/strace/
 

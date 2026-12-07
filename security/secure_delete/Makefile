@@ -4,7 +4,7 @@ CATEGORIES=	security
 MASTER_SITES=	PACKETSTORM/groups/thc \
 		http://freeworld.thc.org/releases/
 
-MAINTAINER=	ports@MidnightBSD.org1
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Secure data deletion toolkit
 WWW=		https://www.thc.org/
 

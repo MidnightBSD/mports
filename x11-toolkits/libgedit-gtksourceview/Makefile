@@ -3,7 +3,7 @@ DISTVERSION=	299.7.0
 CATEGORIES=	x11-toolkits
 DIST_SUBDIR=	gnome
 
-MAINTAINER=	port@MidnightBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Extend GtkTextView source code editing widget
 WWW=		https://gitlab.gnome.org/World/gedit/libgedit-gtksourceview
 

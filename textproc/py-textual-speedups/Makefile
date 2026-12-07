@@ -6,7 +6,7 @@ MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 DISTFILES=	textual_speedups-${PORTVERSION}${EXTRACT_SUFX}
 
-MAINTAINER=	sunpoet@FreeBSD.org
+MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Optional Rust speedups for Textual
 WWW=		https://github.com/willmcgugan/textual-speedups
 
