@@ -1,0 +1,52 @@
+Partially de-constexpr LanguageId code for libc++ where Maybe<pair<...>>
+is not a literal type. Based on FreeBSD commit
+386dedafa65ac0f9cf726c63fd83d47b971b459d.
+
+--- js/src/builtin/intl/LocaleNegotiation.cpp
++++ js/src/builtin/intl/LocaleNegotiation.cpp
+@@ -1166 +1166 @@
+-  consteval OldStyleLanguageTagMapping(std::string_view oldStyle,
++  OldStyleLanguageTagMapping(std::string_view oldStyle,
+@@ -1172 +1172 @@
+-static constexpr OldStyleLanguageTagMapping oldStyleLanguageTagMappings[] = {
++static OldStyleLanguageTagMapping oldStyleLanguageTagMappings[] = {
+--- js/src/builtin/intl/SharedIntlData.cpp
++++ js/src/builtin/intl/SharedIntlData.cpp
+@@ -434,2 +434,2 @@
+-    static constexpr auto lastDitch = LastDitchLocale();
+-    static_assert(std::string_view{lastDitch.toString()} == "en-GB");
++    static auto lastDitch = LastDitchLocale();
++    // static_assert(std::string_view{lastDitch.toString()} == "en-GB");
+@@ -438,2 +438,2 @@
+-    static constexpr auto lastDitchParent = lastDitch.parentLocale();
+-    static_assert(std::string_view{lastDitchParent.toString()} == "en");
++    static auto lastDitchParent = lastDitch.parentLocale();
++    // static_assert(std::string_view{lastDitchParent.toString()} == "en");
+--- js/src/util/LanguageId.h
++++ js/src/util/LanguageId.h
+@@ -233 +233 @@
+-  static constexpr mozilla::Maybe<std::pair<LanguageId, size_t>> from(
++  static /* constexpr */ mozilla::Maybe<std::pair<LanguageId, size_t>> from(
+@@ -315 +315 @@
+-  static constexpr auto fromId(std::string_view localeId) {
++  static auto fromId(std::string_view localeId) {
+@@ -329 +329 @@
+-  static constexpr auto fromId(mozilla::Span<const char> localeId) {
++  static auto fromId(mozilla::Span<const char> localeId) {
+@@ -343 +343 @@
+-  static constexpr auto fromBcp49(std::string_view localeId) {
++  static auto fromBcp49(std::string_view localeId) {
+@@ -357 +357 @@
+-  static constexpr auto fromBcp49(std::u16string_view localeId) {
++  static auto fromBcp49(std::u16string_view localeId) {
+@@ -372 +372 @@
+-  static constexpr auto fromBcp49(mozilla::Span<const CharT> localeId) {
++  static auto fromBcp49(mozilla::Span<const CharT> localeId) {
+@@ -383 +383 @@
+-  static consteval auto fromValidBcp49(std::string_view localeId) {
++  static auto fromValidBcp49(std::string_view localeId) {
+@@ -410,2 +410,2 @@
+-  static constexpr auto und() {
+-    constexpr LanguageId locale = fromValidBcp49("und");
++  static auto und() {
++    LanguageId locale = fromValidBcp49("und");
