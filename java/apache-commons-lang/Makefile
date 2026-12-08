@@ -14,6 +14,7 @@ LICENSE=	Apache-2.0
 
 USES=		java:ant,run
 JAVA_VERSION=	8
+MAKE_ENV+=	JAVACMD=${JAVA}
 ALL_TARGET=	jar
 NO_ARCH=	yes
 
