@@ -42,11 +42,11 @@ post-build:
 	${ELFCTL} -e +noaslr ${WRKSRC}/artifacts/bin/freebsd-${DOTNET_ARCH}.${BUILD_TYPE}/corehost/dotnet
 
 do-install:
-	${MKDIR} ${STAGEDIR}${DATADIR}
+	${MKDIR} ${DATADIR} ${PREFIX}/bin
 	${INSTALL_PROGRAM} ${WRKSRC}/artifacts/bin/freebsd-${DOTNET_ARCH}.${BUILD_TYPE}/corehost/dotnet \
-		${STAGEDIR}${DATADIR}/
+		${DATADIR}/
 	${INSTALL_DATA} ${WRKSRC}/LICENSE.TXT ${WRKSRC}/THIRD-PARTY-NOTICES.TXT \
-		${STAGEDIR}${DATADIR}
-	${RLN} ${STAGEDIR}${DATADIR}/dotnet ${STAGEDIR}${PREFIX}/bin/dotnet
+		${DATADIR}
+	${RLN} ${DATADIR}/dotnet ${PREFIX}/bin/dotnet
 
 .include <bsd.port.mk>
