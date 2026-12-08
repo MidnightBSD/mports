@@ -21,4 +21,8 @@ TEST_DEPENDS=	R-cran-knitr>0:print/R-cran-knitr \
 
 USES=		compiler:c++17-lang cran:auto-plist,compiles
 
+post-patch:
+	${REINPLACE_CMD} -e 's|@extra_pkg_libs@|-lexecinfo &|' \
+		${WRKSRC}/src/Makevars.in
+
 .include <bsd.port.mk>
