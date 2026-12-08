@@ -8,7 +8,8 @@ COMMENT=	Provides access to and handling of calendar data
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}build>0:devel/py-build@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}setuptools>0:devel/py-setuptools@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}shiboken6-tools>0:devel/shiboken6-tools@${PY_FLAVOR}
+		${PYTHON_PKGNAMEPREFIX}shiboken6-tools>0:devel/shiboken6-tools@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}wheel>0:devel/py-wheel@${PY_FLAVOR}
 LIB_DEPENDS=	libical.so:devel/libical \
 		libpyside6.abi${PYTHON_MAJOR_VER}.so:devel/pyside6@${PY_FLAVOR} \
 		libshiboken6.abi${PYTHON_MAJOR_VER}.so:devel/shiboken6@${PY_FLAVOR}
