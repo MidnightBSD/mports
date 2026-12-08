@@ -1,6 +1,6 @@
-TIMESTAMP = 1796323542
-SHA256 (go1.26.11.src.tar.gz) = d44101b0ff27ed2a4c75ad46c17b9c74359209e2eb2ca7c9df6cb4fdb68e1969
-SIZE (go1.26.11.src.tar.gz) = 34192889
+TIMESTAMP = 1796768474
+SHA256 (go1.26.12.src.tar.gz) = 7ba849c2d7d0c485c79be44670a3693106e6c16adb373d8d50f92f5bd1003c01
+SIZE (go1.26.12.src.tar.gz) = 34253464
 SHA256 (go1.25.13.freebsd-arm64.tar.gz) = 12c522ac72dac2b53f66fa5bd8ab5fc472f4b29d76f6779f489c9204a8264be1
 SIZE (go1.25.13.freebsd-arm64.tar.gz) = 57088542
 SHA256 (go1.25.13.freebsd-amd64.tar.gz) = d447d3ff1f267991d6b997678132eae5ea198c7864fbf3dd5a1e82aa89403ed2
