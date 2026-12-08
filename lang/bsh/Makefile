@@ -9,6 +9,7 @@ LICENSE=	Apache-2.0
 
 USES=		java:ant,run
 JAVA_VERSION=	8
+MAKE_ENV+=	JAVACMD=${JAVA}
 USE_GITHUB=	yes
 GH_ACCOUNT=	beanshell
 GH_PROJECT=	beanshell
