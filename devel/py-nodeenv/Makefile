@@ -27,8 +27,6 @@ USE_PYTHON=	autoplist pep517
 
 NO_ARCH=	yes
 
-DISTVERSION=	1.12.0
-
 PLIST_FILES=	${PYTHON_SITELIBDIR}/nodeenv-node-v13.1.0-midnightbsd.patch \
 		${PYTHON_SITELIBDIR}/nodeenv-node-v13.1.0-midnightbsd.NOTICE
 
