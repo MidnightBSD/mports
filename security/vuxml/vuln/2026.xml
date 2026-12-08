@@ -26,6 +26,37 @@
     </dates>
   </vuln>
 
+  <vuln vid="08cd371c-cc23-42cb-81fc-494503884d6f">
+    <topic>Go -- HTTP information disclosure and resource exhaustion</topic>
+    <affects>
+      <package>
+	<name>go127</name>
+	<range><lt>1.27.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Go team reports that HTTP proxy connection pooling can expose
+	  HTTPS request contents to an HTTPS proxy. Crafted hostnames, JSON,
+	  multipart headers and HTTP trailers can also cause excessive CPU
+	  or memory consumption.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-97044</cvename>
+      <cvename>CVE-2026-97047</cvename>
+      <cvename>CVE-2026-97048</cvename>
+      <cvename>CVE-2026-97049</cvename>
+      <cvename>CVE-2026-97050</cvename>
+      <cvename>CVE-2026-97053</cvename>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/08/7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-08</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="5e4676c4-3a38-4698-bda0-91f9994bb55e">
     <topic>Go -- cgo linker flag injection and HTTP server denial of service</topic>
     <affects><package><name>go123</name><name>go124</name><name>go125</name><name>go126</name><range><lt>1.26.11</lt></range></package></affects>
