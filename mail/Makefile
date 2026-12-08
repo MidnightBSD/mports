@@ -173,6 +173,7 @@
     SUBDIR += rubygem-premailer-rails-rails-gitlab
     SUBDIR += rubygem-valid_email
     SUBDIR += sendmail
+    SUBDIR += sieve-bridge-client
     SUBDIR += spamass-rules
     SUBDIR += spamassassin
     SUBDIR += spamd
