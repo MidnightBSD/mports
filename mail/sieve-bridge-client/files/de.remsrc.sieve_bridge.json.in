@@ -1,0 +1,7 @@
+{
+  "name": "de.remsrc.sieve_bridge",
+  "description": "Native Messaging transport for Sieve Reloaded",
+  "path": "%%PREFIX%%/bin/sieve-bridge-host",
+  "type": "stdio",
+  "allowed_extensions": ["sieve.remsrc@mozdev.org"]
+}

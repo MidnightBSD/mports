@@ -1,0 +1,14 @@
+[
+{ type: install
+  message: <<EOM
+Install this package on the computer that runs Thunderbird. Use a version
+of Sieve Reloaded that supports the Sieve Bridge Native Messaging host,
+then restart Thunderbird. The package registers the host system-wide.
+If an earlier per-user registration points to a different installation,
+run sieve-bridge-install as the Thunderbird user to update it.
+
+Secure password storage requires a Secret Service provider running in
+the desktop session.
+EOM
+}
+]

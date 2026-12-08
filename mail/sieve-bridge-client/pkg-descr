@@ -1,0 +1,3 @@
+Sieve Bridge Client lets the Sieve Reloaded Thunderbird extension open
+ManageSieve connections through Mozilla Native Messaging. It supports
+STARTTLS, certificate verification, and secure desktop credential storage.
