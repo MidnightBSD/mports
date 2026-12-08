@@ -75,6 +75,34 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="db2e055e-77a1-4a68-897d-85f950c629d7">
+    <topic>dbus -- authorization bypass and denial of service via forged replies</topic>
+    <affects>
+      <package>
+	<name>dbus</name>
+	<range><lt>1.16.6,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The D-Bus project reports that a local attacker can forge replies
+	  using signal messages. In libdbus clients this can bypass authorization,
+	  including polkit checks, and can lead to privilege escalation depending
+	  on the service. In dbus-daemon, forged replies can prevent legitimate
+	  replies from reaching clients, causing denial of service.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-143951</cvename>
+      <cvename>CVE-2026-143952</cvename>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/08/13</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-08</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="5e4676c4-3a38-4698-bda0-91f9994bb55e">
     <topic>Go -- cgo linker flag injection and HTTP server denial of service</topic>
     <affects><package><name>go123</name><name>go124</name><name>go125</name><name>go126</name><range><lt>1.26.11</lt></range></package></affects>

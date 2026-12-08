@@ -1,6 +1,5 @@
 PORTNAME=	dbus
-DISTVERSION=	1.16.2
-PORTREVISION=	3
+DISTVERSION=	1.16.6
 PORTEPOCH=	1
 CATEGORIES=	devel gnome
 MASTER_SITES=	https://dbus.freedesktop.org/releases/dbus/
@@ -50,7 +49,7 @@ PORTSCOUT=	limitw:1,even
 USERS=		messagebus
 GROUPS=		messagebus
 
-_LIBVERSION=	3.38.3
+_LIBVERSION=	3.38.5
 
 OPTIONS_SUB=	yes
 PLIST_SUB=	GROUPS=${GROUPS} \
