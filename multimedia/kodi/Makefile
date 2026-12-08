@@ -95,6 +95,7 @@ CMAKE_ARGS=	-Dapache-commons-lang_SOURCE_DIR="${WRKSRC}/tools/depends/share/java
 		-DIconv_INCLUDE_DIR:PATH="${LOCALBASE}/include" \
 		-DIconv_IS_BUILT_IN:BOOL=OFF \
 		-DIconv_LIBRARY:FILEPATH="${LOCALBASE}/lib/libiconv.so" \
+		-DJava_JAVA_EXECUTABLE:FILEPATH="${JAVA}" \
 		-DENABLE_MARIADBCLIENT:BOOL=OFF \
 		-DLIBDVDCSS_URL="${DISTDIR}/${PORTNAME}/xbmc-libdvdcss-${LIBDVDCSS_VERSION}_GH0.tar.gz" \
 		-DLIBDVDNAV_URL="${DISTDIR}/${PORTNAME}/xbmc-libdvdnav-${LIBDVDNAV_VERSION}_GH0.tar.gz" \
