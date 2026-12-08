@@ -21,4 +21,8 @@ USES=		cran:auto-plist,compiles
 
 TESTING_UNSAFE=	https://github.com/r-quantities/units/issues/354
 
+post-patch:
+	${REINPLACE_CMD} 's/PKG_LIBS = @LIBS@/PKG_LIBS = @LIBS@ -lexecinfo/' \
+		${WRKSRC}/src/Makevars.in
+
 .include <bsd.port.mk>
