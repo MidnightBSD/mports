@@ -1,9 +1,9 @@
 PORTNAME=	antigravity
-DISTVERSION=	1.4.12
+DISTVERSION=	1.5.27
 CATEGORIES=	ai linux
 MASTER_SITES=	https://storage.googleapis.com/antigravity-public/antigravity-cli/${DISTVERSION}-${BUILD_ID}/linux-x64/
 DISTNAME=	cli_linux_x64
-DIST_SUBDIR=	antigravity
+DIST_SUBDIR=	${PORTNAME}/${DISTVERSION}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Google Antigravity agentic coding CLI (via Linux emulation)
@@ -24,7 +24,7 @@ ONLY_FOR_ARCHS=		amd64
 ONLY_FOR_ARCHS_REASON=	Only Linux x86_64 binary is provided upstream
 
 # Upstream publishes releases under a build-specific path component.
-BUILD_ID=	4768735748292608
+BUILD_ID=	6126849739325440
 
 NO_BUILD=	yes
 
