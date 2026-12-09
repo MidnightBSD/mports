@@ -1,0 +1,2 @@
+#!/bin/sh
+exec %%PREFIX%%/lib/linux-junie/junie-app/bin/junie "$@"

@@ -10,6 +10,7 @@
     SUBDIR += github-copilot-cli
     SUBDIR += github-copilot-cli-legacy
     SUBDIR += grok-cli
+    SUBDIR += junie
     SUBDIR += lean-ctx
     SUBDIR += llama-cpp
     SUBDIR += muse
