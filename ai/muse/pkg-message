@@ -6,6 +6,28 @@ Run "muse" to start Muse Code; "muse login" signs in to a provider.
 
 Upstream's self-updating launcher is not installed; update through mports.
 
+Muse sandboxes shell commands with bubblewrap, which needs Linux namespaces
+that MidnightBSD's Linux emulation does not provide.  Run it with
+--disable-sandbox.
+
+Workspace trust fails when muse runs directly ("workspace trust target
+changed during startup"): muse verifies workspace paths through
+/proc/self/fd, which under Linux emulation resolves to the host /dev/fd.
+Until that is fixed, run muse as root in a chroot of /compat/linux, where
+/dev/fd is the linrdlnk fdescfs mount that /etc/rc.d/linux sets up:
+
+    mkdir -p /compat/linux/usr/local/bin
+    cp /usr/local/bin/muse /compat/linux/usr/local/bin/muse
+    chroot /compat/linux /bin/sh -c \
+        'cd /path/to/workspace && /usr/local/bin/muse --disable-sandbox'
+
+The workspace must be inside /compat/linux, for example with a nullfs
+mount (mount_nullfs /home /compat/linux/home).  Copy the binary again
+after each upgrade.
+
+Do not add linrdlnk to the host /dev/fd mount instead: it changes what
+/proc/self/fd returns for every Linux program and breaks some of them.
+
 To suppress invalid syscall messages in the kernel log while running muse,
 add the following to /etc/sysctl.conf:
 

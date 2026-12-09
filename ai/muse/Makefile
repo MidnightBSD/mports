@@ -1,5 +1,6 @@
 PORTNAME=	muse
 DISTVERSION=	1.4.28-R10562.1
+PORTREVISION=	1
 CATEGORIES=	ai linux
 MASTER_SITES=	https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=${DISTVERSION}&file=
 DISTFILES=	muse-x86-linux
