@@ -1,5 +1,6 @@
 PORTNAME=	mate-applets
 DISTVERSION=	1.28.1
+PORTREVISION=	1
 CATEGORIES=	x11 mate
 MASTER_SITES=	https://github.com/mate-desktop/${PORTNAME}/releases/download/v${DISTVERSION}/
 DIST_SUBDIR=	mate
