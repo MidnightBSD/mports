@@ -27,9 +27,6 @@ GEM_ENV+=	MAKE=gmake
 
 # update the crates file with: make cargo-crates > Makefile.crates
 
-post-install:
-	@${ECHO_CMD} "${GEM_LIB_DIR}/ext/gitlab_glfm_markdown/Cargo.lock" >> ${TMPPLIST}
-
 # USES=gem replaces do-extract with 'gem unpack', so the cargo crates in
 # EXTRACT_ONLY would never be unpacked for cargo-extract
 pre-extract:
