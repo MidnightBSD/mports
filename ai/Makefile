@@ -12,6 +12,7 @@
     SUBDIR += grok-cli
     SUBDIR += lean-ctx
     SUBDIR += llama-cpp
+    SUBDIR += muse
     SUBDIR += ollama
     SUBDIR += onnx
     SUBDIR += opencode2

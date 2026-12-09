@@ -1,0 +1,8 @@
+Muse Code is Meta's command-line coding agent.  It runs an agent harness in
+the terminal that reads and edits files, runs commands, and carries out
+multi-step coding tasks.
+
+This port installs the official Linux x86_64 binary via MidnightBSD's Linux
+emulation layer (Rocky Linux 9 / glibc).  Upstream's self-updating launcher
+is not installed, so the installed files stay under mport control; use the
+port to move to a newer version.

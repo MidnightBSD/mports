@@ -1,0 +1,23 @@
+[
+{
+  type: install
+  message: <<EOM
+Run "muse" to start Muse Code; "muse login" signs in to a provider.
+
+Upstream's self-updating launcher is not installed; update through mports.
+
+To suppress invalid syscall messages in the kernel log while running muse,
+add the following to /etc/sysctl.conf:
+
+    compat.linux.debug=0
+
+Or apply it immediately without rebooting:
+
+    sysctl compat.linux.debug=0
+
+If you are installing linux emulation for this port,
+    sysrc linux_enable=YES
+    service linux start
+EOM
+}
+]
