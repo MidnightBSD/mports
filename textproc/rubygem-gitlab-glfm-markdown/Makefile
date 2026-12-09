@@ -23,7 +23,7 @@ CARGO_VENDOR_DIR=	${WRKSRC}/ext/gitlab_glfm_markdown/cargo-crates
 CARGO_CARGOTOML=	${WRKSRC}/ext/gitlab_glfm_markdown/Cargo.toml
 CARGO_BUILD=	no
 CARGO_INSTALL=	no
-GEM_ENV+=	MAKE=gmake
+GEM_ENV+=	MAKE=gmake LIBCLANG_PATH=${LOCALBASE}/llvm${LLVM_VERSION}/lib
 
 # update the crates file with: make cargo-crates > Makefile.crates
 
