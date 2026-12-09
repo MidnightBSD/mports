@@ -1,0 +1,163 @@
+bin/junie
+lib/linux-junie/junie-app/lib/runtime/release
+lib/linux-junie/junie-app/lib/runtime/lib/libprefs.so
+lib/linux-junie/junie-app/lib/runtime/lib/libnet.so
+lib/linux-junie/junie-app/lib/runtime/lib/classlist
+lib/linux-junie/junie-app/lib/runtime/lib/modules
+lib/linux-junie/junie-app/lib/runtime/lib/libjsig.so
+lib/linux-junie/junie-app/lib/runtime/lib/libmanagement_ext.so
+lib/linux-junie/junie-app/lib/runtime/lib/libverify.so
+lib/linux-junie/junie-app/lib/runtime/lib/libmanagement.so
+lib/linux-junie/junie-app/lib/runtime/lib/libnio.so
+lib/linux-junie/junie-app/lib/runtime/lib/libjava.so
+lib/linux-junie/junie-app/lib/runtime/lib/libawt_headless.so
+lib/linux-junie/junie-app/lib/runtime/lib/jrt-fs.jar
+lib/linux-junie/junie-app/lib/runtime/lib/libjawt.so
+lib/linux-junie/junie-app/lib/runtime/lib/liblcms.so
+lib/linux-junie/junie-app/lib/runtime/lib/tzdb.dat
+lib/linux-junie/junie-app/lib/runtime/lib/libfreetype.so
+lib/linux-junie/junie-app/lib/runtime/lib/libsyslookup.so
+lib/linux-junie/junie-app/lib/runtime/lib/security/public_suffix_list.dat
+lib/linux-junie/junie-app/lib/runtime/lib/security/blocked.certs
+lib/linux-junie/junie-app/lib/runtime/lib/security/cacerts
+lib/linux-junie/junie-app/lib/runtime/lib/security/default.policy
+lib/linux-junie/junie-app/lib/runtime/lib/server/libjsig.so
+lib/linux-junie/junie-app/lib/runtime/lib/server/libjvm.so
+lib/linux-junie/junie-app/lib/runtime/lib/psfont.properties.ja
+lib/linux-junie/junie-app/lib/runtime/lib/libawt_xawt.so
+lib/linux-junie/junie-app/lib/runtime/lib/libfontmanager.so
+lib/linux-junie/junie-app/lib/runtime/lib/libzip.so
+lib/linux-junie/junie-app/lib/runtime/lib/libawt.so
+lib/linux-junie/junie-app/lib/runtime/lib/jspawnhelper
+lib/linux-junie/junie-app/lib/runtime/lib/libmlib_image.so
+lib/linux-junie/junie-app/lib/runtime/lib/libjimage.so
+lib/linux-junie/junie-app/lib/runtime/lib/libjsound.so
+lib/linux-junie/junie-app/lib/runtime/lib/psfontj2d.properties
+lib/linux-junie/junie-app/lib/runtime/lib/libjavajpeg.so
+lib/linux-junie/junie-app/lib/runtime/lib/libjli.so
+lib/linux-junie/junie-app/lib/runtime/lib/jvm.cfg
+lib/linux-junie/junie-app/lib/runtime/lib/jexec
+lib/linux-junie/junie-app/lib/runtime/conf/jaxp.properties
+lib/linux-junie/junie-app/lib/runtime/conf/logging.properties
+lib/linux-junie/junie-app/lib/runtime/conf/sdp/sdp.conf.template
+lib/linux-junie/junie-app/lib/runtime/conf/security/policy/README.txt
+lib/linux-junie/junie-app/lib/runtime/conf/security/policy/unlimited/default_US_export.policy
+lib/linux-junie/junie-app/lib/runtime/conf/security/policy/unlimited/default_local.policy
+lib/linux-junie/junie-app/lib/runtime/conf/security/policy/limited/default_local.policy
+lib/linux-junie/junie-app/lib/runtime/conf/security/policy/limited/default_US_export.policy
+lib/linux-junie/junie-app/lib/runtime/conf/security/policy/limited/exempt_local.policy
+lib/linux-junie/junie-app/lib/runtime/conf/security/java.security
+lib/linux-junie/junie-app/lib/runtime/conf/security/java.policy
+lib/linux-junie/junie-app/lib/runtime/conf/sound.properties
+lib/linux-junie/junie-app/lib/runtime/conf/net.properties
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.zipfs/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.zipfs/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.net.http/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.net.http/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.net.http/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.crypto.ec/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.sql/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.sql/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.sql/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/public_suffix.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/siphash.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/unicode.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/icu.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/aes.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/asm.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/cldr.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/gcc.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.base/c-libutl.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.prefs/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.prefs/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.prefs/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/libpng.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/giflib.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/mesa3d.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/harfbuzz.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/pipewire.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/xwd.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/jpeg.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/freetype.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/colorimaging.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.desktop/lcms.md
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.httpserver/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.httpserver/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.management/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.management/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.management/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.management/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.management/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.management/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.logging/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.logging/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.logging/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.unsupported/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/jdk.unsupported/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.transaction.xa/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.transaction.xa/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/bcel.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/dom.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/xerces.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/xalan.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/jcup.md
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.xml/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/legal/java.datatransfer/LICENSE
+lib/linux-junie/junie-app/lib/runtime/legal/java.datatransfer/ASSEMBLY_EXCEPTION
+lib/linux-junie/junie-app/lib/runtime/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO
+lib/linux-junie/junie-app/lib/runtime/bin/jwebserver
+lib/linux-junie/junie-app/lib/runtime/bin/java
+lib/linux-junie/junie-app/lib/runtime/bin/keytool
+lib/linux-junie/junie-app/lib/libapplauncher.so
+lib/linux-junie/junie-app/lib/app/junie-release-%%PORTVERSION%%-linux-amd64.jar
+lib/linux-junie/junie-app/lib/app/jvm.options
+lib/linux-junie/junie-app/lib/app/.jpackage.xml
+lib/linux-junie/junie-app/lib/app/junie.cfg
+lib/linux-junie/junie-app/lib/junie.png
+lib/linux-junie/junie-app/bin/junie
+@dir lib/linux-junie/junie-app/lib/runtime/lib/security
+@dir lib/linux-junie/junie-app/lib/runtime/lib/server
+@dir lib/linux-junie/junie-app/lib/runtime/lib
+@dir lib/linux-junie/junie-app/lib/runtime/conf/sdp
+@dir lib/linux-junie/junie-app/lib/runtime/conf/security/policy/unlimited
+@dir lib/linux-junie/junie-app/lib/runtime/conf/security/policy/limited
+@dir lib/linux-junie/junie-app/lib/runtime/conf/security/policy
+@dir lib/linux-junie/junie-app/lib/runtime/conf/security
+@dir lib/linux-junie/junie-app/lib/runtime/conf
+@dir lib/linux-junie/junie-app/lib/runtime/legal/jdk.zipfs
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.net.http
+@dir lib/linux-junie/junie-app/lib/runtime/legal/jdk.crypto.ec
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.sql
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.base
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.prefs
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.desktop
+@dir lib/linux-junie/junie-app/lib/runtime/legal/jdk.httpserver
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.management
+@dir lib/linux-junie/junie-app/lib/runtime/legal/jdk.management
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.logging
+@dir lib/linux-junie/junie-app/lib/runtime/legal/jdk.unsupported
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.transaction.xa
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.xml
+@dir lib/linux-junie/junie-app/lib/runtime/legal/java.datatransfer
+@dir lib/linux-junie/junie-app/lib/runtime/legal
+@dir lib/linux-junie/junie-app/lib/runtime/bin
+@dir lib/linux-junie/junie-app/lib/runtime
+@dir lib/linux-junie/junie-app/lib/app
+@dir lib/linux-junie/junie-app/lib
+@dir lib/linux-junie/junie-app/bin
+@dir lib/linux-junie/junie-app
+@dir lib/linux-junie
