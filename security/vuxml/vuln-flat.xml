@@ -75,6 +75,302 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="ed702d3d-8fe4-425c-b2db-2f226a248929">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>7.16.1</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-124334: A libssh2 SCP upload can report success after an attacker truncates the upload.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124334</cvename>
+      <url>https://curl.se/docs/CVE-2026-124334.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="af2d1a2d-009f-45e5-a70f-cf0fc1710238">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>7.21.5</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-115528: A wolfSSL TLS 1.2 connection can succeed without receiving a server certificate.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-115528</cvename>
+      <url>https://curl.se/docs/CVE-2026-115528.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="bcd6bd79-251b-4fc6-989b-2065334ffe13">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>7.61.1</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-111951: The curl tool can truncate an existing file when processing Content-Disposition with -O -J.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111951</cvename>
+      <url>https://curl.se/docs/CVE-2026-111951.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3993195a-78cb-4494-ba44-dc0a3921468a">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>7.69.0</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-111482: A libssh2 known-hosts prefix match can select the wrong host-key algorithm.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111482</cvename>
+      <url>https://curl.se/docs/CVE-2026-111482.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="f981dbd3-7476-45e1-8f62-256bc76bbfec">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>8.3.0</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-125700: Duplicating a handle after clearing MIME headers used for SMTP or IMAP can access freed memory.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-125700</cvename>
+      <url>https://curl.se/docs/CVE-2026-125700.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d9f771cf-1555-4f11-bc31-3b64c530fbf9">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>8.7.0</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-111954: A failed redirected upload followed by a non-HTTP transfer can use freed memory.</li>
+	  <li>CVE-2026-111481: An oversized server-set cookie can prematurely stop a later cookie-jar import.</li>
+	  <li>CVE-2026-111480: Pausing or unpausing within a write callback can cause use-after-free or double-free.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111954</cvename>
+      <cvename>CVE-2026-111481</cvename>
+      <cvename>CVE-2026-111480</cvename>
+      <url>https://curl.se/docs/CVE-2026-111954.html</url>
+      <url>https://curl.se/docs/CVE-2026-111481.html</url>
+      <url>https://curl.se/docs/CVE-2026-111480.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="cb211322-965a-42f6-a5eb-4e95b043f4a5">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>8.12.0</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-111950: The TLS session cache can reuse a session across different URL schemes.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111950</cvename>
+      <url>https://curl.se/docs/CVE-2026-111950.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="e7f2becc-56ba-47f4-a432-becdff0cc793">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>8.13.0</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-124333: TLS early data and public-key pinning can be bypassed after a failed pinned transfer.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124333</cvename>
+      <url>https://curl.se/docs/CVE-2026-124333.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="787e2368-af05-4d47-b979-d0489e31023a">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>8.14.0</ge><lt>8.14.4</lt></range>
+	<range><ge>8.15.0</ge><lt>8.16.3</lt></range>
+	<range><ge>8.17.0</ge><lt>8.20.3</lt></range>
+	<range><ge>8.21.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-111952: OpenSSL provider certificate-store caching can cause use-after-free.</li>
+	  <li>CVE-2026-111878: An OpenSSL provider can be used after being freed while a multi-interface connection shuts down.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111952</cvename>
+      <cvename>CVE-2026-111878</cvename>
+      <url>https://curl.se/docs/CVE-2026-111952.html</url>
+      <url>https://curl.se/docs/CVE-2026-111878.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8893180b-8a38-4954-b954-8a8bea432685">
+    <topic>curl -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>curl</name>
+	<range><ge>8.23.0</ge><lt>8.24.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The curl project reports:</p>
+	<ul>
+	  <li>CVE-2026-111483: With GnuTLS certificate-status verification, invalid OCSP staples can be accepted.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-111483</cvename>
+      <url>https://curl.se/docs/CVE-2026-111483.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="bbcd9f53-520d-4b49-894a-ff2499cdd323">
     <topic>APR-util -- security vulnerabilities</topic>
     <affects>
