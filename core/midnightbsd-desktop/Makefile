@@ -1,5 +1,5 @@
 PORTNAME=	midnightbsd-desktop
-PORTVERSION=	2.6.8
+PORTVERSION=	2.6.9
 PORTREVISION=	0
 CATEGORIES=	core
 MASTER_SITES=	# none
@@ -56,7 +56,6 @@ NO_BUILD=	YES
 # www/firefox is ONLY_FOR_ARCHS=amd64; i386 is no longer supported.
 .if ${ARCH} == amd64
 RUN_DEPENDS+=	firefox:www/firefox
-RUN_DEPENDS+=	thunderbird:mail/thunderbird
 .endif
 
 do-install:
