@@ -21,6 +21,72 @@
     </dates>
   </vuln>
 
+  <vuln vid="f65f7453-f44f-11f1-abd3-280c50a13ad8">
+    <topic>Postfix -- local information disclosure and SMTP client denial of service</topic>
+    <affects>
+      <package>
+	<name>postfix</name>
+	<name>postfix-ldap</name>
+	<name>postfix-mongo</name>
+	<name>postfix-mysql</name>
+	<name>postfix-pgsql</name>
+	<name>postfix-sasl</name>
+	<name>postfix-sqlite</name>
+	<name>postfix-base</name>
+	<name>postfix-base-ldap</name>
+	<name>postfix-base-mysql</name>
+	<name>postfix-base-pgsql</name>
+	<name>postfix-base-sasl</name>
+	<name>postfix-base-sqlite</name>
+	<range><ge>3.5.0,1</ge><lt>3.5.29,1</lt></range>
+	<range><ge>3.6.0,1</ge><lt>3.6.22,1</lt></range>
+	<range><ge>3.7.0,1</ge><lt>3.7.24,1</lt></range>
+	<range><ge>3.8.0,1</ge><lt>3.8.22,1</lt></range>
+	<range><ge>3.9.0,1</ge><lt>3.9.16,1</lt></range>
+	<range><ge>3.10.0,1</ge><lt>3.10.15,1</lt></range>
+	<range><ge>3.11.0,1</ge><lt>3.11.8,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Postfix project reports that a compromised mailing list manager
+	  could expose a restricted file through an alias include file. A hostile
+	  DNS operator or SMTP server can also cause resource exhaustion in the
+	  SMTP client.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://www.postfix.org/announcements/postfix-3.11.8.html</url>
+    </references>
+    <dates>
+      <discovery>2026-11-22</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d3a618fe-de6d-4215-bd22-6270bceeda9d">
+    <topic>Redis -- cluster pub/sub heap buffer overflow</topic>
+    <affects>
+      <package>
+	<name>redis74</name>
+	<range><lt>7.4.12</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Redis reports a heap buffer overflow when a PUBLISH or SPUBLISH
+	message larger than 4 GB is propagated over the cluster bus.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/redis/redis/releases/tag/7.4.12</url>
+    </references>
+    <dates>
+      <discovery>2026-10-26</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ed702d3d-8fe4-425c-b2db-2f226a248929">
     <topic>curl -- security vulnerabilities</topic>
     <affects>
