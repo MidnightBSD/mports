@@ -1,5 +1,5 @@
-TIMESTAMP = 1745036115
-SHA256 (go/www_caddy/caddy-v2.10.0/v2.10.0.mod) = 9b22029abd952a892381803b345bbd2f719b7a915e7e39495e976ea198e11a1f
-SIZE (go/www_caddy/caddy-v2.10.0/v2.10.0.mod) = 7158
-SHA256 (go/www_caddy/caddy-v2.10.0/v2.10.0.zip) = 0e5debb2a56f8d15682da7602b5dcdc5fd8f4f62dbd143dc117c21ae3fc09a88
-SIZE (go/www_caddy/caddy-v2.10.0/v2.10.0.zip) = 1049202
+TIMESTAMP = 1796878641
+SHA256 (go/www_caddy/caddy-v2.11.9/v2.11.9.mod) = e51125f65edd02aa751505453f812ae6e489f01afb68393f9960876b29ec3164
+SIZE (go/www_caddy/caddy-v2.11.9/v2.11.9.mod) = 8451
+SHA256 (go/www_caddy/caddy-v2.11.9/v2.11.9.zip) = fdac2c0901e3e4064bf1da1558f9860cd175eecdf7179b17611d820008268e9b
+SIZE (go/www_caddy/caddy-v2.11.9/v2.11.9.zip) = 1706491
