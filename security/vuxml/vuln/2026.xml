@@ -1,3 +1,41 @@
+  <vuln vid="9244dd25-f458-11f1-abd3-280c50a13ad8">
+    <topic>Puma -- PROXY protocol vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>rubygem-puma</name>
+	<range><ge>5.5.0</ge><lt>7.2.1</lt></range>
+	<range><ge>8.0.0</ge><lt>8.0.2</lt></range>
+      </package>
+      <package>
+	<name>rubygem-puma-gitlab</name>
+	<range><ge>5.5.0</ge><lt>7.2.1</lt></range>
+	<range><ge>8.0.0</ge><lt>8.0.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Puma project reports:</p>
+	<ul>
+	  <li>CVE-2026-47736: PROXY protocol v1 parsing can consume
+	    unbounded memory when a client sends data without a line ending.</li>
+	  <li>CVE-2026-47737: A repeated PROXY protocol header on a persistent
+	    connection can overwrite the client's remote address.</li>
+	</ul>
+	<p>Only deployments that enable PROXY protocol v1 are affected.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-47736</cvename>
+      <cvename>CVE-2026-47737</cvename>
+      <url>https://github.com/puma/puma/security/advisories/GHSA-qpgp-93vx-g8v8</url>
+      <url>https://github.com/puma/puma/security/advisories/GHSA-2vqw-3mp8-cgmx</url>
+    </references>
+    <dates>
+      <discovery>2026-05-27</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="57338b44-f456-11f1-abd3-280c50a13ad8">
     <topic>Squid -- stack buffer overflow in HTTP authentication</topic>
     <affects>
