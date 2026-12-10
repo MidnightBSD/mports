@@ -1,0 +1,5 @@
+%%SITE_ARCH%%/HTTP/libsfparse.pm
+%%SITE_ARCH%%/HTTP/StructuredField.pm
+%%SITE_ARCH%%/auto/HTTP/libsfparse/libsfparse.so
+%%PERL5_MAN3%%/HTTP::StructuredField.3.gz
+%%PERL5_MAN3%%/HTTP::libsfparse.3.gz
