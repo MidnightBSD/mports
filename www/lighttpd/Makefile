@@ -1,6 +1,5 @@
 PORTNAME=	lighttpd
-PORTVERSION=	1.4.82
-PORTREVISION=	1
+PORTVERSION=	1.4.85
 CATEGORIES=	www
 MASTER_SITES=	https://download.lighttpd.net/lighttpd/releases-1.4.x/
 
@@ -15,11 +14,7 @@ LIB_DEPENDS=	libpcre2-8.so:devel/pcre2
 
 USES=		compiler:c11 cmake cpe localbase:ldflags pkgconfig tar:xz
 
-GNU_CONFIGURE=	yes
-
-CONFIGURE_ARGS=	--libdir=${PREFIX}/lib/lighttpd
-
-NO_TEST=	yes
+TEST_TARGET=	test
 
 PORTDOCS=	AUTHORS COPYING INSTALL NEWS README
 
