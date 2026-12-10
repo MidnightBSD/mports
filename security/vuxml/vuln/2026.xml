@@ -1,3 +1,139 @@
+  <vuln vid="27418f62-b229-4367-8c63-6b034982451a">
+    <topic>Unbound -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>unbound</name>
+	<range><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>NLnet Labs reports:</p>
+	<ul>
+	  <li>CVE-2026-129515: A crafted upstream response can crash the resolver while processing an empty CNAME RRset.</li>
+	  <li>CVE-2026-129554: Jostling a stream query can leave a dangling connection reference and crash the resolver.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-129515</cvename>
+      <cvename>CVE-2026-129554</cvename>
+      <url>https://nlnetlabs.nl/projects/unbound/security-advisories/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="31163191-9c8a-464c-89b0-5136a1f1a2c9">
+    <topic>Unbound -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>unbound</name>
+	<range><ge>1.23.0</ge><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>NLnet Labs reports:</p>
+	<ul>
+	  <li>CVE-2026-134904: Fast reload with response IP rules and tags can leave a stale reference and crash.</li>
+	  <li>CVE-2026-134918: Fast reload with an invalid configuration can leave stale access-control references.</li>
+	  <li>CVE-2026-137154: The TCP connection limit can leave a dangling reference on listener teardown.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-134904</cvename>
+      <cvename>CVE-2026-134918</cvename>
+      <cvename>CVE-2026-137154</cvename>
+      <url>https://nlnetlabs.nl/projects/unbound/security-advisories/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="520b6d26-d73a-4923-ab02-aba70ba816c0">
+    <topic>Unbound -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>unbound</name>
+	<range><ge>1.13.0</ge><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>NLnet Labs reports:</p>
+	<ul>
+	  <li>CVE-2026-134909: A race in outbound TCP handling can cause use-after-free and denial of service.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-134909</cvename>
+      <url>https://nlnetlabs.nl/projects/unbound/security-advisories/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="1214a3bd-8877-4edf-9a29-3bb974e4e20b">
+    <topic>Unbound -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>unbound</name>
+	<range><ge>1.9.0</ge><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>NLnet Labs reports:</p>
+	<ul>
+	  <li>CVE-2026-133572: A malformed DNSCrypt TCP request can disclose uninitialized memory.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-133572</cvename>
+      <url>https://nlnetlabs.nl/projects/unbound/security-advisories/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0a392523-36ea-4071-9d59-860617a3b005">
+    <topic>Unbound -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>unbound</name>
+	<range><ge>1.5.0</ge><lt>1.26.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>NLnet Labs reports:</p>
+	<ul>
+	  <li>CVE-2026-134912: Case-sensitive DNS64 PTR matching can suppress synthesis.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-134912</cvename>
+      <url>https://nlnetlabs.nl/projects/unbound/security-advisories/</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="43d4d1c8-efb5-408c-a6b9-ef77176e8aaf">
     <topic>Redis -- cluster pub/sub heap buffer overflow</topic>
     <affects>
