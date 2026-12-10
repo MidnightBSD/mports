@@ -914,6 +914,7 @@
     SUBDIR += p5-Hash-Flatten
     SUBDIR += p5-Hash-MoreUtils
     SUBDIR += p5-Hash-MultiValue
+    SUBDIR += p5-Hash-Ordered
     SUBDIR += p5-Heap
     SUBDIR += p5-Hook-LexWrap
     SUBDIR += p5-IO-All
@@ -1045,6 +1046,7 @@
     SUBDIR += p5-Perl-PrereqScanner-NotQuiteLite
     SUBDIR += p5-Perl-Tidy
     SUBDIR += p5-PerlIO-utf8_strict
+    SUBDIR += p5-PerlX-Maybe
     SUBDIR += p5-Pod-Coverage
     SUBDIR += p5-Pod-Coverage-TrustPod
     SUBDIR += p5-Pod-Tests
@@ -1197,7 +1199,10 @@
     SUBDIR += p5-Tree-Trie
     SUBDIR += p5-Type-Tiny
     SUBDIR += p5-Type-Tiny-XS
+    SUBDIR += p5-Types-Path-Tiny
     SUBDIR += p5-Types-Serialiser
+    SUBDIR += p5-Types-URI
+    SUBDIR += p5-Types-UUID
     SUBDIR += p5-UNIVERSAL-can
     SUBDIR += p5-UNIVERSAL-isa
     SUBDIR += p5-UNIVERSAL-moniker

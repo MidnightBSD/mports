@@ -182,6 +182,7 @@
     SUBDIR += p5-HTTP-Headers-Fast
     SUBDIR += p5-HTTP-Lite
     SUBDIR += p5-HTTP-Message
+    SUBDIR += p5-HTTP-Message-Signature
     SUBDIR += p5-HTTP-MultiPartParser
     SUBDIR += p5-HTTP-Negotiate
     SUBDIR += p5-HTTP-Parser
@@ -193,6 +194,7 @@
     SUBDIR += p5-HTTP-Size
     SUBDIR += p5-HTTP-Tiny
     SUBDIR += p5-HTTP-Tiny-Multipart
+    SUBDIR += p5-HTTP-libsfparse
     SUBDIR += p5-LWP-MediaTypes
     SUBDIR += p5-LWP-Online
     SUBDIR += p5-LWP-Protocol-http10

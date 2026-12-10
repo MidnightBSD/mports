@@ -232,6 +232,7 @@
     SUBDIR += p5-String-RewritePrefix
     SUBDIR += p5-String-Tagged
     SUBDIR += p5-String-Tagged-Terminal
+    SUBDIR += p5-String-Util
     SUBDIR += p5-Test-Perl-Critic
     SUBDIR += p5-Text-Autoformat
     SUBDIR += p5-Text-Balanced
