@@ -1,5 +1,5 @@
 PORTNAME=	fcgi2
-PORTVERSION=	2.4.5
+PORTVERSION=	2.4.7
 CATEGORIES=	www
 PKGNAMESUFFIX=	-devkit
 
@@ -12,12 +12,10 @@ LICENSE_NAME=	Open Market FastCGI license
 LICENSE_FILE=	${WRKSRC}/LICENSE
 LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-OPTIONS_DEFINE=	DOCS
-
 USES=		autoreconf cpe libtool
 USE_GITHUB=	yes
 GH_ACCOUNT=	FastCGI-Archives
-GH_TAGNAME=     ${PORTVERSION}
+GH_TAGNAME=	${PORTVERSION}
 GNU_CONFIGURE=	yes
 USE_LDCONFIG=	yes
 MAKE_JOBS_UNSAFE=	yes
