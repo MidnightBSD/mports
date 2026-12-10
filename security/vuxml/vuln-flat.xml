@@ -75,6 +75,29 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="d3a618fe-de6d-4215-bd22-6270bceeda9d">
+    <topic>Redis -- cluster pub/sub heap buffer overflow</topic>
+    <affects>
+      <package>
+	<name>redis74</name>
+	<range><ge>7.4.11</ge><lt>7.4.12</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Redis reports a heap buffer overflow when a PUBLISH or SPUBLISH
+	message larger than 4 GB is propagated over the cluster bus.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/redis/redis/releases/tag/7.4.12</url>
+    </references>
+    <dates>
+      <discovery>2026-10-26</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ed702d3d-8fe4-425c-b2db-2f226a248929">
     <topic>curl -- security vulnerabilities</topic>
     <affects>
