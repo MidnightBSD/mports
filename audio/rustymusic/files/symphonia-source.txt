@@ -1,0 +1,20 @@
+rustymusic includes Symphonia components under MPL 2.0.
+
+The unmodified corresponding sources are available at:
+
+https://static.crates.io/crates/symphonia/symphonia-0.6.1.crate
+https://static.crates.io/crates/symphonia-bundle-flac/symphonia-bundle-flac-0.6.1.crate
+https://static.crates.io/crates/symphonia-bundle-mp3/symphonia-bundle-mp3-0.6.1.crate
+https://static.crates.io/crates/symphonia-codec-aac/symphonia-codec-aac-0.6.1.crate
+https://static.crates.io/crates/symphonia-codec-adpcm/symphonia-codec-adpcm-0.6.1.crate
+https://static.crates.io/crates/symphonia-codec-pcm/symphonia-codec-pcm-0.6.1.crate
+https://static.crates.io/crates/symphonia-codec-vorbis/symphonia-codec-vorbis-0.6.1.crate
+https://static.crates.io/crates/symphonia-common/symphonia-common-0.6.1.crate
+https://static.crates.io/crates/symphonia-core/symphonia-core-0.6.1.crate
+https://static.crates.io/crates/symphonia-format-isomp4/symphonia-format-isomp4-0.6.1.crate
+https://static.crates.io/crates/symphonia-format-mkv/symphonia-format-mkv-0.6.1.crate
+https://static.crates.io/crates/symphonia-format-ogg/symphonia-format-ogg-0.6.1.crate
+https://static.crates.io/crates/symphonia-format-riff/symphonia-format-riff-0.6.1.crate
+https://static.crates.io/crates/symphonia-metadata/symphonia-metadata-0.6.1.crate
+
+See MPL-2.0.txt for the license.

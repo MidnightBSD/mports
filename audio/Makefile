@@ -183,6 +183,7 @@
     SUBDIR += py-sounddevice
     SUBDIR += rhythmbox
     SUBDIR += rnnoise
+    SUBDIR += rustymusic
     SUBDIR += sdl2_mixer
     SUBDIR += sdl2_sound
     SUBDIR += sdl_audiolib
