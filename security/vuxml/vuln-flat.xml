@@ -75,6 +75,52 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="19cb645b-52e7-4f4b-b424-508b82e7c41c">
+    <topic>Time::Zone -- denial of service through timezone paths</topic>
+    <affects>
+      <package>
+	<name>p5-TimeDate</name>
+	<range><ge>2.35,1</ge><lt>2.36,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Time::Zone can pass a user-supplied timezone path to the C library, potentially blocking the process when it names a FIFO or device.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-123098</cvename>
+      <url>https://github.com/cpan-authors/TimeDate/security/advisories/GHSA-978p-9q5g-2633</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="08636bd2-4877-4305-8efd-bec4e5ed1a23">
+    <topic>YAML::Tiny -- excessive CPU use parsing whitespace</topic>
+    <affects>
+      <package>
+	<name>p5-YAML-Tiny</name>
+	<range><lt>1.77</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>YAML::Tiny can take quadratic time to parse a scalar containing a long run of whitespace, allowing a crafted document to exhaust CPU.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-147192</cvename>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/09/14</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9244dd25-f458-11f1-abd3-280c50a13ad8">
     <topic>Puma -- PROXY protocol vulnerabilities</topic>
     <affects>
