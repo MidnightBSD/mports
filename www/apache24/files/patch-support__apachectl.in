@@ -34,11 +34,12 @@
      ERROR=$?
      ;;
  startssl|sslstart|start-SSL)
-@@ -88,11 +91,13 @@ startssl|sslstart|start-SSL)
+@@ -88,12 +91,13 @@ startssl|sslstart|start-SSL)
      ERROR=2
      ;;
  configtest)
--    $HTTPD -t
+-    shift
+-    $HTTPD -t "$@"
 +#    $HTTPD -t
 +    $SERVICE $ACMD
      ERROR=$?
