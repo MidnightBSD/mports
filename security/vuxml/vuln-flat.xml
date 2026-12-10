@@ -75,6 +75,188 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="36595112-b358-4ed2-8eed-f0a6b6c4d9c7">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>0.8.21</ge><lt>1.8.1,2</lt></range>
+	<range><ge>1.8.1,2</ge><lt>1.22.0,3</lt></range>
+	<range><ge>1.22.0,3</ge><lt>1.30.9,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>A worker can encounter use-after-free when a subrequest is created while discarding a request body.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-137663</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d97f983c-1439-49b6-b61d-e3ae25fbc164">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>1.13.0,2</ge><lt>1.22.0,3</lt></range>
+	<range><ge>1.22.0,3</ge><lt>1.30.9,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>A TLS 1.3 keepalive connection with a pending write can cause a worker segmentation fault.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141128</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="54824623-1a95-4cb1-8d42-bd32918283f0">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>1.23.0,3</ge><lt>1.30.9,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>A crafted request can cause a buffer overflow when underscores_in_headers is used with FastCGI, SCGI or uwsgi proxying.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141132</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b292daa8-a5b1-44f9-9d0d-ed2b615ca0e1">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>0.7.44</ge><lt>1.8.1,2</lt></range>
+	<range><ge>1.8.1,2</ge><lt>1.22.0,3</lt></range>
+	<range><ge>1.22.0,3</ge><lt>1.30.9,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>The document_root variable can disclose uninitialized memory when root or alias variables contain null characters.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141133</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ea9861bc-0588-48a9-8687-252894c139df">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>1.25.0,3</ge><lt>1.30.9,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>HTTP/3 with OCSP stapling or ssl_ocsp can cause a use-after-free.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141135</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="160aedf8-cac3-45c4-83f7-b7a547be7bd0">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>1.21.4,2</ge><lt>1.22.0,3</lt></range>
+	<range><ge>1.22.0,3</ge><lt>1.30.9,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>A crafted MP4 file can cause a buffer overflow in the HTTP MP4 module.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141138</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="e1933401-ac9a-4c58-9a0a-e2790df03f94">
+    <topic>nginx -- security vulnerability</topic>
+    <affects>
+      <package>
+	<name>nginx</name>
+	<range><ge>1.21.4,2</ge><lt>1.22.0,3</lt></range>
+	<range><ge>1.22.0,3</ge><lt>1.30.8,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The nginx project reports:</p>
+	<p>The ssl_early_data directive can allow a client to cause excessive CPU usage.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-132779</cvename>
+      <url>https://nginx.org/en/security_advisories.html</url>
+      <url>https://nginx.org/en/CHANGES-1.30</url>
+    </references>
+    <dates>
+      <discovery>2026-11-23</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="49ce98c6-114b-4c8c-980c-db33973d5392">
     <topic>Apache HTTP Server -- security vulnerabilities</topic>
     <affects>
