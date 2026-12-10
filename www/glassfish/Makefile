@@ -1,6 +1,5 @@
 PORTNAME=	glassfish
-DISTVERSION=	8.0.0
-PORTREVISION=	1
+DISTVERSION=	8.0.5
 CATEGORIES=	www java
 MASTER_SITES=	ECLIPSE/ee4j/${PORTNAME}
 PKGNAMEPREFIX=	eclipse-
@@ -30,8 +29,11 @@ SUB_LIST=	GLASSFISHVERSION=${DISTVERSION} \
 
 WRKSRC=		${WRKDIR}/${PORTNAME}${DISTVERSION:R:R}
 
+PLIST_SUB=	VER=${DISTVERSION}
+
 post-patch:
-	${SED} -i '' 's|#!/bin/bash|#!/bin/sh|' \
+	${SED} -i '' -e 's|#!/bin/bash|#!/bin/sh|' \
+		-e 's|^source "$${AS_CONFIG_SH}" "$$AS_CONFIG"|. "$${AS_CONFIG_SH}"|' \
 		${bin/asadmin \
 		bin/debug-asadmin \
 		bin/startserv \
@@ -46,6 +48,8 @@ post-patch:
 		glassfish/bin/wsgen \
 		glassfish/bin/wsimport \
 		glassfish/bin/xjc:L:S|^|${WRKSRC}/|}
+	${SED} -i '' 's|resolveAsInstall "$$1"|resolveAsInstall "$$AS_CONFIG"|' \
+		${WRKSRC}/glassfish/config/config.sh
 
 do-install:
 	(cd ${WRKSRC} && ${COPYTREE_SHARE} . ${DATADIR})

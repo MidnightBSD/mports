@@ -136,6 +136,130 @@
     </dates>
   </vuln>
 
+  <vuln vid="04cce480-f459-11f1-abd3-280c50a13ad8">
+    <topic>Eclipse GlassFish -- Mojarra remote Facelet inclusion</topic>
+    <affects>
+      <package>
+	<name>eclipse-glassfish</name>
+	<range><lt>8.0.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Eclipse GlassFish 8.0.5 release includes Mojarra 4.1.17,
+	  which fixes improper remote URL handling in DefaultFaceletFactory.
+	  An unauthenticated attacker could cause a remote Facelet to be
+	  included and processed with the server's privileges.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-46581</cvename>
+      <url>https://omnifish.ee/eclipse-glassfish-8-0-5/</url>
+      <url>https://github.com/advisories/GHSA-wrxx-w58g-3gqp</url>
+    </references>
+    <dates>
+      <discovery>2026-08-05</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ea8e9a50-f458-11f1-abd3-280c50a13ad8">
+    <topic>Eclipse GlassFish -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>eclipse-glassfish</name>
+	<range><lt>8.0.4</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Eclipse GlassFish project reports:</p>
+	<ul>
+	  <li>CVE-2026-12605: CSRF and SSRF in the Admin Console could
+	    disclose an authenticated administrator's REST token.</li>
+	  <li>CVE-2026-54515 and CVE-2026-59889: bundled jackson-databind
+	    could bypass per-property deserialization restrictions.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-12605</cvename>
+      <cvename>CVE-2026-54515</cvename>
+      <cvename>CVE-2026-59889</cvename>
+      <url>https://github.com/eclipse-ee4j/glassfish/releases/tag/8.0.4</url>
+      <url>https://github.com/advisories/GHSA-5jmj-h7xm-6q6v</url>
+      <url>https://github.com/advisories/GHSA-5gvw-p9qm-jgwh</url>
+    </references>
+    <dates>
+      <discovery>2026-08-03</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ea8e7999-f458-11f1-abd3-280c50a13ad8">
+    <topic>Eclipse GlassFish -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>eclipse-glassfish</name>
+	<range><lt>8.0.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Eclipse GlassFish project reports:</p>
+	<ul>
+	  <li>CVE-2024-9342: the Admin Console allowed login brute-force
+	    attacks.</li>
+	  <li>CVE-2026-12606: malformed HTTP trailer parsing could enable
+	    HTTP request smuggling.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-9342</cvename>
+      <cvename>CVE-2026-12606</cvename>
+      <url>https://github.com/eclipse-ee4j/glassfish/releases/tag/8.0.3</url>
+      <url>https://github.com/eclipse-ee4j/glassfish-grizzly/releases/tag/5.0.2</url>
+    </references>
+    <dates>
+      <discovery>2026-06-07</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ea8e57da-f458-11f1-abd3-280c50a13ad8">
+    <topic>Eclipse GlassFish -- multiple remote code execution vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>eclipse-glassfish</name>
+	<range><lt>8.0.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Eclipse GlassFish project reports:</p>
+	<ul>
+	  <li>CVE-2026-2586 and CVE-2026-2587: Admin Console request
+	    processing could permit remote code execution.</li>
+	  <li>CVE-2026-24457: unsafe OpenMQ configuration parsing could
+	    permit arbitrary file reads from the broker server.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-24457</cvename>
+      <cvename>CVE-2026-2586</cvename>
+      <cvename>CVE-2026-2587</cvename>
+      <url>https://github.com/eclipse-ee4j/glassfish/releases/tag/8.0.2</url>
+      <url>https://github.com/advisories/GHSA-96v6-hq43-x9h4</url>
+      <url>https://github.com/advisories/GHSA-29wv-cv7p-xjc2</url>
+    </references>
+    <dates>
+      <discovery>2026-05-05</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="5596eb28-dea1-42cf-b023-1e04c11a83b6">
     <topic>Redis -- ACL user revocation bypass</topic>
     <affects>
