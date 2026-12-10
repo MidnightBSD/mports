@@ -1,6 +1,5 @@
 PORTNAME=	redis
-DISTVERSION=	8.10.2
-PORTREVISION=	3
+DISTVERSION=	8.12.2
 CATEGORIES=	databases
 MASTER_SITES=	https://download.redis.io/releases/
 

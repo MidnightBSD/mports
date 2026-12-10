@@ -1,3 +1,49 @@
+  <vuln vid="5596eb28-dea1-42cf-b023-1e04c11a83b6">
+    <topic>Redis -- ACL user revocation bypass</topic>
+    <affects>
+      <package>
+	<name>redis</name>
+	<range><lt>8.10.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Redis project reports:</p>
+	<p>Commands queued or unblocked after a client's ACL user is deleted or its authentication is revoked may run with the default user's permissions.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/redis/redis/releases/tag/8.10.5</url>
+    </references>
+    <dates>
+      <discovery>2026-12-08</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="1c4c8970-65fc-4075-ad08-21c0b6ce60de">
+    <topic>Redis -- cluster pub/sub heap buffer overflow</topic>
+    <affects>
+      <package>
+	<name>redis</name>
+	<range><lt>8.10.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Redis reports a heap buffer overflow when a PUBLISH or SPUBLISH
+	message larger than 4 GB is propagated over the cluster bus.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/redis/redis/releases/tag/8.10.3</url>
+    </references>
+    <dates>
+      <discovery>2026-10-26</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="3d1d4615-f454-11f1-abd3-280c50a13ad8">
     <topic>Apache Tomcat -- unauthenticated node may join TLS 1.3 cluster</topic>
     <affects>
