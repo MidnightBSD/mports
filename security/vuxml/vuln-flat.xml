@@ -75,6 +75,36 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="3d1d4615-f454-11f1-abd3-280c50a13ad8">
+    <topic>Apache Tomcat -- unauthenticated node may join TLS 1.3 cluster</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.124</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.28</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>A TLS 1.3 cluster configured with TLS-PSK does not authenticate its
+	  peer, allowing an unauthenticated node to join the cluster.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-133325</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-11-16</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="27418f62-b229-4367-8c63-6b034982451a">
     <topic>Unbound -- security vulnerabilities</topic>
     <affects>
