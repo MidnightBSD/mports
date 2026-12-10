@@ -1,3 +1,74 @@
+  <vuln vid="bbcd9f53-520d-4b49-894a-ff2499cdd323">
+    <topic>APR-util -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apr</name>
+	<range><ge>1.4.8.1.3.0</ge><lt>1.4.8.1.6.4</lt></range>
+	<range><ge>1.5.1.1.3.0</ge><lt>1.5.1.1.6.4</lt></range>
+	<range><ge>1.5.2.1.3.0</ge><lt>1.5.2.1.6.4</lt></range>
+	<range><ge>1.6.2.1.6.0</ge><lt>1.6.2.1.6.4</lt></range>
+	<range><ge>1.6.3.1.6.0</ge><lt>1.6.3.1.6.4</lt></range>
+	<range><ge>1.6.5.1.6.0</ge><lt>1.6.5.1.6.4</lt></range>
+	<range><ge>1.7.0.1.6.0</ge><lt>1.7.0.1.6.4</lt></range>
+	<range><ge>1.7.3.1.6.0</ge><lt>1.7.3.1.6.4</lt></range>
+	<range><ge>1.7.5.1.6.0</ge><lt>1.7.5.1.6.4</lt></range>
+	<range><ge>1.7.6.1.6.0</ge><lt>1.7.6.1.6.4</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Portable Runtime project reports:</p>
+	<ul>
+	  <li>Password validation uses non-constant-time comparisons, potentially leaking information through a timing side channel.</li>
+	  <li>Quoting XML elements from untrusted input can exhaust the stack.</li>
+	  <li>The memcached client can suffer a heap buffer overflow.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-49506</cvename>
+      <cvename>CVE-2026-32327</cvename>
+      <cvename>CVE-2026-34502</cvename>
+      <url>https://apr.apache.org/security_report.html</url>
+    </references>
+    <dates>
+      <discovery>2026-08-06</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="7d5a202a-f659-4cba-ba1f-09c68718ea34">
+    <topic>APR-util -- Redis client heap buffer overflow</topic>
+    <affects>
+      <package>
+	<name>apr</name>
+	<range><ge>1.6.2.1.6.0</ge><lt>1.6.2.1.6.4</lt></range>
+	<range><ge>1.6.3.1.6.0</ge><lt>1.6.3.1.6.4</lt></range>
+	<range><ge>1.6.5.1.6.0</ge><lt>1.6.5.1.6.4</lt></range>
+	<range><ge>1.7.0.1.6.0</ge><lt>1.7.0.1.6.4</lt></range>
+	<range><ge>1.7.3.1.6.0</ge><lt>1.7.3.1.6.4</lt></range>
+	<range><ge>1.7.5.1.6.0</ge><lt>1.7.5.1.6.4</lt></range>
+	<range><ge>1.7.6.1.6.0</ge><lt>1.7.6.1.6.4</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Portable Runtime project reports:</p>
+	<ul>
+	  <li>The Redis client can suffer a heap buffer overflow.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-34501</cvename>
+      <url>https://apr.apache.org/security_report.html</url>
+    </references>
+    <dates>
+      <discovery>2026-08-06</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="36595112-b358-4ed2-8eed-f0a6b6c4d9c7">
     <topic>nginx -- security vulnerability</topic>
     <affects>
