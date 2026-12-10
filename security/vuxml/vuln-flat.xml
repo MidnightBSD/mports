@@ -80,7 +80,7 @@ Notes:
     <affects>
       <package>
 	<name>redis72</name>
-	<range><ge>7.2.16</ge><lt>7.2.17</lt></range>
+	<range><lt>7.2.17</lt></range>
       </package>
     </affects>
     <description>
