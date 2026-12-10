@@ -1,3 +1,67 @@
+  <vuln vid="512fc688-f456-11f1-abd3-280c50a13ad8">
+    <topic>Caddy -- multiple authorization and information disclosure vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>caddy</name>
+	<range><lt>2.11.8</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Caddy project reports multiple vulnerabilities:</p>
+	<ul>
+	  <li>A request host containing path-like components can escape a
+	    host-derived document root.</li>
+	  <li>Dot segments can make <code>php_fastcgi</code> execute a PHP
+	    script that an access-control rule was intended to protect.</li>
+	  <li>The file matcher can resolve a path ending in <code>/./</code>
+	    to a protected regular file.</li>
+	  <li>A rewrite using the file remainder placeholder can decode a
+	    request path twice and bypass path-based deny rules.</li>
+	  <li>When no home or XDG data directory is set, a file server rooted
+	    in the working directory can expose Caddy's private keys.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/caddyserver/caddy/security/advisories/GHSA-r766-rf9f-588h</url>
+      <url>https://github.com/caddyserver/caddy/security/advisories/GHSA-f278-mgc7-46j3</url>
+      <url>https://github.com/caddyserver/caddy/security/advisories/GHSA-25cw-38mq-q7m6</url>
+      <url>https://github.com/caddyserver/caddy/security/advisories/GHSA-69hv-5jfc-mvmv</url>
+      <url>https://github.com/caddyserver/caddy/security/advisories/GHSA-jf74-f69g-hcj9</url>
+    </references>
+    <dates>
+      <discovery>2026-11-04</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="512fe622-f456-11f1-abd3-280c50a13ad8">
+    <topic>Caddy -- hop-by-hop response header leakage</topic>
+    <affects>
+      <package>
+	<name>caddy</name>
+	<range><lt>2.11.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Caddy project reports that reverse proxy responses switching
+	  protocols can forward hop-by-hop headers that should have been
+	  removed. A malicious or compromised WebSocket upstream can inject
+	  response headers into clients.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-55458</cvename>
+      <url>https://github.com/caddyserver/caddy/security/advisories/GHSA-8qx7-j2v2-x6q5</url>
+    </references>
+    <dates>
+      <discovery>2026-10-13</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="04cce480-f459-11f1-abd3-280c50a13ad8">
     <topic>Eclipse GlassFish -- Mojarra remote Facelet inclusion</topic>
     <affects>
