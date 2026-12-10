@@ -75,6 +75,80 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="57338b44-f456-11f1-abd3-280c50a13ad8">
+    <topic>Squid -- stack buffer overflow in HTTP authentication</topic>
+    <affects>
+      <package>
+	<name>squid</name>
+	<range><ge>5</ge><lt>7.7</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Squid project reports that a trusted client can cause an
+	  out-of-bounds write when Squid passes client-provided Basic
+	  authentication credentials to a cache peer.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-104786</cvename>
+      <url>https://github.com/squid-cache/squid/security/advisories/GHSA-j9pf-q9f6-v44c</url>
+    </references>
+    <dates>
+      <discovery>2026-07-30</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="5733ba3d-f456-11f1-abd3-280c50a13ad8">
+    <topic>Squid -- FTP command injection</topic>
+    <affects>
+      <package>
+	<name>squid</name>
+	<range><ge>2</ge><lt>7.7</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Squid project reports that a trusted client can inject FTP
+	  commands through an ftp URL, potentially accessing files,
+	  directories, or FTP server features forbidden by Squid policy.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-62846</cvename>
+      <url>https://ml-archives.squid-cache.org/squid-announce/2026-September/000186.html</url>
+    </references>
+    <dates>
+      <discovery>2026-07-05</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="57346cd9-f456-11f1-abd3-280c50a13ad8">
+    <topic>Squid -- stack buffer overflow in ICAP authentication</topic>
+    <affects>
+      <package>
+	<name>squid</name>
+	<range><ge>3</ge><lt>7.7</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Squid project reports that an external ACL helper can cause an
+	  out-of-bounds write by passing excessively long credentials for use
+	  by an ICAP service.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/squid-cache/squid/security/advisories/GHSA-vh99-xw7j-fx5c</url>
+    </references>
+    <dates>
+      <discovery>2026-08-25</discovery>
+      <entry>2026-12-10</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="512fc688-f456-11f1-abd3-280c50a13ad8">
     <topic>Caddy -- multiple authorization and information disclosure vulnerabilities</topic>
     <affects>
