@@ -1,6 +1,6 @@
 PORTNAME=	midnightbsd-desktop
 PORTVERSION=	2.6.9
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	core
 MASTER_SITES=	# none
 DISTFILES=	# none
@@ -23,6 +23,7 @@ RUN_DEPENDS=	${LOCALBASE}/bin/iconv:converters/libiconv \
 		evince:graphics/evince \
 		raphael:www/raphael \
 		common-services>=1.0:core/common-services \
+		xorg>0:x11/xorg \
 		${LOCALBASE}/bin/Xorg:x11-servers/xorg-server@xorg \
 		${LOCALBASE}/libdata/xorg/apps:x11/xorg-apps \
 		${LOCALBASE}/libdata/xorg/libraries:x11/xorg-libraries \
