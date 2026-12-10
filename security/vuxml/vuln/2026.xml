@@ -1,3 +1,247 @@
+  <vuln vid="49ce98c6-114b-4c8c-980c-db33973d5392">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.0</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-128881: mod_authn_socache races can crash workers or bypass Basic/Digest authentication when non-thread-safe cache providers are used.</li>
+	  <li>CVE-2026-130902: htcacheclean running as root can follow a link and delete files outside the cache directory when a local user can write to it.</li>
+	  <li>CVE-2026-135118: mod_authnz_ldap can authorize incorrectly when AuthLDAPCompareDNOnServer and Require ldap-dn are configured.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-128881</cvename>
+      <cvename>CVE-2026-130902</cvename>
+      <cvename>CVE-2026-135118</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="80e082c1-a420-4a80-a975-c45e13a441f6">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.17</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-137827: mod_http2 races during reverse DNS lookups can corrupt memory and potentially allow remote code execution.</li>
+	  <li>CVE-2026-130807: mod_ssl connection shutdown can cause a use-after-free with HTTP/2, possibly allowing code execution.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-137827</cvename>
+      <cvename>CVE-2026-130807</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="12e026f6-035b-41a0-99e3-63badb31a217">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.20</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-140065: mod_ssl can accept a certificate chain exceeding a per-directory SSLVerifyDepth restriction.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-140065</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8181c89b-ab9d-44b1-a8c1-1eca2b39be87">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.23</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-106165: Concurrent HTTP/2 requests can bypass per-directory or per-location SSLVerifyClient requirements or cause denial of service.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-106165</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="aa0dca1b-dc2a-48c3-b731-fc44418b94e7">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.26</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-121991: A mod_ssl use-after-free during per-directory client certificate authentication can crash a child process or accept an unverified client certificate.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-121991</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="30a3abd3-0edd-4fe2-8d59-f79a93ba0dcd">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.28</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-136280: An event MPM race can cause a use-after-free and crash a child process.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-136280</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="00e89e1f-a3ce-4fc5-b914-70a1a14b858c">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.47</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-138782: A crafted HTTP/2 request can trigger a null pointer dereference and crash a child process.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-138782</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="6e098a0f-1caa-4c54-862a-c9fad529840a">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.55</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-141404: A crafted HTTP/2 connection can trigger an assertion and abort a child process.</li>
+	  <li>CVE-2026-137884: A mod_http2 race involving mmap state can cause a use-after-free and crash a child process.</li>
+	  <li>CVE-2026-138785: A mod_http2 worker pool race can corrupt memory and crash a child process.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-141404</cvename>
+      <cvename>CVE-2026-137884</cvename>
+      <cvename>CVE-2026-138785</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="9a5f5489-a704-41b2-ac35-aa7473ecb5dc">
+    <topic>Apache HTTP Server -- security vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>apache24</name>
+	<range><ge>2.4.58</ge><lt>2.4.72</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache HTTP Server project reports:</p>
+	<ul>
+	  <li>CVE-2026-58577: Incomplete mod_http2 cleanup can leave a stale reference to a reset stream.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-58577</cvename>
+      <url>https://httpd.apache.org/security/vulnerabilities_24.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-09</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="9dadc3d6-ceaa-4a7a-acd6-9d53239d735e">
     <topic>Go -- HTTP information disclosure and resource exhaustion</topic>
     <affects>
