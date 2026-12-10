@@ -1,0 +1,5 @@
+bin/rustymusic
+%%DOCSDIR%%/MPL-2.0.txt
+%%DOCSDIR%%/symphonia-source.txt
+share/man/man1/rustymusic.1.gz
+@dir %%DOCSDIR%%

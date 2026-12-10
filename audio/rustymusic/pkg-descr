@@ -1,0 +1,2 @@
+rustymusic is a command-line audio player for MP3, AAC, Ogg Vorbis,
+and FLAC files. It uses OSS for audio output on MidnightBSD.
