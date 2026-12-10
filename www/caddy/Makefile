@@ -1,6 +1,6 @@
 PORTNAME=	caddy
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.10.0
+DISTVERSION=	2.11.9
 CATEGORIES=	www
 DIST_SUBDIR=	caddy
 
@@ -10,8 +10,6 @@ WWW=		https://caddyserver.com
 
 LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
-
-NO_TEST=	yes
 
 USES=		cpe go:modules
 CPE_VENDOR=	caddyserver
