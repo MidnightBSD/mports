@@ -1,5 +1,5 @@
 PORTNAME=	Sereal-Encoder
-PORTVERSION=	5.011
+PORTVERSION=	7.012
 CATEGORIES=	converters perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:YVES
@@ -12,9 +12,10 @@ WWW=		https://metacpan.org/pod/Sereal::Encoder
 LICENSE=	artistic gpl+
 LICENSE_COMB=	dual
 
+BUILD_DEPENDS=	p5-Devel-CheckLib>=1.16:devel/p5-Devel-CheckLib
+BUILD_RUN_DEPENDS=	p5-Sereal-Decoder>=${PORTVERSION}:converters/p5-Sereal-Decoder
 LIB_DEPENDS=	libzstd.so:archivers/zstd
-TEST_DEPENDS=	p5-Sereal-Decoder>=${PORTVERSION}:converters/p5-Sereal-Decoder \
-		p5-Test-Deep>=0:devel/p5-Test-Deep \
+TEST_DEPENDS=	p5-Test-Deep>=0:devel/p5-Test-Deep \
 		p5-Test-Differences>=0,1:devel/p5-Test-Differences \
 		p5-Test-LongString>=0:devel/p5-Test-LongString \
 		p5-Test-Warn>=0:devel/p5-Test-Warn
