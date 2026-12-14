@@ -395,4 +395,5 @@
     SUBDIR += yubikey-agent
     SUBDIR += zaproxy
 
+SUBDIR += py-blake3
 .include <bsd.port.subdir.mk>

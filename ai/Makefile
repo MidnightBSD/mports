@@ -83,6 +83,16 @@
     SUBDIR += py-pytorch
     SUBDIR += py-torchvision
     SUBDIR += py-transformers
+    SUBDIR += py-apache-tvm-ffi
+    SUBDIR += py-compressed-tensors
+    SUBDIR += py-gguf
+    SUBDIR += py-llguidance
+    SUBDIR += py-lm-format-enforcer
+    SUBDIR += py-model-hosting-container-standards
+    SUBDIR += py-oss-harmony
+    SUBDIR += py-outlines-core
+    SUBDIR += py-vllm
+    SUBDIR += py-xgrammar
     SUBDIR += pytorch
     SUBDIR += zeroclaw
 
