@@ -1,22 +1,23 @@
 PORTNAME=	fastapi
-PORTVERSION=	0.142.2
+PORTVERSION=	0.168.0
 CATEGORIES=	www python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	High-performance Python API Framework
-WWW=		https://github.com/tiangolo/fastapi
+WWW=		https://github.com/fastapi/fastapi
 
 LICENSE=	mit
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pdm-backend>=0:devel/py-pdm-backend@${PY_FLAVOR}
 RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pydantic2>=2.9.0:devel/py-pydantic2@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}starlette>=0.46.0:www/py-starlette@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}starlette>=1.6.0:www/py-starlette@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}anyio>=4.1.0:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}uvicorn>=0:www/py-uvicorn@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}annotated-doc>=0.0.2:devel/py-annotated-doc@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.8.0:devel/py-typing-extensions@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}typing-extensions>=4.13.0:devel/py-typing-extensions@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}typing-inspection>=0.4.2:devel/py-typing-inspection@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opentelemetry-api>=1.44.0:devel/py-opentelemetry-api@${PY_FLAVOR}
 TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}inline-snapshot>=0.21.1:devel/py-inline-snapshot@${PY_FLAVOR} \
@@ -31,7 +32,7 @@ TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}inline-snapshot>=0.21.1:devel/py-inline-sna
 		${PYTHON_PKGNAMEPREFIX}sqlmodel>=0.0.31:databases/py-sqlmodel@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}pytest>=9.0.0:devel/py-pytest@${PY_FLAVOR}
 
-USES=		cpe python:3.10+
+USES=		cpe python:3.11+
 CPE_VENDOR=	${PORTNAME}_project
 USE_PYTHON=	autoplist concurrent pep517 pytest
 
