@@ -1,6 +1,6 @@
 PORTNAME=	codex
 DISTVERSIONPREFIX=	rust-v
-DISTVERSION=	0.170.0
+DISTVERSION=	0.177.4
 CATEGORIES=	ai devel
 DIST_SUBDIR=	${PORTNAME}
 EXTRACT_ONLY=	${DISTFILE_DEFAULT} \
@@ -16,7 +16,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BROKEN_i386=	fails to build: rustc-LLVM ERROR: out of memory
 
-BUILD_DEPENDS=	${RUST_DEFAULT}>=1.95.0:lang/${RUST_DEFAULT} \
+BUILD_DEPENDS=	${RUST_DEFAULT}>=1.99.1:lang/${RUST_DEFAULT} \
 		gn>=2345:devel/gn \
 		protoc:devel/protobuf
 LIB_DEPENDS=	libzstd.so:archivers/zstd \
@@ -259,7 +259,7 @@ post-patch:
 post-build-COMPLETIONS-on:
 	@${MKDIR} ${WRKSRC}/completions
 .for sh in bash fish zsh
-	${CARGO_TARGET_DIR}/*/*/${PORTNAME} completion ${sh} > \
+	${CARGO_TARGET_DIR}/release/${PORTNAME} completion ${sh} > \
 		${WRKSRC}/completions/${PORTNAME}.${sh}
 .endfor
 
