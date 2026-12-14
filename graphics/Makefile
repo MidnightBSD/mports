@@ -493,4 +493,5 @@
 
     SUBDIR += py-webcolors
 
+SUBDIR += py-opencv-python-headless
 .include <bsd.port.subdir.mk>

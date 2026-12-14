@@ -673,4 +673,5 @@
     SUBDIR += py-pandocfilters
     SUBDIR += zxing-cpp
 
+SUBDIR += py-partial-json-parser
 .include <bsd.port.subdir.mk>

@@ -594,4 +594,5 @@
     SUBDIR += zenphoto
     SUBDIR += zola
 
+SUBDIR += py-prometheus-fastapi-instrumentator
 .include <bsd.port.subdir.mk>

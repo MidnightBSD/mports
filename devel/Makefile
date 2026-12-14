@@ -2908,4 +2908,13 @@
     SUBDIR += py-omegaconf
     SUBDIR += py-schema
 
+SUBDIR += py-depyf
+SUBDIR += py-diskcache
+SUBDIR += py-ijson
+SUBDIR += py-loguru
+SUBDIR += py-ninja
+SUBDIR += py-opentelemetry-exporter-otlp
+SUBDIR += py-opentelemetry-exporter-otlp-proto-grpc
+SUBDIR += py-opentelemetry-semantic-conventions-ai
+SUBDIR += py-pybase64
 .include <bsd.port.subdir.mk>

@@ -411,4 +411,5 @@
     SUBDIR += zsm
     SUBDIR += zyggy
 
+SUBDIR += py-supervisor
 .include <bsd.port.subdir.mk>
