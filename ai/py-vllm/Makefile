@@ -15,6 +15,11 @@ WWW=	https://vllm.ai/ \
 LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+# vLLM 0.33.0's wheel metadata caps FastAPI at <0.137 and Transformers
+# at <5.21.  Do not downgrade FastAPI to satisfy the cap (GHSA-f56c-v883-vx8r).
+# Track upstream routing compatibility: https://github.com/vllm-project/vllm/issues/69489
+BROKEN=		incompatible with the FastAPI and Transformers versions in mports
+
 BUILD_DEPENDS=	${LOCALBASE}/llvm19/bin/clang:devel/llvm19 \
 		${PYTHON_PKGNAMEPREFIX}Jinja2>=3.1.6:devel/py-Jinja2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}ninja>=1.13:devel/py-ninja@${PY_FLAVOR} \
