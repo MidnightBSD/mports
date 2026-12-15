@@ -1,6 +1,6 @@
---- src/VBox/Additions/common/VBoxGuest/VBoxGuest-freebsd.c.orig	2022-03-22 23:37:46 UTC
+--- src/VBox/Additions/common/VBoxGuest/VBoxGuest-freebsd.c.orig	2025-10-16 14:25:28 UTC
 +++ src/VBox/Additions/common/VBoxGuest/VBoxGuest-freebsd.c
-@@ -45,6 +45,7 @@
+@@ -55,6 +55,7 @@
  #include <sys/uio.h>
  #include <sys/bus.h>
  #include <sys/poll.h>
@@ -8,7 +8,7 @@
  #include <sys/selinfo.h>
  #include <sys/queue.h>
  #include <sys/lock.h>
-@@ -61,6 +62,7 @@
+@@ -71,6 +72,7 @@
  #include <VBox/version.h>
  #include <VBox/log.h>
  #include <iprt/assert.h>
@@ -16,7 +16,7 @@
  #include <iprt/initterm.h>
  #include <iprt/process.h>
  #include <iprt/string.h>
-@@ -102,8 +104,6 @@ struct VBoxGuestDeviceState
+@@ -112,8 +114,6 @@ struct VBoxGuestDeviceState
      struct resource   *pIrqRes;
      /** Pointer to the IRQ handler. */
      void              *pfnIrqHandler;
@@ -25,7 +25,7 @@
  };
  
  
-@@ -113,8 +113,7 @@ struct VBoxGuestDeviceState
+@@ -123,8 +123,7 @@ struct VBoxGuestDeviceState
  /*
   * Character device file handlers.
   */
@@ -35,7 +35,7 @@
  static d_ioctl_t  vgdrvFreeBSDIOCtl;
  static int        vgdrvFreeBSDIOCtlSlow(PVBOXGUESTSESSION pSession, u_long ulCmd, caddr_t pvData, struct thread *pTd);
  static d_write_t  vgdrvFreeBSDWrite;
-@@ -145,8 +144,7 @@ static struct cdevsw    g_vgdrvFreeBSDChrDevSW =
+@@ -155,8 +154,7 @@ static struct cdevsw    g_vgdrvFreeBSDChrDevSW =
  {
      .d_version =        D_VERSION,
      .d_flags =          D_TRACKCLOSE | D_NEEDMINOR,
@@ -45,7 +45,7 @@
      .d_ioctl =          vgdrvFreeBSDIOCtl,
      .d_read =           vgdrvFreeBSDRead,
      .d_write =          vgdrvFreeBSDWrite,
-@@ -154,81 +152,28 @@ static struct cdevsw    g_vgdrvFreeBSDChrDevSW =
+@@ -164,81 +162,28 @@ static struct cdevsw    g_vgdrvFreeBSDChrDevSW =
      .d_name =           "vboxguest"
  };
  
@@ -134,7 +134,7 @@
  {
      int                 rc;
      PVBOXGUESTSESSION   pSession;
-@@ -240,12 +185,6 @@ static int vgdrvFreeBSDOpen(struct cdev *pDev, int fOp
+@@ -250,12 +195,6 @@ static int vgdrvFreeBSDOpen(struct cdev *pDev, int fOp
      LogFlow(("vgdrvFreeBSDOpen:\n"));
  
      /*
@@ -147,7 +147,7 @@
       * Create a new session.
       */
      fRequestor = VMMDEV_REQUESTOR_USERMODE | VMMDEV_REQUESTOR_TRUST_NOT_GIVEN;
-@@ -262,14 +201,13 @@ static int vgdrvFreeBSDOpen(struct cdev *pDev, int fOp
+@@ -272,14 +211,13 @@ static int vgdrvFreeBSDOpen(struct cdev *pDev, int fOp
      rc = VGDrvCommonCreateUserSession(&g_DevExt, fRequestor, &pSession);
      if (RT_SUCCESS(rc))
      {
@@ -168,7 +168,7 @@
      }
  
      LogRel(("vgdrvFreeBSDOpen: failed. rc=%d\n", rc));
-@@ -277,33 +215,6 @@ static int vgdrvFreeBSDOpen(struct cdev *pDev, int fOp
+@@ -287,33 +225,6 @@ static int vgdrvFreeBSDOpen(struct cdev *pDev, int fOp
  }
  
  /**
@@ -183,7 +183,7 @@
 -    /*
 -     * Close the session if it's still hanging on to the device...
 -     */
--    if (VALID_PTR(pSession))
+-    if (RT_VALID_PTR(pSession))
 -    {
 -        VGDrvCommonCloseSession(&g_DevExt, pSession);
 -        if (!ASMAtomicCmpXchgPtr(&pDev->si_drv1, NULL, pSession))
@@ -202,7 +202,7 @@
   * I/O control request.
   *
   * @returns depends...
-@@ -316,8 +227,12 @@ static int vgdrvFreeBSDIOCtl(struct cdev *pDev, u_long
+@@ -326,8 +237,12 @@ static int vgdrvFreeBSDIOCtl(struct cdev *pDev, u_long
  static int vgdrvFreeBSDIOCtl(struct cdev *pDev, u_long ulCmd, caddr_t pvData, int fFile, struct thread *pTd)
  {
      PVBOXGUESTSESSION pSession;
@@ -216,7 +216,7 @@
      /*
       * Deal with the fast ioctl path first.
       */
-@@ -512,12 +427,14 @@ static int vgdrvFreeBSDPoll(struct cdev *pDev, int fEv
+@@ -522,12 +437,14 @@ static int vgdrvFreeBSDPoll(struct cdev *pDev, int fEv
  
  static int vgdrvFreeBSDPoll(struct cdev *pDev, int fEvents, struct thread *td)
  {
@@ -227,14 +227,14 @@
      LogFlow(("vgdrvFreeBSDPoll: fEvents=%d\n", fEvents));
  
 -    PVBOXGUESTSESSION pSession = (PVBOXGUESTSESSION)pDev->si_drv1;
--    if (RT_UNLIKELY(!VALID_PTR(pSession))) {
+-    if (RT_UNLIKELY(!RT_VALID_PTR(pSession))) {
 +    rc = devfs_get_cdevpriv((void **)&pSession);
 +    if (rc)
 +    {
          Log(("vgdrvFreeBSDPoll: no state data for %s\n", devtoname(pDev)));
          return (fEvents & (POLLHUP|POLLIN|POLLRDNORM|POLLOUT|POLLWRNORM));
      }
-@@ -558,11 +475,8 @@ static int vgdrvFreeBSDDetach(device_t pDevice)
+@@ -568,11 +485,8 @@ static int vgdrvFreeBSDDetach(device_t pDevice)
      /*
       * Reverse what we did in vgdrvFreeBSDAttach.
       */
@@ -247,7 +247,7 @@
      vgdrvFreeBSDRemoveIRQ(pDevice, pState);
  
      if (pState->pVMMDevMemRes)
-@@ -727,18 +641,21 @@ static int vgdrvFreeBSDAttach(device_t pDevice)
+@@ -738,18 +652,21 @@ static int vgdrvFreeBSDAttach(device_t pDevice)
                      VGDrvCommonProcessOptionsFromHost(&g_DevExt);
  
                      /*
@@ -275,7 +275,7 @@
                      vgdrvFreeBSDRemoveIRQ(pDevice, pState);
                  }
                  else
-@@ -782,8 +699,12 @@ static driver_t vgdrvFreeBSDDriver =
+@@ -793,8 +710,12 @@ static driver_t vgdrvFreeBSDDriver =
      sizeof(struct VBoxGuestDeviceState),
  };
  
