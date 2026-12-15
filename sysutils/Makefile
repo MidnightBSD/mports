@@ -143,6 +143,7 @@
     SUBDIR += libgksu
     SUBDIR += libptytty
     SUBDIR += libsunacl
+    SUBDIR += libtpms
     SUBDIR += libudisks
     SUBDIR += liburcu
     SUBDIR += limine
