@@ -1,57 +1,77 @@
 PORTNAME=	virtualbox-ose
-PORTVERSION=	6.1.50
-PORTREVISION?=	5
+DISTVERSION=	7.2.22
 CATEGORIES=	emulators
-MASTER_SITES=	https://download.virtualbox.org/virtualbox/${PORTVERSION}/:src \
-		FREEBSD_LOCAL/bofh/emulators/virtualbox-ose:docs
-DISTFILES=	VirtualBox-${PORTVERSION}${EXTRACT_SUFX}:src \
-		VirtualBox-docs-${PORTVERSION}${EXTRACT_SUFX}:docs
-EXTRACT_ONLY=	VirtualBox-${PORTVERSION}${EXTRACT_SUFX} \
-		VirtualBox-docs-${PORTVERSION}${EXTRACT_SUFX}
+MASTER_SITES=	https://download.virtualbox.org/virtualbox/${DISTVERSION}/:src \
+		FREEBSD_LOCAL/vvd:docs
+DISTFILES=	VirtualBox-${DISTVERSION}${EXTRACT_SUFX}:src \
+		VirtualBox-docs-${DISTVERSION}${EXTRACT_SUFX}:docs
+EXTRACT_ONLY=	VirtualBox-${DISTVERSION}${EXTRACT_SUFX} \
+		VirtualBox-docs-${DISTVERSION}${EXTRACT_SUFX}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	General-purpose full virtualizer for x86 hardware
-
-PORTSCOUT=	limit:^6\.
 WWW=		https://www.virtualbox.org/
 
-LICENSE=	gpl2
+LICENSE=	gpl3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 ONLY_FOR_ARCHS=	amd64
 
 BUILD_DEPENDS=	gtar:archivers/gtar \
 		kmk:devel/kBuild \
-		libIDL-config-2:devel/libIDL \
 		yasm:devel/yasm \
+		${LOCALBASE}/include/linux/videodev2.h:multimedia/v4l_compat \
 		xsltproc:textproc/libxslt
 LIB_DEPENDS=	libpng.so:graphics/png \
-		libcurl.so:ftp/curl
+		libcurl.so:ftp/curl \
+		libogg.so:audio/libogg \
+		libvorbis.so:audio/libvorbis \
+		libvorbisenc.so:audio/libvorbis \
+		libvpx.so:multimedia/libvpx
 RUN_DEPENDS=	${LOCALBASE}/etc/rc.d/vboxnet:emulators/virtualbox-ose-kmod
 
-USES=		compiler:c++14-lang cpe gnome iconv pkgconfig ssl tar:bzip2
-USE_GNOME=	libxml2
-CXXFLAGS+=	-std=c++14
-
+USES=		compiler:c++17-lang cpe gnome jpeg pkgconfig ssl tar:bzip2
 CPE_VENDOR=	oracle
 CPE_PRODUCT=	vm_virtualbox
+USE_BINUTILS=	yes
+USE_GNOME=	libxml2
+USE_RC_SUBR=	vboxheadless vboxwatchdog
 
 HAS_CONFIGURE=	yes
-CONFIGURE_ARGS=	--disable-java --passive-mesa --disable-docs
-CONFIGURE_ARGS+=	--with-gcc="${CC}" --with-g++="${CXX}"
+CONFIGURE_ARGS=	--disable-docs \
+		--disable-java \
+		--enable-libogg \
+		--enable-libvorbis \
+		--passive-mesa \
+		--with-gcc="${CC}" \
+		--with-g++="${CXX}"
 
-CONFLICTS_INSTALL=	virtualbox-ose-additions-* \
-			virtualbox-ose-devel \
+CONFLICTS_INSTALL=	virtualbox-ose-additions \
+			virtualbox-ose-additions-nox11 \
 			virtualbox-ose-legacy \
-			virtualbox-ose-lite
+			virtualbox-ose-nox11-legacy
 
-WRKSRC=		${WRKDIR}/VirtualBox-${PORTVERSION}
+EXTRACT_AFTER_ARGS=	--exclude kBuild/bin \
+			--no-same-owner --no-same-permissions
+PORTSCOUT=	limit:^7\.2\.
+SUB_FILES=	pkg-message
+SUB_LIST=	VBOXDIR=${VBOX_DIR} \
+		VBOX_ETC=${VBOX_ETC} \
+		VBOXGROUP=${VBOXGROUP} \
+		VBOXUSER=${VBOXUSER} \
+		VBOXWSUSER=${VBOXWSUSER}
+
+WRKSRC=		${WRKDIR}/VirtualBox-${DISTVERSION}
 
 VBOXUSER?=	vboxusers
 VBOXWSUSER?=	vboxusers
 VBOXGROUP?=	vboxusers
+.if ${VBOXUSER} == vboxusers
 USERS=		${VBOXUSER}
+.endif
+.if ${VBOXGROUP} == vboxusers
 GROUPS=		${VBOXGROUP}
+.endif
 VBOX_DIR=	${PREFIX}/${VBOX_DIR_REL}
 VBOX_DIR_REL=	lib/virtualbox
 VBOX_ETC=	${PREFIX}/etc/vbox
@@ -59,13 +79,20 @@ VBOX_LINKS=	VBoxVRDP
 VBOX_PROGS=	VBoxAutostart VBoxBalloonCtrl VBoxBugReport VBoxHeadless \
 		VBoxManage
 VBOX_UTILS=	VBoxExtPackHelperApp VBoxNetAdpCtl VBoxNetDHCP VBoxNetNAT \
-		VBoxSVC VBoxXPCOMIPCD
+		VBoxSVC
 
-SUB_FILES=	pkg-message
+PLIST_SUB=	GUEST_VER=${DISTVERSION} \
+		PYTHON_VERU=${PYTHON_VER:S/./_/}${PYTHON_ABIVER} \
+		VBOXGROUP=${VBOXGROUP}
 
-OPTIONS_DEFINE=		AIO ALSA DBUS DEBUG DOCS GUESTADDITIONS NLS OPUS PULSEAUDIO \
-			PYTHON QT5 R0LOGGING UDPTUNNEL VBOXIMG VDE VNC WEBSERVICE VPX X11
-OPTIONS_DEFAULT=	AIO DBUS QT5 UDPTUNNEL VNC WEBSERVICE X11
+OPTIONS_DEFINE=		AIO ALSA DBUS DEBUG DOCS GUESTADDITIONS NLS \
+			PULSEAUDIO PYTHON QT6 R0LOGGING TPM UDPTUNNEL VBOXIMG \
+			VDE VNC WEBSERVICE X11
+# TPM (sysutils/libtpms) is not in mports yet; enable it by default once it is.
+OPTIONS_DEFAULT=	AIO DBUS QT6 UDPTUNNEL VNC WEBSERVICE X11
+.if empty(PKGNAMESUFFIX)
+OPTIONS_DEFAULT+=	PYTHON
+.endif
 # Since version 6.1.24 pulseaudio is broken at runtime, preventing
 # virtual machines from starting if configured to use it.
 OPTIONS_EXCLUDE+=	PULSEAUDIO
@@ -74,71 +101,57 @@ OPTIONS_SUB=		yes
 AIO_DESC=		Enable Asyncronous IO support (check pkg-message)
 DEBUG_DESC=		Debug symbols, additional logs and assertions
 GUESTADDITIONS_DESC=	Build with Guest Additions
-NLS_DESC=		Native language support (requires QT5)
-OPUS_DESC=		Use libvpx for audio recording (requires VPX)
-QT5_DESC=		Build with QT5 frontend (requires X11)
+NLS_DESC=		Native language support (requires QT6)
+QT6_DESC=		Build with Qt6 frontend (requires X11)
 R0LOGGING_DESC=		Enable R0 logging (requires DEBUG)
+TPM_DESC=		Enable TPM device emulation using sysutils/libtpms
 UDPTUNNEL_DESC=		Build with UDP tunnel support
 VBOXIMG_DESC=		Build vboximg-mount (requires fuse-libs)
 VDE_DESC=		Build with VDE support
 VNC_DESC=		Build with VNC support
-VPX_DESC=		Use libvpx for video recording
 WEBSERVICE_DESC=	Build Webservice
 
-ALSA_CONFIGURE_OFF=	--disable-alsa
 ALSA_LIB_DEPENDS=	libasound.so:audio/alsa-lib
-DBUS_CONFIGURE_OFF=	--disable-dbus
+ALSA_CONFIGURE_OFF=	--disable-alsa
 DBUS_LIB_DEPENDS=	libdbus-1.so:devel/dbus
+DBUS_CONFIGURE_OFF=	--disable-dbus
 DEBUG_CONFIGURE_ON=	--build-debug
-NLS_IMPLIES=		QT5
-OPUS_CONFIGURE_OFF=	--disable-libopus
-OPUS_LIB_DEPENDS=	libopus.so:audio/opus
-OPUS_IMPLIES=		VPX
-PULSEAUDIO_CONFIGURE_OFF=	--disable-pulse
+NLS_IMPLIES=		QT6
 PULSEAUDIO_LIB_DEPENDS=	libpulse.so:audio/pulseaudio
+PULSEAUDIO_CONFIGURE_OFF=	--disable-pulse
+PYTHON_BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}packaging>0:devel/py-packaging
 PYTHON_USES=		python
 PYTHON_USES_OFF=	python:build
 PYTHON_USE=		PYTHON=distutils,noegginfo,noflavors
 PYTHON_CONFIGURE_OFF=	--disable-python
 PYTHON_VARS=		pydistutils_pkgname=vboxapi pydistutils_pkgversion=1.0
-QT5_USES=		gl qmake:no_env qt:5 xorg
-QT5_USE=		QT=buildtools:build,core,dbus,gui,linguisttools:build,opengl \
-			QT=printsupport,widgets,x11extras XORG=xcb GL=gl
-QT5_CONFIGURE_ON=	--enable-qt5
-QT5_CONFIGURE_OFF=	--disable-qt
-QT5_IMPLIES=		X11
+QT6_IMPLIES=		X11
+QT6_USES=		qmake:no_env qt:6 xorg
+QT6_USE=		QT=base,scxml,tools,translations \
+			XORG=xcb
+QT6_CONFIGURE_OFF=	--disable-qt
 R0LOGGING_IMPLIES=	DEBUG
+TPM_LIB_DEPENDS=	libtpms.so:sysutils/libtpms
+TPM_CONFIGURE_OFF=	--disable-libtpms
 UDPTUNNEL_CONFIGURE_OFF=	--disable-udptunnel
-VBOXIMG_LIB_DEPENDS=	libfuse.so.2:sysutils/fusefs-libs
-VDE_CONFIGURE_ON=	--enable-vde
+VBOXIMG_LIB_DEPENDS=	libfuse.so:filesystems/fusefs-libs
 VDE_RUN_DEPENDS=	vde_switch:net/vde2
-VNC_CONFIGURE_ON=	--enable-vnc
+VDE_CONFIGURE_ON=	--enable-vde
 VNC_LIB_DEPENDS=	libvncserver.so:net/libvncserver
-VPX_CONFIGURE_OFF=	--disable-libvpx
-VPX_LIB_DEPENDS=	libvpx.so:multimedia/libvpx
+VNC_CONFIGURE_ON=	--enable-vnc
 WEBSERVICE_BUILD_DEPENDS=	soapcpp2:devel/gsoap
-X11_USES=		sdl xorg
-X11_USE=		SDL=sdl XORG=x11,xcursor,xext,xinerama,xmu,xorgproto,xt
+X11_USES=		gl sdl xorg
+X11_USE=		GL=gl SDL=sdl \
+			XORG=x11,xcursor,xext,xinerama,xmu,xorgproto,xt
 X11_CONFIGURE_OFF=	--build-headless
 
 ENV=
 .export ENV
 
-PLIST_SUB=	GUEST_VER=${PORTVERSION} \
-		PYTHON_VERU=${PYTHON_VER:S/./_/}${PYTHON_ABIVER} \
-		VBOXGROUP=${VBOXGROUP}
-SUB_LIST=	VBOXDIR=${VBOX_DIR} \
-		VBOX_ETC=${VBOX_ETC} \
-		VBOXGROUP=${VBOXGROUP} \
-		VBOXUSER=${VBOXUSER} \
-		VBOXWSUSER=${VBOXWSUSER}
-USE_RC_SUBR=	vboxheadless vboxwatchdog
-
 .include <bsd.mport.options.mk>
 
 .if ${SLAVE_PORT} == no
 CONFLICTS_INSTALL+=	virtualbox-ose-nox11
-OPTIONS_DEFAULT+=	PYTHON
 .else
 CONFLICTS_INSTALL+=	virtualbox-ose
 .endif
@@ -151,19 +164,18 @@ KMK_BUILDTYPE=	release
 .endif
 
 .if ${PORT_OPTIONS:MGUESTADDITIONS}
-GUESTADDITIONS=	VBoxGuestAdditions_${PORTVERSION}.iso
-DISTFILES+=	${GUESTADDITIONS}:src
-LICENSE+=	Additions
-LICENSE_COMB=	multi
-LICENSE_NAME_Additions=	Guest Additions
+GUESTADDITIONS=			VBoxGuestAdditions_${DISTVERSION}.iso
+DISTFILES+=			${GUESTADDITIONS}:src
+LICENSE+=			Additions
+LICENSE_COMB=			multi
+LICENSE_NAME_Additions=		Guest Additions
 LICENSE_PERMS_Additions=	auto-accept
 LICENSE_DISTFILES_Additions=	${GUESTADDITIONS}
 .endif
 
-.if ${PORT_OPTIONS:MQT5}
+.if ${PORT_OPTIONS:MQT6}
 PLIST_SUB+=	QT=""
 VBOX_PROGS+=	VirtualBox VirtualBoxVM
-VBOX_UTILS+=	VBoxTestOGL
 VBOX_WITH_QT=	1
 .else
 PLIST_SUB+=	QT="@comment "
@@ -176,7 +188,7 @@ VBOX_UTILS+=	vboxwebsrv webtest
 .endif
 
 .if ${PORT_OPTIONS:MX11}
-VBOX_PROGS+=	VBoxSDL
+#VBOX_PROGS+=	VBoxSDL
 .endif
 
 .if ${PORT_OPTIONS:MPYTHON} || ${PORT_OPTIONS:MWEBSERVICE}
@@ -197,32 +209,13 @@ KMK_ARCH=	freebsd.${ARCH}
 PLIST_SUB+=	ARCH="${KMK_ARCH}"
 
 KMK_BUILDDIR=	${WRKSRC}/out/${KMK_ARCH}/${KMK_BUILDTYPE}
-KMK_CONFIG=	VBOX_LIBPATH_X11=${LOCALBASE} VBOX_FREEBSD_SRC=${SRC_BASE}/sys
+KMK_CONFIG=	VBOX_LIBPATH_X11=${LOCALBASE} VBOX_FREEBSD_SRC=${SRC_BASE}/sys VBOX_WITHOUT_DOCS=1 VBOX_GCC_std=-std=c++17
 KMK_FLAGS+=	-j${MAKE_JOBS_NUMBER}
 
 .include <bsd.port.pre.mk>
 
 .if ${CHOSEN_COMPILER_TYPE} == clang
-# 1) llvm10 in FreeBSD before r364284 miscompiles virtualbox 6.1 causing errors.
-# 2) llvm15 in FreeBSD miscompiles virtualbox 6.1 causing errors: PR#270189.
-# Force llvm from ports.
-.if ${OPSYS} == FreeBSD
-# USES must be before .include <bsd.port.pre.mk>, but CHOSEN_COMPILER_TYPE must be after.
-# This is a workaround with possibility to define different llvm via VBOX_LLVM_VER in make.conf.
-#USES+=		llvm:min=11,max=14
-#CC=		clang${LLVM_VERSION}
-#CXX=		clang++${LLVM_VERSION}
-BUILD_DEPENDS+=	clang${VBOX_LLVM_VER}:devel/llvm${VBOX_LLVM_VER}
-CC=		clang${VBOX_LLVM_VER}
-CXX=		clang++${VBOX_LLVM_VER}
-.if ${LLVM_DEFAULT} < 11 || ${LLVM_DEFAULT} > 14
-VBOX_LLVM_VER?=	14
-.else
-VBOX_LLVM_VER?=	${LLVM_DEFAULT}
-.endif
-.endif
 PATCH_DEPENDS+=	${LOCALBASE}/share/kBuild/tools/GXX3.kmk:devel/kBuild
-EXTRA_PATCHES+=	${PATCHDIR}/extrapatch-src-VBox-Devices-PC-ipxe-Makefile.kmk
 .endif
 
 .if ${PYTHON_MAJOR_VER} >= 3
@@ -270,12 +263,15 @@ post-patch:
 	    ${WRKSRC}/LocalConfig.kmk
 	@${ECHO_CMD} 'VBOX_WITH_VALIDATIONKIT =' >> ${WRKSRC}/LocalConfig.kmk
 	@${ECHO_CMD} 'VBOX_WITH_X11_ADDITIONS =' >> ${WRKSRC}/LocalConfig.kmk
+	@${ECHO_CMD} 'VBOX_BLD_PYTHON = ${LOCALBASE}/bin/${PYTHON_VERSION}' >> \
+	    ${WRKSRC}/LocalConfig.kmk
 .if ${PORT_OPTIONS:MR0LOGGING}
 	@${ECHO_CMD} 'VBOX_WITH_R0_LOGGING = 1' >> ${WRKSRC}/LocalConfig.kmk
 .endif
 .if ${PORT_OPTIONS:MWEBSERVICE}
 	@${ECHO_CMD} 'VBOX_WITH_WEBSERVICES = 1' >> ${WRKSRC}/LocalConfig.kmk
 	@${ECHO_CMD} 'VBOX_GSOAP_INSTALLED = 1' >> ${WRKSRC}/LocalConfig.kmk
+	@${ECHO_CMD} 'VBOX_WITHOUT_SPLIT_SOAPC = 1' >> ${WRKSRC}/LocalConfig.kmk
 	@${ECHO_CMD} 'VBOX_PATH_GSOAP = ${PREFIX}/lib/gsoap' >> \
 	    ${WRKSRC}/LocalConfig.kmk
 	@${ECHO_CMD} 'VBOX_PATH_GSOAP_BIN = ${PREFIX}/bin' >> \
@@ -298,21 +294,25 @@ post-patch:
 	    ${LOCALBASE}/share/kBuild/tools/GXX3.kmk > \
 	    ${WRKSRC}/tools/kBuildTools/VBoxGccFreeBSD.kmk
 .endif
+.if ${OPSYS} == FreeBSD && ${OSVERSION} >= 1500013
+	@${ECHO_CMD} 'VBoxSVC_LDFLAGS.freebsd = -lsys' >> ${WRKSRC}/LocalConfig.kmk
+.endif
 	# Causes a "reinplace" QA warning with default LOCALBASE
 	@${REINPLACE_CMD} -e 's|/usr/local|${LOCALBASE}|g' \
 	    ${WRKSRC}/Config.kmk ${WRKSRC}/configure \
 	    ${WRKSRC}/kBuild/header.kmk ${WRKSRC}/kBuild/units/qt4.kmk \
-	    ${WRKSRC}/kBuild/units/qt5.kmk ${WRKSRC}/kBuild/sdks/LIBSDL.kmk \
+	    ${WRKSRC}/kBuild/units/qt5.kmk ${WRKSRC}/kBuild/units/qt6.kmk ${WRKSRC}/kBuild/sdks/LIBSDL.kmk \
 	    ${WRKSRC}/src/libs/xpcom18a4/python/gen_python_deps.py
 	@${REINPLACE_CMD} \
 	    -e 's|\$$KBUILDDIR_BIN/kmk_sed|${LOCALBASE}/bin/kmk_sed|g' \
 	    -e 's|SUPPYTHONLIBS=.*|SUPPYTHONLIBS="${PYTHON_VERSION}${PYTHON_ABIVER}"|' \
 	    ${WRKSRC}/configure
-.if empty(ICONV_LIB)
+	# Always use the iconv in libc.  USES=iconv selects GNU libiconv on
+	# MidnightBSD (no /usr/lib/libiconv.so), whose header renames symbols to
+	# libiconv_* while the VBoxBldProg template never links -liconv.
 	@${REINPLACE_CMD} -e 's|iconv||' ${WRKSRC}/Config.kmk \
 	    ${WRKSRC}/src/VBox/Runtime/Makefile.kmk
 	@${ECHO_CMD} 'VBOX_ICONV_DEFS = LIBICONV_PLUG' >> ${WRKSRC}/LocalConfig.kmk
-.endif
 	@${REINPLACE_CMD} -e 's|%%VBOX_DIR%%|${VBOX_DIR}|g' \
 	    -e 's|%%VBOX_ETC%%|${VBOX_ETC}|g' \
 	    -e 's|%%LOCALBASE%%|${LOCALBASE}|g' \
@@ -324,10 +324,20 @@ post-patch:
 	    ${WRKSRC}/src/libs/xpcom18a4/python/gen_python_deps.py
 	@${REINPLACE_CMD} -e 's|curl_proxytype|long|g' \
 	    ${WRKSRC}/src/VBox/Runtime/generic/http-curl.cpp
+	# MidnightBSD libc++ always declares lldiv(), which needs lldiv_t from
+	# <stdlib.h>; -ansi (__STRICT_ANSI__) hides it.  Keep C++98, drop strict.
+	@${REINPLACE_CMD} -e 's| -ansi | -std=gnu++98 |' \
+	    ${WRKSRC}/src/libs/xpcom18a4/Config.kmk
 
 post-patch-AIO-off:
 	@${REINPLACE_CMD} 's|r3/freebsd/fileaio-freebsd.cpp|r3/posix/fileaio-posix.cpp|' \
 		${WRKSRC}/src/VBox/Runtime/Makefile.kmk
+
+post-patch-NLS-off:
+	@${ECHO} 'VBOX_WITH_NLS =' >> ${WRKSRC}/LocalConfig.kmk
+	@${ECHO} 'VBOX_WITH_MAIN_NLS =' >> ${WRKSRC}/LocalConfig.kmk
+	@${ECHO} 'VBOX_WITH_PUEL_NLS =' >> ${WRKSRC}/LocalConfig.kmk
+	@${ECHO} 'VBOX_WITH_VBOXMANAGE_NLS =' >> ${WRKSRC}/LocalConfig.kmk
 
 do-build:
 	cd ${WRKSRC} && ${SH} -c '. ${WRKSRC}/env.sh && \
@@ -346,11 +356,13 @@ do-install:
 
 	${MKDIR} ${PREFIX}/include/virtualbox
 	cd ${KMK_BUILDDIR}/bin/sdk/bindings/xpcom/include && \
-	    ${COPYTREE_SHARE} "*" ${PREFIX}/include/virtualbox
+	    ${COPYTREE_SHARE} . ${PREFIX}/include/virtualbox
 
 	${MKDIR} ${VBOX_DIR}
 	cd ${KMK_BUILDDIR}/bin && ${COPYTREE_SHARE} \
-	    "*.fd *.r0 *.so components" ${VBOX_DIR}
+	    "*.fd *.r0 *.so components" ${VBOX_DIR} && \
+	    ${COPYTREE_SHARE} UnattendedTemplates ${DATADIR}
+
 .if ${PORT_OPTIONS:MPYTHON} || ${PORT_OPTIONS:MWEBSERVICE}
 	${RLN} ${DATADIR}/sdk ${VBOX_DIR}
 .endif
@@ -377,7 +389,7 @@ do-install:
 
 .if ${PORT_OPTIONS:MDOCS}
 	${MKDIR} ${DOCSDIR}
-	${INSTALL_DATA} ${WRKDIR}/VirtualBox-docs-${PORTVERSION}/UserManual.pdf \
+	${INSTALL_DATA} ${WRKDIR}/VirtualBox-docs-${DISTVERSION}/UserManual.pdf \
 	    ${DOCSDIR}
 .endif
 
@@ -387,25 +399,27 @@ do-install:
 .endif
 
 .if ${PORT_OPTIONS:MPYTHON}
-	cd ${KMK_BUILDDIR}/bin/sdk/installer && \
-	    ${SETENV} VBOX_INSTALL_PATH="${VBOX_DIR}" \
-	    ${PYTHON_CMD} vboxapisetup.py install --root=
+	cd ${KMK_BUILDDIR}/bin/sdk/installer/python && \
+	    ${SETENV} GIT_CEILING_DIRECTORIES="${WRKDIR}" \
+	    VBOX_INSTALL_PATH="${TRUE_PREFIX}/${VBOX_DIR_REL}" \
+	    ${PYTHON_CMD} vboxapisetup.py install --root=${FAKE_DESTDIR}
 
-	@${MKDIR} ${PYTHON_SITELIBDIR}/xpcom
+	# PYTHON_SITELIBDIR is not prefixed with FAKE_DESTDIR.
+	@${MKDIR} ${FAKE_DESTDIR}${PYTHON_SITELIBDIR}/xpcom
 	cd ${KMK_BUILDDIR}/bin/sdk/bindings/xpcom/python/xpcom && \
-	    ${COPYTREE_SHARE} "*" ${PYTHON_SITELIBDIR}/xpcom
+	    ${COPYTREE_SHARE} . ${FAKE_DESTDIR}${PYTHON_SITELIBDIR}/xpcom
 	@${MKDIR} ${DATADIR}/sdk/bindings/xpcom/python
-	${RLN} ${PYTHON_SITELIBDIR}/xpcom \
+	${RLN} ${FAKE_DESTDIR}${PYTHON_SITELIBDIR}/xpcom \
 	    ${DATADIR}/sdk/bindings/xpcom/python
 .endif
 
-.if ${PORT_OPTIONS:MQT5}
+.if ${PORT_OPTIONS:MQT6}
 	${INSTALL_DATA} \
 	    ${WRKSRC}/src/VBox/Frontends/VirtualBox/images/OSE/VirtualBox_48px.png \
 	    ${PREFIX}/share/pixmaps/VBox.png
 	${INSTALL_DATA} \
-	    ${WRKSRC}/src/VBox/Installer/freebsd/virtualbox.desktop \
-	    ${PREFIX}/share/applications/virtualbox.desktop
+	    ${FILESDIR}/virtualbox.desktop \
+	    ${DESKTOPDIR}/virtualbox.desktop
 .endif
 
 .if ${PORT_OPTIONS:MVNC}

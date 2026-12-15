@@ -1,6 +1,6 @@
---- src/VBox/Runtime/r3/freebsd/systemmem-freebsd.cpp.orig	2017-07-27 13:18:46 UTC
+--- src/VBox/Runtime/r3/freebsd/systemmem-freebsd.cpp.orig	2025-04-14 17:59:18 UTC
 +++ src/VBox/Runtime/r3/freebsd/systemmem-freebsd.cpp
-@@ -65,7 +65,6 @@ RTDECL(int) RTSystemQueryAvailableRam(uint64_t *pcb)
+@@ -75,7 +75,6 @@ RTDECL(int) RTSystemQueryAvailableRam(uint64_t *pcb)
      u_int cPagesMemFree = 0;
      u_int cPagesMemInactive = 0;
      u_int cPagesMemCached = 0;
@@ -8,7 +8,7 @@
      int cbPage = 0;
      size_t cbParameter;
      int cProcessed = 0;
-@@ -73,25 +72,23 @@ RTDECL(int) RTSystemQueryAvailableRam(uint64_t *pcb)
+@@ -83,25 +82,23 @@ RTDECL(int) RTSystemQueryAvailableRam(uint64_t *pcb)
      cbParameter = sizeof(cPagesMemFree);
      if (sysctlbyname("vm.stats.vm.v_free_count", &cPagesMemFree, &cbParameter, NULL, 0))
          rc = RTErrConvertFromErrno(errno);
