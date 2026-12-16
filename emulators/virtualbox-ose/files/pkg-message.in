@@ -81,10 +81,8 @@ When assigning IP addresses in host-only mode from ranges outside
 of VirtualBox's defaults, the respective ranges need to be listed
 in %%VBOX_ETC%%/networks.conf (https://bugs.freebsd.org/259399).
 
-Check the wiki page for known issues and troubleshooting:
-https://wiki.freebsd.org/VirtualBox
-
-Please report any problems to vbox@ and emulation@. Thanks!
+Please report any problems at https://github.com/MidnightBSD/mports/issues
+Thanks!
 EOM
 }
 { type: upgrade
