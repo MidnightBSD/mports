@@ -1,0 +1,11 @@
+OpenReFS reads volumes formatted with Microsoft's Resilient File System
+(ReFS), as used by Windows Server and Windows Dev Drive.
+
+It provides refs-fuse, a read-only FUSE driver for mounting ReFS volumes,
+and command-line tools that list (refsls), print (refscat) and describe
+(refsinfo, refslabel) files on a volume without mounting it, plus redb
+and refsimage for inspecting and imaging the on-disk structures.
+
+Microsoft does not document the ReFS on-disk format.  OpenReFS is based
+on independent study of the format, so it may not read every volume;
+it never writes to one.

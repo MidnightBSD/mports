@@ -58,6 +58,7 @@
     SUBDIR += ntfs-compression
     SUBDIR += ntfs2btrfs
     SUBDIR += ods2
+    SUBDIR += openrefs
     SUBDIR += p5-Filesys-Statvfs
     SUBDIR += p5-Fuse
     SUBDIR += pear-Horde_Vfs
