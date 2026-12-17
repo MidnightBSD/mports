@@ -1,15 +1,16 @@
 PORTNAME=	xf86-input-elographics
-PORTVERSION=	1.4.2
-PORTREVISION=	2
+PORTVERSION=	1.5.0
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	X.Org elographics input driver
 WWW=		https://www.x.org/
 
-LICENSE=	mit
+LICENSE=	HPND-sell-variant
+LICENSE_NAME=	Historical Permission Notice and Disclaimer, sell variant
 LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
-USES=		xorg-cat:driver
+USES=		tar:xz xorg-cat:driver
 
 .include <bsd.port.mk>
