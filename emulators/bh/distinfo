@@ -1,4 +1,4 @@
-TIMESTAMP = 1797431892
+TIMESTAMP = 1797479487
 SHA256 (rust/crates/adler2-2.0.1.crate) = 320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa
 SIZE (rust/crates/adler2-2.0.1.crate) = 13366
 SHA256 (rust/crates/android_system_properties-0.1.5.crate) = 819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311
@@ -257,5 +257,5 @@ SHA256 (rust/crates/zlib-rs-0.6.10.crate) = 7e4ed0bf7436019eef56a2c8f4a7a7b420b6
 SIZE (rust/crates/zlib-rs-0.6.10.crate) = 220691
 SHA256 (rust/crates/zmij-1.0.23.crate) = 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b
 SIZE (rust/crates/zmij-1.0.23.crate) = 28612
-SHA256 (MidnightBSD-bh-v0.1.1_GH0.tar.gz) = ec691f1d306b2b5a72faf47e3cfb91dc5783f236475f3f3de492a753f5e7e0f1
-SIZE (MidnightBSD-bh-v0.1.1_GH0.tar.gz) = 59659
+SHA256 (MidnightBSD-bh-v0.1.2_GH0.tar.gz) = 9517a53277db29e5eb55a1b9559f88783fb742695c951764375728fcf548170f
+SIZE (MidnightBSD-bh-v0.1.2_GH0.tar.gz) = 444955
