@@ -1,0 +1,8 @@
+BH is a native graphical desktop application written in Rust and GTK4 for
+creating, organizing, and running bhyve virtual machines on MidnightBSD,
+modeled after VirtualBox and VMware Workstation.
+
+It includes OS profiles for Windows, Linux, the BSDs, OpenIndiana and
+ArcaOS, sparse disk images with sparse-aware cloning, per-VM UEFI NVRAM,
+bridged TAP networking, and a built-in VNC client that shows the guest's
+UEFI GOP framebuffer directly in the main window.
