@@ -1,3 +1,296 @@
+  <vuln vid="d8a59156-e8e4-4a8d-a935-c86ec949a79b">
+    <topic>PHP -- shell escaping, date, upload and MySQL native driver vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>php82</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>php84</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+      <package>
+	<name>mod_php82</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>mod_php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>mod_php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>mod_php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports command injection and denial-of-service issues in shell escaping, denial of service in timezone transitions and temporary file cleanup, and information disclosure and SQL injection in the MySQL native driver.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-128988</cvename>
+      <cvename>CVE-2026-150185</cvename>
+      <cvename>CVE-2026-150739</cvename>
+      <cvename>CVE-2024-8928</cvename>
+      <cvename>CVE-2026-151083</cvename>
+      <cvename>CVE-2026-151070</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-m3cg-vcm6-v2vc</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-2cjx-4p9f-p5vq</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-626f-5vcj-8h2p</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-588p-2r25-9crr</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="53cc6199-c25d-4e7a-9ab6-06c7f14ea41a">
+    <topic>PHP-FPM -- status page cross-site scripting</topic>
+    <affects>
+      <package>
+	<name>php82</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>php84</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports cross-site scripting in the PHP-FPM sample status page.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150387</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-q8fm-p8fx-h6r6</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="a12b33d2-8315-40e5-a990-207a8ab7de3e">
+    <topic>PHP Apache module -- memory corruption and use-after-free</topic>
+    <affects>
+      <package>
+	<name>mod_php82</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>mod_php83</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>mod_php85</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>mod_php86</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports memory corruption and use-after-free vulnerabilities in its Apache module.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150630</cvename>
+      <cvename>CVE-2026-151113</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c25087c3-73b5-49fb-8859-9ed0f124239c">
+    <topic>PHP OPcache -- shared cache and JIT memory corruption</topic>
+    <affects>
+      <package>
+	<name>php82-opcache</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>php83-opcache</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>php84-opcache</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports JIT memory corruption and shared cache type confusion in OPcache.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150691</cvename>
+      <cvename>CVE-2026-150690</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-846w-7xwm-8x7c</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="05b57085-843b-42de-a762-4b4fbe6f8a6c">
+    <topic>PHP SOAP -- WSDL schema denial of service</topic>
+    <affects>
+      <package>
+	<name>php82-soap</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>php83-soap</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>php84-soap</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>php85-soap</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>php86-soap</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports denial-of-service vulnerabilities in SOAP WSDL schema handling.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151056</cvename>
+      <cvename>CVE-2026-151055</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-2j6r-mvv5-p6pf</url>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-m3cq-rxj5-32q9</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="a4cd010e-3443-4b3e-8d06-222e77f163bc">
+    <topic>PHP session -- strict-mode path existence disclosure</topic>
+    <affects>
+      <package>
+	<name>php82-session</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>php83-session</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>php84-session</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>php85-session</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>php86-session</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports that the session files handler can disclose whether a path exists.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150728</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-8mvj-9vcm-2r68</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d0567ac1-9bad-4a95-bcbb-e288e21dc721">
+    <topic>PHP PDO Firebird -- uninitialized memory disclosure</topic>
+    <affects>
+      <package>
+	<name>php82-pdo_firebird</name>
+	<range><lt>8.2.37</lt></range>
+      </package>
+      <package>
+	<name>php83-pdo_firebird</name>
+	<range><ge>8.3.0</ge><lt>8.3.38</lt></range>
+      </package>
+      <package>
+	<name>php84-pdo_firebird</name>
+	<range><ge>8.4.0</ge><lt>8.4.29</lt></range>
+      </package>
+      <package>
+	<name>php85-pdo_firebird</name>
+	<range><ge>8.5.0</ge><lt>8.5.14</lt></range>
+      </package>
+      <package>
+	<name>php86-pdo_firebird</name>
+	<range><ge>8.6.0</ge><lt>8.6.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The PHP project reports that fetching a Firebird BLOB can return uninitialized memory.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151112</cvename>
+      <url>https://github.com/php/php-src/security/advisories/GHSA-jh9v-8282-q3w8</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-17</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="19cb645b-52e7-4f4b-b424-508b82e7c41c">
     <topic>Time::Zone -- denial of service through timezone paths</topic>
     <affects>
