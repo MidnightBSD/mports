@@ -1,9 +1,6 @@
---- src/bsd_mouse.c.orig	2018-06-19 04:36:21 UTC
+--- src/bsd_mouse.c.orig
 +++ src/bsd_mouse.c
-@@ -26,6 +26,24 @@
-  * authorization from the copyright holder(s) and author(s).
-  */
- 
+@@ -28,0 +29,18 @@
 +
 +/*
 + * XXX - Should this be autoconf'd instead?
@@ -22,17 +19,9 @@
 +
 +#endif /* defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__DragonFly__) */
 +
- #include <xorg-server.h>
- 
- #include <X11/X.h>
-@@ -33,9 +51,23 @@
- #include "xf86Priv.h"
- #include "xf86_OSlib.h"
- #include "xf86Xinput.h"
+@@ -38,0 +57 @@
 +#include <exevents.h>
- #include "mouse.h"
- #include "xisb.h"
- #include "mipointer.h"
+@@ -41,0 +61,13 @@
 +#if GET_ABI_MAJOR(ABI_XINPUT_VERSION) >= 3
 +#define HAVE_PROPERTIES 1
 +#endif
@@ -46,46 +35,18 @@
 +#undef HAVE_LABELS
 +#endif
 +#endif
- #ifdef WSCONS_SUPPORT
- #include <dev/wscons/wsconsio.h>
- #endif
-@@ -47,9 +79,6 @@
- #endif
- 
- #include <dev/usb/usb.h>
+@@ -53,3 +84,0 @@
 -#ifdef USB_GET_REPORT_ID
 -#define USB_NEW_HID
 -#endif
- 
- #define HUP_GENERIC_DESKTOP     0x0001
- #define HUP_BUTTON              0x0009
-@@ -75,11 +104,13 @@ static const char *FindDevice(InputInfoPtr, const char
- #define DEFAULT_MOUSE_DEV               "/dev/mouse"
- #define DEFAULT_SYSMOUSE_DEV            "/dev/sysmouse"
- #define DEFAULT_PS2_DEV                 "/dev/psm0"
+@@ -80,0 +110 @@
 +#define DEFAULT_USB_DEV                 "/dev/ums0"
- 
- static const char *mouseDevs[] = {
-         DEFAULT_MOUSE_DEV,
-         DEFAULT_SYSMOUSE_DEV,
-         DEFAULT_PS2_DEV,
+@@ -85,0 +116 @@
 +        DEFAULT_USB_DEV,
-         NULL
- };
- #elif (defined(__OpenBSD__) || defined(__NetBSD__)) && defined(WSCONS_SUPPORT)
-@@ -97,7 +128,7 @@ static const char *mouseDevs[] = {
- static int
- SupportedInterfaces(void)
- {
+@@ -103 +134 @@
 -#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__DragonFly__) || defined(__NetBSD__)
 +#if defined(__NetBSD__)
-     return MSE_SERIAL | MSE_BUS | MSE_PS2 | MSE_AUTO | MSE_MISC;
- #else
-     return MSE_SERIAL | MSE_BUS | MSE_PS2 | MSE_XPS2 | MSE_AUTO | MSE_MISC;
-@@ -178,9 +209,30 @@ static struct {
-         { MOUSE_PROTO_SYSMOUSE,         "SysMouse" }
- };
- 
+@@ -183,0 +215,17 @@
 +#ifdef XPS2_SUPPORT
 +static struct {
 +        int dmodel;
@@ -103,34 +64,20 @@
 +};
 +#endif
 +
- static const char *
- SetupAuto(InputInfoPtr pInfo, int *protoPara)
- {
+@@ -186,0 +235,4 @@
 +#ifdef XPS2_SUPPORT
 +    const char *dev;
 +#endif
 +    const char *proto;
-     int i;
-     mousehw_t hw;
-     mousemode_t mode;
-@@ -188,7 +240,13 @@ SetupAuto(InputInfoPtr pInfo, int *protoPara)
-     if (pInfo->fd == -1)
-         return NULL;
- 
+@@ -193,0 +246 @@
 +#ifdef XPS2_SUPPORT
-     /* set the driver operation level, if applicable */
+@@ -194,0 +248,5 @@
 +    dev = xf86FindOptionValue(pInfo->options, "Device");
 +    if (dev != NULL && !strncmp(dev, DEFAULT_PS2_DEV, 8))
 +        i = 2;
 +    else
 +#endif
-     i = 1;
-     ioctl(pInfo->fd, MOUSE_SETLEVEL, &i);
- 
-@@ -207,9 +265,18 @@ SetupAuto(InputInfoPtr pInfo, int *protoPara)
-                     protoPara[0] = mode.syncmask[0];
-                     protoPara[1] = mode.syncmask[1];
-                 }
+@@ -212,0 +271,9 @@
 +                proto = devproto[i].name;
 +#ifdef XPS2_SUPPORT
 +                if (mode.protocol == MOUSE_PROTO_PS2)
@@ -140,59 +87,50 @@
 +                           break;
 +                }
 +#endif
-                 xf86MsgVerb(X_INFO, 3, "%s: SetupAuto: protocol is %s\n",
+@@ -214,2 +281,2 @@
 -                            pInfo->name, devproto[i].name);
 -                return devproto[i].name;
 +                            pInfo->name, proto);
 +                return proto;
-             }
-         }
-     }
-@@ -232,41 +299,41 @@ SetSysMouseRes(InputInfoPtr pInfo, const char *protoco
-         (protocol && xf86NameCmp(protocol, "SysMouse") == 0)) {
-         /*
-          * As the FreeBSD sysmouse driver defaults to protocol level 0
--         * everytime it is opened we enforce protocol level 1 again at
-+         * everytime it is closed we enforce protocol level 1 again at
-          * this point.
-          */
-         mode.level = 1;
-     } else
+@@ -236,5 +303 @@
+-        /*
+-         * As the FreeBSD sysmouse driver defaults to protocol level 0
+-         * every time it is opened we enforce protocol level 1 again at
+-         * this point.
+-         */
++        /* sysmouse returns to protocol level 0 when closed. */
+@@ -243,2 +306 @@
 -        mode.level = -1;
 -#else
--    mode.level = -1;
- #endif
-+    mode.level = -1;
-     ioctl(pInfo->fd, MOUSE_SETMODE, &mode);
- }
- #endif
- 
- #if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__DragonFly__)
++#endif
+@@ -246 +307,0 @@
+-#endif
+@@ -252,7 +313 @@
 -
 -#define MOUSED_PID_FILE "/var/run/moused.pid"
 -
- /*
-  * Try to check if moused is running.  DEFAULT_SYSMOUSE_DEV is useless without
+-/*
+- * Try to check if moused is running.  DEFAULT_SYSMOUSE_DEV is useless without
 - * it.  There doesn't seem to be a better way of checking.
-+ * it.  Also, try to check if the device is used by moused.  If it is opened
-+ * by moused, we do not want to use it directly.  There doesn't seem to be
-+ * a better way of checking.
-  */
- static Bool
+- */
++/* Check whether moused runs or already holds a candidate device. */
+@@ -260,2 +315,3 @@
 -MousedRunning(void)
+-{
 +MousedRunning(const char *dev)
- {
++{
 +    char cmd[128];
-     FILE *f = NULL;
+@@ -263,8 +319,10 @@
 -    unsigned int pid;
-+    unsigned int i;
- 
+-
 -    if ((f = fopen(MOUSED_PID_FILE, "r")) != NULL) {
 -        if (fscanf(f, "%u", &pid) == 1 && pid > 0) {
 -            if (kill(pid, 0) == 0) {
 -                fclose(f);
 -                return TRUE;
 -            }
++    unsigned int i;
++
 +    if (dev)
 +        sprintf(cmd, "sh -c 'fstat %s | grep -c moused' 2>/dev/null", dev);
 +    else
@@ -201,70 +139,48 @@
 +        if (fscanf(f, "%u", &i) == 1 && i > 0) {
 +            pclose(f);
 +            return TRUE;
-         }
+@@ -272 +330 @@
 -        fclose(f);
 +        pclose(f);
-     }
-     return FALSE;
- }
-@@ -274,17 +341,17 @@ MousedRunning(void)
- static const char *
- FindDevice(InputInfoPtr pInfo, const char *protocol, int flags)
- {
+@@ -280 +338 @@
 -    int fd = -1;
 +    int ret = -1;
-     const char **pdev, *dev = NULL;
-     Bool devMouse = FALSE;
-     struct stat devMouseStat;
-     struct stat sb;
- 
-     for (pdev = mouseDevs; *pdev; pdev++) {
+@@ -287,2 +345,2 @@
 -        SYSCALL (fd = open(*pdev, O_RDWR | O_NONBLOCK));
 -        if (fd == -1) {
 +        SYSCALL (ret = stat(*pdev, &sb));
 +        if (ret == -1) {
- #ifdef DEBUG
+@@ -290 +348 @@
 -            ErrorF("Cannot open %s (%s)\n", *pdev, strerror(errno));
 +            ErrorF("Cannot stat %s (%s)\n", *pdev, strerror(errno));
- #endif
-         } else {
-             /*
-@@ -293,28 +360,32 @@ FindDevice(InputInfoPtr pInfo, const char *protocol, i
-              * the test for whether /dev/sysmouse is usable can be made.
-              */
-             if (!strcmp(*pdev, DEFAULT_MOUSE_DEV)) {
+@@ -299,3 +357,2 @@
 -                if (fstat(fd, &devMouseStat) == 0)
 -                    devMouse = TRUE;
 -                close(fd);
 +                memcpy(&devMouseStat, &sb, sizeof(devMouseStat));
 +                devMouse = TRUE;
-                 continue;
-             } else if (!strcmp(*pdev, DEFAULT_SYSMOUSE_DEV)) {
-                 /* Check if /dev/mouse is the same as /dev/sysmouse. */
+@@ -305,2 +362 @@
 -                if (devMouse && fstat(fd, &sb) == 0 &&
 -                    devMouseStat.st_dev == sb.st_dev &&
 +                if (devMouse && devMouseStat.st_dev == sb.st_dev &&
-                     devMouseStat.st_ino == sb.st_ino) {
-                     /* If the same, use /dev/sysmouse. */
-                     devMouse = FALSE;
-                 }
+@@ -311,2 +367 @@
 -                close(fd);
 -                if (MousedRunning())
 +                if (MousedRunning(NULL))
-                     break;
+@@ -314,4 +369,6 @@
 -                else {
 -#ifdef DEBUG
 -                    ErrorF("moused isn't running\n");
 -#endif
--                }
-             } else {
--                close(fd);
++            } else {
 +                /* Check if /dev/mouse is the same as this device. */
 +                if (devMouse && devMouseStat.st_dev == sb.st_dev &&
 +                    devMouseStat.st_ino == sb.st_ino) {
 +                    /* If the same, use this device. */
 +                    devMouse = FALSE;
-+                }
+@@ -319,2 +376,7 @@
+-            } else {
+-                close(fd);
 +                if (MousedRunning(*pdev))
 +                    continue;
 +                /* ums(4) does not support anything but SysMouse protocol. */
@@ -272,18 +188,11 @@
 +                    xf86NameCmp(protocol, "auto") != 0 &&
 +                    xf86NameCmp(protocol, "sysmouse") != 0)
 +                    continue;
-                 break;
-             }
-         }
-@@ -486,30 +557,78 @@ wsconsPreInit(InputInfoPtr pInfo, const char *protocol
- 
- #if defined(USBMOUSE_SUPPORT)
- 
+@@ -488,0 +551,3 @@
 +#define MAXRIDS		64
 +#define MAXACOLS	8
 +#define MAXLCOLS	16
- typedef struct _UsbMseRec {
-     int packetSize;
+@@ -491,7 +556,23 @@
 -    int iid;
 -    hid_item_t loc_x;           /* x locator item */
 -    hid_item_t loc_y;           /* y locator item */
@@ -314,8 +223,8 @@
 +	hid_item_t loc_cc;		/* contact count */
 +    } acols[MAXACOLS];
 +    unsigned char *buffer;
- } UsbMseRec, *UsbMsePtr;
- 
+@@ -498,0 +580,19 @@
++
 +static int *
 +usbGetReportSizePtr(UsbMsePtr pUsbMse, int32_t rid)
 +{
@@ -334,38 +243,22 @@
 +    }
 +    return (NULL);
 +}
-+
- static int
- usbMouseProc(DeviceIntPtr pPointer, int what)
- {
-     InputInfoPtr pInfo;
-     MouseDevPtr pMse;
-     UsbMsePtr pUsbMse;
+@@ -505,0 +606 @@
 +    struct UsbMseAcol *acol;
-     unsigned char map[MSE_MAXBUTTONS + 1];
+@@ -507 +608,5 @@
 -    int nbuttons;
 +    int nacol, nbuttons;
 +#ifdef HAVE_LABELS
 +    Atom btn_labels[MSE_MAXBUTTONS] = {0};
 +    Atom axes_labels[3] = { 0, 0, 0 };
 +#endif
- 
-     pInfo = pPointer->public.devicePrivate;
-     pMse = pInfo->private;
-     pMse->device = pPointer;
-     pUsbMse = pMse->mousePriv;
+@@ -512,0 +618,5 @@
 +    for (nacol = 0; nacol < (pUsbMse->nacols - 1); nacol++) {
 +	if (pUsbMse->acols[nacol].pInfo == pInfo)
 +	    break;
 +    }
 +    acol = &pUsbMse->acols[nacol];
- 
-     switch (what) {
-     case DEVICE_INIT:
-@@ -518,40 +637,96 @@ usbMouseProc(DeviceIntPtr pPointer, int what)
-         for (nbuttons = 0; nbuttons < MSE_MAXBUTTONS; ++nbuttons)
-             map[nbuttons + 1] = nbuttons + 1;
- 
+@@ -521,6 +631,29 @@
 -        InitPointerDeviceStruct((DevicePtr)pPointer,
 -                                map,
 -                                min(pMse->buttons, MSE_MAXBUTTONS),
@@ -382,7 +275,7 @@
 +	    ? AXIS_LABEL_PROP_ABS_Y : AXIS_LABEL_PROP_REL_Y);
 +	axes_labels[2] = XIGetKnownProperty(AXIS_LABEL_PROP_ABS_PRESSURE);
 +#endif
- 
++
 +	InitButtonClassDeviceStruct(pPointer, min(pMse->buttons, MSE_MAXBUTTONS),
 +#ifdef HAVE_LABELS
 +	    btn_labels,
@@ -401,8 +294,7 @@
 +	    (acol->xmin != acol->xmax || acol->ymin != acol->ymax) ?
 +	     Absolute : Relative);
 +	InitPtrFeedbackClassDeviceStruct(pPointer, pMse->Ctrl);
-+
-         /* X valuator */
+@@ -529 +662,11 @@
 -        xf86InitValuatorAxisStruct(pPointer, 0, 0, -1, 1, 0, 1);
 +	xf86InitValuatorAxisStruct(pPointer, 0,
 +#ifdef HAVE_LABELS
@@ -415,8 +307,7 @@
 +	    , (acol->xmin != acol->xmax) ? Absolute : Relative
 +#endif
 +	    );
-         xf86InitValuatorDefaults(pPointer, 0);
-         /* Y valuator */
+@@ -532 +675,11 @@
 -        xf86InitValuatorAxisStruct(pPointer, 1, 0, -1, 1, 0, 1);
 +	xf86InitValuatorAxisStruct(pPointer, 1,
 +#ifdef HAVE_LABELS
@@ -429,7 +320,7 @@
 +	    , (acol->ymin != acol->ymax) ? Absolute : Relative
 +#endif
 +	    );
-         xf86InitValuatorDefaults(pPointer, 1);
+@@ -533,0 +687,13 @@
 +	/* Pressure valuator */
 +	if (acol->pmin != acol->pmax) {
 +	    xf86InitValuatorAxisStruct(pPointer, 2,
@@ -443,10 +334,7 @@
 +		);
 +	    xf86InitValuatorDefaults(pPointer, 2);
 +	}
-         xf86MotionHistoryAllocate(pInfo);
-         break;
- 
-     case DEVICE_ON:
+@@ -538,17 +704,17 @@
 -        pInfo->fd = xf86OpenSerial(pInfo->options);
 -        if (pInfo->fd == -1)
 -            xf86Msg(X_WARNING, "%s: cannot open input device\n", pInfo->name);
@@ -481,47 +369,24 @@
 +			    xf86AddEnabledDevice(pInfo);
 +		    }
 +		}
-         }
-         pMse->lastButtons = 0;
-         pMse->lastMappedButtons = 0;
-@@ -562,7 +737,7 @@ usbMouseProc(DeviceIntPtr pPointer, int what)
-     case DEVICE_OFF:
-     case DEVICE_CLOSE:
-         if (pInfo->fd != -1) {
+@@ -565 +731 @@
 -            RemoveEnabledDevice(pInfo->fd);
 +            xf86RemoveEnabledDevice(pInfo);
-             if (pUsbMse->packetSize > 8 && pUsbMse->buffer) {
-                 free(pUsbMse->buffer);
-             }
-@@ -573,6 +748,7 @@ usbMouseProc(DeviceIntPtr pPointer, int what)
-             xf86CloseSerial(pInfo->fd);
-             pInfo->fd = -1;
-         }
+@@ -575,0 +742 @@
 +        pUsbMse->opened--;
-         pPointer->public.on = FALSE;
-         usleep(300000);
-         break;
-@@ -588,45 +764,154 @@ usbReadInput(InputInfoPtr pInfo)
- {
-     MouseDevPtr pMse;
-     UsbMsePtr pUsbMse;
+@@ -591,3 +758,3 @@
 -    int buttons = pMse->lastButtons;
 -    int dx = 0, dy = 0, dz = 0, dw = 0;
 -    int n, c;
 +    int buttons, cc;
 +    int dx, dy, dz, dw, dp, upd, v, nx, ny, np, in_range;
 +    int n, c, rid, *sizep, nacol, nlcol;
-     unsigned char *pBuf;
+@@ -594,0 +762,2 @@
 +    struct UsbMseAcol *acol;
 +    struct UsbMseLcol *lcol;
- 
-     pMse = pInfo->private;
-     pUsbMse = pMse->mousePriv;
- 
-     XisbBlockDuration(pMse->buffer, -1);
+@@ -599,0 +769 @@
 +next:
-     pBuf = pUsbMse->buffer;
-     n = 0;
+@@ -602 +772,13 @@
 -    while ((c = XisbRead(pMse->buffer)) >= 0 && n < pUsbMse->packetSize) {
 +    if (pUsbMse->iid) {
 +	rid = XisbRead(pMse->buffer);
@@ -536,18 +401,12 @@
 +	goto next;
 +    }
 +    while (n < *sizep && (c = XisbRead(pMse->buffer)) >= 0) {
-         pBuf[n++] = (unsigned char)c;
-     }
-     if (n == 0)
-         return;
+@@ -607 +789,3 @@
 -    if (n != pUsbMse->packetSize) {
 +//    xf86MsgVerb(X_INFO, 3, "pkt: %d %02x %02x %02x %02x %02x %02x %02x %02x %02x %02x\n",
 +//	n, pBuf[0], pBuf[1], pBuf[2], pBuf[3], pBuf[4], pBuf[5], pBuf[6], pBuf[7], pBuf[8], pBuf[9]);
 +    if (n != *sizep) {
-         LogMessageVerbSigSafe(X_WARNING, -1,
-                               "%s: incomplete packet, size %d\n",
-                               pInfo->name, n);
-     }
+@@ -612,18 +796,110 @@
 -    /* discard packets with an id that don't match the mouse */
 -    /* XXX this is probably not the right thing */
 -    if (pUsbMse->iid != 0) {
@@ -558,6 +417,14 @@
 -    dy = hid_get_data(pBuf, &pUsbMse->loc_y);
 -    dz = hid_get_data(pBuf, &pUsbMse->loc_z);
 -    dw = hid_get_data(pBuf, &pUsbMse->loc_w);
+-
+-    buttons = 0;
+-    for (n = 0; n < pMse->buttons; n++) {
+-        if (hid_get_data(pBuf, &pUsbMse->loc_btn[n]))
+-            buttons |= (1 << UMS_BUT(n));
+-    }
+-    pMse->PostEvent(pInfo, buttons, dx, dy, dz, dw);
+-    return;
 +    for (nacol = 0; nacol < pUsbMse->nacols; nacol++) {
 +	acol = &pUsbMse->acols[nacol];
 +	if (acol->pInfo == NULL)
@@ -567,11 +434,7 @@
 +	dx = dy = dz = dw = dp = 0;
 +	for (nlcol = 0; nlcol < pUsbMse->acols[nacol].nlcols; nlcol++) {
 +	    lcol = &acol->lcols[nlcol];
- 
--    buttons = 0;
--    for (n = 0; n < pMse->buttons; n++) {
--        if (hid_get_data(pBuf, &pUsbMse->loc_btn[n]))
--            buttons |= (1 << UMS_BUT(n));
++
 +	    if (lcol->loc_valid.usage != 0 && rid == lcol->loc_valid.report_ID &&
 +		    hid_get_data(pBuf, &lcol->loc_valid) == 0)
 +		continue;
@@ -670,59 +533,42 @@
 +	    acol->px = dx;
 +	if (ny > 0)
 +	    acol->py = dy;
-     }
--    pMse->PostEvent(pInfo, buttons, dx, dy, dz, dw);
--    return;
++    }
 +    goto next;
- }
- 
- static void
-@@ -635,14 +920,17 @@ usbSigioReadInput (int fd, void *closure)
-     usbReadInput ((InputInfoPtr) closure);
- }
- 
+@@ -638 +913,0 @@
 -/* This function is called when the protocol is "usb". */
- static Bool
+@@ -640 +915 @@
 -usbPreInit(InputInfoPtr pInfo, const char *protocol, int flags)
 +usbInitFirst(InputInfoPtr pInfo)
- {
-     MouseDevPtr pMse = pInfo->private;
-     UsbMsePtr pUsbMse;
-     report_desc_t reportDesc;
+@@ -645 +920,5 @@
 -    int i;
 +    hid_data_t d;
 +    hid_item_t h;
 +    struct UsbMseAcol *acol;
 +    struct UsbMseLcol *lcol;
 +    int mdepth, rsize, *rsizep, acolused, lcolused, used;
- 
-     pUsbMse = malloc(sizeof(UsbMseRec));
-     if (pUsbMse == NULL) {
-@@ -651,13 +939,8 @@ usbPreInit(InputInfoPtr pInfo, const char *protocol, i
-         return FALSE;
-     }
- 
+@@ -654,6 +933 @@
 -    pMse->protocol = protocol;
 -    xf86Msg(X_CONFIG, "%s: Protocol: %s\n", pInfo->name, protocol);
-+    bzero(pUsbMse, sizeof(UsbMseRec));
- 
--    /* Collect the options, and process the common options. */
--    COLLECT_INPUT_OPTIONS(pInfo, NULL);
--    xf86ProcessCommonOptions(pInfo, pInfo->options);
 -
-     /* Check if the device can be opened. */
-     pInfo->fd = xf86OpenSerial(pInfo->options);
-     if (pInfo->fd == -1) {
-@@ -672,19 +955,134 @@ usbPreInit(InputInfoPtr pInfo, const char *protocol, i
-     }
-     /* Get USB informations */
-     reportDesc = hid_get_report_desc(pInfo->fd);
+-    /* Collect the options, and process the common options. */
+-    xf86CollectInputOptions(pInfo, NULL);
+-    xf86ProcessCommonOptions(pInfo, pInfo->options);
++    bzero(pUsbMse, sizeof(UsbMseRec));
+@@ -675,13 +949,128 @@
 -    /* Get packet size & iid */
 -#ifdef USB_NEW_HID
 -    if (ioctl(pInfo->fd, USB_GET_REPORT_ID, &pUsbMse->iid) == -1) {
 -            xf86Msg(X_ERROR, "Error ioctl USB_GET_REPORT_ID on %s : %s\n",
 -                    pInfo->name, strerror(errno));
 -            return FALSE;
+-    }
+-    pUsbMse->packetSize = hid_report_size(reportDesc, hid_input,
+-                                              pUsbMse->iid);
+-#else
+-    pUsbMse->packetSize = hid_report_size(reportDesc, hid_input,
+-                                              &pUsbMse->iid);
+-#endif
 +    mdepth = 0;
 +    pUsbMse->nacols = 0;
 +    acol = &pUsbMse->acols[pUsbMse->nacols];
@@ -842,13 +688,7 @@
 +	default:
 +	    break;
 +	}
-     }
--    pUsbMse->packetSize = hid_report_size(reportDesc, hid_input,
--                                              pUsbMse->iid);
--#else
--    pUsbMse->packetSize = hid_report_size(reportDesc, hid_input,
--                                              &pUsbMse->iid);
--#endif
++    }
 +    if (lcolused)
 +	acol->nlcols++;
 +    if (acolused)
@@ -857,17 +697,9 @@
 +    xf86Msg(X_DEFAULT, "%s: Found %d usable logical collections\n",
 +	pInfo->name, pUsbMse->nacols);
 +
-     /* Allocate buffer */
-     if (pUsbMse->packetSize <= 8) {
-         pUsbMse->buffer = pMse->protoBuf;
-@@ -694,56 +1092,129 @@ usbPreInit(InputInfoPtr pInfo, const char *protocol, i
-     if (pUsbMse->buffer == NULL) {
-         xf86Msg(X_ERROR, "%s: cannot allocate buffer\n", pInfo->name);
-         free(pUsbMse);
+@@ -697 +1085,0 @@
 -        free(pMse);
-         xf86CloseSerial(pInfo->fd);
-         return FALSE;
-     }
+@@ -701,36 +1088,0 @@
 -#ifdef USB_NEW_HID
 -    if (hid_locate(reportDesc, HID_USAGE2(HUP_GENERIC_DESKTOP, HUG_X),
 -                   hid_input, &pUsbMse->loc_x, pUsbMse->iid) < 0) {
@@ -904,15 +736,10 @@
 -            break;
 -    }
 -    pMse->buttons = i-1;
- 
-     xf86CloseSerial(pInfo->fd);
-     pInfo->fd = -1;
- 
-     /* Private structure */
-     pMse->mousePriv = pUsbMse;
+@@ -742,0 +1095,78 @@
 +    return TRUE;
 +}
- 
++
 +/* This function is called when the protocol is "usb". */
 +static Bool
 +usbPreInit(InputInfoPtr pInfo, const char *protocol, int flags)
@@ -928,7 +755,7 @@
 +    xf86Msg(X_CONFIG, "%s: Protocol: %s\n", pInfo->name, protocol);
 +
 +    /* Collect the options, and process the common options. */
-+    COLLECT_INPUT_OPTIONS(pInfo, NULL);
++    xf86CollectInputOptions(pInfo, NULL);
 +    xf86ProcessCommonOptions(pInfo, pInfo->options);
 +
 +    /* Check if this HID device is already opened. */
@@ -988,10 +815,8 @@
 +	pMse->disableXY = TRUE;
 +    pMse->hasZ = acol->hasZ;
 +    pMse->hasW = acol->hasW;
+@@ -745,0 +1176,32 @@
 +
-     /* Process common mouse options (like Emulate3Buttons, etc). */
-     pMse->CommonOptions(pInfo);
- 
 +    /* Process "Calibration" option. */
 +    str = xf86CheckStrOption(pInfo->options, "Calibration", NULL);
 +    if (str != NULL && (acol->xmin != acol->xmax || acol->ymin != acol->ymax)) {
@@ -1023,17 +848,7 @@
 +	    pInfo->name, acol->xmin, acol->xmax, acol->ymin, acol->ymax,
 +	    acol->pmin, acol->pmax);
 +    }
-+
-     /* Setup the local procs. */
-     pInfo->device_control = usbMouseProc;
-     pInfo->read_input = usbReadInput;
-@@ -786,7 +1257,9 @@ OSMouseInit(int flags)
-     p->CheckProtocol = CheckProtocol;
- #if (defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__DragonFly__)) && defined(MOUSE_PROTO_SYSMOUSE)
-     p->SetupAuto = SetupAuto;
+@@ -785,0 +1248 @@
 +#ifndef XPS2_SUPPORT
-     p->SetPS2Res = SetSysMouseRes;
+@@ -786,0 +1250 @@
 +#endif
-     p->SetBMRes = SetSysMouseRes;
-     p->SetMiscRes = SetSysMouseRes;
- #endif
