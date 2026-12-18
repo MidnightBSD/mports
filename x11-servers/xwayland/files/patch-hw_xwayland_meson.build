@@ -1,0 +1,10 @@
+--- hw/xwayland/meson.build.orig
++++ hw/xwayland/meson.build
+@@ -192,6 +192,7 @@
+     filebase: 'xwayland',
+     name: 'Xwayland',
+     description: 'X Server for Wayland',
++    install_dir: get_option('prefix') / 'libdata/pkgconfig',
+     dataonly: true,
+     variables: [
+         'exec_prefix=${prefix}',
