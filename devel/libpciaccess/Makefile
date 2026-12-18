@@ -1,5 +1,5 @@
 PORTNAME=	libpciaccess
-PORTVERSION=	0.19
+PORTVERSION=	0.19.1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
