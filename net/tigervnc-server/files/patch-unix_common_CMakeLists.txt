@@ -1,0 +1,10 @@
+--- unix/common/CMakeLists.txt.orig
++++ unix/common/CMakeLists.txt
+@@ -7,6 +7,7 @@
+ 
+ if(UNIX)
+   libtool_create_control_file(unixcommon)
++  create_find_module(unixcommon)
+ endif()
+ 
+ if(NOT WIN32)

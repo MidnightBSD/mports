@@ -1,0 +1,8 @@
+--- common/network/CMakeLists.txt.orig
++++ common/network/CMakeLists.txt
+@@ -15,4 +15,5 @@
+ 
+ if(UNIX)
+   libtool_create_control_file(network)
++  create_find_module(network)
+ endif()

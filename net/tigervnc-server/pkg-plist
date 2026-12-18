@@ -1,6 +1,7 @@
 bin/Xvnc
 bin/vncconfig
 bin/vncpasswd
+bin/vncserver
 bin/x0vncserver
 sbin/vncsession
 etc/pam.d/tigervnc
@@ -15,5 +16,6 @@ share/man/man1/vncpasswd.1.gz
 share/man/man1/x0vncserver.1.gz
 share/man/man8/vncserver.8.gz
 share/man/man8/vncsession.8.gz
+%%DOCSDIR%%/HOWTO.md
 %%PORTDOCS%%%%DOCSDIR%%/%%TIGERVNC_COMPONENT%%LICENCE.TXT
 %%PORTDOCS%%%%DOCSDIR%%/%%TIGERVNC_COMPONENT%%README.rst
