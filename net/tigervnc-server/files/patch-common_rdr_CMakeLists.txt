@@ -1,0 +1,8 @@
+--- common/rdr/CMakeLists.txt.orig
++++ common/rdr/CMakeLists.txt
+@@ -35,4 +35,5 @@
+ 
+ if(UNIX)
+   libtool_create_control_file(rdr)
++  create_find_module(rdr)
+ endif()

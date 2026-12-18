@@ -1,12 +1,51 @@
 PORTNAME=	tigervnc
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.13.1
+DISTVERSION=	1.16.2
 CATEGORIES=	net x11-servers
 
 MAINTAINER?=	ports@MidnightBSD.org
 
-LICENSE=	gpl2+
-LICENSE_FILE=	${WRKSRC}/LICENCE.TXT
+.if ${PKGNAMESUFFIX} == "-server"
+# Xvnc links the Xorg server; libvnc.so also incorporates Xorg-licensed code.
+LICENSE=	gpl2+ publicdom mit bsd3 sgi XORG_ADOBE XORG_HPND_SELL \
+		XORG_HPND_SELL_MIT XORG_ICU XORG_KHRONOS \
+		XORG_MIT_OPEN_GROUP XORG_NTP XORG_SGI_B_2 \
+		XORG_SMLNJ XORG_X11 XORG_X11_NO_PERMIT
+LICENSE_COMB=	multi
+LICENSE_NAME_XORG_ADOBE=	Adobe Display PostScript License
+LICENSE_NAME_XORG_HPND_SELL=	Historical Permission Notice and Disclaimer - sell variant
+LICENSE_NAME_XORG_HPND_SELL_MIT=	Historical Permission Notice and Disclaimer - X server variant
+LICENSE_NAME_XORG_ICU=	ICU License
+LICENSE_NAME_XORG_KHRONOS=	MIT with Khronos credit
+LICENSE_NAME_XORG_MIT_OPEN_GROUP=	MIT Open Group variant
+LICENSE_NAME_XORG_NTP=	NTP License
+LICENSE_NAME_XORG_SGI_B_2=	SGI Free Software License B 2.0
+LICENSE_NAME_XORG_SMLNJ=	Standard ML of New Jersey License
+LICENSE_NAME_XORG_X11=	X11 License
+LICENSE_NAME_XORG_X11_NO_PERMIT=	X11 License - no permit persons variant
+LICENSE_FILE=	${FILESDIR}/LICENSE-XORG
+LICENSE_FILE_gpl2+ =	${WRKSRC}/LICENCE.TXT
+LICENSE_FILE_publicdom=	${WRKSRC}/README.rst
+LICENSE_FILE_XORG_MIT_OPEN_GROUP=	${FILESDIR}/LICENSE-TIGERVNC-OPEN-GROUP
+LICENSE_FILE_XORG_SMLNJ=	${FILESDIR}/LICENSE-TIGERVNC-OPEN-GROUP
+LICENSE_FILE_sgi=	${FILESDIR}/LICENSE-XKB-SGI
+LICENSE_FILE_XORG_KHRONOS=	${FILESDIR}/LICENSE-KHRONOS
+.for _lic in ${LICENSE:Ngpl2+:Npublicdom:Nmit:Nbsd3:Nsgi}
+LICENSE_PERMS_${_lic}=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+.endfor
+.else
+LICENSE=	gpl2+ publicdom mit XORG_MIT_OPEN_GROUP XORG_SMLNJ
+LICENSE_FILE_mit=	${FILESDIR}/LICENSE-TIGERVNC-VIEWER-MIT
+LICENSE_COMB=	multi
+LICENSE_NAME_XORG_MIT_OPEN_GROUP=	MIT Open Group variant
+LICENSE_NAME_XORG_SMLNJ=	Standard ML of New Jersey License
+LICENSE_PERMS_XORG_SMLNJ=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE_PERMS_XORG_MIT_OPEN_GROUP=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+LICENSE_FILE_gpl2+ =	${WRKSRC}/LICENCE.TXT
+LICENSE_FILE_publicdom=	${WRKSRC}/README.rst
+LICENSE_FILE_XORG_MIT_OPEN_GROUP=	${FILESDIR}/LICENSE-TIGERVNC-OPEN-GROUP
+LICENSE_FILE_XORG_SMLNJ=	${FILESDIR}/LICENSE-TIGERVNC-OPEN-GROUP
+.endif
 
 USES+=		cmake:insource,noninja cpe
 USE_GITHUB=	yes

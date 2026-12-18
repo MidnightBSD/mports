@@ -1,0 +1,8 @@
+--- common/core/CMakeLists.txt.orig
++++ common/core/CMakeLists.txt
+@@ -29,4 +29,5 @@
+ 
+ if(UNIX)
+   libtool_create_control_file(core)
++  create_find_module(core)
+ endif()

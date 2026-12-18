@@ -1,0 +1,49 @@
+--- /dev/null
++++ unix/xserver26.patch
+@@ -0,0 +1,46 @@
++--- a/hw/meson.build
+++++ b/hw/meson.build
++@@ -5,6 +5,8 @@
++ if build_xvfb
++     subdir('vfb')
++ endif
+++
+++subdir('vnc')
++ 
++ if build_xnest
++     subdir('xnest')
++--- a/include/meson.build
+++++ b/include/meson.build
++@@ -107,6 +107,8 @@
++ conf_data.set('HAVE_EGL_QUERY_DRIVER',
++               epoxy_dep.found() and epoxy_dep.version().version_compare('>= 1.5.4') ? '1' : false)
++ conf_data.set('GLXEXT', build_glx ? '1' : false)
+++conf_data.set('HAVE_LIBXCVT', libxcvt_dep.found() ? '1' : false)
+++conf_data.set('HAVE_GBM', gbm_dep.found() ? '1' : false)
++ conf_data.set('GLAMOR', build_glamor ? '1' : false)
++ conf_data.set('HAVE_GBM_LINEAR',
++               build_glamor and gbm_dep.found() and gbm_dep.version().version_compare('>= 10.6') ? '1' : false)
++--- a/meson.build
+++++ b/meson.build
++@@ -332,6 +332,7 @@
++ endif
++ 
++ module_dir = get_option('libdir') / get_option('module_dir')
+++gbm_dep = dependency('gbm', required: false)
++ 
++ if glamor_option == 'auto'
++     build_glamor = build_xorg
++--- a/meson_options.txt
+++++ b/meson_options.txt
++@@ -135,6 +135,11 @@
++ option('xpbproxy', type: 'boolean', value: false,
++         description: 'Build a standalone X pasteboard proxy')
++ 
+++option('tigervnc_srcdir', type: 'string', value: '',
+++       description: 'Location of TigerVNC source directory')
+++option('tigervnc_builddir', type: 'string', value: '',
+++       description: 'Location of TigerVNC build directory')
+++
++ option('libunwind', type: 'boolean', value: false,
++         description: 'Use libunwind for backtrace reporting')
++ 

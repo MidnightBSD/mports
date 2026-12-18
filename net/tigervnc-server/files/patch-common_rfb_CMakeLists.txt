@@ -1,0 +1,8 @@
+--- common/rfb/CMakeLists.txt.orig
++++ common/rfb/CMakeLists.txt
+@@ -101,4 +101,5 @@
+ 
+ if(UNIX)
+   libtool_create_control_file(rfb)
++  create_find_module(rfb)
+ endif()
