@@ -1,4 +1,5 @@
 bin/vmmouse_detect
+lib/hal/hal-probe-vmmouse
 @comment libexec/hal/scripts/hal-probe-vmmouse
 @comment lib/udev/rules.d/69-xorg-vmmouse.rules
 lib/xorg/modules/input/vmmouse_drv.so
