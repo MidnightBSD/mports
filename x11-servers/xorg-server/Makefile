@@ -1,5 +1,5 @@
 PORTNAME=	xorg
-PORTVERSION=	21.1.26
+PORTVERSION=	26.1.0
 PORTEPOCH=	1
 CATEGORIES=	x11-servers
 MASTER_SITES=	XORG/individual/xserver
@@ -9,10 +9,41 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	X.Org X server and related programs
 WWW=		https://www.freedesktop.org/Software/xorg
 
-LICENSE=	mit
-
 FLAVORS=	xorg xnest xephyr xvfb
 FLAVOR?=	${FLAVORS:[1]}
+
+LICENSE=	mit bsd3 sgi XORG_ADOBE XORG_HPND_SELL \
+		XORG_HPND_SELL_MIT XORG_ICU XORG_KHRONOS \
+		XORG_MIT_OPEN_GROUP XORG_NTP XORG_SGI_B_2 \
+		XORG_SMLNJ XORG_X11 XORG_X11_NO_PERMIT
+LICENSE_COMB=	multi
+LICENSE_NAME_XORG_ADOBE=	Adobe Display PostScript License
+LICENSE_NAME_XORG_HPND=	Historical Permission Notice and Disclaimer
+LICENSE_NAME_XORG_HPND_NETREK=	Historical Permission Notice and Disclaimer - Netrek
+LICENSE_NAME_XORG_HPND_SELL=	Historical Permission Notice and Disclaimer - sell variant
+LICENSE_NAME_XORG_HPND_SELL_MIT=	Historical Permission Notice and Disclaimer - X server variant
+LICENSE_NAME_XORG_ICU=	ICU License
+LICENSE_NAME_XORG_KHRONOS=	MIT with Khronos credit
+LICENSE_NAME_XORG_MIT_OPEN_GROUP=	MIT Open Group variant
+LICENSE_NAME_XORG_NTP=	NTP License
+LICENSE_NAME_XORG_SGI_B_2=	SGI Free Software License B 2.0
+LICENSE_NAME_XORG_SMLNJ=	Standard ML of New Jersey License
+LICENSE_NAME_XORG_X11=	X11 License
+LICENSE_NAME_XORG_X11_NO_PERMIT=	X11 License - no permit persons variant
+LICENSE_NAME_XORG_DEC=	DEC 3-Clause License
+LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_FILE_sgi=	${FILESDIR}/LICENSE-XKB-SGI
+LICENSE_FILE_XORG_KHRONOS=	${FILESDIR}/LICENSE-KHRONOS
+
+.if ${FLAVOR} == xorg
+LICENSE+=	XORG_DEC XORG_HPND
+.elif ${FLAVOR} == xnest
+LICENSE+=	XORG_HPND_NETREK
+.endif
+
+.for _lic in ${LICENSE:Nmit:Nbsd3:Nsgi}
+LICENSE_PERMS_${_lic}=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
+.endfor
 
 RUN_DEPENDS+=	gcc14:lang/gcc14
 
@@ -57,7 +88,6 @@ MESON_ARGS+=	-Dxwin=false \
 		-Dfallback_input_driver=libinput \
 		-Ddocs=false \
 		-Dxcsecurity=true \
-		-Dsecure-rpc=false \
 		-Dxkb_dir=${LOCALBASE}/share/X11/xkb \
 		-Dxkb_output_dir=/var/lib/xkb \
 		-D${FLAVOR}=true
