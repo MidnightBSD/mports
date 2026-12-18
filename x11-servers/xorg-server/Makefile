@@ -9,9 +9,6 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	X.Org X server and related programs
 WWW=		https://www.freedesktop.org/Software/xorg
 
-FLAVORS=	xorg xnest xephyr xvfb
-FLAVOR?=	${FLAVORS:[1]}
-
 LICENSE=	mit bsd3 sgi XORG_ADOBE XORG_HPND_SELL \
 		XORG_HPND_SELL_MIT XORG_ICU XORG_KHRONOS \
 		XORG_MIT_OPEN_GROUP XORG_NTP XORG_SGI_B_2 \
@@ -34,6 +31,9 @@ LICENSE_NAME_XORG_DEC=	DEC 3-Clause License
 LICENSE_FILE=	${WRKSRC}/COPYING
 LICENSE_FILE_sgi=	${FILESDIR}/LICENSE-XKB-SGI
 LICENSE_FILE_XORG_KHRONOS=	${FILESDIR}/LICENSE-KHRONOS
+
+FLAVORS=	xorg xnest xephyr xvfb
+FLAVOR?=	${FLAVORS:[1]}
 
 .if ${FLAVOR} == xorg
 LICENSE+=	XORG_DEC XORG_HPND
