@@ -1,3 +1,27 @@
+  <vuln vid="351fbc9f-f57b-4113-8208-80818cb9c534">
+    <topic>TigerVNC -- x0vncserver shared memory permissions</topic>
+    <affects>
+      <package>
+	<name>tigervnc-server</name>
+	<range><lt>1.16.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>x0vncserver creates a shared memory segment with permissions that allow other local users to observe or modify its screen contents or cause it to crash.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-34352</cvename>
+      <url>https://github.com/TigerVNC/tigervnc/commit/a3fbb54278ebe91bf573f44b32d64e78a33a4828</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/03/26/7</url>
+    </references>
+    <dates>
+      <discovery>2026-03-26</discovery>
+      <entry>2026-12-18</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="d8a59156-e8e4-4a8d-a935-c86ec949a79b">
     <topic>PHP -- shell escaping, date, upload and MySQL native driver vulnerabilities</topic>
     <affects>
