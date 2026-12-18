@@ -1,18 +1,9 @@
-Don't query console keymap
+Don't query console keymap; Unicode values from vt(4) are not X keysyms.
 
-This seems to be useless and doesn't work anymore with vt(4), due to the
-use of Unicode codepoints in vt(4). So remove the related code. This fixes
-a segmentation fault during X.Org server startup.
-
-PR:             191459
-Submitted by:   Claude Buisson <clbuisson@orange.fr> (earlier version)
-
---- src/bsd_KbdMap.c.orig	2013-10-28 01:44:15.000000000 +0100
-+++ src/bsd_KbdMap.c	2014-09-08 19:22:28.000000000 +0200
-@@ -27,168 +27,6 @@
- #include "xf86Keymap.h"
- #include "bsd_kbd.h"
- 
+--- src/bsd_KbdMap.c.orig
++++ src/bsd_KbdMap.c
+@@ -29,162 +28,0 @@
+-
 -#if (defined(SYSCONS_SUPPORT) || defined(PCVT_SUPPORT)) && defined(GIO_KEYMAP)
 -#define KD_GET_ENTRY(i,n) \
 -  eascii_to_x[((keymap.key[i].spcl << (n+1)) & 0x100) + keymap.key[i].map[n]]
@@ -36,7 +27,7 @@ Submitted by:   Claude Buisson <clbuisson@orange.fr> (earlier version)
 -     0,    0,    0,    0,    0,    0,    0,    0,   /* 0x78 - 0x7f */
 -};
 -
--/* This table assumes the ibm code page 437 coding for characters 
+-/* This table assumes the ibm code page 437 coding for characters
 - * > 0x80. They are returned in this form by PCVT */
 -static KeySym eascii_to_x[512] = {
 -	NoSymbol,	NoSymbol,	NoSymbol,	NoSymbol,
@@ -104,7 +95,7 @@ Submitted by:   Claude Buisson <clbuisson@orange.fr> (earlier version)
 -	XK_degree,	NoSymbol,	NoSymbol,	XK_radical,
 -	XK_Greek_eta,	XK_twosuperior,	XK_periodcentered, NoSymbol,
 -
--	/* 
+-	/*
 -	 * special marked entries (256 + x)
 -	 */
 -
@@ -174,22 +165,9 @@ Submitted by:   Claude Buisson <clbuisson@orange.fr> (earlier version)
 -	NoSymbol,	NoSymbol,	NoSymbol,	NoSymbol,
 -	NoSymbol,	NoSymbol,	NoSymbol,	NoSymbol
 -};
--
- #ifdef SYSCONS_SUPPORT
- static
- unsigned char sysconsCODEMap[] = {
-@@ -205,7 +43,6 @@
-     sysconsCODEMap
- };
- #endif
+@@ -208 +45,0 @@
 -#endif /* SYSCONS_SUPPORT || PCVT_SUPPORT */
- 
- #ifdef WSCONS_SUPPORT
- 
-@@ -1245,40 +1082,6 @@
-   KeySym        *k;
-   int           i;
- 
+@@ -1648,34 +1484,0 @@
 -#ifndef __bsdi__
 -  switch (pKbd->consType) {
 -
@@ -201,7 +179,7 @@ Submitted by:   Claude Buisson <clbuisson@orange.fr> (earlier version)
 -  case PCVT:
 -    {
 -      keymap_t keymap;
--    
+-
 -      if (ioctl(pInfo->fd, GIO_KEYMAP, &keymap) != -1) {
 -	for (i = 0; i < keymap.n_keys && i < NUM_KEYCODES; i++)
 -	  if (remap[i]) {
@@ -220,10 +198,7 @@ Submitted by:   Claude Buisson <clbuisson@orange.fr> (earlier version)
 -    }
 -    break;
 -#endif /* SYSCONS || PCVT */
--    
--  } 
+-
+-  }
 -#endif /* !bsdi */
 -
-   /*
-    * compute the modifier map
-    */
