@@ -1,5 +1,5 @@
 PKGNAMESUFFIX=	-viewer
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	net
 
 COMMENT=	TigerVNC Viewer
@@ -14,9 +14,14 @@ LIB_DEPENDS+=	libfontconfig.so:x11-fonts/fontconfig \
 		libnettle.so:security/nettle \
 		libgmp.so:math/gmp
 
-OPTIONS_DEFINE=	DOCS GNUTLS NLS
-OPTIONS_DEFAULT=	GNUTLS
+OPTIONS_DEFINE=	DOCS GNUTLS H264 NLS
+OPTIONS_DEFAULT=	GNUTLS H264
 OPTIONS_SUB=	yes
+H264_DESC=	H.264 decoding support
+H264_CMAKE_BOOL=	ENABLE_H264
+H264_LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
+			libavutil.so:multimedia/ffmpeg \
+			libswscale.so:multimedia/ffmpeg
 NLS_CMAKE_BOOL=	ENABLE_NLS
 NLS_USES=	gettext
 GNUTLS_CMAKE_BOOL=	ENABLE_GNUTLS
@@ -38,3 +43,10 @@ post-patch:
 
 MASTERDIR=	${.CURDIR}/../tigervnc-server
 .include "${MASTERDIR}/Makefile.common.mk"
+
+# TigerVNC 1.16 adds application metadata, icons and translations.
+.if ${PORTVERSION} == "1.13.1"
+PLIST_SUB+=	TIGERVNC116="@comment "
+.else
+PLIST_SUB+=	TIGERVNC116=""
+.endif
