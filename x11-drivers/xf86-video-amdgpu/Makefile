@@ -2,7 +2,7 @@
 
 PORTNAME=	xf86-video-amdgpu
 PORTVERSION=	22.0.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	ports@MidnightBSD.org
