@@ -1,5 +1,6 @@
 PORTNAME=	xf86-input-vmmouse
 PORTVERSION=	13.2.1
+PORTREVISION=	1
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	ports@MidnightBSD.org
