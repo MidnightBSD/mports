@@ -27,6 +27,7 @@ SUCH DAMAGE.
 #include <pqxx/pqxx>
 #include <cstring>
 #include <string>
+#include <sstream>
 
 using namespace std;
 using namespace pqxx;
@@ -62,6 +63,25 @@ int exec_indexdb(sqlite3 *, const char *, ...);
 void create_indexdb(sqlite3 *);
 void load_depends(sqlite3_stmt *, connection &, int, const char *, const char *);
 
+static void
+load_categories(sqlite3_stmt *stmt, const string &pkg, const string &version,
+    const string &origin, const string &categories)
+{
+    // Some runs have no port_categories entries. Keep the origin category.
+    const auto slash = origin.find('/');
+    istringstream names((slash == string::npos ? "" : origin.substr(0, slash)) +
+        " " + categories);
+    string category;
+    while (names >> category) {
+        if (sqlite3_bind_text(stmt, 1, pkg.c_str(), -1, SQLITE_TRANSIENT) != SQLITE_OK ||
+            sqlite3_bind_text(stmt, 2, version.c_str(), -1, SQLITE_TRANSIENT) != SQLITE_OK ||
+            sqlite3_bind_text(stmt, 3, category.c_str(), -1, SQLITE_TRANSIENT) != SQLITE_OK ||
+            sqlite3_step(stmt) != SQLITE_DONE || sqlite3_reset(stmt) != SQLITE_OK)
+            errx(1, "Could not insert package category: %s",
+                sqlite3_errmsg(sqlite3_db_handle(stmt)));
+    }
+}
+
 int
 main(int argc, char *argv[])
 {
@@ -70,6 +90,7 @@ main(int argc, char *argv[])
     sqlite3 *db = NULL;
     sqlite3_stmt *stmt;
     sqlite3_stmt *depends_stmt = NULL;
+    sqlite3_stmt *category_stmt = NULL;
     char *fileHash;
     char *filePath;
 
@@ -114,7 +135,11 @@ main(int argc, char *argv[])
     }
 
     snprintf(query_def, sizeof(query_def),
-      "select pkgname, name, license, description, CONCAT(CONCAT_WS( '-', pkgname, version),'.mport'), version, restricted from ports where run=%d AND status!='internal' AND status!='untested' AND status!='fail' ORDER BY pkgname;", runid);
+      "select pkgname, name, license, description, CONCAT(CONCAT_WS( '-', pkgname, version),'.mport'), version, restricted, "
+      "(SELECT string_agg(c.category, ' ' ORDER BY c.category) "
+      "FROM port_categories pc JOIN categories c ON c.id = pc.category "
+      "WHERE pc.port = ports.id) AS categories "
+      "from ports where run=%d AND status!='internal' AND status!='untested' AND status!='fail' ORDER BY pkgname;", runid);
 
     nontransaction N(C);
 
@@ -127,6 +152,12 @@ main(int argc, char *argv[])
         db = open_indexdb(runid);
         create_indexdb(db);
         exec_indexdb(db, "BEGIN TRANSACTION");
+
+        if (sqlite3_prepare_v2(db,
+            "INSERT INTO package_categories (pkg, version, category) VALUES(?,?,?) "
+            "ON CONFLICT(pkg, version, category) DO NOTHING",
+            -1, &category_stmt, 0) != SQLITE_OK)
+            errx(1, "Could not prepare package categories: %s", sqlite3_errmsg(db));
 
         if (sqlite3_prepare_v2(db,
             "INSERT INTO depends (pkg, version, d_pkg, d_version) VALUES(?,?,?,?)",
@@ -200,6 +231,9 @@ main(int argc, char *argv[])
                    errx(1,"Could not execute query");
                sqlite3_reset(stmt);
                sqlite3_finalize(stmt);
+
+               load_categories(category_stmt, (*row)[0].as(string()), (*row)[5].as(string()),
+                   (*row)[1].as(string()), (*row)[7].as(string()));
 
                puts(ln.c_str());
 
@@ -325,6 +359,7 @@ main(int argc, char *argv[])
 
     if (db != NULL && depends_stmt != NULL)
     {
+        sqlite3_finalize(category_stmt);
         sqlite3_finalize(depends_stmt);
         exec_indexdb(db, "COMMIT");
         close_indexdb(db);
@@ -458,6 +493,7 @@ create_indexdb(sqlite3 *db)
 	exec_indexdb(db, "CREATE INDEX mirrors_country on mirrors(country)");
 	exec_indexdb(db, "CREATE TABLE IF NOT EXISTS packages (pkg text NOT NULL, version text NOT NULL, license text NOT NULL, comment text NOT NULL, bundlefile text NOT NULL, hash text NOT NULL, type int NOT NULL)");
 	exec_indexdb(db, "CREATE INDEX packages_pkg ON packages (pkg)"); /* should be unique */
+	exec_indexdb(db, "CREATE TABLE IF NOT EXISTS package_categories (pkg text NOT NULL, version text NOT NULL, category text NOT NULL, PRIMARY KEY(pkg, version, category))");
 	exec_indexdb(db, "CREATE TABLE IF NOT EXISTS aliases (alias text NOT NULL, pkg text NOT NULL)");
 	exec_indexdb(db, "CREATE TABLE IF NOT EXISTS depends (pkg text NOT NULL, version text NOT NULL, d_pkg text NOT NULL, d_version text NOT NULL)");
 	exec_indexdb(db, "CREATE TABLE IF NOT EXISTS moved (port text NOT NULL, moved_to text, why text, date text)");
