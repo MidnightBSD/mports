@@ -1,5 +1,6 @@
 PORTNAME=	xf86-input-void
 PORTVERSION=	1.4.3
+PORTREVISION=	1
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	ports@MidnightBSD.org
