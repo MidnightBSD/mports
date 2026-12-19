@@ -1,6 +1,6 @@
 PORTNAME=	xf86-video-rendition
 PORTVERSION=	4.2.7
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	x11-drivers
 
 MAINTAINER=	ports@MidnightBSD.org
