@@ -1,12 +1,12 @@
 PORTNAME=	bozohttpd
-PORTVERSION=	20210227
+PORTVERSION=	20260503
 CATEGORIES=	www
-MASTER_SITES=	http://www.eterna.com.au/bozohttpd/ \
+MASTER_SITES=	http://eterna23.net/bozohttpd/ \
 		NETBSD
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Bozotic HTTP server from NetBSD
-WWW=		http://www.eterna.com.au/bozohttpd/
+WWW=		http://eterna23.net/bozohttpd/
 
 LICENSE=	bsd2
 
@@ -67,6 +67,7 @@ MAKE_ARGS=	LDADD="${LIBS}"
 CFLAGS+=	-Wno-error=deprecated-declarations
 
 USE_RC_SUBR=	bozohttpd
+TEST_TARGET=	check
 
 PLIST_FILES=	bin/bozohttpd \
 		man/man8/bozohttpd.8.gz
