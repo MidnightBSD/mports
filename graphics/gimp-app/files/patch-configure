@@ -1,6 +1,6 @@
---- configure.orig	2024-05-03 00:36:33 UTC
+--- configure.orig
 +++ configure
-@@ -30417,13 +30417,13 @@ if test "x$have_libheif" = xyes; then
+@@ -30417,13 +30417,13 @@
  can_import_avif=no
  can_export_avif=no
  if test "x$have_libheif" = xyes; then
@@ -18,7 +18,17 @@
    if test "x$can_import_avif" = xyes; then
      MIME_TYPES="$MIME_TYPES;image/avif"
    fi
-@@ -34797,9 +34797,9 @@ esac
+@@ -33906,7 +33906,8 @@
+     # So let's test files the shell way.
+     if (test "x$platform_win32" = "xyes" &&
+         test -f "$gdk_pixbuf_moduledir/libpixbufloader-svg.dll") ||
+-       test -f "$gdk_pixbuf_moduledir/libpixbufloader-svg.so"; then
++       test -f "$gdk_pixbuf_moduledir/libpixbufloader-svg.so" ||
++       test -f "$gdk_pixbuf_moduledir/libpixbufloader_svg.so"; then
+       # We must not use $PKG_CONFIG nor PKG_CHECK_* macros because we need
+       # to make sure we use the native pkg-config (in case we cross-compile).
+       if pkg-config --atleast-version=2.56.2 glib-2.0 &&
+@@ -34797,9 +34798,9 @@
      ;;
  esac
  
