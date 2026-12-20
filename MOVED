@@ -707,3 +707,4 @@ graphics/mesa-gallium-vdpau|graphics/mesa-dri|2026-12-06|Removed upstream (Mesa 
 graphics/libosmesa||2026-12-06|EOLed upstream
 graphics/mesa-gallium-xa||2026-12-06|EOLed upstream
 lang/clover||2026-12-06|EOLed upstream
+www/chromium-bin|www/chromium|2026-12-20|Obsolete FreeBSD Chromium 84 binary port; use www/chromium or www/ungoogled-chromium
