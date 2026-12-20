@@ -1,0 +1,13 @@
+[
+{
+	message: <<EOM
+Varnish 9.1 is a long-term-support release. Review the upstream migration
+notes before replacing an older Varnish installation:
+  https://github.com/varnish/varnish/releases/tag/varnish-9.1.0
+
+Varnish 7 is end-of-life and is affected by security issues fixed in this
+release line.
+EOM
+	type: install
+}
+]

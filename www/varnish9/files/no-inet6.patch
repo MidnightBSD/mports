@@ -1,0 +1,8 @@
+--- bin/vinyltest/tests/c00005.vtc.orig
++++ bin/vinyltest/tests/c00005.vtc
+@@ -32,5 +32,4 @@
+ 		! "localhost";
+ 		"0.0.0.0" / 0;
+-		"::" / 0;
+ 	}
+ 

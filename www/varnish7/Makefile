@@ -23,7 +23,7 @@ GNU_CONFIGURE=	yes
 SHEBANG_FILES=	lib/libvcc/*.py lib/libvsc/*.py
 USE_LDCONFIG=	yes
 USE_RC_SUBR=	varnishd varnishlog varnishncsa
-CONFLICTS=	varnish4 varnish6
+CONFLICTS=	varnish4 varnish6 varnish9
 
 SUB_FILES=	pkg-message
 

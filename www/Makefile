@@ -573,6 +573,7 @@
     SUBDIR += ungoogled-chromium
     SUBDIR += validator
     SUBDIR += varnish7
+    SUBDIR += varnish9
     SUBDIR += varnish-libvmod-maxminddb
     SUBDIR += w3m
     SUBDIR += waterfox
