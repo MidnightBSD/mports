@@ -1,0 +1,11 @@
+--- dom/media/webrtc/libwebrtc_overrides/moz.build.orig	2026-12-05 11:55:00 UTC
++++ dom/media/webrtc/libwebrtc_overrides/moz.build
+@@ -43,7 +43,7 @@ EXPORTS.libwebrtc_overrides.X11.extensions += [
+     "X11/extensions/Xrandr.h",
+ ]
+ 
+-if CONFIG["OS_TARGET"] == "OpenBSD":
++if CONFIG["OS_TARGET"] == "OpenBSD" or (CONFIG["OS_TARGET"] == "FreeBSD" and CONFIG["MOZ_X11"] == "1"):
+     CXXFLAGS += CONFIG["MOZ_X11_CFLAGS"]
+     UNIFIED_SOURCES += [
+         "modules/desktop_capture/linux/x11/x_error_trap.cc",
