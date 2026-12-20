@@ -1,9 +1,11 @@
---- src/LYCharSets.c	Sun Dec 18 17:52:30 2005
-+++ src/LYCharSets.c	Mon Jul  2 16:10:40 2007
-@@ -871,5 +871,5 @@
+--- src/LYCharSets.c.orig	2026-05-26 23:00:00 UTC
++++ src/LYCharSets.c
+@@ -851,7 +851,7 @@ const char *HTMLGetEntityName(UCode_t code)
+  */
  UCode_t HTMLGetEntityUCValue(const char *name)
  {
 -#include <entities.h>
 +#include "chrtrans/entities.h"
  
      UCode_t value = 0;
+     size_t i, high, low;
