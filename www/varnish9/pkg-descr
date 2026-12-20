@@ -1,0 +1,6 @@
+Varnish Cache is a high-performance HTTP accelerator designed for
+content-heavy dynamic web sites and APIs. This port tracks the supported
+9.1 long-term-support branch.
+
+Documentation and release information are available at:
+https://www.varnish.org/
