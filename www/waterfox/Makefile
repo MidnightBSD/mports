@@ -1,5 +1,5 @@
 PORTNAME=	waterfox
-DISTVERSION=	6.6.16.1
+DISTVERSION=	6.7.10
 PORTEPOCH=	1
 CATEGORIES=	www
 
@@ -11,13 +11,12 @@ LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	nspr>=4.32:devel/nspr \
-		nss>=3.124.0:security/nss \
-		icu>=76.1:devel/icu \
+		nss>=3.125.1:security/nss \
 		libevent>=2.1.8:devel/libevent \
 		harfbuzz>=10.1.0:print/harfbuzz \
 		graphite2>=1.3.14:graphics/graphite2 \
 		png>=1.6.45:graphics/png \
-		dav1d>=1.0.0:multimedia/dav1d \
+		dav1d>=1.2.1:multimedia/dav1d \
 		libvpx>=1.15.0:multimedia/libvpx \
 		${PYTHON_PKGNAMEPREFIX}sqlite3>0:databases/py-sqlite3@${PY_FLAVOR} \
 		v4l_compat>0:multimedia/v4l_compat \
@@ -32,8 +31,8 @@ USES+=		perl5
 USE_GECKO=	gecko
 USE_GITHUB=	yes
 GH_ACCOUNT=	BrowserWorks
-GH_TUPLE=	BrowserWorks:l10n:a2e5c9b:l10n/waterfox/browser/locales
-USE_MOZILLA=	-sqlite
+GH_TUPLE=	BrowserWorks:l10n:8aeab32:l10n/waterfox/browser/locales
+USE_MOZILLA=	-icu -sqlite
 # work around bindgen not finding ICU, e.g.
 # dist/include/mozilla/intl/ICU4CGlue.h:8:10: fatal error: 'unicode/uenum.h' file not found, err: true
 CONFIGURE_ENV+=	BINDGEN_CFLAGS="-I${LOCALBASE}/include"

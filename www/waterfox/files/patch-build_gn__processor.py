@@ -3,11 +3,9 @@ Author: Christoph Moench-Tegeder <cmt@burggraben.net>
 
     chase gn_processor.py move
 
-diff --git build/gn_processor.py build/gn_processor.py
-index 2ba8b92c2751..91170efb9a5d 100644
---- build/gn_processor.py
+--- build/gn_processor.py.orig	2026-12-05 11:55:00 UTC
 +++ build/gn_processor.py
-@@ -186,6 +186,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, input_vars, gn_target):
+@@ -212,6 +212,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, in
      }
      oses = {
          "android": "Android",
@@ -15,7 +13,7 @@ index 2ba8b92c2751..91170efb9a5d 100644
          "linux": "Linux",
          "mac": "Darwin",
          "openbsd": "OpenBSD",
-@@ -780,17 +781,17 @@ def main():
+@@ -1034,15 +1035,15 @@ def generate_gn_configs(topsrcdir, config):
  
      vars_set = []
      for is_debug in (True, False):
@@ -33,17 +31,14 @@ index 2ba8b92c2751..91170efb9a5d 100644
 -            if target_os in ("linux", "openbsd"):
 +            if target_os in ("freebsd", "linux", "openbsd"):
                  target_cpus.append("riscv64")
--            if target_os == "linux":
-+            if target_os in ("freebsd", "linux"):
+             if target_os == "linux":
                  target_cpus.extend(["loong64", "ppc64", "mipsel", "mips64el"])
-             for target_cpu in target_cpus:
-                 vars = {
-@@ -799,7 +800,7 @@ def main():
-                     "target_cpu": target_cpu,
-                     "target_os": target_os,
-                 }
+@@ -1058,7 +1059,7 @@ def generate_gn_configs(topsrcdir, config):
+                 vars.update(config_args.get("*", {}))
+                 vars.update(config_args.get(target_os, {}))
+ 
 -                if target_os == "linux":
 +                if target_os in ("freebsd", "linux"):
-                     for use_x11 in (True, False):
-                         vars["use_x11"] = use_x11
+                     for enable_x11 in (True, False):
+                         vars["ozone_platform_x11"] = enable_x11
                          vars_set.append(vars.copy())

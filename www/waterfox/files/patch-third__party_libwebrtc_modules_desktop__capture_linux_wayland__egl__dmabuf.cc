@@ -3,24 +3,25 @@ Author: Christoph Moench-Tegeder <cmt@burggraben.net>
 
     avoid linux-only includes
 
-diff --git third_party/libwebrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.cc third_party/libwebrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.cc
-index 6a019c64b4b3..18bb43d797dd 100644
---- third_party/libwebrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.cc
+--- third_party/libwebrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.cc.orig	2026-12-05 11:55:00 UTC
 +++ third_party/libwebrtc/modules/desktop_capture/linux/wayland/egl_dmabuf.cc
-@@ -10,12 +10,16 @@
- 
- #include "modules/desktop_capture/linux/wayland/egl_dmabuf.h"
- 
+@@ -15,7 +15,9 @@
+ #include <EGL/eglplatform.h>
+ #include <GL/gl.h>
+ #include <GL/glext.h>
 +#if !defined(__FreeBSD__)
  #include <asm/ioctl.h>
 +#endif
  #include <dlfcn.h>
  #include <fcntl.h>
- #include <gdk/gdk.h>
+ #include <gbm.h>
+@@ -23,7 +25,9 @@
  #include <libdrm/drm_fourcc.h>
+ #include <spa/param/video/raw.h>
+ #include <sys/stat.h>
 +#if !defined(__FreeBSD__)
- #include <linux/types.h>
+ #include <sys/sysmacros.h>
 +#endif
- #include <spa/param/video/format-utils.h>
+ #include <sys/types.h>
  #include <unistd.h>
  #include <xf86drm.h>
