@@ -1,6 +1,6 @@
 PORTNAME?=	gimp
 PORTVERSION=	2.10.38
-PORTREVISION=	1
+PORTREVISION=	2
 PORTEPOCH?=	1
 CATEGORIES?=	graphics gnome
 MASTER_SITES=	GIMP/gimp/v${PORTVERSION:R}
@@ -150,6 +150,7 @@ post-patch:
 			${WRKSRC}/plug-ins/pygimp/Makefile.in
 	@${REINPLACE_CMD} \
 		-e 's|x86_64|amd64|g' \
+		-e 's|gexiv2 >= 0.10.6|gexiv2-0.16 >= 0.16.0|g' \
 		${WRKSRC}/configure
 
 .include <bsd.port.mk>

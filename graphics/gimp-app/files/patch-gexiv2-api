@@ -1,0 +1,1490 @@
+--- libgimp/gimpimagemetadata.c.orig
++++ libgimp/gimpimagemetadata.c
+@@ -149,12 +149,12 @@
+       gchar *comment;
+ 
+       comment = gexiv2_metadata_get_tag_interpreted_string (GEXIV2_METADATA (metadata),
+-                                                            "Exif.Photo.UserComment");
++                                                            "Exif.Photo.UserComment", NULL);
+       comment = gimp_image_metadata_interpret_comment (comment);
+ 
+       if (! comment)
+         comment = gexiv2_metadata_get_tag_interpreted_string (GEXIV2_METADATA (metadata),
+-                                                              "Exif.Image.ImageDescription");
++                                                              "Exif.Image.ImageDescription", NULL);
+ 
+       if (comment)
+         {
+@@ -192,7 +192,7 @@
+        * or not. See commit 8dcf258ffc on master.
+        */
+       gexiv2_metadata_set_orientation (GEXIV2_METADATA (metadata),
+-                                       GEXIV2_ORIENTATION_NORMAL);
++                                       GEXIV2_ORIENTATION_NORMAL, NULL);
+     }
+ 
+   if (flags & GIMP_METADATA_LOAD_COLORSPACE)
+@@ -305,10 +305,10 @@
+         {
+           gexiv2_metadata_set_tag_string (g2metadata,
+                                           "Exif.Photo.UserComment",
+-                                          comment);
++                                          comment, NULL);
+           gexiv2_metadata_set_tag_string (g2metadata,
+                                           "Exif.Image.ImageDescription",
+-                                          comment);
++                                          comment, NULL);
+         }
+ 
+       g_snprintf (buffer, sizeof (buffer),
+@@ -321,11 +321,11 @@
+                   g_date_time_get_second (datetime));
+       gexiv2_metadata_set_tag_string (g2metadata,
+                                       "Exif.Image.DateTime",
+-                                      buffer);
++                                      buffer, NULL);
+ 
+       gexiv2_metadata_set_tag_string (g2metadata,
+                                       "Exif.Image.Software",
+-                                      PACKAGE_STRING);
++                                      PACKAGE_STRING, NULL);
+ 
+       gimp_metadata_set_pixel_size (metadata,
+                                     image_width, image_height);
+@@ -342,17 +342,17 @@
+ 
+       gexiv2_metadata_set_tag_string (g2metadata,
+                                       "Xmp.dc.Format",
+-                                      mime_type);
++                                      mime_type, NULL);
+ 
+       /* XMP uses datetime in ISO 8601 format */
+       datetime_buf = g_date_time_format (datetime, "%Y:%m:%dT%T\%:z");
+ 
+       gexiv2_metadata_set_tag_string (g2metadata,
+                                       "Xmp.xmp.ModifyDate",
+-                                      datetime_buf);
++                                      datetime_buf, NULL);
+       gexiv2_metadata_set_tag_string (g2metadata,
+                                       "Xmp.xmp.MetadataDate",
+-                                      datetime_buf);
++                                      datetime_buf, NULL);
+ 
+       if (! g_strcmp0 (mime_type, "image/tiff"))
+         {
+@@ -361,16 +361,16 @@
+           g_snprintf (buffer, sizeof (buffer), "%d", image_width);
+           gexiv2_metadata_set_tag_string (g2metadata,
+                                           "Xmp.tiff.ImageWidth",
+-                                          buffer);
++                                          buffer, NULL);
+ 
+           g_snprintf (buffer, sizeof (buffer), "%d", image_height);
+           gexiv2_metadata_set_tag_string (g2metadata,
+                                           "Xmp.tiff.ImageLength",
+-                                          buffer);
++                                          buffer, NULL);
+ 
+           gexiv2_metadata_set_tag_string (g2metadata,
+                                           "Xmp.tiff.DateTime",
+-                                          datetime_buf);
++                                          datetime_buf, NULL);
+         }
+ 
+       /* IPTC */
+@@ -390,7 +390,7 @@
+ 
+           /* Check a required tag for a thumbnail to be present. */
+           value = gexiv2_metadata_get_tag_string (g2metadata,
+-                                                 "Exif.Thumbnail.ImageLength");
++                                                 "Exif.Thumbnail.ImageLength", NULL);
+ 
+           if (! value)
+             *suggested_flags &= ~GIMP_METADATA_SAVE_THUMBNAIL;
+@@ -458,7 +458,7 @@
+                               GExiv2Metadata *dest,
+                               const gchar    *tag)
+ {
+-  gchar **values = gexiv2_metadata_get_tag_multiple (src, tag);
++  gchar **values = gexiv2_metadata_get_tag_multiple (src, tag, NULL);
+ 
+   if (values)
+     {
+@@ -471,18 +471,18 @@
+         temp_tag = g_strdup (tag);
+ 
+       g_debug ("Copy multi tag %s, first value: %s", temp_tag, values[0]);
+-      gexiv2_metadata_set_tag_multiple (dest, temp_tag, (const gchar **) values);
++      gexiv2_metadata_set_tag_multiple (dest, temp_tag, (const gchar **) values, NULL);
+       g_free (temp_tag);
+       g_strfreev (values);
+     }
+   else
+     {
+-      gchar *value = gexiv2_metadata_get_tag_string (src, tag);
++      gchar *value = gexiv2_metadata_get_tag_string (src, tag, NULL);
+ 
+       if (value)
+         {
+           g_debug ("Copy tag %s, value: %s", tag, value);
+-          gexiv2_metadata_set_tag_string (dest, tag, value);
++          gexiv2_metadata_set_tag_string (dest, tag, value, NULL);
+           g_free (value);
+         }
+     }
+@@ -511,7 +511,7 @@
+ 
+   for (i = 0; xmp_tags[i] != NULL; i++)
+     {
+-      g_debug ("Tag: %s, tag type: %s", xmp_tags[i], gexiv2_metadata_get_tag_type(xmp_tags[i]));
++      g_debug ("Tag: %s, tag type: %s", xmp_tags[i], gexiv2_metadata_get_tag_type(xmp_tags[i], NULL));
+       list = g_list_prepend (list, xmp_tags[i]);
+     }
+   return list;
+@@ -520,9 +520,9 @@
+ static GExiv2StructureType
+ gimp_image_metadata_get_xmp_struct_type (const gchar *tag)
+ {
+-  g_debug ("Struct type for tag: %s, type: %s", tag, gexiv2_metadata_get_tag_type (tag));
+-
+-  if (! g_strcmp0 (gexiv2_metadata_get_tag_type (tag), "XmpSeq"))
++  g_debug ("Struct type for tag: %s, type: %s", tag, gexiv2_metadata_get_tag_type (tag, NULL));
++
++  if (! g_strcmp0 (gexiv2_metadata_get_tag_type (tag, NULL), "XmpSeq"))
+     {
+       return GEXIV2_STRUCTURE_XA_SEQ;
+     }
+@@ -562,7 +562,7 @@
+ 
+               type = gimp_image_metadata_get_xmp_struct_type (gimp_fix_xmp_tag (tag_split[0]));
+               gexiv2_metadata_set_xmp_tag_struct (GEXIV2_METADATA (metadata),
+-                                                  prev_one, type);
++                                                  prev_one, type, NULL);
+             }
+           if (tag_split[2] && (!prev_two || strcmp (tag_split[1], prev_two) != 0))
+             {
+@@ -575,7 +575,7 @@
+ 
+               type = gimp_image_metadata_get_xmp_struct_type (gimp_fix_xmp_tag (tag_split[1]));
+               gexiv2_metadata_set_xmp_tag_struct (GEXIV2_METADATA (metadata),
+-                                                  second_struct, type);
++                                                  second_struct, type, NULL);
+               g_free (second_struct);
+             }
+         }
+@@ -648,7 +648,7 @@
+ 
+       for (i = 0; exif_data[i] != NULL; i++)
+         {
+-          if (! gexiv2_metadata_has_tag (new_g2metadata, exif_data[i]) &&
++          if (! gexiv2_metadata_has_tag (new_g2metadata, exif_data[i], NULL) &&
+               gimp_metadata_is_tag_supported (exif_data[i], mime_type))
+             {
+               gimp_image_metadata_copy_tag (GEXIV2_METADATA (metadata),
+@@ -678,19 +678,19 @@
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Xmp.GIMP.TimeStamp",
+-                                      ts);
++                                      ts, NULL);
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Xmp.xmp.CreatorTool",
+-                                      N_("GIMP 2.10"));
++                                      N_("GIMP 2.10"), NULL);
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Xmp.GIMP.Version",
+-                                      GIMP_VERSION);
++                                      GIMP_VERSION, NULL);
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Xmp.GIMP.API",
+-                                      GIMP_API_VERSION);
++                                      GIMP_API_VERSION, NULL);
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Xmp.GIMP.Platform",
+@@ -705,7 +705,7 @@
+ #else
+                                       "Unknown"
+ #endif
+-                                      );
++                                      , NULL);
+ 
+       xmp_data = gexiv2_metadata_get_xmp_tags (GEXIV2_METADATA (metadata));
+ 
+@@ -715,7 +715,7 @@
+ 
+       for (list = xmp_list; list != NULL; list = list->next)
+         {
+-          if (! gexiv2_metadata_has_tag (new_g2metadata, (gchar *) list->data) &&
++          if (! gexiv2_metadata_has_tag (new_g2metadata, (gchar *) list->data, NULL) &&
+               gimp_metadata_is_tag_supported ((gchar *) list->data, mime_type))
+             {
+               gimp_image_metadata_copy_tag (GEXIV2_METADATA (metadata),
+@@ -736,7 +736,7 @@
+ 
+       for (i = 0; iptc_data[i] != NULL; i++)
+         {
+-          if (! gexiv2_metadata_has_tag (new_g2metadata, iptc_data[i]) &&
++          if (! gexiv2_metadata_has_tag (new_g2metadata, iptc_data[i], NULL) &&
+               gimp_metadata_is_tag_supported (iptc_data[i], mime_type))
+             {
+               gimp_image_metadata_copy_tag (GEXIV2_METADATA (metadata),
+@@ -786,30 +786,30 @@
+ 
+           gexiv2_metadata_set_exif_thumbnail_from_buffer (new_g2metadata,
+                                                           (guchar *) thumb_buffer,
+-                                                          count);
++                                                          count, NULL);
+ 
+           g_snprintf (buffer, sizeof (buffer), "%d", thumbw);
+           gexiv2_metadata_set_tag_string (new_g2metadata,
+                                           "Exif.Thumbnail.ImageWidth",
+-                                          buffer);
++                                          buffer, NULL);
+ 
+           g_snprintf (buffer, sizeof (buffer), "%d", thumbh);
+           gexiv2_metadata_set_tag_string (new_g2metadata,
+                                           "Exif.Thumbnail.ImageLength",
+-                                          buffer);
++                                          buffer, NULL);
+ 
+           gexiv2_metadata_set_tag_string (new_g2metadata,
+                                           "Exif.Thumbnail.BitsPerSample",
+-                                          "8 8 8");
++                                          "8 8 8", NULL);
+           gexiv2_metadata_set_tag_string (new_g2metadata,
+                                           "Exif.Thumbnail.SamplesPerPixel",
+-                                          "3");
++                                          "3", NULL);
+           gexiv2_metadata_set_tag_string (new_g2metadata,
+                                           "Exif.Thumbnail.PhotometricInterpretation",
+-                                          "6"); /* old jpeg */
++                                          "6", NULL); /* old jpeg */
+           gexiv2_metadata_set_tag_string (new_g2metadata,
+                                           "Exif.Thumbnail.NewSubfileType",
+-                                          "1"); /* reduced resolution image */
++                                          "1", NULL); /* reduced resolution image */
+ 
+           g_free (thumb_buffer);
+         }
+@@ -819,7 +819,7 @@
+   else
+     {
+       /* Remove Thumbnail */
+-      gexiv2_metadata_erase_exif_thumbnail (new_g2metadata);
++      gexiv2_metadata_erase_exif_thumbnail (new_g2metadata, NULL);
+     }
+ 
+   if (flags & GIMP_METADATA_SAVE_COLOR_PROFILE)
+@@ -888,7 +888,7 @@
+       gimp_image_insert_layer (image_ID, layer_ID, -1, 0);
+ 
+       gimp_image_metadata_rotate (image_ID,
+-                                  gexiv2_metadata_get_orientation (GEXIV2_METADATA (metadata)));
++                                  gexiv2_metadata_get_orientation (GEXIV2_METADATA (metadata), NULL));
+     }
+ 
+   g_object_unref (metadata);
+@@ -1008,7 +1008,7 @@
+   GExiv2Orientation  orientation;
+   gboolean           query = interactive;
+ 
+-  orientation = gexiv2_metadata_get_orientation (GEXIV2_METADATA (metadata));
++  orientation = gexiv2_metadata_get_orientation (GEXIV2_METADATA (metadata), NULL);
+ 
+   if (orientation <= GEXIV2_ORIENTATION_NORMAL ||
+       orientation >  GEXIV2_ORIENTATION_MAX)
+@@ -1048,7 +1048,7 @@
+ 
+   gimp_image_metadata_rotate (image_ID, orientation);
+   gexiv2_metadata_set_orientation (GEXIV2_METADATA (metadata),
+-                                   GEXIV2_ORIENTATION_NORMAL);
++                                   GEXIV2_ORIENTATION_NORMAL, NULL);
+ }
+ 
+ static gboolean
+--- libgimpbase/gimpmetadata.c.orig
++++ libgimpbase/gimpmetadata.c
+@@ -207,20 +207,20 @@
+ gimp_metadata_class_init (GimpMetadataClass *klass)
+ {
+   if (! gexiv2_metadata_register_xmp_namespace ("http://ns.adobe.com/DICOM/",
+-                                                "DICOM"))
++                                                "DICOM", NULL))
+     {
+       g_printerr ("Failed to register XMP namespace 'DICOM'\n");
+     }
+ 
+   if (! gexiv2_metadata_register_xmp_namespace ("http://darktable.sf.net/",
+-                                                "darktable"))
++                                                "darktable", NULL))
+     {
+       g_printerr ("Failed to register XMP namespace 'darktable'\n");
+     }
+ 
+   /* Usage example Xmp.GIMP.tagname */
+   if (! gexiv2_metadata_register_xmp_namespace ("http://www.gimp.org/xmp/",
+-                                                "GIMP"))
++                                                "GIMP", NULL))
+     {
+       g_printerr ("Failed to register XMP namespace 'GIMP'\n");
+     }
+@@ -343,12 +343,12 @@
+   strcat (iid_data, uuid);
+ 
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  tags[0], iid_data);
++                                  tags[0], iid_data, NULL);
+   g_free (uuid);
+ 
+   /* Update new Document ID if none found */
+   did = gexiv2_metadata_get_tag_interpreted_string (GEXIV2_METADATA (metadata),
+-                                                    tags[1]);
++                                                    tags[1], NULL);
+   if (! did || ! strlen (did))
+     {
+       gchar did_data[256];
+@@ -359,13 +359,13 @@
+       strcat (did_data, uuid);
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                      tags[1], did_data);
++                                      tags[1], did_data, NULL);
+       g_free (uuid);
+     }
+ 
+   /* Update new Original Document ID if none found */
+   odid = gexiv2_metadata_get_tag_interpreted_string (GEXIV2_METADATA (metadata),
+-                                                     tags[2]);
++                                                     tags[2], NULL);
+   if (! odid || ! strlen (odid))
+     {
+       gchar  did_data[256];
+@@ -375,7 +375,7 @@
+       strcat (did_data, uuid);
+ 
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                      tags[2], did_data);
++                                      tags[2], did_data, NULL);
+       g_free (uuid);
+     }
+ 
+@@ -383,7 +383,7 @@
+ 
+   gexiv2_metadata_set_xmp_tag_struct (GEXIV2_METADATA (metadata),
+                                       tags[3],
+-                                      GEXIV2_STRUCTURE_XA_SEQ);
++                                      GEXIV2_STRUCTURE_XA_SEQ, NULL);
+ 
+   /* Find current number of entries for Xmp.xmpMM.History */
+   found = 0;
+@@ -396,7 +396,7 @@
+                       tags[3], count, history_tags[ii]);
+ 
+           if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                                       tagstr))
++                                       tagstr, NULL))
+             {
+               lastfound = 1;
+             }
+@@ -417,7 +417,7 @@
+               tags[3], id_count, history_tags[0]);
+ 
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  tagstr, "saved");
++                                  tagstr, "saved", NULL);
+ 
+   memset (tagstr, 0, sizeof (tagstr));
+   memset (strdata, 0, sizeof (strdata));
+@@ -430,7 +430,7 @@
+               uuid);
+ 
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  tagstr, strdata);
++                                  tagstr, strdata, NULL);
+   g_free(uuid);
+ 
+   memset (tagstr, 0, sizeof (tagstr));
+@@ -454,7 +454,7 @@
+   strftime (timestr, 256, "%Y-%m-%dT%H:%M:%S", now_tm);
+   tmp = g_strdup_printf ("%s%s", timestr, tzstr);
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  tagstr, tmp);
++                                  tagstr, tmp, NULL);
+   g_free (tmp);
+ 
+   memset (tagstr, 0, sizeof (tagstr));
+@@ -467,15 +467,15 @@
+                                   tagstr,
+                                   "Gimp 2.10 "
+ #if defined(_WIN32) || defined(__CYGWIN__) || defined(__MINGW32__)
+-                                  "(Windows)");
++                                  "(Windows)", NULL);
+ #elif defined(__linux__)
+-                                  "(Linux)");
++                                  "(Linux)", NULL);
+ #elif defined(__APPLE__) && defined(__MACH__)
+-                                  "(Mac OS)");
++                                  "(Mac OS)", NULL);
+ #elif defined(unix) || defined(__unix__) || defined(__unix)
+-                                  "(Unix)");
++                                  "(Unix)", NULL);
+ #else
+-                                  "(Unknown)");
++                                  "(Unknown)", NULL);
+ #endif
+ 
+   memset (tagstr, 0, sizeof (tagstr));
+@@ -488,7 +488,7 @@
+   strcat (strdata, state_status);
+ 
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  tagstr, strdata);
++                                  tagstr, strdata, NULL);
+ }
+ 
+ /**
+@@ -663,7 +663,7 @@
+           gchar          **values;
+ 
+           values = gexiv2_metadata_get_tag_multiple (g2_metadata,
+-                                                     parse_data->name);
++                                                     parse_data->name, NULL);
+ 
+           if (values)
+             {
+@@ -693,7 +693,7 @@
+ 
+                   gexiv2_metadata_set_tag_multiple (g2_metadata,
+                                                     parse_data->name,
+-                                                    (const gchar **) values);
++                                                    (const gchar **) values, NULL);
+                 }
+               g_strfreev (values);
+             }
+@@ -701,7 +701,7 @@
+             {
+               gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g2_metadata),
+                                               parse_data->name,
+-                                              value);
++                                              value, NULL);
+               g_free (value);
+             }
+         }
+@@ -843,7 +843,7 @@
+       for (i = 0; exif_data[i] != NULL; i++)
+         {
+           value = gexiv2_metadata_get_tag_string (GEXIV2_METADATA (metadata),
+-                                                  exif_data[i]);
++                                                  exif_data[i], NULL);
+           escaped = gimp_metadata_escape (exif_data[i], value, &base64);
+           g_free (value);
+ 
+@@ -862,10 +862,10 @@
+           /* XmpText is always a single value, but structures like
+            * XmpBag and XmpSeq can have multiple values that need to be
+            * treated separately or else saving will do things wrong. */
+-          if (! g_strcmp0 (gexiv2_metadata_get_tag_type (xmp_data[i]), "XmpText"))
++          if (! g_strcmp0 (gexiv2_metadata_get_tag_type (xmp_data[i], NULL), "XmpText"))
+             {
+               value = gexiv2_metadata_get_tag_string (GEXIV2_METADATA (metadata),
+-                                                      xmp_data[i]);
++                                                      xmp_data[i], NULL);
+               escaped = gimp_metadata_escape (xmp_data[i], value, &base64);
+               g_free (value);
+ 
+@@ -876,7 +876,7 @@
+               gchar **values;
+ 
+               values = gexiv2_metadata_get_tag_multiple (GEXIV2_METADATA (metadata),
+-                                                         xmp_data[i]);
++                                                         xmp_data[i], NULL);
+ 
+               if (values)
+                 {
+@@ -932,7 +932,7 @@
+           last_tag = *iptc_tags;
+ 
+           values = gexiv2_metadata_get_tag_multiple (GEXIV2_METADATA (metadata),
+-                                                     *iptc_tags);
++                                                     *iptc_tags, NULL);
+ 
+           if (values)
+             {
+@@ -1248,24 +1248,24 @@
+ 
+   g_snprintf (buffer, sizeof (buffer), "%d", width);
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  "Exif.Image.ImageWidth", buffer);
++                                  "Exif.Image.ImageWidth", buffer, NULL);
+   if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                               "Exif.Photo.PixelXDimension"))
++                               "Exif.Photo.PixelXDimension", NULL))
+     {
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Exif.Photo.PixelXDimension",
+-                                      buffer);
++                                      buffer, NULL);
+     }
+ 
+   g_snprintf (buffer, sizeof (buffer), "%d", height);
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  "Exif.Image.ImageLength", buffer);
++                                  "Exif.Image.ImageLength", buffer, NULL);
+   if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                               "Exif.Photo.PixelYDimension"))
++                               "Exif.Photo.PixelYDimension", NULL))
+     {
+       gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+                                       "Exif.Photo.PixelYDimension",
+-                                      buffer);
++                                      buffer, NULL);
+     }
+ }
+ 
+@@ -1289,7 +1289,7 @@
+   g_snprintf (buffer, sizeof (buffer), "%d %d %d",
+               bits_per_sample, bits_per_sample, bits_per_sample);
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  "Exif.Image.BitsPerSample", buffer);
++                                  "Exif.Image.BitsPerSample", buffer, NULL);
+ }
+ 
+ /**
+@@ -1319,16 +1319,16 @@
+ 
+   if (gexiv2_metadata_get_exif_tag_rational (GEXIV2_METADATA (metadata),
+                                              "Exif.Image.XResolution",
+-                                             &xnom, &xdenom) &&
++                                             &xnom, &xdenom, NULL) &&
+       gexiv2_metadata_get_exif_tag_rational (GEXIV2_METADATA (metadata),
+                                              "Exif.Image.YResolution",
+-                                             &ynom, &ydenom))
++                                             &ynom, &ydenom, NULL))
+     {
+       gchar *un;
+       gint   exif_unit = 2;
+ 
+       un = gexiv2_metadata_get_tag_string (GEXIV2_METADATA (metadata),
+-                                           "Exif.Image.ResolutionUnit");
++                                           "Exif.Image.ResolutionUnit", NULL);
+       if (un)
+         {
+           exif_unit = atoi (un);
+@@ -1419,15 +1419,15 @@
+ 
+   gexiv2_metadata_set_exif_tag_rational (GEXIV2_METADATA (metadata),
+                                          "Exif.Image.XResolution",
+-                                         ROUND (xres * factor), factor);
++                                         ROUND (xres * factor), factor, NULL);
+ 
+   gexiv2_metadata_set_exif_tag_rational (GEXIV2_METADATA (metadata),
+                                          "Exif.Image.YResolution",
+-                                         ROUND (yres * factor), factor);
++                                         ROUND (yres * factor), factor, NULL);
+ 
+   g_snprintf (buffer, sizeof (buffer), "%d", exif_unit);
+   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                  "Exif.Image.ResolutionUnit", buffer);
++                                  "Exif.Image.ResolutionUnit", buffer, NULL);
+ }
+ 
+ /**
+@@ -1453,16 +1453,16 @@
+   /*  the logic here was mostly taken from darktable and libkexiv2  */
+ 
+   if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                               "Exif.Photo.ColorSpace"))
++                               "Exif.Photo.ColorSpace", NULL))
+     {
+       exif_cs = gexiv2_metadata_get_tag_long (GEXIV2_METADATA (metadata),
+-                                              "Exif.Photo.ColorSpace");
++                                              "Exif.Photo.ColorSpace", NULL);
+     }
+   else if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                                    "Xmp.exif.ColorSpace"))
++                                    "Xmp.exif.ColorSpace", NULL))
+     {
+       exif_cs = gexiv2_metadata_get_tag_long (GEXIV2_METADATA (metadata),
+-                                              "Xmp.exif.ColorSpace");
++                                              "Xmp.exif.ColorSpace", NULL);
+     }
+ 
+   if (exif_cs == 0x01)
+@@ -1480,7 +1480,7 @@
+           gchar *iop_index;
+ 
+           iop_index = gexiv2_metadata_get_tag_string (GEXIV2_METADATA (metadata),
+-                                                      "Exif.Iop.InteroperabilityIndex");
++                                                      "Exif.Iop.InteroperabilityIndex", NULL);
+ 
+           if (! g_strcmp0 (iop_index, "R03"))
+             {
+@@ -1499,12 +1499,12 @@
+         }
+ 
+       if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                                   "Exif.Nikon3.ColorSpace"))
++                                   "Exif.Nikon3.ColorSpace", NULL))
+         {
+           glong nikon_cs;
+ 
+           nikon_cs = gexiv2_metadata_get_tag_long (GEXIV2_METADATA (metadata),
+-                                                   "Exif.Nikon3.ColorSpace");
++                                                   "Exif.Nikon3.ColorSpace", NULL);
+ 
+           if (nikon_cs == 0x01)
+             {
+@@ -1517,12 +1517,12 @@
+         }
+ 
+       if (gexiv2_metadata_has_tag (GEXIV2_METADATA (metadata),
+-                                   "Exif.Canon.ColorSpace"))
++                                   "Exif.Canon.ColorSpace", NULL))
+         {
+           glong canon_cs;
+ 
+           canon_cs = gexiv2_metadata_get_tag_long (GEXIV2_METADATA (metadata),
+-                                                   "Exif.Canon.ColorSpace");
++                                                   "Exif.Canon.ColorSpace", NULL);
+ 
+           if (canon_cs == 0x01)
+             {
+@@ -1561,54 +1561,54 @@
+   switch (colorspace)
+     {
+     case GIMP_METADATA_COLORSPACE_UNSPECIFIED:
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Photo.ColorSpace");
+-      gexiv2_metadata_clear_tag (g2metadata, "Xmp.exif.ColorSpace");
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Iop.InteroperabilityIndex");
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Nikon3.ColorSpace");
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Canon.ColorSpace");
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Photo.ColorSpace", NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Xmp.exif.ColorSpace", NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Iop.InteroperabilityIndex", NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Nikon3.ColorSpace", NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Canon.ColorSpace", NULL);
+       break;
+ 
+     case GIMP_METADATA_COLORSPACE_UNCALIBRATED:
+-      gexiv2_metadata_set_tag_long (g2metadata, "Exif.Photo.ColorSpace", 0xffff);
+-      if (gexiv2_metadata_has_tag (g2metadata, "Xmp.exif.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Xmp.exif.ColorSpace", 0xffff);
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Iop.InteroperabilityIndex");
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Nikon3.ColorSpace");
+-      gexiv2_metadata_clear_tag (g2metadata, "Exif.Canon.ColorSpace");
++      gexiv2_metadata_set_tag_long (g2metadata, "Exif.Photo.ColorSpace", 0xffff, NULL);
++      if (gexiv2_metadata_has_tag (g2metadata, "Xmp.exif.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Xmp.exif.ColorSpace", 0xffff, NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Iop.InteroperabilityIndex", NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Nikon3.ColorSpace", NULL);
++      gexiv2_metadata_clear_tag (g2metadata, "Exif.Canon.ColorSpace", NULL);
+       break;
+ 
+     case GIMP_METADATA_COLORSPACE_SRGB:
+-      gexiv2_metadata_set_tag_long (g2metadata, "Exif.Photo.ColorSpace", 0x01);
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Xmp.exif.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Xmp.exif.ColorSpace", 0x01);
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Iop.InteroperabilityIndex"))
++      gexiv2_metadata_set_tag_long (g2metadata, "Exif.Photo.ColorSpace", 0x01, NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Xmp.exif.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Xmp.exif.ColorSpace", 0x01, NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Iop.InteroperabilityIndex", NULL))
+         gexiv2_metadata_set_tag_string (g2metadata,
+-                                        "Exif.Iop.InteroperabilityIndex", "R98");
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Nikon3.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Nikon3.ColorSpace", 0x01);
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Canon.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Canon.ColorSpace", 0x01);
++                                        "Exif.Iop.InteroperabilityIndex", "R98", NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Nikon3.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Nikon3.ColorSpace", 0x01, NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Canon.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Canon.ColorSpace", 0x01, NULL);
+       break;
+ 
+     case GIMP_METADATA_COLORSPACE_ADOBERGB:
+-      gexiv2_metadata_set_tag_long (g2metadata, "Exif.Photo.ColorSpace", 0x02);
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Xmp.exif.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Xmp.exif.ColorSpace", 0x02);
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Iop.InteroperabilityIndex"))
++      gexiv2_metadata_set_tag_long (g2metadata, "Exif.Photo.ColorSpace", 0x02, NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Xmp.exif.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Xmp.exif.ColorSpace", 0x02, NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Iop.InteroperabilityIndex", NULL))
+         gexiv2_metadata_set_tag_string (g2metadata,
+-                                        "Exif.Iop.InteroperabilityIndex", "R03");
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Nikon3.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Nikon3.ColorSpace", 0x02);
+-
+-      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Canon.ColorSpace"))
+-        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Canon.ColorSpace", 0x02);
++                                        "Exif.Iop.InteroperabilityIndex", "R03", NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Nikon3.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Nikon3.ColorSpace", 0x02, NULL);
++
++      if (gexiv2_metadata_has_tag (g2metadata, "Exif.Canon.ColorSpace", NULL))
++        gexiv2_metadata_set_tag_long (g2metadata, "Exif.Canon.ColorSpace", 0x02, NULL);
+       break;
+     }
+ }
+@@ -1731,20 +1731,20 @@
+         }
+     }
+ #else
+-  gchar **values = gexiv2_metadata_get_tag_multiple (src, tag);
++  gchar **values = gexiv2_metadata_get_tag_multiple (src, tag, NULL);
+ 
+   if (values)
+     {
+-      gexiv2_metadata_set_tag_multiple (dest, tag, (const gchar **) values);
++      gexiv2_metadata_set_tag_multiple (dest, tag, (const gchar **) values, NULL);
+       g_strfreev (values);
+     }
+   else
+     {
+-      gchar *value = gexiv2_metadata_get_tag_string (src, tag);
++      gchar *value = gexiv2_metadata_get_tag_string (src, tag, NULL);
+ 
+       if (value)
+         {
+-          gexiv2_metadata_set_tag_string (dest, tag, value);
++          gexiv2_metadata_set_tag_string (dest, tag, value, NULL);
+           g_free (value);
+         }
+     }
+--- plug-ins/common/Makefile.in.orig
++++ plug-ins/common/Makefile.in
+@@ -1759,6 +1759,7 @@
+ 	-I$(top_srcdir)	\
+ 	$(GTK_CFLAGS)	\
+ 	$(GEGL_CFLAGS)	\
++	$(GEXIV2_CFLAGS) \
+ 	-I$(includedir)
+ 
+ align_layers_libexecdir = $(gimpplugindir)/plug-ins/align-layers
+--- plug-ins/common/file-heif.c.orig
++++ plug-ins/common/file-heif.c
+@@ -1234,11 +1234,11 @@
+           }
+ 
+         gexiv2_metadata_set_orientation (GEXIV2_METADATA (metadata),
+-                                         GEXIV2_ORIENTATION_NORMAL);
++                                         GEXIV2_ORIENTATION_NORMAL, NULL);
+         gexiv2_metadata_set_metadata_pixel_width (GEXIV2_METADATA (metadata),
+-                                                  width);
++                                                  width, NULL);
+         gexiv2_metadata_set_metadata_pixel_height (GEXIV2_METADATA (metadata),
+-                                                   height);
++                                                   height, NULL);
+         gimp_image_metadata_load_finish (image_ID, "image/heif",
+                                          metadata, flags,
+                                          interactive);
+--- plug-ins/common/file-jpegxl.c.orig
++++ plug-ins/common/file-jpegxl.c
+@@ -719,11 +719,11 @@
+                     }
+ 
+                   gexiv2_metadata_set_orientation (GEXIV2_METADATA (metadata),
+-                                                   GEXIV2_ORIENTATION_NORMAL);
++                                                   GEXIV2_ORIENTATION_NORMAL, NULL);
+                   gexiv2_metadata_set_metadata_pixel_width (GEXIV2_METADATA (metadata),
+-                                                            basicinfo.xsize);
++                                                            basicinfo.xsize, NULL);
+                   gexiv2_metadata_set_metadata_pixel_height (GEXIV2_METADATA (metadata),
+-                                                             basicinfo.ysize);
++                                                             basicinfo.ysize, NULL);
+                   gimp_image_metadata_load_finish (image, "image/jxl", metadata,
+                                                    GIMP_METADATA_LOAD_COMMENT | GIMP_METADATA_LOAD_RESOLUTION,
+                                                    (run_mode == GIMP_RUN_INTERACTIVE));
+--- plug-ins/file-tiff/file-tiff-save.c.orig
++++ plug-ins/file-tiff/file-tiff-save.c
+@@ -877,7 +877,7 @@
+   for (int k = 0; k < n_keys; k++)
+     {
+       gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata),
+-                                 exif_tags_to_remove[k]);
++                                 exif_tags_to_remove[k], NULL);
+     }
+ 
+   /* get rid of all the EXIF tags for anything but the first sub image. */
+@@ -889,13 +889,13 @@
+       if (g_str_has_prefix (*tag, "Exif.Image")
+           && (*tag)[strlen ("Exif.Image")] >= '0'
+           && (*tag)[strlen ("Exif.Image")] <= '9')
+-        gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), *tag);
++        gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), *tag, NULL);
+       if (g_str_has_prefix (*tag, "Exif.SubImage")
+           && (*tag)[strlen ("Exif.SubImage")] >= '0'
+           && (*tag)[strlen ("Exif.SubImage")] <= '9')
+-        gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), *tag);
++        gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), *tag, NULL);
+       if (g_str_has_prefix (*tag, "Exif.Thumbnail"))
+-        gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), *tag);
++        gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), *tag, NULL);
+     }
+ 
+   gimp_metadata_set_bits_per_sample (metadata, saved_bpp);
+--- plug-ins/metadata/Makefile.in.orig
++++ plug-ins/metadata/Makefile.in
+@@ -656,6 +656,7 @@
+ 	-I$(top_srcdir)	\
+ 	$(GTK_CFLAGS)	\
+ 	$(GEGL_CFLAGS)	\
++	$(GEXIV2_CFLAGS) \
+ 	-I$(includedir)
+ 
+ metadata_viewer_LDADD = \
+--- plug-ins/metadata/metadata-editor.c.orig
++++ plug-ins/metadata/metadata-editor.c
+@@ -785,7 +785,7 @@
+           g_snprintf ((gchar *) &tag, 256, "%s[%d]", header, row);
+           g_snprintf ((gchar *) &tag, 256, "%s%s",
+                       (gchar *) &tag, (gchar *) tags[col]);
+-          if (gexiv2_metadata_has_tag (metadata, (gchar *) &tag))
++          if (gexiv2_metadata_has_tag (metadata, (gchar *) &tag, NULL))
+             {
+               tagcount++;
+               break;
+@@ -827,7 +827,7 @@
+           g_snprintf ((gchar *) &tag, 256, "%s%s",
+                       (gchar *) &tag, (gchar *) tags[col]);
+ 
+-          value = gexiv2_metadata_get_tag_string (metadata, (gchar *) &tag);
++          value = gexiv2_metadata_get_tag_string (metadata, (gchar *) &tag, NULL);
+           g_log (ME_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "get_tags tag: %s, value: %s", (gchar *) &tag, value);
+ 
+           _datarow = (gchar **) tagdata[row-1];
+@@ -1966,7 +1966,7 @@
+                                    imageSupplierInfoTags[i].id);
+ 
+       value = gexiv2_metadata_get_tag_interpreted_string (metadata,
+-                                                          imageSupplierInfoTags[i].tag);
++                                                          imageSupplierInfoTags[i].tag, NULL);
+ 
+       if (value)
+         {
+@@ -1998,7 +1998,7 @@
+                                    locationCreationInfoTags[i].id);
+ 
+       value = gexiv2_metadata_get_tag_interpreted_string (metadata,
+-                                                          locationCreationInfoTags[i].tag);
++                                                          locationCreationInfoTags[i].tag, NULL);
+ 
+       if (value)
+         {
+@@ -2082,7 +2082,7 @@
+ 
+           value = NULL;
+           values = gexiv2_metadata_get_tag_multiple (metadata,
+-                                                     default_metadata_tags[i].tag);
++                                                     default_metadata_tags[i].tag, NULL);
+ 
+           if (values)
+             {
+@@ -2124,7 +2124,7 @@
+                 * and interpret based on the CharacterSet tag.
+                 */
+               equiv_values = gexiv2_metadata_get_tag_multiple (metadata,
+-                                                        equivalent_metadata_tags[index].tag);
++                                                        equivalent_metadata_tags[index].tag, NULL);
+ 
+               if (equiv_values)
+                 {
+@@ -2158,7 +2158,7 @@
+       else
+         {
+           value = gexiv2_metadata_get_tag_interpreted_string (metadata,
+-                                                              default_metadata_tags[i].tag);
++                                                              default_metadata_tags[i].tag, NULL);
+ 
+           if (value)
+             {
+@@ -2190,7 +2190,7 @@
+                * and interpret based on the CharacterSet tag.
+                */
+               values = gexiv2_metadata_get_tag_multiple (metadata,
+-                                                        equivalent_metadata_tags[index].tag);
++                                                        equivalent_metadata_tags[index].tag, NULL);
+ 
+               if (values)
+                 {
+@@ -3717,7 +3717,7 @@
+       widget = builder_get_widget (builder, creatorContactInfoTags[i].id);
+ 
+       value = gexiv2_metadata_get_tag_interpreted_string (metadata,
+-                                                          creatorContactInfoTags[i].tag);
++                                                          creatorContactInfoTags[i].tag, NULL);
+ 
+       if (value)
+         {
+@@ -3787,14 +3787,14 @@
+                 const gchar  *name,
+                 const gchar  *value)
+ {
+-  gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), name);
++  gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), name, NULL);
+ 
+   if (metadata == NULL) return;
+   if (name == NULL) return;
+   if (value == NULL) return;
+ 
+   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                        name, value))
++                                        name, value, NULL))
+     {
+       set_tag_failed (name);
+     }
+@@ -3887,7 +3887,7 @@
+   gchar          temp_tag[1024];
+ 
+   /* Clear old tag data first */
+-  gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), header_tag);
++  gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), header_tag, NULL);
+ 
+   for (row = 0; row < 256; row++)
+     {
+@@ -3897,7 +3897,7 @@
+         {
+           g_snprintf (temp_tag, sizeof (temp_tag), "%s[%d]%s",
+                       header_tag, row, locationshown[item]);
+-          gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), temp_tag);
++          gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), temp_tag, NULL);
+         }
+     }
+ 
+@@ -3911,7 +3911,7 @@
+ 
+   gexiv2_metadata_set_xmp_tag_struct (GEXIV2_METADATA (metadata),
+                                       header_tag,
+-                                      GEXIV2_STRUCTURE_XA_BAG);
++                                      GEXIV2_STRUCTURE_XA_BAG, NULL);
+ 
+   /* We need a separate counter because an empty row will not be written */
+   counter = 1;
+@@ -4021,14 +4021,14 @@
+       g_log (ME_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "Tag: %s, output string: %s", tag, lng_lat);
+ 
+       if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (metadata),
+-                                            tag, lng_lat))
++                                            tag, lng_lat, NULL))
+         {
+           set_tag_failed (tag);
+         }
+     }
+   else
+     {
+-      gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), tag);
++      gexiv2_metadata_clear_tag (GEXIV2_METADATA (metadata), tag, NULL);
+       g_log (ME_LOG_DOMAIN, G_LOG_LEVEL_INFO, "Removed tag %s (no value).", tag);
+     }
+ }
+@@ -4093,7 +4093,7 @@
+     {
+       if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                             creatorContactInfoHeader.header,
+-                                            "type=\"Struct\""))
++                                            "type=\"Struct\"", NULL))
+         {
+           set_tag_failed (creatorContactInfoTags[i].tag);
+         }
+@@ -4109,7 +4109,7 @@
+ 
+               if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                     creatorContactInfoTags[i].tag,
+-                                                    gtk_entry_get_text (entry)))
++                                                    gtk_entry_get_text (entry), NULL))
+                 {
+                   set_tag_failed (creatorContactInfoTags[i].tag);
+                 }
+@@ -4130,7 +4130,7 @@
+ 
+               if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                     creatorContactInfoTags[i].tag,
+-                                                    text))
++                                                    text, NULL))
+                 {
+                   set_tag_failed (creatorContactInfoTags[i].tag);
+                 }
+@@ -4145,12 +4145,12 @@
+   else
+     {
+       gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                 creatorContactInfoHeader.header);
++                                 creatorContactInfoHeader.header, NULL);
+ 
+       for (i = 0; i < creatorContactInfoHeader.size; i++)
+         {
+           gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                     creatorContactInfoTags[i].tag);
++                                     creatorContactInfoTags[i].tag, NULL);
+         }
+     }
+ 
+@@ -4199,7 +4199,7 @@
+ 
+               if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                     default_metadata_tags[i].tag,
+-                                                    alt_str))
++                                                    alt_str, NULL))
+                 {
+                   set_tag_failed (default_metadata_tags[i].tag);
+                 }
+@@ -4213,13 +4213,13 @@
+                   default_metadata_tags[i].xmp_type == GIMP_XMP_NONE)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   gexiv2_metadata_set_xmp_tag_struct (GEXIV2_METADATA (g_metadata),
+                                                       default_metadata_tags[i].tag,
+-                                                      GEXIV2_STRUCTURE_XA_NONE);
++                                                      GEXIV2_STRUCTURE_XA_NONE, NULL);
+                   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         default_metadata_tags[i].tag,
+-                                                        text_value))
++                                                        text_value, NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4227,10 +4227,10 @@
+               else
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         default_metadata_tags[i].tag,
+-                                                        text_value))
++                                                        text_value, NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4240,11 +4240,11 @@
+               if (index > -1)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             equivalent_metadata_tags[index].tag);
++                                             equivalent_metadata_tags[index].tag, NULL);
+                   if (*text_value &&
+                       ! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         equivalent_metadata_tags[index].tag,
+-                                                        text_value))
++                                                        text_value, NULL))
+                     {
+                       set_tag_failed (equivalent_metadata_tags[index].tag);
+                     }
+@@ -4270,7 +4270,7 @@
+           text = gtk_text_buffer_get_text (buffer, &start, &end, TRUE);
+ 
+           gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                     default_metadata_tags[i].tag);
++                                     default_metadata_tags[i].tag, NULL);
+ 
+           if (text && *text)
+             {
+@@ -4279,10 +4279,10 @@
+                 {
+                   gexiv2_metadata_set_xmp_tag_struct (GEXIV2_METADATA (g_metadata),
+                                                       default_metadata_tags[i].tag,
+-                                                      GEXIV2_STRUCTURE_XA_NONE);
++                                                      GEXIV2_STRUCTURE_XA_NONE, NULL);
+                   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         default_metadata_tags[i].tag,
+-                                                        text))
++                                                        text, NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4292,14 +4292,14 @@
+                   gchar **multi;
+ 
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+ 
+                   /* We have one value per line. */
+                   multi = g_strsplit (text, "\n", 0);
+ 
+                   if (! gexiv2_metadata_set_tag_multiple (GEXIV2_METADATA (g_metadata),
+                                                           default_metadata_tags[i].tag,
+-                                                          (const gchar **) multi))
++                                                          (const gchar **) multi, NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4311,7 +4311,7 @@
+             if (index > -1)
+               {
+                 gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                           equivalent_metadata_tags[index].tag);
++                                           equivalent_metadata_tags[index].tag, NULL);
+ 
+                 if (text && *text)
+                   {
+@@ -4323,7 +4323,7 @@
+ 
+                         if (! gexiv2_metadata_set_tag_multiple (GEXIV2_METADATA (g_metadata),
+                                                                 equivalent_metadata_tags[index].tag,
+-                                                                (const gchar **) multi))
++                                                                (const gchar **) multi, NULL))
+                           {
+                             set_tag_failed (equivalent_metadata_tags[index].tag);
+                           }
+@@ -4335,7 +4335,7 @@
+                         /* Convert from multiline to single line: keep the \n and just add the whole text. */
+                         if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                               equivalent_metadata_tags[index].tag,
+-                                                              text))
++                                                              text, NULL))
+                           {
+                             set_tag_failed (equivalent_metadata_tags[index].tag);
+                           }
+@@ -4374,9 +4374,9 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             "Iptc.Application2.Urgency");
++                                             "Iptc.Application2.Urgency", NULL);
+                 }
+               else
+                 {
+@@ -4386,10 +4386,10 @@
+ 
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  save);
++                                                  save, NULL);
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   "Iptc.Application2.Urgency",
+-                                                  save);
++                                                  save, NULL);
+                   g_free (save);
+                 }
+             }
+@@ -4400,7 +4400,7 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                 }
+               else
+                 {
+@@ -4413,7 +4413,7 @@
+ 
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  save_value);
++                                                  save_value, NULL);
+                   g_free (save_value);
+                 }
+             }
+@@ -4422,7 +4422,7 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                 }
+               else
+                 {
+@@ -4432,7 +4432,7 @@
+ 
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  save);
++                                                  save, NULL);
+                   g_free (save);
+                 }
+             }
+@@ -4443,13 +4443,13 @@
+                 {
+                 case 0:
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   break;
+ 
+                 case 1:
+                   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         default_metadata_tags[i].tag,
+-                                                        "male"))
++                                                        "male", NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4458,7 +4458,7 @@
+                 case 2:
+                   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         default_metadata_tags[i].tag,
+-                                                        "female"))
++                                                        "female", NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4467,7 +4467,7 @@
+                 case 3:
+                   if (! gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                         default_metadata_tags[i].tag,
+-                                                        "other"))
++                                                        "other", NULL))
+                     {
+                       set_tag_failed (default_metadata_tags[i].tag);
+                     }
+@@ -4481,19 +4481,19 @@
+                 {
+                 case 0:
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   break;
+ 
+                 case 1:
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  "E");
++                                                  "E", NULL);
+                   break;
+ 
+                 case 2:
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  "W");
++                                                  "W", NULL);
+                   break;
+                 }
+             }
+@@ -4504,19 +4504,19 @@
+                 {
+                 case 0:
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   break;
+ 
+                 case 1:
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  "N");
++                                                  "N", NULL);
+                   break;
+ 
+                 case 2:
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  "S");
++                                                  "S", NULL);
+                   break;
+                 }
+             }
+@@ -4527,19 +4527,19 @@
+                 {
+                 case 0:
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                   break;
+ 
+                 case 1:
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  "0");
++                                                  "0", NULL);
+                   break;
+ 
+                 case 2:
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  "1");
++                                                  "1", NULL);
+                   break;
+                 }
+             }
+@@ -4549,13 +4549,13 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                 }
+               else
+                 {
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  modelreleasestatus[value].data);
++                                                  modelreleasestatus[value].data, NULL);
+                 }
+             }
+           else if (! strcmp ("Xmp.plus.PropertyReleaseStatus",
+@@ -4564,13 +4564,13 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                 }
+               else
+                 {
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  propertyreleasestatus[value].data);
++                                                  propertyreleasestatus[value].data, NULL);
+                 }
+             }
+           else if (! strcmp ("Xmp.plus.MinorModelAgeDisclosure",
+@@ -4579,13 +4579,13 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                 }
+               else
+                 {
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  minormodelagedisclosure[value].data);
++                                                  minormodelagedisclosure[value].data, NULL);
+                 }
+             }
+           else if (! strcmp ("Xmp.iptcExt.DigitalSourceType",
+@@ -4594,13 +4594,13 @@
+               if (value == 0)
+                 {
+                   gexiv2_metadata_clear_tag (GEXIV2_METADATA (g_metadata),
+-                                             default_metadata_tags[i].tag);
++                                             default_metadata_tags[i].tag, NULL);
+                 }
+               else
+                 {
+                   gexiv2_metadata_set_tag_string (GEXIV2_METADATA (g_metadata),
+                                                   default_metadata_tags[i].tag,
+-                                                  digitalsourcetype[value].data);
++                                                  digitalsourcetype[value].data, NULL);
+                 }
+             }
+         }
+--- plug-ins/metadata/metadata-viewer.c.orig
++++ plug-ins/metadata/metadata-viewer.c
+@@ -355,7 +355,7 @@
+ {
+   const gchar *tag_type;
+ 
+-  tag_type = gexiv2_metadata_get_tag_type (tag);
++  tag_type = gexiv2_metadata_get_tag_type (tag, NULL);
+ 
+   return (g_strcmp0 (tag_type, "Byte")      != 0 &&
+           g_strcmp0 (tag_type, "Undefined") != 0 &&
+@@ -390,7 +390,7 @@
+ {
+   gchar *value;
+ 
+-  value = gexiv2_metadata_get_tag_interpreted_string (metadata, tag);
++  value = gexiv2_metadata_get_tag_interpreted_string (metadata, tag, NULL);
+   metadata_dialog_add_tag (store, iter, tag_column, value_column,
+                            tag, gettext (value));
+   g_free (value);
+@@ -438,7 +438,7 @@
+ {
+   gchar **values;
+ 
+-  values = gexiv2_metadata_get_tag_multiple (GEXIV2_METADATA (metadata), tag);
++  values = gexiv2_metadata_get_tag_multiple (GEXIV2_METADATA (metadata), tag, NULL);
+ 
+   if (values)
+     {
+@@ -562,7 +562,7 @@
+                   g_free (str2);
+                   g_free (str3);
+                   value = gexiv2_metadata_get_tag_string (metadata,
+-                                                          "Exif.GPSInfo.GPSAltitudeRef");
++                                                          "Exif.GPSInfo.GPSAltitudeRef", NULL);
+ 
+                   if (value)
+                     {
+@@ -586,7 +586,7 @@
+         }
+       else if (! strcmp ("Exif.Photo.UserComment", tag))
+         {
+-          value = gexiv2_metadata_get_tag_interpreted_string (metadata, tag);
++          value = gexiv2_metadata_get_tag_interpreted_string (metadata, tag, NULL);
+           /* Can start with charset. Remove part that is not relevant. */
+           value = metadata_interpret_user_comment (value);
+ 
+@@ -598,7 +598,7 @@
+       else
+         {
+           if (g_str_has_prefix (tag, "Xmp.") &&
+-              g_strcmp0 (gexiv2_metadata_get_tag_type (tag), "XmpText") != 0)
++              g_strcmp0 (gexiv2_metadata_get_tag_type (tag, NULL), "XmpText") != 0)
+             {
+               metadata_dialog_add_multiple_values (GEXIV2_METADATA (metadata),
+                                                    tag, store,
+@@ -630,7 +630,7 @@
+       gchar *value;
+       gchar *value_utf8;
+ 
+-      value      = gexiv2_metadata_get_tag_interpreted_string (metadata, tag);
++      value      = gexiv2_metadata_get_tag_interpreted_string (metadata, tag, NULL);
+       if (! g_utf8_validate (value, -1, NULL))
+         {
+           value_utf8 = g_locale_to_utf8 (value, -1, NULL, NULL, NULL);
+@@ -653,7 +653,7 @@
+       GString      *str;
+       gint          i;
+ 
+-      bytes = gexiv2_metadata_get_tag_raw (metadata, tag);
++      bytes = gexiv2_metadata_get_tag_raw (metadata, tag, NULL);
+       data  = g_bytes_get_data (bytes, &size);
+ 
+       if (! truncate)
+--- plug-ins/metadata/metadata-xml.c.orig
++++ plug-ins/metadata/metadata-xml.c
+@@ -871,7 +871,7 @@
+                   if (force_write == TRUE)
+                     gexiv2_metadata_set_tag_string (args->metadata,
+                                                     str_tag_name,
+-                                                    str_tag_value);
++                                                    str_tag_value, NULL);
+                   break;
+                 }
+             }
+@@ -896,7 +896,7 @@
+                       if (force_write == TRUE)
+                         gexiv2_metadata_set_tag_string (args->metadata,
+                                                         str_tag_name,
+-                                                        str_tag_value);
++                                                        str_tag_value, NULL);
+ #endif
+                       break;
+                     }
+@@ -919,7 +919,7 @@
+                       if (force_write == TRUE)
+                         gexiv2_metadata_set_tag_string (args->metadata,
+                                                         str_tag_name,
+-                                                        str_tag_value);
++                                                        str_tag_value, NULL);
+ #endif
+                       break;
+                     }
