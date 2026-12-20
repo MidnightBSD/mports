@@ -708,3 +708,4 @@ graphics/libosmesa||2026-12-06|EOLed upstream
 graphics/mesa-gallium-xa||2026-12-06|EOLed upstream
 lang/clover||2026-12-06|EOLed upstream
 www/chromium-bin|www/chromium|2026-12-20|Obsolete FreeBSD Chromium 84 binary port; use www/chromium or www/ungoogled-chromium
+www/firefox-freebsd|www/firefox|2026-12-20|Obsolete FreeBSD 12 Firefox 111 binary port; use www/firefox or www/firefox-esr
