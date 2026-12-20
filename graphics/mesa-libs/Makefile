@@ -1,6 +1,6 @@
 PORTNAME=	mesa-libs
 PORTVERSION=	${MESAVERSION}
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	graphics
 
 COMMENT=	OpenGL libraries that support GLX and EGL clients
@@ -50,6 +50,10 @@ LDFLAGS_i386=	-Wl,-znotext
 # stripped in post-install (they belong to graphics/mesa-dri).
 GALLIUM_DRIVERS=	crocus i915 iris llvmpipe panfrost r300 r600 radeonsi \
 			svga virgl zink
+# Match mesa-dri: Panfrost is only available on aarch64.
+.if ${ARCH} != aarch64
+GALLIUM_DRIVERS:=	${GALLIUM_DRIVERS:Npanfrost}
+.endif
 .if ${ARCH} != amd64 && ${ARCH} != i386 && ${ARCH} != x86_64
 GALLIUM_DRIVERS:=	${GALLIUM_DRIVERS:Ncrocus:Ni915:Niris}
 .endif
