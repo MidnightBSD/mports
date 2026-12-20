@@ -1,5 +1,5 @@
 PORTNAME=	ungoogled-chromium
-PORTVERSION=	157.0.8103.78
+PORTVERSION=	159.0.8154.112
 PULSEMV=	16
 PULSEV=		${PULSEMV}.1
 UGVERSION=	${DISTVERSION}-1
@@ -142,6 +142,7 @@ GN_ARGS+=	enable_widevine=true \
 		is_clang=true \
 		optimize_webui=true \
 		toolkit_views=true \
+		use_alloc_token=false \
 		use_allocator_shim=false \
 		use_aura=true \
 		use_custom_libcxx=true \
@@ -319,6 +320,8 @@ LDFLAGS_i386=	-Wl,-znotext
 MAKE_ENV+=	C_INCLUDE_PATH=${LOCALBASE}/include \
 		CPLUS_INCLUDE_PATH=${LOCALBASE}/include \
 		__FreeBSD__=13 __FreeBSD__version=1303501
+
+MAKE_ENV+=	PYTHONPYCACHEPREFIX=${WRKDIR}/pycache
 
 WRKSRC=		${WRKDIR}/chromium-${DISTVERSION}
 
