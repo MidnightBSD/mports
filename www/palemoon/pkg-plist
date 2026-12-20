@@ -6,13 +6,25 @@ palemoon/browser/defaults/profile/chrome/userContent-example.css
 palemoon/browser/components/libbrowsercomps.so
 palemoon/browser/components/components.manifest
 palemoon/browser/extensions/{972ce4c6-7e08-4474-a285-3208198ce6fd}.xpi
+palemoon/browser/internal-userscripts/elementfrompoint-finite-polyfill.user.js
+palemoon/browser/internal-userscripts/getanimations-polyfill.user.js
+palemoon/browser/internal-userscripts/imagedecode-polyfill.user.js
+palemoon/browser/internal-userscripts/intl-displaynames-polyfill.user.js
+palemoon/browser/internal-userscripts/intl-listformat-polyfill.user.js
+palemoon/browser/internal-userscripts/intl-relativetimeformat-formattoparts-polyfill.user.js
+palemoon/browser/internal-userscripts/intl-segmenter-polyfill.user.js
+palemoon/browser/internal-userscripts/readablestream-pipethrough-polyfill.user.js
+palemoon/browser/internal-userscripts/readablestream-pipeto-polyfill.user.js
+palemoon/browser/internal-userscripts/textdecoderstream-polyfill.user.js
+palemoon/browser/internal-userscripts/textencoderstream-polyfill.user.js
+palemoon/browser/internal-userscripts/transformstream-polyfill.user.js
+palemoon/browser/internal-userscripts/webauthn-microsoft-shim.user.js
 palemoon/browser/searchplugins/yahoo.xml
 palemoon/browser/searchplugins/ekoru.xml
 palemoon/browser/searchplugins/wikipedia.xml
 palemoon/browser/searchplugins/duckduckgo-palemoon.xml
 palemoon/browser/searchplugins/mojeek.xml
 palemoon/browser/searchplugins/ecosia.xml
-palemoon/browser/searchplugins/twitter.xml
 palemoon/browser/searchplugins/bing.xml
 palemoon/browser/chrome/icons/default/default48.png
 palemoon/browser/chrome/icons/default/default32.png
@@ -46,7 +58,6 @@ palemoon/dictionaries/en-US.aff
 palemoon/license.txt
 palemoon/libplds4.so
 palemoon/libmozavcodec.so
-palemoon/gtk2/libmozgtk.so
 palemoon/libmozsqlite3.so
 palemoon/libsoftokn3.so
 palemoon/libplc4.so
@@ -60,6 +71,7 @@ palemoon/dependentlibs.list
 @dir palemoon/browser/defaults
 @dir palemoon/browser/components
 @dir palemoon/browser/extensions
+@dir palemoon/browser/internal-userscripts
 @dir palemoon/browser/searchplugins
 @dir palemoon/browser/chrome/icons/default
 @dir palemoon/browser/chrome/icons
@@ -69,5 +81,4 @@ palemoon/dependentlibs.list
 @dir palemoon/defaults
 @dir palemoon/fonts
 @dir palemoon/dictionaries
-@dir palemoon/gtk2
 @dir palemoon

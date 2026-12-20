@@ -1,9 +1,9 @@
 PORTNAME=	palemoon
-PORTVERSION=	34.0.1
+PORTVERSION=	35.0.3
 PORTREVISION=	0
 CATEGORIES=	www
-MASTER_SITES=	https://archive.palemoon.org/palemoon/34.x/${PORTVERSION}/FreeBSD/
-DISTFILES=	palemoon-34.0.1.freebsd13.5-x86_64-gtk3.tar.xz
+MASTER_SITES=	https://archive.palemoon.org/palemoon/35.x/${PORTVERSION}/FreeBSD/
+DISTFILES=	palemoon-${PORTVERSION}.freebsd14.4-x86_64-gtk3.tar.xz
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Pale Moon for FreeBSD
@@ -11,13 +11,11 @@ WWW=		https://www.palemoon.org/
 
 LICENSE=	MPL20
 
-LIB_DEPENDS+=	libicui18n.so:devel/icu \
-		libvpx.so:multimedia/libvpx \
+LIB_DEPENDS+=	libvpx.so:multimedia/libvpx \
 		libevent.so:devel/libevent \
 		libstartup-notification-1.so:x11/startup-notification \
 		libnspr4.so:devel/nspr \
 		libnss3.so:security/nss \
-		libicui18n.so.67:devel/icu \
 		libharfbuzz.so:print/harfbuzz \
 		libgraphite2.so.3:graphics/graphite2 \
 		libpng16.so:graphics/png \
@@ -37,9 +35,9 @@ LIB_DEPENDS+=	libicui18n.so:devel/icu \
 USES=		compiler:c++17-lang cpe gl gettext gmake gnome iconv jpeg localbase perl5 pkgconfig \
 		desktop-file-utils tar:xz
 CPE_VENDOR=	palemoon
-USE_GL=         gl
-USE_GNOME=      cairo gdkpixbuf gtk20 gtk30
-USE_XORG=       x11 xcb xcomposite xdamage xext xfixes xrender xt
+USE_GL=		gl
+USE_GNOME=	cairo gdkpixbuf gtk20 gtk30
+USE_XORG=	x11 xcb xcomposite xdamage xext xfixes xrender xt
 
 INSTALLS_ICONS=	yes
 
