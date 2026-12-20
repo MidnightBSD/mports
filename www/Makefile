@@ -30,7 +30,6 @@
     SUBDIR += bozohttpd
     SUBDIR += caddy
     SUBDIR += chromium
-    SUBDIR += chromium-bin
     SUBDIR += clearsilver
     SUBDIR += codeigniter
     SUBDIR += corepack
