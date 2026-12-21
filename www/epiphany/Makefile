@@ -1,5 +1,5 @@
 PORTNAME=	epiphany
-PORTVERSION=	51.0
+PORTVERSION=	51.3
 PORTREVISION=	0
 CATEGORIES=	www gnome
 MASTER_SITES=	GNOME
@@ -25,6 +25,7 @@ LIB_DEPENDS=	libgcr-4.so:security/gcr \
 		libnettle.so:security/nettle \
 		libportal.so:deskutils/libportal \
 		libportal-gtk4.so:deskutils/libportal-gtk4 \
+		libpwquality.so:security/libpwquality \
 		libwebkitgtk-6.0.so:www/webkit2-gtk@60
 RUN_DEPENDS=	gsettings-desktop-schemas>=0:devel/gsettings-desktop-schemas \
 		iso-codes>=0:misc/iso-codes \
