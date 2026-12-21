@@ -469,6 +469,7 @@
     SUBDIR += vectorcraft
     SUBDIR += vulkan-headers
     SUBDIR += vulkan-loader
+    SUBDIR += vulkan-memory-allocator
     SUBDIR += vulkan-tools
     SUBDIR += waifu2x-converter-cpp
     SUBDIR += waifu2x-ncnn-vulkan

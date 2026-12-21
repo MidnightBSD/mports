@@ -1,0 +1,5 @@
+Vulkan Memory Allocator (VMA) is a single-header C++ library for
+allocating and managing Vulkan device memory. It provides functions to
+select optimal memory types, sub-allocate memory blocks, handle buffer
+and image creation, and support features such as custom pools,
+defragmentation, and allocation statistics.
