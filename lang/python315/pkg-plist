@@ -91,6 +91,7 @@ include/python%%XYDOT%%%%ABI%%/floatobject.h
 include/python%%XYDOT%%%%ABI%%/frameobject.h
 include/python%%XYDOT%%%%ABI%%/genericaliasobject.h
 include/python%%XYDOT%%%%ABI%%/import.h
+include/python%%XYDOT%%%%ABI%%/internal/mimalloc/mimalloc-stats.h
 include/python%%XYDOT%%%%ABI%%/internal/mimalloc/mimalloc.h
 include/python%%XYDOT%%%%ABI%%/internal/mimalloc/mimalloc/atomic.h
 include/python%%XYDOT%%%%ABI%%/internal/mimalloc/mimalloc/internal.h
@@ -1872,7 +1873,7 @@ lib/python%%XYDOT%%/ensurepip/__pycache__/__main__.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/ensurepip/__pycache__/_uninstall.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/ensurepip/__pycache__/_uninstall.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/ensurepip/__pycache__/_uninstall.cpython-%%XY%%.pyc
-lib/python%%XYDOT%%/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl
+lib/python%%XYDOT%%/ensurepip/_bundled/pip-26.3-py3-none-any.whl
 lib/python%%XYDOT%%/ensurepip/_uninstall.py
 lib/python%%XYDOT%%/enum.py
 lib/python%%XYDOT%%/filecmp.py
@@ -3550,9 +3551,6 @@ lib/python%%XYDOT%%/test/__pycache__/test_faulthandler.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_fcntl.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_fcntl.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_fcntl.cpython-%%XY%%.pyc
-lib/python%%XYDOT%%/test/__pycache__/test_file_eintr.cpython-%%XY%%.opt-1.pyc
-lib/python%%XYDOT%%/test/__pycache__/test_file_eintr.cpython-%%XY%%.opt-2.pyc
-lib/python%%XYDOT%%/test/__pycache__/test_file_eintr.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_filecmp.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_filecmp.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_filecmp.cpython-%%XY%%.pyc
@@ -4312,9 +4310,6 @@ lib/python%%XYDOT%%/test/__pycache__/test_webbrowser.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_winapi.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_winapi.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_winapi.cpython-%%XY%%.pyc
-lib/python%%XYDOT%%/test/__pycache__/test_winconsoleio.cpython-%%XY%%.opt-1.pyc
-lib/python%%XYDOT%%/test/__pycache__/test_winconsoleio.cpython-%%XY%%.opt-2.pyc
-lib/python%%XYDOT%%/test/__pycache__/test_winconsoleio.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_winreg.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_winreg.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/__pycache__/test_winreg.cpython-%%XY%%.pyc
@@ -4452,6 +4447,7 @@ lib/python%%XYDOT%%/test/certdata/capath/99d0fa06.0
 lib/python%%XYDOT%%/test/certdata/capath/b1930218.0
 lib/python%%XYDOT%%/test/certdata/capath/ceff1710.0
 lib/python%%XYDOT%%/test/certdata/cert3.pem
+lib/python%%XYDOT%%/test/certdata/distrusted.zip
 lib/python%%XYDOT%%/test/certdata/ffdh3072.pem
 lib/python%%XYDOT%%/test/certdata/idnsans.pem
 lib/python%%XYDOT%%/test/certdata/keycert.passwd.pem
@@ -4789,6 +4785,9 @@ lib/python%%XYDOT%%/test/libregrtest/__pycache__/setup.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/libregrtest/__pycache__/single.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/libregrtest/__pycache__/single.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/libregrtest/__pycache__/single.cpython-%%XY%%.pyc
+lib/python%%XYDOT%%/test/libregrtest/__pycache__/skipped.cpython-%%XY%%.opt-1.pyc
+lib/python%%XYDOT%%/test/libregrtest/__pycache__/skipped.cpython-%%XY%%.opt-2.pyc
+lib/python%%XYDOT%%/test/libregrtest/__pycache__/skipped.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/libregrtest/__pycache__/testresult.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/libregrtest/__pycache__/testresult.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/libregrtest/__pycache__/testresult.cpython-%%XY%%.pyc
@@ -4820,6 +4819,7 @@ lib/python%%XYDOT%%/test/libregrtest/runtests.py
 lib/python%%XYDOT%%/test/libregrtest/save_env.py
 lib/python%%XYDOT%%/test/libregrtest/setup.py
 lib/python%%XYDOT%%/test/libregrtest/single.py
+lib/python%%XYDOT%%/test/libregrtest/skipped.py
 lib/python%%XYDOT%%/test/libregrtest/testresult.py
 lib/python%%XYDOT%%/test/libregrtest/tsan.py
 lib/python%%XYDOT%%/test/libregrtest/utils.py
@@ -6038,7 +6038,6 @@ lib/python%%XYDOT%%/test/test_extcall.py
 lib/python%%XYDOT%%/test/test_external_inspection.py
 lib/python%%XYDOT%%/test/test_faulthandler.py
 lib/python%%XYDOT%%/test/test_fcntl.py
-lib/python%%XYDOT%%/test/test_file_eintr.py
 lib/python%%XYDOT%%/test/test_filecmp.py
 lib/python%%XYDOT%%/test/test_fileinput.py
 lib/python%%XYDOT%%/test/test_fileutils.py
@@ -6123,9 +6122,6 @@ lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_grp.cpython-%%XY%%
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_heapq.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_heapq.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_heapq.cpython-%%XY%%.pyc
-lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_io.cpython-%%XY%%.opt-1.pyc
-lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_io.cpython-%%XY%%.opt-2.pyc
-lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_io.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_iteration.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_iteration.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_iteration.cpython-%%XY%%.pyc
@@ -6162,6 +6158,9 @@ lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_pickle.cpython-%%X
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_pwd.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_pwd.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_pwd.cpython-%%XY%%.pyc
+lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_qsbr.cpython-%%XY%%.opt-1.pyc
+lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_qsbr.cpython-%%XY%%.opt-2.pyc
+lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_qsbr.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_races.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_races.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_free_threading/__pycache__/test_races.cpython-%%XY%%.pyc
@@ -6248,7 +6247,6 @@ lib/python%%XYDOT%%/test/test_free_threading/test_gc.py
 lib/python%%XYDOT%%/test/test_free_threading/test_generators.py
 lib/python%%XYDOT%%/test/test_free_threading/test_grp.py
 lib/python%%XYDOT%%/test/test_free_threading/test_heapq.py
-lib/python%%XYDOT%%/test/test_free_threading/test_io.py
 lib/python%%XYDOT%%/test/test_free_threading/test_iteration.py
 lib/python%%XYDOT%%/test/test_free_threading/test_itertools.py
 lib/python%%XYDOT%%/test/test_free_threading/test_itertools_combinatoric.py
@@ -6261,6 +6259,7 @@ lib/python%%XYDOT%%/test/test_free_threading/test_monitoring.py
 lib/python%%XYDOT%%/test/test_free_threading/test_os.py
 lib/python%%XYDOT%%/test/test_free_threading/test_pickle.py
 lib/python%%XYDOT%%/test/test_free_threading/test_pwd.py
+lib/python%%XYDOT%%/test/test_free_threading/test_qsbr.py
 lib/python%%XYDOT%%/test/test_free_threading/test_races.py
 lib/python%%XYDOT%%/test/test_free_threading/test_re.py
 lib/python%%XYDOT%%/test/test_free_threading/test_readline.py
@@ -6981,9 +6980,15 @@ lib/python%%XYDOT%%/test/test_io/__pycache__/test_bufferedio.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_file.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_file.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_file.cpython-%%XY%%.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_file_eintr.cpython-%%XY%%.opt-1.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_file_eintr.cpython-%%XY%%.opt-2.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_file_eintr.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_fileio.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_fileio.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_fileio.cpython-%%XY%%.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_free_threading.cpython-%%XY%%.opt-1.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_free_threading.cpython-%%XY%%.opt-2.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_free_threading.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_general.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_general.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_general.cpython-%%XY%%.pyc
@@ -7002,18 +7007,24 @@ lib/python%%XYDOT%%/test/test_io/__pycache__/test_textio.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_univnewlines.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_univnewlines.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/test_univnewlines.cpython-%%XY%%.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_winconsoleio.cpython-%%XY%%.opt-1.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_winconsoleio.cpython-%%XY%%.opt-2.pyc
+lib/python%%XYDOT%%/test/test_io/__pycache__/test_winconsoleio.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/utils.cpython-%%XY%%.opt-1.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/utils.cpython-%%XY%%.opt-2.pyc
 lib/python%%XYDOT%%/test/test_io/__pycache__/utils.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/test_io/test_bufferedio.py
 lib/python%%XYDOT%%/test/test_io/test_file.py
+lib/python%%XYDOT%%/test/test_io/test_file_eintr.py
 lib/python%%XYDOT%%/test/test_io/test_fileio.py
+lib/python%%XYDOT%%/test/test_io/test_free_threading.py
 lib/python%%XYDOT%%/test/test_io/test_general.py
 lib/python%%XYDOT%%/test/test_io/test_largefile.py
 lib/python%%XYDOT%%/test/test_io/test_memoryio.py
 lib/python%%XYDOT%%/test/test_io/test_signals.py
 lib/python%%XYDOT%%/test/test_io/test_textio.py
 lib/python%%XYDOT%%/test/test_io/test_univnewlines.py
+lib/python%%XYDOT%%/test/test_io/test_winconsoleio.py
 lib/python%%XYDOT%%/test/test_io/utils.py
 lib/python%%XYDOT%%/test/test_ioctl.py
 lib/python%%XYDOT%%/test/test_ipaddress.py
@@ -8486,7 +8497,6 @@ lib/python%%XYDOT%%/test/test_weakref.py
 lib/python%%XYDOT%%/test/test_weakset.py
 lib/python%%XYDOT%%/test/test_webbrowser.py
 lib/python%%XYDOT%%/test/test_winapi.py
-lib/python%%XYDOT%%/test/test_winconsoleio.py
 lib/python%%XYDOT%%/test/test_winreg.py
 lib/python%%XYDOT%%/test/test_winsound.py
 lib/python%%XYDOT%%/test/test_with.py
@@ -8680,7 +8690,7 @@ lib/python%%XYDOT%%/test/typinganndata/partialexecution/__pycache__/b.cpython-%%
 lib/python%%XYDOT%%/test/typinganndata/partialexecution/__pycache__/b.cpython-%%XY%%.pyc
 lib/python%%XYDOT%%/test/typinganndata/partialexecution/a.py
 lib/python%%XYDOT%%/test/typinganndata/partialexecution/b.py
-lib/python%%XYDOT%%/test/wheeldata/setuptools-79.0.1-py3-none-any.whl
+lib/python%%XYDOT%%/test/wheeldata/setuptools-84.2.1-py3-none-any.whl
 lib/python%%XYDOT%%/test/win_console_handler.py
 lib/python%%XYDOT%%/test/xmltestdata/c14n-20/README
 lib/python%%XYDOT%%/test/xmltestdata/c14n-20/c14nComment.xml
