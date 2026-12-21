@@ -50,6 +50,7 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     qwen2.5-coder:14b
     qwen2.5-coder:7b
     qwen3.6:latest
+    qwen4:latest
 );
 
 my %MISTRAL_MODELS = map { $_ => 1 } qw(
@@ -617,7 +618,7 @@ sub handle_tools_list($id) {
                     },
                     model => {
                         type        => 'string',
-                        description => 'The LLM to use. Default is "qwen2.5-coder:14b". Options: phi4, deepseek-coder:6.7b, llama3.2:3b, qwen2.5-coder:14b, gemma4:latest, mistral-nemo:latest, mistral:7b, gemma3:latest, mistral-small-latest, mistral-medium-latest, mistral-large-latest',
+                        description => 'The LLM to use. Default is "qwen4:latest". Options: qwen4:latest, qwen3.6:latest, phi4, deepseek-coder:6.7b, llama3.2:3b, qwen2.5-coder:14b, gemma4:latest, mistral-nemo:latest, mistral:7b, gemma3:latest, mistral-small-latest, mistral-medium-latest, mistral-large-latest',
                     },
                 },
                 required => ['port_id'],
@@ -738,7 +739,7 @@ sub tool_analyze_build_log($id, $args) {
         return tool_result($id, "Error: 'port_id' must be a valid integer.", 1);
     }
 
-    my $model = "mistral-small-latest";
+    my $model = "qwen4:latest";
     if (defined $args->{model}) {
         my $requested_model = lc $args->{model};
         # some loose matching since model names are exact in ollama usually
@@ -748,7 +749,7 @@ sub tool_analyze_build_log($id, $args) {
         } elsif ($ALLOWED_MODELS{$args->{model}}) {
              $model = $args->{model};
         } else {
-             return tool_result($id, "Error: Model '$args->{model}' is not supported. Try 'qwen2.5-coder:14b', 'mistral-small-latest', etc.", 1);
+             return tool_result($id, "Error: Model '$args->{model}' is not supported. Try 'qwen4:latest', 'mistral-small-latest', etc.", 1);
         }
     }
 

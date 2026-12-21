@@ -81,6 +81,7 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     qwen2.5-coder:14b
     qwen2.5-coder:7b
     qwen3.6:latest
+    qwen4:latest
 );
 
 my %MISTRAL_MODELS = map { $_ => 1 } qw(
@@ -92,7 +93,7 @@ my %MISTRAL_MODELS = map { $_ => 1 } qw(
 my %ALLOWED_MODELS = (%OLLAMA_MODELS, %MISTRAL_MODELS);
 
 my $model_param = $cgi->param('model');
-my $model = "qwen2.5-coder:14b"; # Default
+my $model = "qwen4:latest"; # Default
 
 if (defined $model_param && $model_param ne '') {
     my $requested_model = lc $model_param;
