@@ -1,0 +1,6 @@
+CodeGraph builds a pre-indexed knowledge graph of a code base (symbols,
+calls, imports and architecture) with tree-sitter, keeps it in a local
+SQLite database that syncs as the code changes, and serves it to AI coding
+agents such as Claude Code, Codex, Gemini, Cursor and OpenCode over MCP, so
+they answer with fewer tokens and tool calls.  Everything runs
+locally.

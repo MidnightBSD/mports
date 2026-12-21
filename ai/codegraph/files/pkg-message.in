@@ -1,0 +1,18 @@
+[
+{ type: install
+  message: <<EOM
+codegraph sends anonymous usage statistics by default, and its MCP server
+checks GitHub for new releases once a day.  To turn telemetry off:
+
+  codegraph telemetry off
+
+or set CODEGRAPH_TELEMETRY=0 (or DO_NOT_TRACK=1, which also disables the
+update check) in your environment.  See codegraph telemetry status.
+
+codegraph requires Node.js 24; it refuses to run on Node.js 25 or newer.
+To configure your coding agents, run:
+
+  codegraph install
+EOM
+}
+]
