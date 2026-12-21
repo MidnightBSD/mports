@@ -1,4 +1,4 @@
---- content/browser/scheduler/responsiveness/native_event_observer.h.orig	2026-05-07 17:02:56 UTC
+--- content/browser/scheduler/responsiveness/native_event_observer.h.orig	2026-05-09 18:09:27 UTC
 +++ content/browser/scheduler/responsiveness/native_event_observer.h
 @@ -18,7 +18,7 @@
  #include "content/public/browser/native_event_processor_observer_mac.h"

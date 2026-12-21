@@ -1,4 +1,4 @@
---- chrome/browser/printing/printer_query.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/printing/printer_query.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/printing/printer_query.cc
 @@ -346,7 +346,7 @@ void PrinterQuery::UpdatePrintSettings(base::DictValue
      crash_key = std::make_unique<crash_keys::ScopedPrinterInfo>(

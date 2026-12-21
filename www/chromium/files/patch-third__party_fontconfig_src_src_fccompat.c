@@ -1,4 +1,4 @@
---- third_party/fontconfig/src/src/fccompat.c.orig	2026-08-31 10:59:09 UTC
+--- third_party/fontconfig/src/src/fccompat.c.orig	2026-10-31 12:09:36 UTC
 +++ third_party/fontconfig/src/src/fccompat.c
 @@ -176,7 +176,9 @@ FcRandom (void)
  {

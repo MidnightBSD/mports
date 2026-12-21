@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/browser_management/browser_management_service.h.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/enterprise/browser_management/browser_management_service.h.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/enterprise/browser_management/browser_management_service.h
 @@ -17,7 +17,7 @@
  #include "components/prefs/pref_change_registrar.h"

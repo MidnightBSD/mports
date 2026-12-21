@@ -1,4 +1,4 @@
---- ui/ozone/common/egl_util.cc.orig	2026-07-01 06:24:19 UTC
+--- ui/ozone/common/egl_util.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/ozone/common/egl_util.cc
 @@ -37,9 +37,9 @@ const base::FilePath::CharType kDefaultGlesSoname[] =
      FILE_PATH_LITERAL("libGLESv2.so");

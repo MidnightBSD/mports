@@ -1,4 +1,4 @@
---- base/profiler/module_cache.cc.orig	2024-04-19 13:02:56 UTC
+--- base/profiler/module_cache.cc.orig	2024-04-23 07:42:17 UTC
 +++ base/profiler/module_cache.cc
 @@ -38,7 +38,7 @@ std::string TransformModuleIDToSymbolServerFormat(std:
    // Android and Linux Chrome builds use the "breakpad" format to index their

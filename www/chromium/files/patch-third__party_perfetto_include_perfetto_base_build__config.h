@@ -1,4 +1,4 @@
---- third_party/perfetto/include/perfetto/base/build_config.h.orig	2026-01-14 08:33:23 UTC
+--- third_party/perfetto/include/perfetto/base/build_config.h.orig	2026-01-16 13:40:34 UTC
 +++ third_party/perfetto/include/perfetto/base/build_config.h
 @@ -150,8 +150,8 @@
  #define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_OS_FREEBSD() 0

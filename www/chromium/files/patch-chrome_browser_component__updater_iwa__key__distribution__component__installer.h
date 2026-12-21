@@ -1,4 +1,4 @@
---- chrome/browser/component_updater/iwa_key_distribution_component_installer.h.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/component_updater/iwa_key_distribution_component_installer.h.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/component_updater/iwa_key_distribution_component_installer.h
 @@ -11,7 +11,7 @@
  

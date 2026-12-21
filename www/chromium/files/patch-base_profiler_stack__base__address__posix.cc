@@ -1,4 +1,4 @@
---- base/profiler/stack_base_address_posix.cc.orig	2025-10-02 04:28:32 UTC
+--- base/profiler/stack_base_address_posix.cc.orig	2025-10-21 16:57:35 UTC
 +++ base/profiler/stack_base_address_posix.cc
 @@ -7,6 +7,7 @@
  #include "base/check_op.h"

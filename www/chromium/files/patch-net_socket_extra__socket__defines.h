@@ -1,4 +1,4 @@
---- net/socket/extra_socket_defines.h.orig	2026-08-31 10:59:09 UTC
+--- net/socket/extra_socket_defines.h.orig	2026-10-31 12:09:36 UTC
 +++ net/socket/extra_socket_defines.h
 @@ -7,7 +7,7 @@
  

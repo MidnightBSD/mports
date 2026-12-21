@@ -1,6 +1,6 @@
---- components/performance_manager/resource_attribution/memory_measurement_delegate.cc.orig	2026-10-26 21:13:13 UTC
+--- components/performance_manager/resource_attribution/memory_measurement_delegate.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/performance_manager/resource_attribution/memory_measurement_delegate.cc
-@@ -100,7 +100,7 @@
+@@ -100,7 +100,7 @@ void MemoryMeasurementDelegateImpl::OnMemorySummary(
                  base::KiB(process_dump.os_dump().resident_set_kb),
              .private_footprint =
                  base::KiB(process_dump.os_dump().private_footprint_kb),

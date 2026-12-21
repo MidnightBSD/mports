@@ -1,4 +1,4 @@
---- components/metrics/drive_metrics_provider.cc.orig	2026-06-04 10:12:25 UTC
+--- components/metrics/drive_metrics_provider.cc.orig	2026-06-05 13:45:06 UTC
 +++ components/metrics/drive_metrics_provider.cc
 @@ -23,7 +23,7 @@
  namespace metrics {

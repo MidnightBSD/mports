@@ -1,6 +1,6 @@
---- third_party/blink/renderer/controller/blink_initializer.cc.orig	2026-08-31 10:59:09 UTC
+--- third_party/blink/renderer/controller/blink_initializer.cc.orig	2026-12-02 00:03:02 UTC
 +++ third_party/blink/renderer/controller/blink_initializer.cc
-@@ -87,12 +87,12 @@
+@@ -84,12 +84,12 @@
  #include "third_party/blink/renderer/platform/fonts/font_cache.h"
  #endif
  
@@ -15,9 +15,9 @@
  #include "third_party/blink/renderer/controller/highest_pmf_reporter.h"
  #endif
  
-@@ -267,7 +267,7 @@ void BlinkInitializer::RegisterInterfaces(mojo::Binder
+@@ -261,7 +261,7 @@ void BlinkInitializer::RegisterInterfaces(mojo::Binder
+           CrossThreadBindRepeating(&CrashMemoryMetricsReporterImpl::Bind)),
        main_thread_task_runner);
- #endif
  
 -#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 +#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)

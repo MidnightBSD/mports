@@ -1,4 +1,4 @@
---- v8/src/base/macros.h.orig	2026-05-07 17:02:56 UTC
+--- v8/src/base/macros.h.orig	2026-05-09 18:09:27 UTC
 +++ v8/src/base/macros.h
 @@ -224,7 +224,7 @@ V8_INLINE constexpr Dest bit_cast(Source const& source
  

@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/about/about_ui.h.orig	2025-07-02 06:08:04 UTC
+--- chrome/browser/ui/webui/about/about_ui.h.orig	2025-09-10 13:22:16 UTC
 +++ chrome/browser/ui/webui/about/about_ui.h
 @@ -43,7 +43,7 @@ class TermsUIConfig : public AboutUIConfigBase {
  };

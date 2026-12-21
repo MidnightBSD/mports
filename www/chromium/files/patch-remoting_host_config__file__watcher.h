@@ -1,4 +1,4 @@
---- remoting/host/config_file_watcher.h.orig	2026-06-04 10:12:25 UTC
+--- remoting/host/config_file_watcher.h.orig	2026-06-05 13:45:06 UTC
 +++ remoting/host/config_file_watcher.h
 @@ -20,7 +20,7 @@ namespace remoting {
  extern const char kHostConfigSwitchName[];

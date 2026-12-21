@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/sanitized_image/sanitized_image_source.h.orig	2026-05-07 17:02:56 UTC
+--- chrome/browser/ui/webui/sanitized_image/sanitized_image_source.h.orig	2026-05-09 18:09:27 UTC
 +++ chrome/browser/ui/webui/sanitized_image/sanitized_image_source.h
 @@ -124,7 +124,7 @@ class SanitizedImageSource : public content::URLDataSo
      ~RequestAttributes();

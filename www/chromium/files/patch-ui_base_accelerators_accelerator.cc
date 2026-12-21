@@ -1,4 +1,4 @@
---- ui/base/accelerators/accelerator.cc.orig	2026-07-01 06:24:19 UTC
+--- ui/base/accelerators/accelerator.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/base/accelerators/accelerator.cc
 @@ -402,7 +402,7 @@ std::vector<std::u16string> Accelerator::GetLongFormMo
      modifiers.push_back(l10n_util::GetStringUTF16(IDS_APP_SEARCH_KEY));

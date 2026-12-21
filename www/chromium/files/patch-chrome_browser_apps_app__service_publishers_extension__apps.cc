@@ -1,4 +1,4 @@
---- chrome/browser/apps/app_service/publishers/extension_apps.cc.orig	2024-04-19 13:02:56 UTC
+--- chrome/browser/apps/app_service/publishers/extension_apps.cc.orig	2024-04-23 07:42:17 UTC
 +++ chrome/browser/apps/app_service/publishers/extension_apps.cc
 @@ -23,7 +23,7 @@ ExtensionApps::ExtensionApps(AppServiceProxy* proxy)
  ExtensionApps::~ExtensionApps() = default;

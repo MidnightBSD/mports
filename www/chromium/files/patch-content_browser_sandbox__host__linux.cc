@@ -1,4 +1,4 @@
---- content/browser/sandbox_host_linux.cc.orig	2023-09-13 12:11:42 UTC
+--- content/browser/sandbox_host_linux.cc.orig	2023-09-17 07:59:53 UTC
 +++ content/browser/sandbox_host_linux.cc
 @@ -45,6 +45,7 @@ void SandboxHostLinux::Init() {
    // Instead, it replies on a temporary socket provided by the caller.

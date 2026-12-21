@@ -1,4 +1,4 @@
---- services/device/usb/usb_service_fake.h.orig	2022-10-29 13:32:26 UTC
+--- services/device/usb/usb_service_fake.h.orig	2022-10-29 17:50:56 UTC
 +++ services/device/usb/usb_service_fake.h
 @@ -0,0 +1,48 @@
 +// Copyright 2015 The Chromium Authors

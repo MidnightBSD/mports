@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.h.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.h.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.h
 @@ -29,7 +29,7 @@ class ChromeBrowserMainExtraPartsEnterprise
    ~ChromeBrowserMainExtraPartsEnterprise() override;

@@ -1,4 +1,4 @@
---- gpu/vulkan/vulkan_image.h.orig	2026-06-04 10:12:25 UTC
+--- gpu/vulkan/vulkan_image.h.orig	2026-06-05 13:45:06 UTC
 +++ gpu/vulkan/vulkan_image.h
 @@ -82,7 +82,7 @@ class COMPONENT_EXPORT(VULKAN) VulkanImage {
        VkImageUsageFlags usage,

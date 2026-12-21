@@ -1,4 +1,4 @@
---- remoting/base/remoting_export.h.orig	2026-05-07 17:02:56 UTC
+--- remoting/base/remoting_export.h.orig	2026-05-09 18:09:27 UTC
 +++ remoting/base/remoting_export.h
 @@ -7,7 +7,7 @@
  

@@ -1,4 +1,4 @@
---- third_party/perfetto/include/perfetto/ext/base/thread_utils.h.orig	2023-12-10 06:10:27 UTC
+--- third_party/perfetto/include/perfetto/ext/base/thread_utils.h.orig	2023-12-23 12:33:28 UTC
 +++ third_party/perfetto/include/perfetto/ext/base/thread_utils.h
 @@ -41,9 +41,10 @@
  namespace perfetto {

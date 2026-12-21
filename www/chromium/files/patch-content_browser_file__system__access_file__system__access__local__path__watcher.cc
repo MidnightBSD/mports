@@ -1,4 +1,4 @@
---- content/browser/file_system_access/file_system_access_local_path_watcher.cc.orig	2025-01-15 09:18:26 UTC
+--- content/browser/file_system_access/file_system_access_local_path_watcher.cc.orig	2025-01-25 09:34:31 UTC
 +++ content/browser/file_system_access/file_system_access_local_path_watcher.cc
 @@ -67,7 +67,7 @@ void FileSystemAccessLocalPathWatcher::Initialize(
        .type = scope().IsRecursive() ? FilePathWatcher::Type::kRecursive

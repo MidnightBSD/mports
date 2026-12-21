@@ -1,4 +1,4 @@
---- chrome/enterprise_companion/enterprise_companion_client.cc.orig	2025-03-05 08:14:56 UTC
+--- chrome/enterprise_companion/enterprise_companion_client.cc.orig	2025-03-09 21:38:10 UTC
 +++ chrome/enterprise_companion/enterprise_companion_client.cc
 @@ -35,7 +35,7 @@ namespace {
  

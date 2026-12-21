@@ -1,4 +1,4 @@
---- printing/sandbox/print_backend_sandbox_hook_linux.cc.orig	2024-04-19 13:02:56 UTC
+--- printing/sandbox/print_backend_sandbox_hook_linux.cc.orig	2024-04-23 07:42:17 UTC
 +++ printing/sandbox/print_backend_sandbox_hook_linux.cc
 @@ -10,20 +10,27 @@
  #include "base/path_service.h"

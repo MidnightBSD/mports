@@ -1,4 +1,4 @@
---- base/allocator/partition_allocator/src/partition_alloc/partition_alloc_config.h.orig	2026-02-11 09:05:39 UTC
+--- base/allocator/partition_allocator/src/partition_alloc/partition_alloc_config.h.orig	2026-02-15 10:01:45 UTC
 +++ base/allocator/partition_allocator/src/partition_alloc/partition_alloc_config.h
 @@ -166,7 +166,7 @@ constexpr bool kUseLazyCommit = false;
  // macOS, where it yielded no beenefit (nor any real downside).

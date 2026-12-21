@@ -1,4 +1,4 @@
---- components/gwp_asan/buildflags/buildflags.gni.orig	2025-10-30 15:44:36 UTC
+--- components/gwp_asan/buildflags/buildflags.gni.orig	2025-11-01 06:40:37 UTC
 +++ components/gwp_asan/buildflags/buildflags.gni
 @@ -11,10 +11,10 @@ import("//build/config/compiler/compiler.gni")
  # Android requires frame pointers for unwinding, unwind tables aren't shipped in

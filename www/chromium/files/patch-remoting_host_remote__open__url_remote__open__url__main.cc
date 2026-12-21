@@ -1,4 +1,4 @@
---- remoting/host/remote_open_url/remote_open_url_main.cc.orig	2026-07-01 06:24:19 UTC
+--- remoting/host/remote_open_url/remote_open_url_main.cc.orig	2026-08-13 07:41:05 UTC
 +++ remoting/host/remote_open_url/remote_open_url_main.cc
 @@ -22,7 +22,7 @@
  #include "remoting/host/usage_stats_consent.h"

@@ -1,4 +1,4 @@
---- remoting/signaling/ftl_host_device_id_provider.cc.orig	2025-03-05 08:14:56 UTC
+--- remoting/signaling/ftl_host_device_id_provider.cc.orig	2025-03-09 21:38:10 UTC
 +++ remoting/signaling/ftl_host_device_id_provider.cc
 @@ -16,7 +16,7 @@ constexpr char kDeviceIdPrefix[] = "crd-win-host-";
  constexpr char kDeviceIdPrefix[] = "crd-mac-host-";

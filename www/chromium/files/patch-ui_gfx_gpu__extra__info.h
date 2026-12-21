@@ -1,4 +1,4 @@
---- ui/gfx/gpu_extra_info.h.orig	2026-01-14 08:33:23 UTC
+--- ui/gfx/gpu_extra_info.h.orig	2026-01-16 13:40:34 UTC
 +++ ui/gfx/gpu_extra_info.h
 @@ -47,7 +47,7 @@ struct COMPONENT_EXPORT(GFX) GpuExtraInfo {
    // applicable.

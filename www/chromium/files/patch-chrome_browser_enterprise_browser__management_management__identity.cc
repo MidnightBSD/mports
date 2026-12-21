@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/browser_management/management_identity.cc.orig	2026-04-09 06:05:42 UTC
+--- chrome/browser/enterprise/browser_management/management_identity.cc.orig	2026-04-15 11:25:12 UTC
 +++ chrome/browser/enterprise/browser_management/management_identity.cc
 @@ -86,7 +86,7 @@ std::optional<std::string> GetDeviceManagerIdentity() 
        g_browser_process->platform_part()->browser_policy_connector_ash();

@@ -1,4 +1,4 @@
---- base/files/drive_info_posix.cc.orig	2025-10-30 15:44:36 UTC
+--- base/files/drive_info_posix.cc.orig	2025-11-01 06:40:37 UTC
 +++ base/files/drive_info_posix.cc
 @@ -27,7 +27,7 @@ namespace base {
  

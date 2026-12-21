@@ -1,4 +1,4 @@
---- third_party/blink/renderer/bindings/scripts/bind_gen/style_format.py.orig	2024-06-17 12:56:06 UTC
+--- third_party/blink/renderer/bindings/scripts/bind_gen/style_format.py.orig	2024-06-22 08:49:42 UTC
 +++ third_party/blink/renderer/bindings/scripts/bind_gen/style_format.py
 @@ -30,7 +30,7 @@ def init(root_src_dir, enable_style_format=True):
  

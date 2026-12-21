@@ -1,4 +1,4 @@
---- remoting/base/username.cc.orig	2026-04-09 06:05:42 UTC
+--- remoting/base/username.cc.orig	2026-04-15 11:25:12 UTC
 +++ remoting/base/username.cc
 @@ -86,7 +86,7 @@ std::string GetUsername() {
  #endif  // BUILDFLAG(IS_POSIX) && !BUILDFLAG(IS_ANDROID)

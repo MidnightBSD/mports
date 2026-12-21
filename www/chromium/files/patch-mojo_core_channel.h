@@ -1,4 +1,4 @@
---- mojo/core/channel.h.orig	2026-07-01 06:24:19 UTC
+--- mojo/core/channel.h.orig	2026-08-13 07:41:05 UTC
 +++ mojo/core/channel.h
 @@ -169,7 +169,7 @@ class MOJO_SYSTEM_IMPL_EXPORT Channel
        } v2;

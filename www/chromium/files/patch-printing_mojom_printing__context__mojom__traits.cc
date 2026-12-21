@@ -1,4 +1,4 @@
---- printing/mojom/printing_context_mojom_traits.cc.orig	2026-06-04 10:12:25 UTC
+--- printing/mojom/printing_context_mojom_traits.cc.orig	2026-06-05 13:45:06 UTC
 +++ printing/mojom/printing_context_mojom_traits.cc
 @@ -19,7 +19,7 @@
  #include "base/numerics/safe_conversions.h"

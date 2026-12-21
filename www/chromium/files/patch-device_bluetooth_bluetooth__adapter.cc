@@ -1,4 +1,4 @@
---- device/bluetooth/bluetooth_adapter.cc.orig	2025-08-07 06:57:29 UTC
+--- device/bluetooth/bluetooth_adapter.cc.orig	2025-09-10 13:22:16 UTC
 +++ device/bluetooth/bluetooth_adapter.cc
 @@ -33,7 +33,7 @@ namespace device {
  BluetoothAdapter::ServiceOptions::ServiceOptions() = default;

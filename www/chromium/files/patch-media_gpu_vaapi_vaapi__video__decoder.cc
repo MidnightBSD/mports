@@ -1,4 +1,4 @@
---- media/gpu/vaapi/vaapi_video_decoder.cc.orig	2026-08-31 10:59:09 UTC
+--- media/gpu/vaapi/vaapi_video_decoder.cc.orig	2026-10-31 12:09:36 UTC
 +++ media/gpu/vaapi/vaapi_video_decoder.cc
 @@ -802,7 +802,7 @@ void VaapiVideoDecoder::ApplyResolutionChangeWithScree
    const gfx::Size decoder_natural_size =

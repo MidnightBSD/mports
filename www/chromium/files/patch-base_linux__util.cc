@@ -1,4 +1,4 @@
---- base/linux_util.cc.orig	2026-02-11 09:05:39 UTC
+--- base/linux_util.cc.orig	2026-02-15 10:01:45 UTC
 +++ base/linux_util.cc
 @@ -159,10 +159,14 @@ void SetLinuxDistro(const std::string& distro) {
  }

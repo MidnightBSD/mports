@@ -1,4 +1,4 @@
---- base/system/sys_info_openbsd.cc.orig	2026-02-11 09:05:39 UTC
+--- base/system/sys_info_openbsd.cc.orig	2026-02-15 10:01:45 UTC
 +++ base/system/sys_info_openbsd.cc
 @@ -13,6 +13,7 @@
  #include "base/notreached.h"

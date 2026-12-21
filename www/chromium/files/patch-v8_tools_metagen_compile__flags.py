@@ -1,6 +1,6 @@
---- v8/tools/metagen/compile_flags.py.orig	2026-10-30 03:33:22 UTC
+--- v8/tools/metagen/compile_flags.py.orig	2026-12-20 00:00:00 UTC
 +++ v8/tools/metagen/compile_flags.py
-@@ -104,6 +104,8 @@
+@@ -106,6 +106,8 @@ def _find_gn(source_root: str) -> str | None:
    (s390x, ppc64, z/OS); there a system gn on PATH is the only one, which
    is what tools/mb/mb.py falls back to on the same hosts."""
    exe = "gn.exe" if sys.platform == "win32" else "gn"

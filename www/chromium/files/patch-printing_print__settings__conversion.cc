@@ -1,4 +1,4 @@
---- printing/print_settings_conversion.cc.orig	2026-03-13 06:02:14 UTC
+--- printing/print_settings_conversion.cc.orig	2026-03-15 18:32:51 UTC
 +++ printing/print_settings_conversion.cc
 @@ -290,7 +290,7 @@ std::unique_ptr<PrintSettings> PrintSettingsFromJobSet
      settings->set_is_modifiable(is_modifiable.value());

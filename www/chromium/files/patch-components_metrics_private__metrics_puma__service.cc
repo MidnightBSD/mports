@@ -1,4 +1,4 @@
---- components/metrics/private_metrics/puma_service.cc.orig	2026-08-31 10:59:09 UTC
+--- components/metrics/private_metrics/puma_service.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/metrics/private_metrics/puma_service.cc
 @@ -72,7 +72,7 @@ Platform GetCurrentPlatform() {
    return Platform::PLATFORM_WINDOWS;

@@ -1,6 +1,6 @@
---- content/app/content_main_runner_impl.cc.orig	2026-10-26 21:13:13 UTC
+--- content/app/content_main_runner_impl.cc.orig	2026-11-19 12:25:27 UTC
 +++ content/app/content_main_runner_impl.cc
-@@ -162,13 +162,13 @@
+@@ -160,13 +160,13 @@
  #include "content/browser/posix_file_descriptor_info_impl.h"
  #include "content/public/common/content_descriptors.h"
  
@@ -16,7 +16,7 @@
  #include <fcntl.h>
  
  #include "base/environment.h"
-@@ -178,7 +178,10 @@
+@@ -176,7 +176,10 @@
  #include "base/posix/eintr_wrapper.h"
  #include "base/rand_util.h"
  #include "content/public/common/zygote/sandbox_support_linux.h"
@@ -28,17 +28,17 @@
  #include "third_party/webrtc_overrides/init_webrtc.h"  // nogncheck
  
 @@ -200,6 +203,10 @@
- #include "content/public/common/zygote/zygote_handle.h"
- #include "content/zygote/zygote_main.h"
  #include "media/base/media_switches.h"
-+#endif
-+
-+#if BUILDFLAG(IS_BSD)
-+#include "base/system/sys_info.h"
  #endif
  
++#if BUILDFLAG(IS_BSD)
++#include "base/system/sys_info.h"
++#endif
++
  #if BUILDFLAG(IS_ANDROID)
-@@ -375,7 +382,7 @@
+ #include "base/android/background_thread_pool_field_trial.h"
+ #include "base/system/sys_info.h"
+@@ -373,7 +380,7 @@ void InitializeZygoteSandboxForBrowserProcess(
  }
  #endif  // BUILDFLAG(USE_ZYGOTE)
  
@@ -47,24 +47,23 @@
  
  #if BUILDFLAG(ENABLE_LIBRARY_CDMS)
  // Loads registered library CDMs but does not initialize them. This is needed by
-@@ -422,8 +429,10 @@
- }
+@@ -421,7 +428,10 @@ void PreallocateFileDescriptorTable() {
  
  void PreSandboxInit() {
--  // Ensure the /dev/urandom is opened.
-+  // Ensure the /dev/urandom is opened on platforms that use it.
+   // Ensure the /dev/urandom is opened.
++  // we use arc4random
 +#if !BUILDFLAG(IS_BSD)
    base::GetUrandomFD();
 +#endif
  
    // May use sysinfo(), sched_getaffinity(), and open various /sys/ and /proc/
    // files.
-@@ -435,9 +444,16 @@
+@@ -433,9 +443,16 @@ void PreSandboxInit() {
    // https://boringssl.googlesource.com/boringssl/+/HEAD/SANDBOXING.md
    CRYPTO_pre_sandbox_init();
  
 +#if BUILDFLAG(IS_BSD)
-+  // Cache Rust PNG CPU features before entering the sandbox.
++  // rust_png calls into sysctl so cache the cpu features before pledge(2)
 +  rust_png::initialize_cpudetect();
 +#endif
 +
@@ -76,7 +75,7 @@
  
  #if BUILDFLAG(ENABLE_LIBRARY_CDMS)
    // Ensure access to the library CDMs before the sandbox is turned on.
-@@ -687,7 +703,7 @@
+@@ -685,7 +702,7 @@ NO_STACK_PROTECTOR int RunZygote(ContentMainDelegate* 
    // Once Zygote forks and feature list initializes we can start a thread to
    // begin tracing immediately.
    if (delegate->ShouldInitializePerfetto(invoked_in_child)) {
@@ -85,7 +84,7 @@
      if (process_type == switches::kGpuProcess) {
        tracing::InitTracingPostFeatureList(/*enable_consumer=*/false,
                                            /*will_trace_thread_restart=*/true);
-@@ -792,7 +808,7 @@
+@@ -790,7 +807,7 @@ NO_STACK_PROTECTOR int RunOtherNamedProcessTypeMain(
      base::HangWatcher::CreateHangWatcherInstance();
      unregister_thread_closure = base::HangWatcher::RegisterThread(
          base::HangWatcher::ThreadType::kMainThread);
@@ -94,7 +93,16 @@
      // On Linux/ChromeOS, the HangWatcher can't start until after the sandbox is
      // initialized, because the sandbox can't be started with multiple threads.
      // TODO(mpdenton): start the HangWatcher after the sandbox is initialized.
-@@ -923,11 +939,10 @@
+@@ -863,7 +880,7 @@ int ContentMainRunnerImpl::Initialize(ContentMainParam
+   std::string process_type =
+       command_line.GetSwitchValueASCII(switches::kProcessType);
+ 
+-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
++#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_BSD)
+   // Must run while the process is still single-threaded, i.e. before the
+   // thread pool (and, in Chrome, the stack sampling profiler) is created below.
+   // Zygotes fork their children with a right-sized copy of the table and grow
+@@ -921,11 +938,10 @@ int ContentMainRunnerImpl::Initialize(ContentMainParam
                   base::GlobalDescriptors::kBaseDescriptor);
  #endif  // !BUILDFLAG(IS_ANDROID)
  
@@ -108,7 +116,7 @@
  
  #endif  // !BUILDFLAG(IS_WIN)
  
-@@ -1061,7 +1076,7 @@
+@@ -1059,7 +1075,7 @@ int ContentMainRunnerImpl::Initialize(ContentMainParam
  
    delegate_->PreSandboxStartup();
  
@@ -117,7 +125,7 @@
    // Set environment variables for fontconfig fontations indexing and before
    // creating threads.
    if (process_type.empty()) {
-@@ -1096,7 +1111,7 @@
+@@ -1094,7 +1110,7 @@ int ContentMainRunnerImpl::Initialize(ContentMainParam
      // SeatbeltExecServer.
      CHECK(sandbox::Seatbelt::IsSandboxed());
    }
@@ -126,12 +134,10 @@
    // In sandboxed processes and zygotes, certain resource should be pre-warmed
    // as they cannot be initialized under a sandbox. In addition, loading these
    // resources in zygotes (including the unsandboxed zygote) allows them to be
-@@ -1108,6 +1123,16 @@
-   }
- #elif BUILDFLAG(IS_IOS) && !BUILDFLAG(IS_IOS_TVOS)
+@@ -1108,6 +1124,16 @@ int ContentMainRunnerImpl::Initialize(ContentMainParam
    ChildProcessEnterSandbox();
-+#endif
-+
+ #endif
+ 
 +#if BUILDFLAG(IS_BSD)
 +  if (process_type.empty()) {
 +    sandbox::policy::SandboxLinux::Options sandbox_options;
@@ -140,18 +146,20 @@
 +            *base::CommandLine::ForCurrentProcess()),
 +        sandbox::policy::SandboxLinux::PreSandboxHook(), sandbox_options);
 +  }
- #endif
- 
++#endif
++
    delegate_->SandboxInitialized(process_type);
-@@ -1239,6 +1264,11 @@
+ 
+ #if BUILDFLAG(USE_ZYGOTE)
+@@ -1236,6 +1262,11 @@ NO_STACK_PROTECTOR int ContentMainRunnerImpl::Run() {
+   content_main_params_.reset();
  
    RegisterMainThreadFactories();
- 
++
 +#if BUILDFLAG(IS_BSD)
 +  if (!process_type.empty())
 +    PreSandboxInit();
 +#endif 
-+
+ 
    if (process_type.empty()) {
      return RunBrowser(std::move(main_params), start_minimal_browser);
-   }

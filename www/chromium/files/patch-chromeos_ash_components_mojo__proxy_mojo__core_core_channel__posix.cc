@@ -1,4 +1,4 @@
---- chromeos/ash/components/mojo_proxy/mojo_core/core/channel_posix.cc.orig	2026-08-31 10:59:09 UTC
+--- chromeos/ash/components/mojo_proxy/mojo_core/core/channel_posix.cc.orig	2026-10-31 12:09:36 UTC
 +++ chromeos/ash/components/mojo_proxy/mojo_core/core/channel_posix.cc
 @@ -28,7 +28,7 @@
  #include "build/build_config.h"

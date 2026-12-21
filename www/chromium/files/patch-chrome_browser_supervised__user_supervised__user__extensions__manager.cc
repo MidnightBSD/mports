@@ -1,4 +1,4 @@
---- chrome/browser/supervised_user/supervised_user_extensions_manager.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/supervised_user/supervised_user_extensions_manager.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/supervised_user/supervised_user_extensions_manager.cc
 @@ -346,7 +346,7 @@ void SupervisedUserExtensionsManager::
      ActivateManagementPolicyAndUpdateRegistration() {

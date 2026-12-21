@@ -1,4 +1,4 @@
---- third_party/swiftshader/src/System/Configurator.cpp.orig	2022-06-17 14:20:10 UTC
+--- third_party/swiftshader/src/System/Configurator.cpp.orig	2022-10-01 07:40:07 UTC
 +++ third_party/swiftshader/src/System/Configurator.cpp
 @@ -38,6 +38,9 @@ namespace sw {
  

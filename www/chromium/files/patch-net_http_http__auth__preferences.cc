@@ -1,4 +1,4 @@
---- net/http/http_auth_preferences.cc.orig	2026-08-31 10:59:09 UTC
+--- net/http/http_auth_preferences.cc.orig	2026-10-31 12:09:36 UTC
 +++ net/http/http_auth_preferences.cc
 @@ -40,7 +40,7 @@ std::string HttpAuthPreferences::AuthAndroidNegotiateA
  }

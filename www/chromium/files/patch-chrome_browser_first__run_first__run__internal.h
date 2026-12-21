@@ -1,4 +1,4 @@
---- chrome/browser/first_run/first_run_internal.h.orig	2026-03-13 06:02:14 UTC
+--- chrome/browser/first_run/first_run_internal.h.orig	2026-03-15 18:32:51 UTC
 +++ chrome/browser/first_run/first_run_internal.h
 @@ -72,13 +72,13 @@ FirstRunState DetermineFirstRunState(bool has_sentinel
                                       bool force_first_run,

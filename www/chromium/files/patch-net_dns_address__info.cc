@@ -1,4 +1,4 @@
---- net/dns/address_info.cc.orig	2026-01-14 08:33:23 UTC
+--- net/dns/address_info.cc.orig	2026-01-16 13:40:34 UTC
 +++ net/dns/address_info.cc
 @@ -74,8 +74,12 @@ AddressInfo::AddressInfoAndResult AddressInfo::Get(
      // error.

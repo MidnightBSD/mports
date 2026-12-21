@@ -1,4 +1,4 @@
---- media/base/audio_latency.cc.orig	2026-01-14 08:33:23 UTC
+--- media/base/audio_latency.cc.orig	2026-01-16 13:40:34 UTC
 +++ media/base/audio_latency.cc
 @@ -110,7 +110,7 @@ int AudioLatency::GetRtcBufferSize(int sample_rate, in
    }

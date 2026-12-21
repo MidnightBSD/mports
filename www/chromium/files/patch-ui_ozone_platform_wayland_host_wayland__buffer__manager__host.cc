@@ -1,4 +1,4 @@
---- ui/ozone/platform/wayland/host/wayland_buffer_manager_host.cc.orig	2026-02-11 09:05:39 UTC
+--- ui/ozone/platform/wayland/host/wayland_buffer_manager_host.cc.orig	2026-02-15 10:01:45 UTC
 +++ ui/ozone/platform/wayland/host/wayland_buffer_manager_host.cc
 @@ -46,9 +46,13 @@ std::string NumberToString(uint32_t number) {
  }

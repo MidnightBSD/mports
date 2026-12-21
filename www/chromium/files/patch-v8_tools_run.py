@@ -1,4 +1,4 @@
---- v8/tools/run.py.orig	2024-10-22 08:31:56 UTC
+--- v8/tools/run.py.orig	2024-10-27 06:40:35 UTC
 +++ v8/tools/run.py
 @@ -21,7 +21,7 @@ if cmd and cmd[0] == '--redirect-stdout':
    kwargs = dict(stdout=subprocess.PIPE)

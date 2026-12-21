@@ -1,4 +1,4 @@
---- base/process/process_metrics_freebsd.cc.orig	2026-02-12 08:43:57 UTC
+--- base/process/process_metrics_freebsd.cc.orig	2026-02-15 10:01:45 UTC
 +++ base/process/process_metrics_freebsd.cc
 @@ -3,41 +3,92 @@
  // found in the LICENSE file.

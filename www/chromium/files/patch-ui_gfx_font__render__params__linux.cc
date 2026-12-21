@@ -1,4 +1,4 @@
---- ui/gfx/font_render_params_linux.cc.orig	2026-08-12 09:02:10 UTC
+--- ui/gfx/font_render_params_linux.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/gfx/font_render_params_linux.cc
 @@ -24,7 +24,7 @@
  #include "ui/gfx/linux/fontconfig_util.h"

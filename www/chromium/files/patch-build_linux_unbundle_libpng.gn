@@ -1,4 +1,4 @@
---- build/linux/unbundle/libpng.gn.orig	2025-12-05 10:12:50 UTC
+--- build/linux/unbundle/libpng.gn.orig	2025-12-06 13:30:52 UTC
 +++ build/linux/unbundle/libpng.gn
 @@ -21,3 +21,27 @@ source_set("libpng") {
    deps = [ ":libpng_shim" ]

@@ -1,4 +1,4 @@
---- services/on_device_model/ml/gpu_blocklist.cc.orig	2026-08-12 09:02:10 UTC
+--- services/on_device_model/ml/gpu_blocklist.cc.orig	2026-08-13 07:41:05 UTC
 +++ services/on_device_model/ml/gpu_blocklist.cc
 @@ -23,7 +23,7 @@ namespace {
  const base::FeatureParam<std::string> kGpuBlockList{

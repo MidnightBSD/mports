@@ -1,4 +1,4 @@
---- components/feed/core/v2/proto_util.cc.orig	2026-08-12 09:02:10 UTC
+--- components/feed/core/v2/proto_util.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/feed/core/v2/proto_util.cc
 @@ -91,8 +91,8 @@ feedwire::Version GetPlatformVersionMessage() {
  

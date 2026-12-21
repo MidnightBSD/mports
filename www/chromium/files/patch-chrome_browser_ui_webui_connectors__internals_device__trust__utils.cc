@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/connectors_internals/device_trust_utils.cc.orig	2026-04-09 06:05:42 UTC
+--- chrome/browser/ui/webui/connectors_internals/device_trust_utils.cc.orig	2026-04-15 11:25:12 UTC
 +++ chrome/browser/ui/webui/connectors_internals/device_trust_utils.cc
 @@ -9,7 +9,7 @@
  #include "components/enterprise/connectors/core/connectors_internals_utils.h"

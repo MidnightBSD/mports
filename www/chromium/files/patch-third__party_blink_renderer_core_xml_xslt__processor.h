@@ -1,4 +1,4 @@
---- third_party/blink/renderer/core/xml/xslt_processor.h.orig	2026-08-31 10:59:09 UTC
+--- third_party/blink/renderer/core/xml/xslt_processor.h.orig	2026-10-31 12:09:36 UTC
 +++ third_party/blink/renderer/core/xml/xslt_processor.h
 @@ -91,7 +91,11 @@ class XSLTProcessor final : public ScriptWrappable {
  

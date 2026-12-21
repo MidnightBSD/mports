@@ -1,4 +1,4 @@
---- chrome/browser/ui/prefs/pref_watcher.h.orig	2026-01-14 08:33:23 UTC
+--- chrome/browser/ui/prefs/pref_watcher.h.orig	2026-01-16 13:40:34 UTC
 +++ chrome/browser/ui/prefs/pref_watcher.h
 @@ -53,7 +53,7 @@ class PrefWatcher : public KeyedService,
    // blink::RendererPreferences.

@@ -1,4 +1,4 @@
---- services/device/serial/serial_io_handler_posix.cc.orig	2025-10-02 04:28:32 UTC
+--- services/device/serial/serial_io_handler_posix.cc.orig	2025-10-21 16:57:35 UTC
 +++ services/device/serial/serial_io_handler_posix.cc
 @@ -70,7 +70,7 @@ bool BitrateToSpeedConstant(int bitrate, speed_t* spee
      BITRATE_TO_SPEED_CASE(9600)

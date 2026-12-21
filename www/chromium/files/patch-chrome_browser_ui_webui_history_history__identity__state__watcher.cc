@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/history/history_identity_state_watcher.cc.orig	2026-05-07 17:02:56 UTC
+--- chrome/browser/ui/webui/history/history_identity_state_watcher.cc.orig	2026-05-09 18:09:27 UTC
 +++ chrome/browser/ui/webui/history/history_identity_state_watcher.cc
 @@ -122,7 +122,7 @@ HistoryIdentityStateWatcher::GetSyncStateForType(
    }

@@ -1,4 +1,4 @@
---- chrome/browser/printing/print_test_utils.cc.orig	2026-08-12 09:02:10 UTC
+--- chrome/browser/printing/print_test_utils.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/browser/printing/print_test_utils.cc
 @@ -138,7 +138,7 @@ std::unique_ptr<PrintSettings> MakeUserModifiedPrintSe
      data.Set(kMacSystemPrintDialogDataPrintSettings,

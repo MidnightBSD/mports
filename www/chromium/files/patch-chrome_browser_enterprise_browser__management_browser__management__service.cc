@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/browser_management/browser_management_service.cc.orig	2026-07-01 06:24:19 UTC
+--- chrome/browser/enterprise/browser_management/browser_management_service.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/browser/enterprise/browser_management/browser_management_service.cc
 @@ -61,7 +61,7 @@ BrowserManagementService::BrowserManagementService(Pro
        management_status_providers().end(),

@@ -1,4 +1,4 @@
---- components/performance_manager/decorators/process_metrics_decorator.cc.orig	2026-08-12 09:02:10 UTC
+--- components/performance_manager/decorators/process_metrics_decorator.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/performance_manager/decorators/process_metrics_decorator.cc
 @@ -53,7 +53,7 @@ class ProcessMetricsDecorator::NodeMetricsUpdater {
      auto* process_node = ProcessNodeImpl::FromNode(context.GetProcessNode());

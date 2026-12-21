@@ -1,4 +1,4 @@
---- chrome/browser/webapps/chrome_webapps_client.cc.orig	2025-10-30 15:44:36 UTC
+--- chrome/browser/webapps/chrome_webapps_client.cc.orig	2025-11-01 06:40:37 UTC
 +++ chrome/browser/webapps/chrome_webapps_client.cc
 @@ -11,7 +11,7 @@
  #include "url/origin.h"

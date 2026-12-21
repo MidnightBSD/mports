@@ -1,4 +1,4 @@
---- content/utility/utility_thread_impl.cc.orig	2026-07-01 06:24:19 UTC
+--- content/utility/utility_thread_impl.cc.orig	2026-08-13 07:41:05 UTC
 +++ content/utility/utility_thread_impl.cc
 @@ -30,7 +30,7 @@
  #include "mojo/public/cpp/bindings/pending_receiver.h"

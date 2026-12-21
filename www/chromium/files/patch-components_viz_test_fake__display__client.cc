@@ -1,4 +1,4 @@
---- components/viz/test/fake_display_client.cc.orig	2026-03-13 06:02:14 UTC
+--- components/viz/test/fake_display_client.cc.orig	2026-03-15 18:32:51 UTC
 +++ components/viz/test/fake_display_client.cc
 @@ -27,7 +27,7 @@ void FakeDisplayClient::AddChildWindowToBrowser(
      gpu::SurfaceHandle child_window) {}

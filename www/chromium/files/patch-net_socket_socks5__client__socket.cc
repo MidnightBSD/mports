@@ -1,4 +1,4 @@
---- net/socket/socks5_client_socket.cc.orig	2025-04-04 08:52:13 UTC
+--- net/socket/socks5_client_socket.cc.orig	2025-04-15 08:30:07 UTC
 +++ net/socket/socks5_client_socket.cc
 @@ -23,6 +23,9 @@
  #include "net/log/net_log_event_type.h"

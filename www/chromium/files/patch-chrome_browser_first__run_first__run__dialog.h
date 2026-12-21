@@ -1,4 +1,4 @@
---- chrome/browser/first_run/first_run_dialog.h.orig	2025-04-04 08:52:13 UTC
+--- chrome/browser/first_run/first_run_dialog.h.orig	2025-04-15 08:30:07 UTC
 +++ chrome/browser/first_run/first_run_dialog.h
 @@ -9,7 +9,7 @@
  #include "build/build_config.h"

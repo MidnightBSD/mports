@@ -1,4 +1,4 @@
---- services/device/hid/hid_service_freebsd.cc.orig	2026-07-02 07:32:08 UTC
+--- services/device/hid/hid_service_freebsd.cc.orig	2026-08-13 07:41:05 UTC
 +++ services/device/hid/hid_service_freebsd.cc
 @@ -0,0 +1,394 @@
 +// Copyright 2014 The Chromium Authors. All rights reserved.

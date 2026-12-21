@@ -1,4 +1,4 @@
---- third_party/libunwind/src/src/EHHeaderParser.hpp.orig	2026-02-11 09:05:39 UTC
+--- third_party/libunwind/src/src/EHHeaderParser.hpp.orig	2026-02-15 10:01:45 UTC
 +++ third_party/libunwind/src/src/EHHeaderParser.hpp
 @@ -161,6 +161,10 @@ bool EHHeaderParser<A>::findFDE(A &addressSpace,
  

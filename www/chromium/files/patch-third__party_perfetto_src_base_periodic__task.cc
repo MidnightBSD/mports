@@ -1,4 +1,4 @@
---- third_party/perfetto/src/base/periodic_task.cc.orig	2026-01-14 08:33:23 UTC
+--- third_party/perfetto/src/base/periodic_task.cc.orig	2026-01-16 13:40:34 UTC
 +++ third_party/perfetto/src/base/periodic_task.cc
 @@ -24,9 +24,10 @@
  #include "perfetto/base/time.h"

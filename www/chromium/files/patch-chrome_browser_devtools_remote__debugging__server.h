@@ -1,4 +1,4 @@
---- chrome/browser/devtools/remote_debugging_server.h.orig	2026-01-14 08:33:23 UTC
+--- chrome/browser/devtools/remote_debugging_server.h.orig	2026-01-16 13:40:34 UTC
 +++ chrome/browser/devtools/remote_debugging_server.h
 @@ -43,7 +43,7 @@ class RemoteDebuggingServer {
  

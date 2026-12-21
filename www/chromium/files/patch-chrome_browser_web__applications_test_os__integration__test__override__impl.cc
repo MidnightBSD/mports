@@ -1,4 +1,4 @@
---- chrome/browser/web_applications/test/os_integration_test_override_impl.cc.orig	2026-08-12 09:02:10 UTC
+--- chrome/browser/web_applications/test/os_integration_test_override_impl.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/browser/web_applications/test/os_integration_test_override_impl.cc
 @@ -49,7 +49,7 @@
  #include "testing/gtest/include/gtest/gtest.h"

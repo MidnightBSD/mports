@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/app_settings/web_app_settings_ui.h.orig	2024-11-14 07:57:23 UTC
+--- chrome/browser/ui/webui/app_settings/web_app_settings_ui.h.orig	2024-11-16 12:20:41 UTC
 +++ chrome/browser/ui/webui/app_settings/web_app_settings_ui.h
 @@ -14,13 +14,13 @@
  #include "ui/webui/mojo_web_ui_controller.h"

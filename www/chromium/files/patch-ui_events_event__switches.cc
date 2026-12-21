@@ -1,4 +1,4 @@
---- ui/events/event_switches.cc.orig	2022-06-17 14:20:10 UTC
+--- ui/events/event_switches.cc.orig	2022-10-01 07:40:07 UTC
 +++ ui/events/event_switches.cc
 @@ -21,7 +21,7 @@ const char kCompensateForUnstablePinchZoom[] =
  // value is a floating point number that is interpreted as a distance in pixels.

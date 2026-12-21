@@ -1,4 +1,4 @@
---- components/discardable_memory/service/discardable_shared_memory_manager.cc.orig	2026-08-31 10:59:09 UTC
+--- components/discardable_memory/service/discardable_shared_memory_manager.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/discardable_memory/service/discardable_shared_memory_manager.cc
 @@ -178,6 +178,8 @@ uint64_t GetDefaultMaxBytes() {
  #if BUILDFLAG(IS_ANDROID)

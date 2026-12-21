@@ -1,4 +1,4 @@
---- printing/printing_features.cc.orig	2026-07-01 06:24:19 UTC
+--- printing/printing_features.cc.orig	2026-08-13 07:41:05 UTC
 +++ printing/printing_features.cc
 @@ -17,7 +17,7 @@ namespace printing::features {
  BASE_FEATURE(kAlignPdfDefaultPrintSettingsWithHTML,

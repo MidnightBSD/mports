@@ -1,4 +1,4 @@
---- chrome/browser/extensions/api/enterprise_reporting_private/conversion_utils.cc.orig	2022-11-30 08:12:58 UTC
+--- chrome/browser/extensions/api/enterprise_reporting_private/conversion_utils.cc.orig	2022-12-02 17:56:32 UTC
 +++ chrome/browser/extensions/api/enterprise_reporting_private/conversion_utils.cc
 @@ -8,7 +8,7 @@
  

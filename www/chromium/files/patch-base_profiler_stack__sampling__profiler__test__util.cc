@@ -1,4 +1,4 @@
---- base/profiler/stack_sampling_profiler_test_util.cc.orig	2026-03-13 06:02:14 UTC
+--- base/profiler/stack_sampling_profiler_test_util.cc.orig	2026-03-15 18:32:51 UTC
 +++ base/profiler/stack_sampling_profiler_test_util.cc
 @@ -46,7 +46,7 @@
  // Fortunately, it provides _alloca, which functions identically.

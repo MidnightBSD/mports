@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/remote_commands/user_remote_commands_factory.cc.orig	2026-07-01 06:24:19 UTC
+--- chrome/browser/enterprise/remote_commands/user_remote_commands_factory.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/browser/enterprise/remote_commands/user_remote_commands_factory.cc
 @@ -22,7 +22,7 @@ UserRemoteCommandsFactory::BuildJobForType(
    switch (type) {

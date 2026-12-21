@@ -1,4 +1,4 @@
---- third_party/angle/src/libANGLE/renderer/gl/glx/FunctionsGLX.cpp.orig	2026-05-07 17:02:56 UTC
+--- third_party/angle/src/libANGLE/renderer/gl/glx/FunctionsGLX.cpp.orig	2026-05-09 18:09:27 UTC
 +++ third_party/angle/src/libANGLE/renderer/gl/glx/FunctionsGLX.cpp
 @@ -153,10 +153,10 @@ bool FunctionsGLX::initialize(Display *xDisplay, int s
      // which a GLXWindow was ever created.

@@ -1,4 +1,4 @@
---- third_party/perfetto/include/perfetto/tracing/internal/track_event_legacy.h.orig	2025-10-30 15:44:36 UTC
+--- third_party/perfetto/include/perfetto/tracing/internal/track_event_legacy.h.orig	2025-11-01 06:40:37 UTC
 +++ third_party/perfetto/include/perfetto/tracing/internal/track_event_legacy.h
 @@ -253,7 +253,7 @@ class PERFETTO_EXPORT_COMPONENT LegacyTraceId {
  // are different. E.g. on Mac size_t is considered a different type from

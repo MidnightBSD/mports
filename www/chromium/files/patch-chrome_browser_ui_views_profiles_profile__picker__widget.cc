@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/profiles/profile_picker_widget.cc.orig	2026-08-12 09:02:10 UTC
+--- chrome/browser/ui/views/profiles/profile_picker_widget.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/browser/ui/views/profiles/profile_picker_widget.cc
 @@ -11,7 +11,7 @@
  #include "chrome/browser/ui/views/profiles/profile_picker_view.h"

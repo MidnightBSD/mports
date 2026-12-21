@@ -1,4 +1,4 @@
---- extensions/browser/api/api_browser_context_keyed_service_factories.cc.orig	2026-08-31 10:59:09 UTC
+--- extensions/browser/api/api_browser_context_keyed_service_factories.cc.orig	2026-11-17 11:49:09 UTC
 +++ extensions/browser/api/api_browser_context_keyed_service_factories.cc
 @@ -139,7 +139,7 @@ void EnsureApiBrowserContextKeyedServiceFactoriesBuilt
    MediaPerceptionAPIManager::GetFactoryInstance();

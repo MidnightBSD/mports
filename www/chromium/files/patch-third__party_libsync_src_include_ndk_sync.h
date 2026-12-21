@@ -1,4 +1,4 @@
---- third_party/libsync/src/include/ndk/sync.h.orig	2026-08-12 09:02:10 UTC
+--- third_party/libsync/src/include/ndk/sync.h.orig	2026-08-13 07:41:05 UTC
 +++ third_party/libsync/src/include/ndk/sync.h
 @@ -29,6 +29,7 @@
  #include <stdint.h>

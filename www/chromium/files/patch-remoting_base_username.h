@@ -1,4 +1,4 @@
---- remoting/base/username.h.orig	2026-08-12 09:02:10 UTC
+--- remoting/base/username.h.orig	2026-08-13 07:41:05 UTC
 +++ remoting/base/username.h
 @@ -16,7 +16,7 @@ namespace remoting {
  // error or if not implemented.

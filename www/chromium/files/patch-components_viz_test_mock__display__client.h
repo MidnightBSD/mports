@@ -1,4 +1,4 @@
---- components/viz/test/mock_display_client.h.orig	2026-03-13 06:02:14 UTC
+--- components/viz/test/mock_display_client.h.orig	2026-03-15 18:32:51 UTC
 +++ components/viz/test/mock_display_client.h
 @@ -45,7 +45,7 @@ class MockDisplayClient : public mojom::DisplayClient 
  #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_CHROMEOS)

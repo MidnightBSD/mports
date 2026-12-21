@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/signin/enterprise_signin_service.h.orig	2024-08-26 12:06:38 UTC
+--- chrome/browser/enterprise/signin/enterprise_signin_service.h.orig	2024-08-26 14:40:28 UTC
 +++ chrome/browser/enterprise/signin/enterprise_signin_service.h
 @@ -9,7 +9,7 @@
  

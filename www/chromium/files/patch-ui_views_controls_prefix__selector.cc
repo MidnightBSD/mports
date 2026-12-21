@@ -1,4 +1,4 @@
---- ui/views/controls/prefix_selector.cc.orig	2025-08-07 06:57:29 UTC
+--- ui/views/controls/prefix_selector.cc.orig	2025-09-10 13:22:16 UTC
 +++ ui/views/controls/prefix_selector.cc
 @@ -193,7 +193,7 @@ bool PrefixSelector::ShouldDoLearning() {
    return false;

@@ -1,4 +1,4 @@
---- base/threading/platform_thread_internal_posix.cc.orig	2026-01-14 08:33:23 UTC
+--- base/threading/platform_thread_internal_posix.cc.orig	2026-01-16 13:40:34 UTC
 +++ base/threading/platform_thread_internal_posix.cc
 @@ -31,10 +31,19 @@ ThreadType NiceValueToThreadTypeForTest(int nice_value
  }

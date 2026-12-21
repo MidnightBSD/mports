@@ -1,4 +1,4 @@
---- services/device/hid/hid_connection_freebsd.h.orig	2022-02-07 13:39:41 UTC
+--- services/device/hid/hid_connection_freebsd.h.orig	2022-10-01 07:40:07 UTC
 +++ services/device/hid/hid_connection_freebsd.h
 @@ -0,0 +1,67 @@
 +// Copyright (c) 2014 The Chromium Authors. All rights reserved.

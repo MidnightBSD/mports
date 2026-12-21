@@ -1,4 +1,4 @@
---- ui/gl/gl_implementation.cc.orig	2026-08-12 09:02:10 UTC
+--- ui/gl/gl_implementation.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/gl/gl_implementation.cc
 @@ -331,7 +331,7 @@ GetRequestedGLImplementationFromCommandLine(
      const base::CommandLine* command_line) {

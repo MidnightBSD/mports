@@ -1,4 +1,4 @@
---- apps/ui/views/app_window_frame_view.cc.orig	2026-01-14 08:33:23 UTC
+--- apps/ui/views/app_window_frame_view.cc.orig	2026-01-16 13:40:34 UTC
 +++ apps/ui/views/app_window_frame_view.cc
 @@ -147,7 +147,7 @@ gfx::Rect AppWindowFrameView::GetBoundsForClientView()
  gfx::Rect AppWindowFrameView::GetWindowBoundsForClientBounds(

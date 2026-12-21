@@ -1,4 +1,4 @@
---- ui/native_theme/native_theme_base.cc.orig	2026-08-12 09:02:10 UTC
+--- ui/native_theme/native_theme_base.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/native_theme/native_theme_base.cc
 @@ -167,7 +167,7 @@ void NativeThemeBase::PaintImpl(cc::PaintCanvas* canva
                      std::get<ButtonExtraParams>(extra_params), dark_mode,

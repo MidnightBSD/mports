@@ -1,4 +1,4 @@
---- components/dbus/xdg/file_transfer_portal.cc.orig	2026-08-12 09:02:10 UTC
+--- components/dbus/xdg/file_transfer_portal.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/dbus/xdg/file_transfer_portal.cc
 @@ -32,6 +32,10 @@
  #include "dbus/object_path.h"

@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.cc.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.cc.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/enterprise/chrome_browser_main_extra_parts_enterprise.cc
 @@ -8,7 +8,7 @@
  #include "components/enterprise/buildflags/buildflags.h"

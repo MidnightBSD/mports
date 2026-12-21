@@ -1,4 +1,4 @@
---- services/device/BUILD.gn.orig	2025-05-28 14:55:43 UTC
+--- services/device/BUILD.gn.orig	2025-05-31 17:16:41 UTC
 +++ services/device/BUILD.gn
 @@ -17,7 +17,7 @@ if (is_ios) {
  }

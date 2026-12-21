@@ -1,4 +1,4 @@
---- ui/views/style/platform_style.cc.orig	2025-04-04 08:52:13 UTC
+--- ui/views/style/platform_style.cc.orig	2025-04-15 08:30:07 UTC
 +++ ui/views/style/platform_style.cc
 @@ -23,7 +23,7 @@
  #include "ui/views/controls/focusable_border.h"

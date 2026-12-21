@@ -1,4 +1,4 @@
---- third_party/blink/renderer/core/editing/editing_behavior.cc.orig	2026-06-04 10:12:25 UTC
+--- third_party/blink/renderer/core/editing/editing_behavior.cc.orig	2026-06-05 13:45:06 UTC
 +++ third_party/blink/renderer/core/editing/editing_behavior.cc
 @@ -144,7 +144,7 @@ const KeyboardCodeKeyDownEntry kKeyboardCodeKeyDownEnt
      {VKEY_DELETE, 0, "DeleteForward"},

@@ -1,4 +1,4 @@
---- ui/compositor/compositor_observer.h.orig	2026-03-13 06:02:14 UTC
+--- ui/compositor/compositor_observer.h.orig	2026-03-15 18:32:51 UTC
 +++ ui/compositor/compositor_observer.h
 @@ -56,7 +56,7 @@ class COMPOSITOR_EXPORT CompositorObserver {
    // Called when a child of the compositor is resizing.

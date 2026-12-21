@@ -1,4 +1,4 @@
---- base/debug/stack_trace_posix.cc.orig	2026-07-01 06:24:19 UTC
+--- base/debug/stack_trace_posix.cc.orig	2026-08-13 07:41:05 UTC
 +++ base/debug/stack_trace_posix.cc
 @@ -48,7 +48,7 @@
  // execinfo.h and backtrace(3) are really only present in glibc and in macOS

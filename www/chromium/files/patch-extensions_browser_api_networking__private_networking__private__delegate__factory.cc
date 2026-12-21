@@ -1,4 +1,4 @@
---- extensions/browser/api/networking_private/networking_private_delegate_factory.cc.orig	2026-06-04 10:12:25 UTC
+--- extensions/browser/api/networking_private/networking_private_delegate_factory.cc.orig	2026-06-05 13:45:06 UTC
 +++ extensions/browser/api/networking_private/networking_private_delegate_factory.cc
 @@ -12,7 +12,7 @@
  

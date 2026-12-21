@@ -1,6 +1,6 @@
---- third_party/blink/renderer/platform/graphics/gpu/webgpu_shared_image_cache.cc.orig	2026-10-26 21:13:13 UTC
+--- third_party/blink/renderer/platform/graphics/gpu/webgpu_shared_image_cache.cc.orig	2026-11-17 11:49:09 UTC
 +++ third_party/blink/renderer/platform/graphics/gpu/webgpu_shared_image_cache.cc
-@@ -147,7 +147,7 @@
+@@ -148,7 +148,7 @@ WebGpuSharedImageCache::LeaseSharedImage(viz::SharedIm
        return nullptr;
      }
  

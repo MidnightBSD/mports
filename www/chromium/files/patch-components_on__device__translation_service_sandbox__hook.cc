@@ -1,4 +1,4 @@
---- components/on_device_translation/service/sandbox_hook.cc.orig	2026-02-11 09:05:39 UTC
+--- components/on_device_translation/service/sandbox_hook.cc.orig	2026-02-15 10:01:45 UTC
 +++ components/on_device_translation/service/sandbox_hook.cc
 @@ -7,12 +7,15 @@
  #include "components/on_device_translation/service/translate_kit_client.h"

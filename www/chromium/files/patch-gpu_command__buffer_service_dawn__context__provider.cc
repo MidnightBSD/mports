@@ -1,6 +1,6 @@
---- gpu/command_buffer/service/dawn_context_provider.cc.orig	2026-10-26 21:13:13 UTC
+--- gpu/command_buffer/service/dawn_context_provider.cc.orig	2026-11-30 23:13:45 UTC
 +++ gpu/command_buffer/service/dawn_context_provider.cc
-@@ -484,7 +484,7 @@
+@@ -504,7 +504,7 @@ wgpu::BackendType DawnContextProvider::GetDefaultBacke
    }
  #if BUILDFLAG(IS_WIN)
    return wgpu::BackendType::D3D11;

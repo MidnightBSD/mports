@@ -1,4 +1,4 @@
---- third_party/crashpad/crashpad/util/misc/capture_context.h.orig	2025-07-02 06:08:04 UTC
+--- third_party/crashpad/crashpad/util/misc/capture_context.h.orig	2025-09-10 13:22:16 UTC
 +++ third_party/crashpad/crashpad/util/misc/capture_context.h
 @@ -21,8 +21,11 @@
  #include <mach/mach.h>

@@ -1,4 +1,4 @@
---- net/base/network_change_notifier_passive.cc.orig	2025-10-02 04:28:32 UTC
+--- net/base/network_change_notifier_passive.cc.orig	2025-10-21 16:57:35 UTC
 +++ net/base/network_change_notifier_passive.cc
 @@ -108,7 +108,7 @@ NetworkChangeNotifierPassive::GetAddressMapOwnerIntern
  NetworkChangeNotifier::NetworkChangeCalculatorParams

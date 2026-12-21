@@ -1,6 +1,6 @@
---- content/common/features.h.orig	2026-10-26 21:13:13 UTC
+--- content/common/features.h.orig	2026-12-02 00:03:02 UTC
 +++ content/common/features.h
-@@ -91,7 +91,7 @@
+@@ -94,7 +94,7 @@ CONTENT_EXPORT BASE_DECLARE_FEATURE(kKillOnUnexpectedO
  #endif
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kEditContextSelectionSync);
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kKillOnUnexpectedOriginHeader);
@@ -9,7 +9,7 @@
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kEnableDevToolsJsErrorReporting);
  #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kEnforceGamepadPermissionsPolicy);
-@@ -109,8 +109,8 @@
+@@ -112,8 +112,8 @@ CONTENT_EXPORT BASE_DECLARE_FEATURE(
      kFocusRenderWidgetHostViewAndroidOnMouseDown);
  #endif
  
@@ -20,7 +20,7 @@
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kFontDataServiceLinux);
  #else
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kFontDataServiceChromeOS);
-@@ -126,7 +126,7 @@
+@@ -129,7 +129,7 @@ CONTENT_EXPORT BASE_DECLARE_FEATURE(kFontDataServiceFo
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kFontDataManagerPrewarming);
  CONTENT_EXPORT BASE_DECLARE_FEATURE(kFontDataServiceForCSSLocalFonts);
  

@@ -1,4 +1,4 @@
---- ui/aura/screen_ozone.cc.orig	2025-01-15 09:18:26 UTC
+--- ui/aura/screen_ozone.cc.orig	2025-01-25 09:34:31 UTC
 +++ ui/aura/screen_ozone.cc
 @@ -107,7 +107,7 @@ display::Display ScreenOzone::GetPrimaryDisplay() cons
    return platform_screen_->GetPrimaryDisplay();

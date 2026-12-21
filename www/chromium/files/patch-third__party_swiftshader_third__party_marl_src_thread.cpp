@@ -1,4 +1,4 @@
---- third_party/swiftshader/third_party/marl/src/thread.cpp.orig	2023-08-17 07:33:31 UTC
+--- third_party/swiftshader/third_party/marl/src/thread.cpp.orig	2023-08-18 10:26:52 UTC
 +++ third_party/swiftshader/third_party/marl/src/thread.cpp
 @@ -444,7 +444,7 @@ void Thread::setName(const char* fmt, ...) {
    pthread_setname_np(name);

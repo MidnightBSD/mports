@@ -1,4 +1,4 @@
---- v8/include/v8-internal.h.orig	2025-12-05 10:12:50 UTC
+--- v8/include/v8-internal.h.orig	2025-12-06 13:30:52 UTC
 +++ v8/include/v8-internal.h
 @@ -218,7 +218,7 @@ using SandboxedPointer_t = Address;
  #ifdef V8_ENABLE_SANDBOX

@@ -1,4 +1,4 @@
---- components/live_caption/caption_util.h.orig	2024-03-22 08:19:40 UTC
+--- components/live_caption/caption_util.h.orig	2024-03-22 14:16:19 UTC
 +++ components/live_caption/caption_util.h
 @@ -15,7 +15,7 @@ class PrefService;
  namespace captions {

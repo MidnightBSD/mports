@@ -1,4 +1,4 @@
---- chrome/browser/apps/platform_apps/platform_app_launch.h.orig	2024-06-17 12:56:06 UTC
+--- chrome/browser/apps/platform_apps/platform_app_launch.h.orig	2024-06-22 08:49:42 UTC
 +++ chrome/browser/apps/platform_apps/platform_app_launch.h
 @@ -38,7 +38,7 @@ bool OpenExtensionApplicationWindow(Profile* profile,
  content::WebContents* OpenExtensionApplicationTab(Profile* profile,

@@ -1,4 +1,4 @@
---- third_party/vulkan_memory_allocator/include/vk_mem_alloc.h.orig	2023-12-10 07:19:51 UTC
+--- third_party/vulkan_memory_allocator/include/vk_mem_alloc.h.orig	2024-02-03 15:42:55 UTC
 +++ third_party/vulkan_memory_allocator/include/vk_mem_alloc.h
 @@ -2760,7 +2760,7 @@ void* vma_aligned_alloc(size_t alignment, size_t size)
  

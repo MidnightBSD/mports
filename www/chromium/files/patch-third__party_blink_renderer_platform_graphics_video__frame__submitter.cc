@@ -1,4 +1,4 @@
---- third_party/blink/renderer/platform/graphics/video_frame_submitter.cc.orig	2026-07-01 06:24:19 UTC
+--- third_party/blink/renderer/platform/graphics/video_frame_submitter.cc.orig	2026-08-13 07:41:05 UTC
 +++ third_party/blink/renderer/platform/graphics/video_frame_submitter.cc
 @@ -410,7 +410,7 @@ void VideoFrameSubmitter::OnBeginFrame(
      auto& details = timing_details.find(frame_token)->value;

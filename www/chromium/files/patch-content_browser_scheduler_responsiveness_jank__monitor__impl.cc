@@ -1,4 +1,4 @@
---- content/browser/scheduler/responsiveness/jank_monitor_impl.cc.orig	2026-05-07 17:02:56 UTC
+--- content/browser/scheduler/responsiveness/jank_monitor_impl.cc.orig	2026-05-09 18:09:27 UTC
 +++ content/browser/scheduler/responsiveness/jank_monitor_impl.cc
 @@ -335,7 +335,7 @@ void JankMonitorImpl::ThreadExecutionState::DidRunTask
      // in context menus, among others). Simply ignore the mismatches for now.

@@ -1,4 +1,4 @@
---- base/tracing/trace_time.cc.orig	2025-03-05 08:14:56 UTC
+--- base/tracing/trace_time.cc.orig	2025-03-09 21:38:10 UTC
 +++ base/tracing/trace_time.cc
 @@ -8,12 +8,16 @@
  #include "build/build_config.h"

@@ -1,4 +1,4 @@
---- third_party/angle/src/common/platform_helpers.h.orig	2023-09-13 12:11:42 UTC
+--- third_party/angle/src/common/platform_helpers.h.orig	2023-09-17 07:59:53 UTC
 +++ third_party/angle/src/common/platform_helpers.h
 @@ -62,7 +62,7 @@ inline constexpr bool IsIOS()
  

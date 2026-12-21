@@ -1,4 +1,4 @@
---- components/paint_preview/browser/paint_preview_client.cc.orig	2026-08-31 10:59:09 UTC
+--- components/paint_preview/browser/paint_preview_client.cc.orig	2026-10-31 12:09:36 UTC
 +++ components/paint_preview/browser/paint_preview_client.cc
 @@ -465,8 +465,8 @@ void PaintPreviewClient::CapturePaintPreview(
    metadata->set_version(kPaintPreviewVersion);

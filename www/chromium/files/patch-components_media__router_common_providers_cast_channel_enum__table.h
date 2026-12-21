@@ -1,4 +1,4 @@
---- components/media_router/common/providers/cast/channel/enum_table.h.orig	2026-04-09 06:05:42 UTC
+--- components/media_router/common/providers/cast/channel/enum_table.h.orig	2026-04-15 11:25:12 UTC
 +++ components/media_router/common/providers/cast/channel/enum_table.h
 @@ -364,7 +364,12 @@ class EnumTable {
  

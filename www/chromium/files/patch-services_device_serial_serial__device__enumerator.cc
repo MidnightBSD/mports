@@ -1,4 +1,4 @@
---- services/device/serial/serial_device_enumerator.cc.orig	2025-07-02 06:08:04 UTC
+--- services/device/serial/serial_device_enumerator.cc.orig	2025-09-10 13:22:16 UTC
 +++ services/device/serial/serial_device_enumerator.cc
 @@ -12,7 +12,7 @@
  #include "build/build_config.h"

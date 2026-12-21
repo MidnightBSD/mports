@@ -1,4 +1,4 @@
---- chrome/browser/shortcuts/icon_badging.cc.orig	2026-02-11 09:05:39 UTC
+--- chrome/browser/shortcuts/icon_badging.cc.orig	2026-02-15 10:01:45 UTC
 +++ chrome/browser/shortcuts/icon_badging.cc
 @@ -58,7 +58,7 @@ enum class BadgeSize {
  constexpr ShortcutSize kSizesNeededForShortcutCreation[] = {

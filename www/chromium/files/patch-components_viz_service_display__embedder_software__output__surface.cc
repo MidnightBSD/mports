@@ -1,4 +1,4 @@
---- components/viz/service/display_embedder/software_output_surface.cc.orig	2026-04-09 06:05:42 UTC
+--- components/viz/service/display_embedder/software_output_surface.cc.orig	2026-04-15 11:25:12 UTC
 +++ components/viz/service/display_embedder/software_output_surface.cc
 @@ -115,7 +115,7 @@ void SoftwareOutputSurface::SwapBuffersCallback(base::
    base::TimeTicks now = base::TimeTicks::Now();

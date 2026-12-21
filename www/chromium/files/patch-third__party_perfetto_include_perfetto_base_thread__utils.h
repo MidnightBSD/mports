@@ -1,4 +1,4 @@
---- third_party/perfetto/include/perfetto/base/thread_utils.h.orig	2026-01-14 08:33:23 UTC
+--- third_party/perfetto/include/perfetto/base/thread_utils.h.orig	2026-01-16 13:40:34 UTC
 +++ third_party/perfetto/include/perfetto/base/thread_utils.h
 @@ -37,6 +37,7 @@ __declspec(dllimport) unsigned long __stdcall GetCurre
  #include <sys/syscall.h>

@@ -1,4 +1,4 @@
---- remoting/host/remote_open_url/remote_open_url_util.cc.orig	2023-04-05 11:05:06 UTC
+--- remoting/host/remote_open_url/remote_open_url_util.cc.orig	2023-04-08 11:38:38 UTC
 +++ remoting/host/remote_open_url/remote_open_url_util.cc
 @@ -29,7 +29,7 @@ const wchar_t kRegisteredApplicationsKeyName[] =
  #endif  // BUILDFLAG(IS_WIN)

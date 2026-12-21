@@ -1,4 +1,4 @@
---- printing/backend/cups_ipp_helper.cc.orig	2026-06-04 10:12:25 UTC
+--- printing/backend/cups_ipp_helper.cc.orig	2026-06-05 13:45:06 UTC
 +++ printing/backend/cups_ipp_helper.cc
 @@ -199,7 +199,7 @@ void ExtractResolutions(const CupsOptionProvider& prin
    // Provide a default DPI if no valid DPI is found.

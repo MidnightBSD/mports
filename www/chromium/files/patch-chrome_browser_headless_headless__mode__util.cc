@@ -1,4 +1,4 @@
---- chrome/browser/headless/headless_mode_util.cc.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/headless/headless_mode_util.cc.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/headless/headless_mode_util.cc
 @@ -9,7 +9,7 @@
  // New headless mode is available on Linux, Windows and Mac platforms.

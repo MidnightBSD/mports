@@ -1,4 +1,4 @@
---- components/webauthn/core/browser/gpm_user_verification_policy.cc.orig	2026-01-14 08:33:23 UTC
+--- components/webauthn/core/browser/gpm_user_verification_policy.cc.orig	2026-01-16 13:40:34 UTC
 +++ components/webauthn/core/browser/gpm_user_verification_policy.cc
 @@ -17,7 +17,7 @@ bool GpmWillDoUserVerification(device::UserVerificatio
      case device::UserVerificationRequirement::kPreferred:

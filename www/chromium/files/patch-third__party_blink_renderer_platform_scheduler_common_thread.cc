@@ -1,4 +1,4 @@
---- third_party/blink/renderer/platform/scheduler/common/thread.cc.orig	2025-07-02 06:08:04 UTC
+--- third_party/blink/renderer/platform/scheduler/common/thread.cc.orig	2025-09-10 13:22:16 UTC
 +++ third_party/blink/renderer/platform/scheduler/common/thread.cc
 @@ -95,7 +95,7 @@ void Thread::CreateAndSetCompositorThread() {
            // the program's lifetime once assigned.

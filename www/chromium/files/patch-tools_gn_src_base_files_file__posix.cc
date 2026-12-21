@@ -1,4 +1,4 @@
---- tools/gn/src/base/files/file_posix.cc.orig	2024-10-22 08:31:56 UTC
+--- tools/gn/src/base/files/file_posix.cc.orig	2024-10-27 06:40:35 UTC
 +++ tools/gn/src/base/files/file_posix.cc
 @@ -359,7 +359,7 @@ void File::DoInitialize(const FilePath& path, uint32_t
  bool File::Flush() {

@@ -1,4 +1,4 @@
---- base/threading/platform_thread_metrics.cc.orig	2026-01-14 08:33:23 UTC
+--- base/threading/platform_thread_metrics.cc.orig	2026-01-16 13:40:34 UTC
 +++ base/threading/platform_thread_metrics.cc
 @@ -54,7 +54,7 @@ PlatformThreadMetrics::CreateForCurrentThread() {
  }

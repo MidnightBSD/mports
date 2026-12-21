@@ -1,4 +1,4 @@
---- remoting/host/config_file_watcher.cc.orig	2026-06-04 10:12:25 UTC
+--- remoting/host/config_file_watcher.cc.orig	2026-06-05 13:45:06 UTC
 +++ remoting/host/config_file_watcher.cc
 @@ -27,7 +27,7 @@ const char kHostConfigSwitchName[] = "host-config";
  const base::FilePath::CharType kDefaultHostConfigFile[] =

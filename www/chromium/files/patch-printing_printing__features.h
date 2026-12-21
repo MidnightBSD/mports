@@ -1,4 +1,4 @@
---- printing/printing_features.h.orig	2026-06-04 10:12:25 UTC
+--- printing/printing_features.h.orig	2026-06-05 13:45:06 UTC
 +++ printing/printing_features.h
 @@ -19,7 +19,7 @@ namespace printing::features {
  COMPONENT_EXPORT(PRINTING_BASE)

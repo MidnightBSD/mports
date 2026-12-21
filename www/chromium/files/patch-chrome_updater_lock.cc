@@ -1,4 +1,4 @@
---- chrome/updater/lock.cc.orig	2024-07-30 11:12:21 UTC
+--- chrome/updater/lock.cc.orig	2024-07-31 14:19:23 UTC
 +++ chrome/updater/lock.cc
 @@ -26,7 +26,7 @@ namespace updater {
  std::unique_ptr<ScopedLock> CreateScopedLock(const std::string& name,

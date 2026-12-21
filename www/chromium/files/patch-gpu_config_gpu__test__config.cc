@@ -1,4 +1,4 @@
---- gpu/config/gpu_test_config.cc.orig	2025-04-04 08:52:13 UTC
+--- gpu/config/gpu_test_config.cc.orig	2025-04-15 08:30:07 UTC
 +++ gpu/config/gpu_test_config.cc
 @@ -27,7 +27,7 @@ namespace {
  GPUTestConfig::OS GetCurrentOS() {

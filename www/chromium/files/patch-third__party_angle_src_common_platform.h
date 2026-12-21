@@ -1,4 +1,4 @@
---- third_party/angle/src/common/platform.h.orig	2025-05-05 10:57:53 UTC
+--- third_party/angle/src/common/platform.h.orig	2025-05-06 12:23:00 UTC
 +++ third_party/angle/src/common/platform.h
 @@ -23,7 +23,15 @@
  #elif defined(__linux__) || defined(EMSCRIPTEN)
