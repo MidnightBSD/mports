@@ -78,8 +78,6 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     mistral-small:latest
     llama3.2:3b
     deepseek-coder:6.7b
-    qwen2.5-coder:14b
-    qwen2.5-coder:7b
     qwen3.6:latest
     qwen4:latest
 );
