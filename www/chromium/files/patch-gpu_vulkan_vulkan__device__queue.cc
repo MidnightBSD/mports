@@ -1,4 +1,4 @@
---- gpu/vulkan/vulkan_device_queue.cc.orig	2026-01-14 08:33:23 UTC
+--- gpu/vulkan/vulkan_device_queue.cc.orig	2026-01-16 13:40:34 UTC
 +++ gpu/vulkan/vulkan_device_queue.cc
 @@ -141,7 +141,7 @@ bool VulkanDeviceQueue::Initialize(
  

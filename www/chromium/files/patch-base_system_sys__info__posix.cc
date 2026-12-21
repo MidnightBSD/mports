@@ -1,4 +1,4 @@
---- base/system/sys_info_posix.cc.orig	2026-06-04 10:12:25 UTC
+--- base/system/sys_info_posix.cc.orig	2026-06-05 13:45:06 UTC
 +++ base/system/sys_info_posix.cc
 @@ -59,7 +59,11 @@ base::ByteSize AmountOfVirtualMemory() {
    if (result != 0) {

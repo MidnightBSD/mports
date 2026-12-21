@@ -1,4 +1,4 @@
---- third_party/ffmpeg/libavutil/x86/x86inc.asm.orig	2024-06-17 12:56:06 UTC
+--- third_party/ffmpeg/libavutil/x86/x86inc.asm.orig	2024-06-22 08:49:42 UTC
 +++ third_party/ffmpeg/libavutil/x86/x86inc.asm
 @@ -46,6 +46,12 @@
      %endif

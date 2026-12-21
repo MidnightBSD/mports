@@ -1,4 +1,4 @@
---- remoting/host/host_attributes.cc.orig	2026-05-07 17:02:56 UTC
+--- remoting/host/host_attributes.cc.orig	2026-05-09 18:09:27 UTC
 +++ remoting/host/host_attributes.cc
 @@ -18,7 +18,7 @@
  #include "remoting/host/win/evaluate_d3d.h"

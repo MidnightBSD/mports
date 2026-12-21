@@ -1,4 +1,4 @@
---- net/tools/cert_verify_tool/cert_verify_tool.cc.orig	2026-07-01 06:24:19 UTC
+--- net/tools/cert_verify_tool/cert_verify_tool.cc.orig	2026-08-13 07:41:05 UTC
 +++ net/tools/cert_verify_tool/cert_verify_tool.cc
 @@ -37,7 +37,7 @@
  #include "third_party/boringssl/src/pki/trust_store.h"

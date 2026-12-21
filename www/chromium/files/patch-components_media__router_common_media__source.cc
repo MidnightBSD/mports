@@ -1,4 +1,4 @@
---- components/media_router/common/media_source.cc.orig	2026-05-07 17:02:56 UTC
+--- components/media_router/common/media_source.cc.orig	2026-05-09 18:09:27 UTC
 +++ components/media_router/common/media_source.cc
 @@ -68,7 +68,7 @@ bool IsSystemAudioCaptureSupported() {
  #if BUILDFLAG(IS_MAC)

@@ -1,4 +1,4 @@
---- chrome/browser/web_applications/web_app_install_info.h.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/web_applications/web_app_install_info.h.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/web_applications/web_app_install_info.h
 @@ -41,7 +41,7 @@
  #include "url/gurl.h"

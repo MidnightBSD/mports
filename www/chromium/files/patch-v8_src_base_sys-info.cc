@@ -1,4 +1,4 @@
---- v8/src/base/sys-info.cc.orig	2024-10-22 08:31:56 UTC
+--- v8/src/base/sys-info.cc.orig	2024-10-27 06:40:35 UTC
 +++ v8/src/base/sys-info.cc
 @@ -36,7 +36,7 @@ namespace base {
  // static

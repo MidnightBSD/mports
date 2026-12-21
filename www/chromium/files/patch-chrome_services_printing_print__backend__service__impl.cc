@@ -1,4 +1,4 @@
---- chrome/services/printing/print_backend_service_impl.cc.orig	2026-07-01 06:24:19 UTC
+--- chrome/services/printing/print_backend_service_impl.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/services/printing/print_backend_service_impl.cc
 @@ -49,7 +49,7 @@
  #include "printing/backend/cups_connection_pool.h"

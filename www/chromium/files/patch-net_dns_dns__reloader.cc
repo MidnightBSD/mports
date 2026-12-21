@@ -1,4 +1,4 @@
---- net/dns/dns_reloader.cc.orig	2023-04-05 11:05:06 UTC
+--- net/dns/dns_reloader.cc.orig	2023-04-08 11:38:38 UTC
 +++ net/dns/dns_reloader.cc
 @@ -10,6 +10,7 @@
  // - there's not guarantee it exists at all. :(

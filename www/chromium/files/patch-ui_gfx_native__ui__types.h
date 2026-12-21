@@ -1,4 +1,4 @@
---- ui/gfx/native_ui_types.h.orig	2026-05-07 17:02:56 UTC
+--- ui/gfx/native_ui_types.h.orig	2026-05-09 18:09:27 UTC
 +++ ui/gfx/native_ui_types.h
 @@ -106,7 +106,7 @@ class ViewAndroid;
  }  // namespace ui

@@ -1,4 +1,4 @@
---- base/threading/platform_thread_metrics.h.orig	2025-10-02 04:28:32 UTC
+--- base/threading/platform_thread_metrics.h.orig	2025-10-21 16:57:35 UTC
 +++ base/threading/platform_thread_metrics.h
 @@ -67,7 +67,7 @@ class BASE_EXPORT PlatformThreadMetrics {
        PlatformThreadHandle handle);

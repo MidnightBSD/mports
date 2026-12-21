@@ -1,4 +1,4 @@
---- chrome/browser/web_applications/icons/icon_masker.cc.orig	2025-10-02 04:28:32 UTC
+--- chrome/browser/web_applications/icons/icon_masker.cc.orig	2025-10-21 16:57:35 UTC
 +++ chrome/browser/web_applications/icons/icon_masker.cc
 @@ -12,7 +12,7 @@
  

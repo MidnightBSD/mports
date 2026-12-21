@@ -1,4 +1,4 @@
---- chrome/browser/enterprise/signals/device_info_fetcher.cc.orig	2025-05-05 10:57:53 UTC
+--- chrome/browser/enterprise/signals/device_info_fetcher.cc.orig	2025-05-06 12:23:00 UTC
 +++ chrome/browser/enterprise/signals/device_info_fetcher.cc
 @@ -10,7 +10,7 @@
  #include "chrome/browser/enterprise/signals/device_info_fetcher_mac.h"

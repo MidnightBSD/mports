@@ -1,4 +1,4 @@
---- base/strings/safe_sprintf_unittest.cc.orig	2026-02-11 09:05:39 UTC
+--- base/strings/safe_sprintf_unittest.cc.orig	2026-02-15 10:01:45 UTC
 +++ base/strings/safe_sprintf_unittest.cc
 @@ -744,6 +744,7 @@ TEST(SafeSPrintfTest, EmbeddedNul) {
  #endif

@@ -1,4 +1,4 @@
---- content/public/browser/zygote_host/zygote_host_linux.h.orig	2025-02-19 07:43:18 UTC
+--- content/public/browser/zygote_host/zygote_host_linux.h.orig	2025-02-20 09:59:21 UTC
 +++ content/public/browser/zygote_host/zygote_host_linux.h
 @@ -34,11 +34,13 @@ class ZygoteHost {
    // after the first render has been forked.

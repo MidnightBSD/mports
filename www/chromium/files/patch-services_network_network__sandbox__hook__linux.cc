@@ -1,4 +1,4 @@
---- services/network/network_sandbox_hook_linux.cc.orig	2026-05-07 17:02:56 UTC
+--- services/network/network_sandbox_hook_linux.cc.orig	2026-05-09 18:09:27 UTC
 +++ services/network/network_sandbox_hook_linux.cc
 @@ -16,11 +16,14 @@
  #include "sandbox/linux/syscall_broker/broker_file_permission.h"

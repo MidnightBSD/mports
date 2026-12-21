@@ -1,4 +1,4 @@
---- device/fido/public/features.h.orig	2026-07-01 06:24:19 UTC
+--- device/fido/public/features.h.orig	2026-08-13 07:41:05 UTC
 +++ device/fido/public/features.h
 @@ -14,7 +14,7 @@
  namespace device {

@@ -1,4 +1,4 @@
---- net/dns/address_sorter_posix.cc.orig	2026-08-12 09:02:10 UTC
+--- net/dns/address_sorter_posix.cc.orig	2026-08-13 07:41:05 UTC
 +++ net/dns/address_sorter_posix.cc
 @@ -27,6 +27,7 @@
  #include "net/dns/netinet_in_var_ios.h"

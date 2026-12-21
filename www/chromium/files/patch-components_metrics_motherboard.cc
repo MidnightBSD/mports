@@ -1,4 +1,4 @@
---- components/metrics/motherboard.cc.orig	2022-10-24 13:33:33 UTC
+--- components/metrics/motherboard.cc.orig	2022-10-29 17:50:56 UTC
 +++ components/metrics/motherboard.cc
 @@ -1,6 +1,7 @@
  // Copyright 2022 The Chromium Authors

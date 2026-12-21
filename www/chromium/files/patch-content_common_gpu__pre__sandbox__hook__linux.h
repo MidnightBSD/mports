@@ -1,4 +1,4 @@
---- content/common/gpu_pre_sandbox_hook_linux.h.orig	2025-09-06 10:01:20 UTC
+--- content/common/gpu_pre_sandbox_hook_linux.h.orig	2025-09-10 13:22:16 UTC
 +++ content/common/gpu_pre_sandbox_hook_linux.h
 @@ -7,7 +7,15 @@
  

@@ -1,4 +1,4 @@
---- v8/src/base/platform/platform-openbsd.cc.orig	2026-08-31 10:59:09 UTC
+--- v8/src/base/platform/platform-openbsd.cc.orig	2026-10-31 12:09:36 UTC
 +++ v8/src/base/platform/platform-openbsd.cc
 @@ -8,6 +8,7 @@
  #include <errno.h>

@@ -1,4 +1,4 @@
---- third_party/ipcz/src/reference_drivers/random.cc.orig	2025-09-06 10:01:20 UTC
+--- third_party/ipcz/src/reference_drivers/random.cc.orig	2025-09-10 13:22:16 UTC
 +++ third_party/ipcz/src/reference_drivers/random.cc
 @@ -53,7 +53,7 @@ decltype(&ProcessPrng) GetProcessPrng() {
  }

@@ -1,4 +1,4 @@
---- chrome/browser/updater/browser_updater_client_util.h.orig	2026-03-13 06:02:14 UTC
+--- chrome/browser/updater/browser_updater_client_util.h.orig	2026-03-15 18:32:51 UTC
 +++ chrome/browser/updater/browser_updater_client_util.h
 @@ -20,7 +20,7 @@ namespace updater {
  extern const char kUpdaterName[];

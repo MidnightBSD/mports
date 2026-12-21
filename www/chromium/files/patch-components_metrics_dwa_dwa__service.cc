@@ -1,4 +1,4 @@
---- components/metrics/dwa/dwa_service.cc.orig	2026-01-14 08:33:23 UTC
+--- components/metrics/dwa/dwa_service.cc.orig	2026-01-16 13:40:34 UTC
 +++ components/metrics/dwa/dwa_service.cc
 @@ -267,7 +267,7 @@ void DwaService::RecordCoarseSystemInformation(
    coarse_system_info->set_platform(::dwa::CoarseSystemInfo::PLATFORM_WINDOWS);

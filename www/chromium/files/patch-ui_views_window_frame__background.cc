@@ -1,4 +1,4 @@
---- ui/views/window/frame_background.cc.orig	2023-10-11 18:22:24 UTC
+--- ui/views/window/frame_background.cc.orig	2023-10-13 13:20:35 UTC
 +++ ui/views/window/frame_background.cc
 @@ -110,7 +110,7 @@ void FrameBackground::PaintMaximized(gfx::Canvas* canv
                                       int width) const {

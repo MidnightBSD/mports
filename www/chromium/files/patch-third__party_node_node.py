@@ -1,4 +1,4 @@
---- third_party/node/node.py.orig	2025-04-04 08:52:13 UTC
+--- third_party/node/node.py.orig	2025-04-15 08:30:07 UTC
 +++ third_party/node/node.py
 @@ -20,6 +20,9 @@ def GetBinaryPath():
    return os_path.join(os_path.dirname(__file__), *{

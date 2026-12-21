@@ -1,4 +1,4 @@
---- third_party/libsync/src/sync.c.orig	2026-05-07 17:02:56 UTC
+--- third_party/libsync/src/sync.c.orig	2026-05-09 18:09:27 UTC
 +++ third_party/libsync/src/sync.c
 @@ -18,7 +18,11 @@
  

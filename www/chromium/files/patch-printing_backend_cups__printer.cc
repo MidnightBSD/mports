@@ -1,4 +1,4 @@
---- printing/backend/cups_printer.cc.orig	2025-09-06 10:01:20 UTC
+--- printing/backend/cups_printer.cc.orig	2025-09-10 13:22:16 UTC
 +++ printing/backend/cups_printer.cc
 @@ -24,7 +24,7 @@
  #include "printing/print_job_constants.h"

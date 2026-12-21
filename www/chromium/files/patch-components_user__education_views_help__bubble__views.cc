@@ -1,4 +1,4 @@
---- components/user_education/views/help_bubble_views.cc.orig	2026-08-12 09:02:10 UTC
+--- components/user_education/views/help_bubble_views.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/user_education/views/help_bubble_views.cc
 @@ -127,7 +127,7 @@ bool HelpBubbleViews::ToggleFocusForAccessibility() {
  

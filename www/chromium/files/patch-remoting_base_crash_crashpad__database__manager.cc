@@ -1,4 +1,4 @@
---- remoting/base/crash/crashpad_database_manager.cc.orig	2026-10-26 21:13:13 UTC
+--- remoting/base/crash/crashpad_database_manager.cc.orig	2026-10-31 12:09:36 UTC
 +++ remoting/base/crash/crashpad_database_manager.cc
 @@ -24,7 +24,7 @@
  #if BUILDFLAG(IS_WIN)
@@ -18,7 +18,7 @@
  const base::FilePath::CharType kChromotingCrashpadDatabasePath[] =
      FILE_PATH_LITERAL("crashpad");
  #endif
-@@ -52,7 +52,7 @@
+@@ -52,7 +52,7 @@ const size_t kMaxReportsToRetain = 20;
  // Maximum number of days to keep reports around in the local database.
  const size_t kMaxReportAgeDays = 7;
  
@@ -27,7 +27,7 @@
  inline base::FilePath GetUnifiedCrashpadDatabasePath() {
    return GetVarLibDir().Append("crashpad");
  }
-@@ -79,7 +79,7 @@
+@@ -79,7 +79,7 @@ base::FilePath GetCrashpadDatabasePath() {
      base::FilePath path;
      base::PathService::Get(base::BasePathKey::DIR_ASSETS, &path);
      return path.Append(kChromotingCrashpadDatabasePath);

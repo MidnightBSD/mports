@@ -1,4 +1,4 @@
---- media/capture/video/linux/v4l2_capture_device.h.orig	2025-05-05 10:57:53 UTC
+--- media/capture/video/linux/v4l2_capture_device.h.orig	2025-05-06 12:23:00 UTC
 +++ media/capture/video/linux/v4l2_capture_device.h
 @@ -23,7 +23,7 @@ class CAPTURE_EXPORT V4L2CaptureDevice
  

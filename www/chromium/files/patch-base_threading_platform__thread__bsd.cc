@@ -1,4 +1,4 @@
---- base/threading/platform_thread_bsd.cc.orig	2026-03-13 06:02:14 UTC
+--- base/threading/platform_thread_bsd.cc.orig	2026-03-15 18:32:51 UTC
 +++ base/threading/platform_thread_bsd.cc
 @@ -0,0 +1,40 @@
 +// Copyright 2023 The Chromium Authors

@@ -1,4 +1,4 @@
---- ui/gfx/x/generated_protos/dri3.cc.orig	2024-01-30 07:53:34 UTC
+--- ui/gfx/x/generated_protos/dri3.cc.orig	2024-02-03 15:42:55 UTC
 +++ ui/gfx/x/generated_protos/dri3.cc
 @@ -27,6 +27,8 @@
  #include <xcb/xcb.h>

@@ -1,4 +1,4 @@
---- components/device_signals/core/browser/signals_aggregator.h.orig	2023-07-16 15:47:57 UTC
+--- components/device_signals/core/browser/signals_aggregator.h.orig	2023-07-21 09:49:17 UTC
 +++ components/device_signals/core/browser/signals_aggregator.h
 @@ -22,7 +22,7 @@ class SignalsAggregator : public KeyedService {
  

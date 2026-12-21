@@ -1,4 +1,4 @@
---- ui/gl/sync_control_vsync_provider.cc.orig	2024-07-30 11:12:21 UTC
+--- ui/gl/sync_control_vsync_provider.cc.orig	2024-07-31 14:19:23 UTC
 +++ ui/gl/sync_control_vsync_provider.cc
 @@ -11,7 +11,7 @@
  #include "base/trace_event/trace_event.h"

@@ -1,4 +1,4 @@
---- chrome/browser/ui/browser_view_prefs.cc.orig	2025-03-05 08:14:56 UTC
+--- chrome/browser/ui/browser_view_prefs.cc.orig	2025-03-09 21:38:10 UTC
 +++ chrome/browser/ui/browser_view_prefs.cc
 @@ -14,7 +14,7 @@
  

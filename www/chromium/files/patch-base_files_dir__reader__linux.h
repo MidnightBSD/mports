@@ -1,4 +1,4 @@
---- base/files/dir_reader_linux.h.orig	2026-02-11 09:05:39 UTC
+--- base/files/dir_reader_linux.h.orig	2026-02-15 10:01:45 UTC
 +++ base/files/dir_reader_linux.h
 @@ -19,10 +19,16 @@
  #include "base/logging.h"

@@ -1,4 +1,4 @@
---- content/shell/utility/shell_content_utility_client.cc.orig	2026-08-31 10:59:09 UTC
+--- content/shell/utility/shell_content_utility_client.cc.orig	2026-10-31 12:09:36 UTC
 +++ content/shell/utility/shell_content_utility_client.cc
 @@ -43,7 +43,7 @@
  #include "sandbox/policy/sandbox.h"

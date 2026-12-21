@@ -1,4 +1,4 @@
---- chrome/browser/supervised_user/supervised_user_extensions_delegate_impl.cc.orig	2026-08-12 09:02:10 UTC
+--- chrome/browser/supervised_user/supervised_user_extensions_delegate_impl.cc.orig	2026-08-13 07:41:05 UTC
 +++ chrome/browser/supervised_user/supervised_user_extensions_delegate_impl.cc
 @@ -249,7 +249,7 @@ void SupervisedUserExtensionsDelegateImpl::RequestExte
        return;

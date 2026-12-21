@@ -1,4 +1,4 @@
---- ui/gfx/x/xlib_support.cc.orig	2024-02-23 21:04:38 UTC
+--- ui/gfx/x/xlib_support.cc.orig	2024-02-25 20:22:18 UTC
 +++ ui/gfx/x/xlib_support.cc
 @@ -39,10 +39,18 @@ void InitXlib() {
      return;

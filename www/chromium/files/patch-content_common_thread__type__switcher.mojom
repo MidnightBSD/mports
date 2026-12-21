@@ -1,4 +1,4 @@
---- content/common/thread_type_switcher.mojom.orig	2026-08-12 09:02:10 UTC
+--- content/common/thread_type_switcher.mojom.orig	2026-08-13 07:41:05 UTC
 +++ content/common/thread_type_switcher.mojom
 @@ -8,7 +8,7 @@ import "mojo/public/mojom/base/thread_type.mojom";
  

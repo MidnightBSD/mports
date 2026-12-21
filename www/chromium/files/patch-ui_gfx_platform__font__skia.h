@@ -1,4 +1,4 @@
---- ui/gfx/platform_font_skia.h.orig	2026-08-12 09:02:10 UTC
+--- ui/gfx/platform_font_skia.h.orig	2026-08-13 07:41:05 UTC
 +++ ui/gfx/platform_font_skia.h
 @@ -101,7 +101,7 @@ class COMPONENT_EXPORT(GFX) PlatformFontSkia : public 
    int font_size_pixels_;

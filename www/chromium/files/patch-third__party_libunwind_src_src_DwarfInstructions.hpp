@@ -1,4 +1,4 @@
---- third_party/libunwind/src/src/DwarfInstructions.hpp.orig	2026-08-31 10:59:09 UTC
+--- third_party/libunwind/src/src/DwarfInstructions.hpp.orig	2026-10-31 12:09:36 UTC
 +++ third_party/libunwind/src/src/DwarfInstructions.hpp
 @@ -408,6 +408,23 @@ int DwarfInstructions<A, R>::stepWithDwarf(
        if (R::getArch() == REGISTERS_PPC64 && returnAddress != 0) {

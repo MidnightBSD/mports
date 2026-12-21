@@ -1,4 +1,4 @@
---- chrome/test/base/scoped_channel_override_posix.cc.orig	2026-01-14 08:33:23 UTC
+--- chrome/test/base/scoped_channel_override_posix.cc.orig	2026-01-16 13:40:34 UTC
 +++ chrome/test/base/scoped_channel_override_posix.cc
 @@ -22,7 +22,7 @@ version_info::Channel GetBaseChannel(ScopedChannelOver
        return version_info::Channel::BETA;

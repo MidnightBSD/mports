@@ -1,4 +1,4 @@
---- third_party/angle/src/gpu_info_util/SystemInfo_internal.h.orig	2023-05-31 08:12:17 UTC
+--- third_party/angle/src/gpu_info_util/SystemInfo_internal.h.orig	2023-06-05 19:39:05 UTC
 +++ third_party/angle/src/gpu_info_util/SystemInfo_internal.h
 @@ -15,6 +15,13 @@
  namespace angle

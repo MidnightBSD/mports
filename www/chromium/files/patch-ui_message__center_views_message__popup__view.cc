@@ -1,4 +1,4 @@
---- ui/message_center/views/message_popup_view.cc.orig	2025-08-07 06:57:29 UTC
+--- ui/message_center/views/message_popup_view.cc.orig	2025-09-10 13:22:16 UTC
 +++ ui/message_center/views/message_popup_view.cc
 @@ -164,7 +164,7 @@ std::unique_ptr<views::Widget> MessagePopupView::Show(
        views::Widget::InitParams::CLIENT_OWNS_WIDGET,

@@ -1,4 +1,4 @@
---- chrome/common/extensions/permissions/chrome_permission_message_rules.cc.orig	2026-02-11 09:05:39 UTC
+--- chrome/common/extensions/permissions/chrome_permission_message_rules.cc.orig	2026-02-15 10:01:45 UTC
 +++ chrome/common/extensions/permissions/chrome_permission_message_rules.cc
 @@ -281,7 +281,7 @@ class USBDevicesFormatter : public ChromePermissionMes
  int GetEnterpriseReportingPrivatePermissionMessageId() {

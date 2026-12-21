@@ -1,6 +1,6 @@
---- content/renderer/renderer_main.cc.orig	2026-08-31 10:59:09 UTC
+--- content/renderer/renderer_main.cc.orig	2026-10-31 12:09:36 UTC
 +++ content/renderer/renderer_main.cc
-@@ -181,7 +181,7 @@ int RendererMain(MainFunctionParams parameters) {
+@@ -183,7 +183,7 @@ int RendererMain(MainFunctionParams parameters) {
  
    InitializeSkia();
  

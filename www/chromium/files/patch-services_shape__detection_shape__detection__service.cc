@@ -1,4 +1,4 @@
---- services/shape_detection/shape_detection_service.cc.orig	2025-10-02 04:28:32 UTC
+--- services/shape_detection/shape_detection_service.cc.orig	2025-10-21 16:57:35 UTC
 +++ services/shape_detection/shape_detection_service.cc
 @@ -22,7 +22,7 @@
  #elif BUILDFLAG(IS_ANDROID)

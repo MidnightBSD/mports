@@ -1,4 +1,4 @@
---- services/device/hid/hid_connection_fido.h.orig	2022-10-28 16:39:00 UTC
+--- services/device/hid/hid_connection_fido.h.orig	2022-10-29 17:50:56 UTC
 +++ services/device/hid/hid_connection_fido.h
 @@ -0,0 +1,60 @@
 +// Copyright 2014 The Chromium Authors

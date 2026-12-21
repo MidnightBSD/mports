@@ -1,4 +1,4 @@
---- chrome/browser/media/webrtc/chrome_screen_enumerator.h.orig	2025-04-04 08:52:13 UTC
+--- chrome/browser/media/webrtc/chrome_screen_enumerator.h.orig	2025-04-15 08:30:07 UTC
 +++ chrome/browser/media/webrtc/chrome_screen_enumerator.h
 @@ -18,7 +18,7 @@
  namespace aura {

@@ -1,4 +1,4 @@
---- ui/strings/translations/app_locale_settings_zh-TW.xtb.orig	2023-01-11 09:17:16 UTC
+--- ui/strings/translations/app_locale_settings_zh-TW.xtb.orig	2023-01-13 08:56:02 UTC
 +++ ui/strings/translations/app_locale_settings_zh-TW.xtb
 @@ -12,7 +12,7 @@
  <if expr="is_ios">

@@ -1,4 +1,4 @@
---- ui/aura/screen_ozone.h.orig	2025-10-02 04:28:32 UTC
+--- ui/aura/screen_ozone.h.orig	2025-10-21 16:57:35 UTC
 +++ ui/aura/screen_ozone.h
 @@ -44,7 +44,7 @@ class AURA_EXPORT ScreenOzone : public display::Screen
    display::Display GetDisplayMatching(

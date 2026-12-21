@@ -1,4 +1,4 @@
---- media/audio/audio_output_proxy_unittest.cc.orig	2026-01-14 08:33:23 UTC
+--- media/audio/audio_output_proxy_unittest.cc.orig	2026-01-16 13:40:34 UTC
 +++ media/audio/audio_output_proxy_unittest.cc
 @@ -445,7 +445,11 @@ class AudioOutputProxyTest : public testing::Test {
      // |stream| is closed at this point. Start() should reopen it again.

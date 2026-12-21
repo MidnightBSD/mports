@@ -1,4 +1,4 @@
---- chrome/browser/device_identity/device_oauth2_token_service_factory.cc.orig	2025-10-30 15:44:36 UTC
+--- chrome/browser/device_identity/device_oauth2_token_service_factory.cc.orig	2025-11-01 06:40:37 UTC
 +++ chrome/browser/device_identity/device_oauth2_token_service_factory.cc
 @@ -27,7 +27,7 @@ std::unique_ptr<DeviceOAuth2TokenStore> CreatePlatform
  #if BUILDFLAG(IS_CHROMEOS)

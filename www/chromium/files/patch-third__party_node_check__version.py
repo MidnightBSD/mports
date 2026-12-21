@@ -1,4 +1,4 @@
---- third_party/node/check_version.py.orig	2025-07-02 06:08:04 UTC
+--- third_party/node/check_version.py.orig	2025-09-10 13:22:16 UTC
 +++ third_party/node/check_version.py
 @@ -17,11 +17,6 @@ def main(argv):
    parser.add_argument('--out_file', required=True)

@@ -1,4 +1,4 @@
---- services/audio/audio_sandbox_hook_linux.cc.orig	2026-01-14 08:33:23 UTC
+--- services/audio/audio_sandbox_hook_linux.cc.orig	2026-01-16 13:40:34 UTC
 +++ services/audio/audio_sandbox_hook_linux.cc
 @@ -146,6 +146,7 @@ void AddPulseAudioFilePermissions(
  }

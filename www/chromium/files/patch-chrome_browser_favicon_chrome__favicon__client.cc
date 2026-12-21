@@ -1,4 +1,4 @@
---- chrome/browser/favicon/chrome_favicon_client.cc.orig	2025-10-30 15:44:36 UTC
+--- chrome/browser/favicon/chrome_favicon_client.cc.orig	2025-11-01 06:40:37 UTC
 +++ chrome/browser/favicon/chrome_favicon_client.cc
 @@ -15,7 +15,7 @@
  #include "url/gurl.h"

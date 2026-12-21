@@ -1,4 +1,4 @@
---- components/viz/host/host_display_client.h.orig	2026-03-13 06:02:14 UTC
+--- components/viz/host/host_display_client.h.orig	2026-03-15 18:32:51 UTC
 +++ components/viz/host/host_display_client.h
 @@ -52,7 +52,7 @@ class VIZ_HOST_EXPORT HostDisplayClient : public mojom
    void AddChildWindowToBrowser(gpu::SurfaceHandle child_window) override;

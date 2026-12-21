@@ -1,4 +1,4 @@
---- services/device/usb/usb_service.cc.orig	2026-02-11 09:05:39 UTC
+--- services/device/usb/usb_service.cc.orig	2026-02-15 10:01:45 UTC
 +++ services/device/usb/usb_service.cc
 @@ -19,12 +19,16 @@
  

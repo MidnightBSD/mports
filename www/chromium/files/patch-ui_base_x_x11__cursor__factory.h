@@ -1,4 +1,4 @@
---- ui/base/x/x11_cursor_factory.h.orig	2023-11-03 10:09:45 UTC
+--- ui/base/x/x11_cursor_factory.h.orig	2023-11-04 07:08:51 UTC
 +++ ui/base/x/x11_cursor_factory.h
 @@ -20,7 +20,7 @@ namespace ui {
  class X11Cursor;

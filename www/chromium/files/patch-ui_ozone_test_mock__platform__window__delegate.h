@@ -1,4 +1,4 @@
---- ui/ozone/test/mock_platform_window_delegate.h.orig	2024-06-17 12:56:06 UTC
+--- ui/ozone/test/mock_platform_window_delegate.h.orig	2024-06-22 08:49:42 UTC
 +++ ui/ozone/test/mock_platform_window_delegate.h
 @@ -35,7 +35,7 @@ class MockPlatformWindowDelegate : public PlatformWind
    MOCK_METHOD2(OnWindowStateChanged,

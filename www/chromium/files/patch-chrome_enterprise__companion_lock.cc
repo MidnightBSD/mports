@@ -1,4 +1,4 @@
---- chrome/enterprise_companion/lock.cc.orig	2026-06-04 10:12:25 UTC
+--- chrome/enterprise_companion/lock.cc.orig	2026-06-05 13:45:06 UTC
 +++ chrome/enterprise_companion/lock.cc
 @@ -18,7 +18,7 @@
  

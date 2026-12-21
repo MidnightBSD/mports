@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/frame/opaque_browser_frame_view.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/views/frame/opaque_browser_frame_view.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/ui/views/frame/opaque_browser_frame_view.cc
 @@ -57,7 +57,7 @@
  #include "ui/views/window/vector_icons/vector_icons.h"

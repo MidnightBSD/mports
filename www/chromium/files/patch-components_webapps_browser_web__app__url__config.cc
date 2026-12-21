@@ -1,4 +1,4 @@
---- components/webapps/browser/web_app_url_config.cc.orig	2026-05-07 17:02:56 UTC
+--- components/webapps/browser/web_app_url_config.cc.orig	2026-05-09 18:09:27 UTC
 +++ components/webapps/browser/web_app_url_config.cc
 @@ -35,7 +35,7 @@ bool IsUrlEligibleForWebApp(const GURL& url) {
    }

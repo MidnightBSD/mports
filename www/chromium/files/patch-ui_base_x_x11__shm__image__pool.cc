@@ -1,4 +1,4 @@
---- ui/base/x/x11_shm_image_pool.cc.orig	2026-08-12 09:02:10 UTC
+--- ui/base/x/x11_shm_image_pool.cc.orig	2026-08-13 07:41:05 UTC
 +++ ui/base/x/x11_shm_image_pool.cc
 @@ -16,6 +16,7 @@
  #include "base/functional/callback.h"

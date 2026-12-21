@@ -1,4 +1,4 @@
---- services/tracing/public/cpp/perfetto/track_name_recorder.cc.orig	2026-07-01 06:24:19 UTC
+--- services/tracing/public/cpp/perfetto/track_name_recorder.cc.orig	2026-08-13 07:41:05 UTC
 +++ services/tracing/public/cpp/perfetto/track_name_recorder.cc
 @@ -53,7 +53,7 @@ void FillThreadTrack(const perfetto::ThreadTrack& trac
      desc.mutable_chrome_thread()->set_thread_type(

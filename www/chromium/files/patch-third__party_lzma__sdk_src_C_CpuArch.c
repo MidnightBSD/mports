@@ -1,4 +1,4 @@
---- third_party/lzma_sdk/src/C/CpuArch.c.orig	2026-06-04 10:12:25 UTC
+--- third_party/lzma_sdk/src/C/CpuArch.c.orig	2026-06-05 13:45:06 UTC
 +++ third_party/lzma_sdk/src/C/CpuArch.c
 @@ -854,6 +854,34 @@ BoolInt CPU_IsSupported_SHA1(void) { return APPLE_CRYP
  BoolInt CPU_IsSupported_SHA2(void) { return APPLE_CRYPTO_SUPPORT_VAL; }

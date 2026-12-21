@@ -1,4 +1,4 @@
---- base/message_loop/message_pump_glib.cc.orig	2026-08-12 09:02:10 UTC
+--- base/message_loop/message_pump_glib.cc.orig	2026-08-13 07:41:05 UTC
 +++ base/message_loop/message_pump_glib.cc
 @@ -7,6 +7,11 @@
  #include <fcntl.h>

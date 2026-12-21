@@ -1,4 +1,4 @@
---- content/zygote/zygote_linux.cc.orig	2026-07-01 06:24:19 UTC
+--- content/zygote/zygote_linux.cc.orig	2026-08-13 07:41:05 UTC
 +++ content/zygote/zygote_linux.cc
 @@ -1,6 +1,7 @@
  // Copyright 2012 The Chromium Authors

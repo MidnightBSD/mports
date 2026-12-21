@@ -1,4 +1,4 @@
---- remoting/host/create_desktop_interaction_strategy_factory.cc.orig	2026-01-14 08:33:23 UTC
+--- remoting/host/create_desktop_interaction_strategy_factory.cc.orig	2026-01-16 13:40:34 UTC
 +++ remoting/host/create_desktop_interaction_strategy_factory.cc
 @@ -12,7 +12,7 @@
  #include "remoting/host/desktop_interaction_strategy.h"

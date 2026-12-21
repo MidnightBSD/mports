@@ -1,4 +1,4 @@
---- ui/gfx/mojom/native_handle_types_mojom_traits.h.orig	2025-09-06 10:01:20 UTC
+--- ui/gfx/mojom/native_handle_types_mojom_traits.h.orig	2025-09-10 13:22:16 UTC
 +++ ui/gfx/mojom/native_handle_types_mojom_traits.h
 @@ -18,7 +18,7 @@
  #include "ui/gfx/gpu_memory_buffer_handle.h"

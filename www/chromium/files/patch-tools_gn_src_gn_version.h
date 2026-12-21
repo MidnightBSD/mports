@@ -1,4 +1,4 @@
---- tools/gn/src/gn/version.h.orig	2021-09-14 02:05:25 UTC
+--- tools/gn/src/gn/version.h.orig	2022-10-01 07:40:07 UTC
 +++ tools/gn/src/gn/version.h
 @@ -22,9 +22,9 @@ class Version {
  

@@ -1,4 +1,4 @@
---- third_party/libc++/src/src/filesystem/filesystem_clock.cpp.orig	2025-08-07 06:57:29 UTC
+--- third_party/libc++/src/src/filesystem/filesystem_clock.cpp.orig	2025-09-10 13:22:16 UTC
 +++ third_party/libc++/src/src/filesystem/filesystem_clock.cpp
 @@ -37,7 +37,7 @@
  #endif

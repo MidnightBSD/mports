@@ -1,4 +1,4 @@
---- components/named_system_lock/lock_unittest.cc.orig	2026-06-04 10:12:25 UTC
+--- components/named_system_lock/lock_unittest.cc.orig	2026-06-05 13:45:06 UTC
 +++ components/named_system_lock/lock_unittest.cc
 @@ -18,7 +18,7 @@
  #include "build/build_config.h"

@@ -1,4 +1,4 @@
---- third_party/vulkan-loader/src/BUILD.gn.orig	2024-09-30 07:45:04 UTC
+--- third_party/vulkan-loader/src/BUILD.gn.orig	2024-10-01 07:26:23 UTC
 +++ third_party/vulkan-loader/src/BUILD.gn
 @@ -57,7 +57,7 @@ config("vulkan_internal_config") {
      defines += [

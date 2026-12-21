@@ -1,4 +1,4 @@
---- base/system/sys_info_freebsd.cc.orig	2026-05-30 09:39:35 UTC
+--- base/system/sys_info_freebsd.cc.orig	2026-05-30 12:46:06 UTC
 +++ base/system/sys_info_freebsd.cc
 @@ -10,21 +10,73 @@
  

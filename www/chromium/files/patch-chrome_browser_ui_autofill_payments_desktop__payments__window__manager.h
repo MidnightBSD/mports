@@ -1,4 +1,4 @@
---- chrome/browser/ui/autofill/payments/desktop_payments_window_manager.h.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/autofill/payments/desktop_payments_window_manager.h.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/ui/autofill/payments/desktop_payments_window_manager.h
 @@ -15,7 +15,7 @@
  #include "content/public/browser/web_contents_observer.h"

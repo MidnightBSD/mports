@@ -1,4 +1,4 @@
---- content/browser/theme_helper.cc.orig	2025-10-02 04:28:32 UTC
+--- content/browser/theme_helper.cc.orig	2025-10-21 16:57:35 UTC
 +++ content/browser/theme_helper.cc
 @@ -27,7 +27,7 @@ mojom::UpdateSystemColorInfoParamsPtr MakeUpdateSystem
      ui::NativeTheme* native_theme) {

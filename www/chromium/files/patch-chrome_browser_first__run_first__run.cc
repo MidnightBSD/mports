@@ -1,4 +1,4 @@
---- chrome/browser/first_run/first_run.cc.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/first_run/first_run.cc.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/first_run/first_run.cc
 @@ -309,7 +309,7 @@ void SetupInitialPrefsFromInstallPrefs(
      out_prefs->confirm_to_quit = true;

@@ -1,4 +1,4 @@
---- remoting/host/remote_open_url/remote_open_url_client.cc.orig	2022-05-19 14:06:27 UTC
+--- remoting/host/remote_open_url/remote_open_url_client.cc.orig	2022-10-01 07:40:07 UTC
 +++ remoting/host/remote_open_url/remote_open_url_client.cc
 @@ -18,7 +18,7 @@
  #include "remoting/host/mojom/chromoting_host_services.mojom.h"

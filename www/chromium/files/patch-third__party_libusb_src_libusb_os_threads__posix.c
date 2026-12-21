@@ -1,4 +1,4 @@
---- third_party/libusb/src/libusb/os/threads_posix.c.orig	2023-03-09 06:31:50 UTC
+--- third_party/libusb/src/libusb/os/threads_posix.c.orig	2023-03-10 11:01:21 UTC
 +++ third_party/libusb/src/libusb/os/threads_posix.c
 @@ -19,9 +19,11 @@
   * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA

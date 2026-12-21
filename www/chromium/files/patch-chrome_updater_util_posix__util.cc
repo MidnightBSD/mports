@@ -1,4 +1,4 @@
---- chrome/updater/util/posix_util.cc.orig	2026-05-07 17:02:56 UTC
+--- chrome/updater/util/posix_util.cc.orig	2026-05-09 18:09:27 UTC
 +++ chrome/updater/util/posix_util.cc
 @@ -22,7 +22,7 @@
  #include "chrome/updater/updater_branding.h"

@@ -1,6 +1,6 @@
---- third_party/crashpad/crashpad/util/posix/close_multiple.cc.orig	2026-10-26 21:13:14 UTC
+--- third_party/crashpad/crashpad/util/posix/close_multiple.cc.orig	2026-10-31 12:09:36 UTC
 +++ third_party/crashpad/crashpad/util/posix/close_multiple.cc
-@@ -75,7 +75,7 @@
+@@ -75,7 +75,7 @@ void CloseNowOrOnExec(int fd, bool ebadf_ok) {
  // no attempt needs to be made to close file descriptors that are not open.
  bool CloseMultipleNowOrOnExecUsingFDDir(int min_fd,
                                          const std::set<int>& preserve_fds) {

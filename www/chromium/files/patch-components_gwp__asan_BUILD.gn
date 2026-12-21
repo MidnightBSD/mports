@@ -1,4 +1,4 @@
---- components/gwp_asan/BUILD.gn.orig	2025-05-05 10:57:53 UTC
+--- components/gwp_asan/BUILD.gn.orig	2025-05-06 12:23:00 UTC
 +++ components/gwp_asan/BUILD.gn
 @@ -15,7 +15,7 @@ test("gwp_asan_unittests") {
      "//testing/gtest",

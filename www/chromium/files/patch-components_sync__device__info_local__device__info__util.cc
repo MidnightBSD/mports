@@ -1,4 +1,4 @@
---- components/sync_device_info/local_device_info_util.cc.orig	2026-08-12 09:02:10 UTC
+--- components/sync_device_info/local_device_info_util.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/sync_device_info/local_device_info_util.cc
 @@ -91,7 +91,7 @@ void OnMachineStatisticsLoaded(LocalDeviceNameInfo* na
  DeviceInfo::DeviceType GetLocalDeviceType() {

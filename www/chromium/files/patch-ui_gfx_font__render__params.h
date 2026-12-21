@@ -1,4 +1,4 @@
---- ui/gfx/font_render_params.h.orig	2026-08-12 09:02:10 UTC
+--- ui/gfx/font_render_params.h.orig	2026-08-13 07:41:05 UTC
 +++ ui/gfx/font_render_params.h
 @@ -115,12 +115,12 @@ COMPONENT_EXPORT(GFX)
  FontRenderParams GetFontRenderParams(const FontRenderParamsQuery& query,

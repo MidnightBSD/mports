@@ -1,6 +1,6 @@
---- chrome/browser/ui/sad_tab.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/sad_tab.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/ui/sad_tab.cc
-@@ -175,7 +175,7 @@ std::vector<int> SadTab::GetSubMessages() {
+@@ -176,7 +176,7 @@ std::vector<int> SadTab::GetSubMessages() {
        if (!web_contents_->GetBrowserContext()->IsOffTheRecord()) {
          message_ids.insert(message_ids.begin(), IDS_SAD_TAB_RELOAD_INCOGNITO);
        }

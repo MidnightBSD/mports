@@ -1,4 +1,4 @@
---- third_party/angle/src/gpu_info_util/SystemInfo_linux.cpp.orig	2026-02-11 09:05:39 UTC
+--- third_party/angle/src/gpu_info_util/SystemInfo_linux.cpp.orig	2026-02-15 10:01:45 UTC
 +++ third_party/angle/src/gpu_info_util/SystemInfo_linux.cpp
 @@ -71,6 +71,24 @@ bool GetPCIDevicesWithLibPCI(std::vector<GPUDeviceInfo
  

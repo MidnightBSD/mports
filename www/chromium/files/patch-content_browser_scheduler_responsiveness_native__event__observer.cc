@@ -1,4 +1,4 @@
---- content/browser/scheduler/responsiveness/native_event_observer.cc.orig	2026-05-07 17:02:56 UTC
+--- content/browser/scheduler/responsiveness/native_event_observer.cc.orig	2026-05-09 18:09:27 UTC
 +++ content/browser/scheduler/responsiveness/native_event_observer.cc
 @@ -15,7 +15,7 @@
  

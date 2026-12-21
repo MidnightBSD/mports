@@ -1,4 +1,4 @@
---- net/http/http_auth_handler_negotiate.cc.orig	2026-08-12 09:02:10 UTC
+--- net/http/http_auth_handler_negotiate.cc.orig	2026-08-13 07:41:05 UTC
 +++ net/http/http_auth_handler_negotiate.cc
 @@ -120,7 +120,7 @@ int HttpAuthHandlerNegotiate::Factory::CreateAuthHandl
  #elif BUILDFLAG(IS_POSIX)

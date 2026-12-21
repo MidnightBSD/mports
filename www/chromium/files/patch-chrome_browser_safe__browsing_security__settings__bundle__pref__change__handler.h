@@ -1,4 +1,4 @@
---- chrome/browser/safe_browsing/security_settings_bundle_pref_change_handler.h.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/safe_browsing/security_settings_bundle_pref_change_handler.h.orig	2026-06-05 13:45:06 UTC
 +++ chrome/browser/safe_browsing/security_settings_bundle_pref_change_handler.h
 @@ -8,7 +8,7 @@
  #include "base/memory/raw_ptr.h"

@@ -1,4 +1,4 @@
---- components/segmentation_platform/embedder/default_model/cross_device_user_segment.cc.orig	2025-12-05 10:12:50 UTC
+--- components/segmentation_platform/embedder/default_model/cross_device_user_segment.cc.orig	2025-12-06 13:30:52 UTC
 +++ components/segmentation_platform/embedder/default_model/cross_device_user_segment.cc
 @@ -122,7 +122,7 @@ void CrossDeviceUserSegment::ExecuteModelWithInput(
  // Check for current device type and subtract it from the device count

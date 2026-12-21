@@ -1,4 +1,4 @@
---- extensions/common/command.cc.orig	2026-02-11 09:05:39 UTC
+--- extensions/common/command.cc.orig	2026-02-15 10:01:45 UTC
 +++ extensions/common/command.cc
 @@ -117,7 +117,7 @@ std::string Command::CommandPlatform() {
    return ui::kKeybindingPlatformMac;

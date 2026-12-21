@@ -1,4 +1,4 @@
---- third_party/perfetto/src/tracing/track.cc.orig	2026-08-12 09:02:10 UTC
+--- third_party/perfetto/src/tracing/track.cc.orig	2026-08-13 07:41:05 UTC
 +++ third_party/perfetto/src/tracing/track.cc
 @@ -60,8 +60,9 @@ protos::gen::TrackDescriptor ProcessTrack::Serialize()
    auto desc = Track::Serialize();

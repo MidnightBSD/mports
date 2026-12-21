@@ -1,4 +1,4 @@
---- ui/base/x/x11_display_manager.cc.orig	2024-03-22 08:19:40 UTC
+--- ui/base/x/x11_display_manager.cc.orig	2024-03-22 14:16:19 UTC
 +++ ui/base/x/x11_display_manager.cc
 @@ -16,7 +16,7 @@
  #include "ui/gfx/x/randr.h"

@@ -1,4 +1,4 @@
---- printing/print_settings.cc.orig	2025-05-28 14:55:43 UTC
+--- printing/print_settings.cc.orig	2025-05-31 17:16:41 UTC
 +++ printing/print_settings.cc
 @@ -319,7 +319,7 @@ PrintSettings& PrintSettings::operator=(const PrintSet
  #endif

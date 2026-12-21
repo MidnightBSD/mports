@@ -1,4 +1,4 @@
---- printing/print_settings.h.orig	2026-08-12 09:02:10 UTC
+--- printing/print_settings.h.orig	2026-08-13 07:41:05 UTC
 +++ printing/print_settings.h
 @@ -25,7 +25,7 @@
  #include "base/values.h"

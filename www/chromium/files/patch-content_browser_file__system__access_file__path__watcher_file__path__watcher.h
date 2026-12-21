@@ -1,4 +1,4 @@
---- content/browser/file_system_access/file_path_watcher/file_path_watcher.h.orig	2026-05-07 17:02:56 UTC
+--- content/browser/file_system_access/file_path_watcher/file_path_watcher.h.orig	2026-05-09 18:09:27 UTC
 +++ content/browser/file_system_access/file_path_watcher/file_path_watcher.h
 @@ -125,7 +125,7 @@ class CONTENT_EXPORT FilePathWatcher {
      Type type = Type::kNonRecursive;

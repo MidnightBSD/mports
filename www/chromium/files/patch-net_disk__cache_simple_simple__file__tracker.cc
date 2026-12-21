@@ -1,4 +1,4 @@
---- net/disk_cache/simple/simple_file_tracker.cc.orig	2025-10-02 04:28:32 UTC
+--- net/disk_cache/simple/simple_file_tracker.cc.orig	2025-10-21 16:57:35 UTC
 +++ net/disk_cache/simple/simple_file_tracker.cc
 @@ -36,7 +36,17 @@ bool SimpleFileTracker::TrackedFiles::InLRUList() cons
  }

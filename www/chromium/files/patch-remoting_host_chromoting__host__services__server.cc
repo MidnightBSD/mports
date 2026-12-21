@@ -1,4 +1,4 @@
---- remoting/host/chromoting_host_services_server.cc.orig	2026-08-31 10:59:09 UTC
+--- remoting/host/chromoting_host_services_server.cc.orig	2026-10-31 12:09:36 UTC
 +++ remoting/host/chromoting_host_services_server.cc
 @@ -17,7 +17,7 @@
  #include "remoting/host/mojo_caller_security_checker.h"

@@ -1,4 +1,4 @@
---- ui/base/ime/linux/linux_input_method_context_factory.cc.orig	2022-09-27 14:30:33 UTC
+--- ui/base/ime/linux/linux_input_method_context_factory.cc.orig	2022-10-01 07:40:07 UTC
 +++ ui/base/ime/linux/linux_input_method_context_factory.cc
 @@ -9,7 +9,7 @@
  #include "build/build_config.h"

@@ -1,4 +1,4 @@
---- gpu/command_buffer/service/shared_image/dawn_ozone_image_representation.cc.orig	2026-08-31 10:59:09 UTC
+--- gpu/command_buffer/service/shared_image/dawn_ozone_image_representation.cc.orig	2026-10-31 12:09:36 UTC
 +++ gpu/command_buffer/service/shared_image/dawn_ozone_image_representation.cc
 @@ -199,6 +199,7 @@ void DawnOzoneImageRepresentation::EndAccess() {
    if (!texture_) {

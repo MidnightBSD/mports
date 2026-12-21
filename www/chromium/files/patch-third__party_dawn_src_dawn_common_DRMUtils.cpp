@@ -1,12 +1,10 @@
---- third_party/dawn/src/dawn/common/DRMUtils.cpp.orig	2026-10-26 21:13:13 UTC
-+++ third_party/dawn/src/dawn/common/DRMUtils.cpp	2026-10-29 03:54:49 UTC
-@@ -30,7 +30,11 @@
+--- third_party/dawn/src/dawn/common/DRMUtils.cpp.orig	2026-10-31 12:09:36 UTC
++++ third_party/dawn/src/dawn/common/DRMUtils.cpp
+@@ -30,7 +30,9 @@
  #include <dirent.h>
  #include <fcntl.h>
  #include <sys/stat.h>
-+#if defined(__FreeBSD__) || defined(__MidnightBSD__)
-+#include <sys/types.h>
-+#else
++#if !defined(__OpenBSD__) && !defined(__FreeBSD__)
  #include <sys/sysmacros.h>
 +#endif
  

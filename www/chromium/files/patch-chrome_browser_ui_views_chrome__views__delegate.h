@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/chrome_views_delegate.h.orig	2025-01-15 09:18:26 UTC
+--- chrome/browser/ui/views/chrome_views_delegate.h.orig	2025-01-25 09:34:31 UTC
 +++ chrome/browser/ui/views/chrome_views_delegate.h
 @@ -52,7 +52,7 @@ class ChromeViewsDelegate : public views::ViewsDelegat
                               base::OnceClosure callback) override;

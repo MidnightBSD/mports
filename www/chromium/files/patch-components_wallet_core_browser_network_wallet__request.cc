@@ -1,4 +1,4 @@
---- components/wallet/core/browser/network/wallet_request.cc.orig	2026-05-07 17:02:56 UTC
+--- components/wallet/core/browser/network/wallet_request.cc.orig	2026-05-09 18:09:27 UTC
 +++ components/wallet/core/browser/network/wallet_request.cc
 @@ -19,7 +19,7 @@ ClientInfo::ChromeClientInfo::Platform GetPlatform() {
    return ClientInfo::ChromeClientInfo::PLATFORM_MACOS;

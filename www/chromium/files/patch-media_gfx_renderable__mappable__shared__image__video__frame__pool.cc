@@ -1,6 +1,6 @@
---- media/gfx/renderable_mappable_shared_image_video_frame_pool.cc.orig	2026-10-26 21:13:13 UTC
+--- media/gfx/renderable_mappable_shared_image_video_frame_pool.cc.orig	2026-10-31 12:09:36 UTC
 +++ media/gfx/renderable_mappable_shared_image_video_frame_pool.cc
-@@ -210,7 +210,7 @@
+@@ -210,7 +210,7 @@ bool FrameResources::Initialize(VideoPixelFormat forma
  
  #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_CHROMEOS)
    buffer_usage = gfx::BufferUsage::SCANOUT_VEA_CPU_READ;

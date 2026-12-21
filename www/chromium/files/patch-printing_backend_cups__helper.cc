@@ -1,4 +1,4 @@
---- printing/backend/cups_helper.cc.orig	2026-07-01 06:24:19 UTC
+--- printing/backend/cups_helper.cc.orig	2026-08-13 07:41:05 UTC
 +++ printing/backend/cups_helper.cc
 @@ -8,7 +8,7 @@
  #include "base/time/time.h"

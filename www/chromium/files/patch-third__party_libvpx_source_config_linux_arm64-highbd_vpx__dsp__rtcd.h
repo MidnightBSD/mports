@@ -1,4 +1,4 @@
---- third_party/libvpx/source/config/linux/arm64-highbd/vpx_dsp_rtcd.h.orig	2026-06-04 10:12:25 UTC
+--- third_party/libvpx/source/config/linux/arm64-highbd/vpx_dsp_rtcd.h.orig	2026-06-05 13:45:06 UTC
 +++ third_party/libvpx/source/config/linux/arm64-highbd/vpx_dsp_rtcd.h
 @@ -2174,32 +2174,26 @@ uint32_t vpx_sub_pixel_avg_variance8x8_neon(const uint
  

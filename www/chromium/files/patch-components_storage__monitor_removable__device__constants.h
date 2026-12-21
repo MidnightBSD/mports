@@ -1,4 +1,4 @@
---- components/storage_monitor/removable_device_constants.h.orig	2025-05-05 10:57:53 UTC
+--- components/storage_monitor/removable_device_constants.h.orig	2025-05-06 12:23:00 UTC
 +++ components/storage_monitor/removable_device_constants.h
 @@ -15,7 +15,7 @@ namespace storage_monitor {
  extern COMPONENT_EXPORT(STORAGE_MONITOR) const char kFSUniqueIdPrefix[];

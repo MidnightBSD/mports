@@ -1,6 +1,6 @@
---- chrome/browser/extensions/sync/extension_sync_service.cc.orig	2026-06-04 10:12:25 UTC
+--- chrome/browser/extensions/sync/extension_sync_service.cc.orig	2026-12-02 00:03:02 UTC
 +++ chrome/browser/extensions/sync/extension_sync_service.cc
-@@ -637,7 +637,7 @@ void ExtensionSyncService::ApplySyncData(
+@@ -722,7 +722,7 @@ void ExtensionSyncService::ApplySyncData(
      AccountExtensionTracker::Get(profile_)->OnExtensionSyncDataReceived(id);
    }
  

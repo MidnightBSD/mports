@@ -1,4 +1,4 @@
---- components/startup_metric_utils/common/startup_metric_utils.cc.orig	2026-08-12 09:02:10 UTC
+--- components/startup_metric_utils/common/startup_metric_utils.cc.orig	2026-08-13 07:41:05 UTC
 +++ components/startup_metric_utils/common/startup_metric_utils.cc
 @@ -99,7 +99,7 @@ base::TimeTicks CommonStartupMetricRecorder::StartupTi
    // Enabling this logic on OS X causes a significant performance regression.

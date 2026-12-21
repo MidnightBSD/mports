@@ -1,4 +1,4 @@
---- chrome/browser/shell_integration.h.orig	2026-02-11 09:05:39 UTC
+--- chrome/browser/shell_integration.h.orig	2026-02-15 10:01:45 UTC
 +++ chrome/browser/shell_integration.h
 @@ -188,7 +188,7 @@ std::u16string GetAppShortcutsSubdirName();
  #endif

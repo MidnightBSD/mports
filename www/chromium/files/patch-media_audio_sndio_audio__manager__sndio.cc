@@ -1,4 +1,4 @@
---- media/audio/sndio/audio_manager_sndio.cc.orig	2026-07-01 06:24:19 UTC
+--- media/audio/sndio/audio_manager_sndio.cc.orig	2026-08-13 07:41:05 UTC
 +++ media/audio/sndio/audio_manager_sndio.cc
 @@ -0,0 +1,217 @@
 +// Copyright (c) 2012 The Chromium Authors. All rights reserved.

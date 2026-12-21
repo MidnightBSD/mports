@@ -1,4 +1,4 @@
---- ui/gfx/mojom/native_handle_types_mojom_traits.cc.orig	2025-08-07 06:57:29 UTC
+--- ui/gfx/mojom/native_handle_types_mojom_traits.cc.orig	2025-09-10 13:22:16 UTC
 +++ ui/gfx/mojom/native_handle_types_mojom_traits.cc
 @@ -14,7 +14,7 @@
  #include "ui/gfx/mac/io_surface.h"

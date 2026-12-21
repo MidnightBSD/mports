@@ -1,4 +1,4 @@
---- services/screen_ai/sandbox/screen_ai_sandbox_hook_linux.cc.orig	2026-07-01 06:24:19 UTC
+--- services/screen_ai/sandbox/screen_ai_sandbox_hook_linux.cc.orig	2026-08-13 07:41:05 UTC
 +++ services/screen_ai/sandbox/screen_ai_sandbox_hook_linux.cc
 @@ -59,6 +59,7 @@ bool ScreenAIPreSandboxHook(base::FilePath binary_path
      }

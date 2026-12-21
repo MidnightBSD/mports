@@ -1,4 +1,4 @@
---- third_party/perfetto/src/base/scoped_sched_boost.cc.orig	2025-09-06 10:01:20 UTC
+--- third_party/perfetto/src/base/scoped_sched_boost.cc.orig	2025-09-10 13:22:16 UTC
 +++ third_party/perfetto/src/base/scoped_sched_boost.cc
 @@ -18,8 +18,9 @@
  

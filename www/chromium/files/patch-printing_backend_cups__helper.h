@@ -1,4 +1,4 @@
---- printing/backend/cups_helper.h.orig	2025-09-06 10:01:20 UTC
+--- printing/backend/cups_helper.h.orig	2025-09-10 13:22:16 UTC
 +++ printing/backend/cups_helper.h
 @@ -32,7 +32,7 @@ constexpr int kCupsTimeoutMs = 3000;
  constexpr cups_ptype_t kDestinationsFilterMask =

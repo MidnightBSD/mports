@@ -1,4 +1,4 @@
---- ui/ozone/platform/headless/vulkan_implementation_headless.cc.orig	2025-08-07 06:57:29 UTC
+--- ui/ozone/platform/headless/vulkan_implementation_headless.cc.orig	2025-09-10 13:22:16 UTC
 +++ ui/ozone/platform/headless/vulkan_implementation_headless.cc
 @@ -117,7 +117,7 @@ VulkanImplementationHeadless::ExportVkFenceToGpuFence(
  

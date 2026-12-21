@@ -1,4 +1,4 @@
---- remoting/host/webauthn/desktop_session_type_util.cc.orig	2025-05-28 14:55:43 UTC
+--- remoting/host/webauthn/desktop_session_type_util.cc.orig	2025-05-31 17:16:41 UTC
 +++ remoting/host/webauthn/desktop_session_type_util.cc
 @@ -11,7 +11,7 @@
  namespace remoting {

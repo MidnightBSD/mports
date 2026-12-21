@@ -1,4 +1,4 @@
---- third_party/federated_compute/third_party/protodatastore-cpp/src/protostore/file-storage.cc.orig	2026-08-12 09:02:10 UTC
+--- third_party/federated_compute/third_party/protodatastore-cpp/src/protostore/file-storage.cc.orig	2026-08-13 07:41:05 UTC
 +++ third_party/federated_compute/third_party/protodatastore-cpp/src/protostore/file-storage.cc
 @@ -130,7 +130,7 @@ absl::Status IOError(absl::string_view context) {
      case ENETUNREACH:   // Network unreachable

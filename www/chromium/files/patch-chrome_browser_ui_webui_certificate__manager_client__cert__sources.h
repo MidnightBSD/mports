@@ -1,4 +1,4 @@
---- chrome/browser/ui/webui/certificate_manager/client_cert_sources.h.orig	2025-03-05 08:14:56 UTC
+--- chrome/browser/ui/webui/certificate_manager/client_cert_sources.h.orig	2025-03-09 21:38:10 UTC
 +++ chrome/browser/ui/webui/certificate_manager/client_cert_sources.h
 @@ -19,7 +19,7 @@ CreatePlatformClientCertSource(
          remote_client,

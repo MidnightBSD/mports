@@ -1,4 +1,4 @@
---- base/memory/protected_memory.h.orig	2026-02-11 09:05:39 UTC
+--- base/memory/protected_memory.h.orig	2026-02-15 10:01:45 UTC
 +++ base/memory/protected_memory.h
 @@ -115,12 +115,12 @@ __declspec(selectany) char __stop_protected_memory;
  

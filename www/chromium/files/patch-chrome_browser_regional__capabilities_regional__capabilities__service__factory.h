@@ -1,4 +1,4 @@
---- chrome/browser/regional_capabilities/regional_capabilities_service_factory.h.orig	2026-04-09 06:05:42 UTC
+--- chrome/browser/regional_capabilities/regional_capabilities_service_factory.h.orig	2026-04-15 11:25:12 UTC
 +++ chrome/browser/regional_capabilities/regional_capabilities_service_factory.h
 @@ -31,7 +31,7 @@ class RegionalCapabilitiesServiceFactory : public Prof
  

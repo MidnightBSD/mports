@@ -1,4 +1,4 @@
---- components/cookie_config/cookie_store_util.cc.orig	2025-12-05 10:12:50 UTC
+--- components/cookie_config/cookie_store_util.cc.orig	2025-12-06 13:30:52 UTC
 +++ components/cookie_config/cookie_store_util.cc
 @@ -16,7 +16,7 @@
  namespace cookie_config {

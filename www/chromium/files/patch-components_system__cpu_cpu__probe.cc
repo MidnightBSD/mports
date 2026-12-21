@@ -1,4 +1,4 @@
---- components/system_cpu/cpu_probe.cc.orig	2025-08-07 06:57:29 UTC
+--- components/system_cpu/cpu_probe.cc.orig	2025-09-10 13:22:16 UTC
 +++ components/system_cpu/cpu_probe.cc
 @@ -20,6 +20,10 @@
  #include "components/system_cpu/cpu_probe_mac.h"

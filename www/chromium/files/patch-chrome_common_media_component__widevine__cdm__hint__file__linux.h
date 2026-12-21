@@ -1,4 +1,4 @@
---- chrome/common/media/component_widevine_cdm_hint_file_linux.h.orig	2025-04-04 08:52:13 UTC
+--- chrome/common/media/component_widevine_cdm_hint_file_linux.h.orig	2025-04-15 08:30:07 UTC
 +++ chrome/common/media/component_widevine_cdm_hint_file_linux.h
 @@ -14,7 +14,7 @@
  #error "This file only applies when Widevine used."

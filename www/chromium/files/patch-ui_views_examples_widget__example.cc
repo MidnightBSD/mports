@@ -1,4 +1,4 @@
---- ui/views/examples/widget_example.cc.orig	2025-05-05 10:57:53 UTC
+--- ui/views/examples/widget_example.cc.orig	2025-05-06 12:23:00 UTC
 +++ ui/views/examples/widget_example.cc
 @@ -51,7 +51,7 @@ void WidgetExample::CreateExampleView(View* container)
    modal_button->SetCallback(

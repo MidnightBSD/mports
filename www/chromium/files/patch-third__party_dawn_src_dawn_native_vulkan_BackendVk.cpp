@@ -1,4 +1,4 @@
---- third_party/dawn/src/dawn/native/vulkan/BackendVk.cpp.orig	2026-07-01 06:24:19 UTC
+--- third_party/dawn/src/dawn/native/vulkan/BackendVk.cpp.orig	2026-08-13 07:41:05 UTC
 +++ third_party/dawn/src/dawn/native/vulkan/BackendVk.cpp
 @@ -58,7 +58,7 @@ constexpr char kSwiftshaderLibName[] = "libvk_swiftsha
  #endif

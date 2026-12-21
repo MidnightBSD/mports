@@ -1,4 +1,4 @@
---- remoting/host/audio_injector.cc.orig	2026-07-01 06:24:19 UTC
+--- remoting/host/audio_injector.cc.orig	2026-08-13 07:41:05 UTC
 +++ remoting/host/audio_injector.cc
 @@ -7,7 +7,7 @@
  #include "build/build_config.h"

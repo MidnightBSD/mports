@@ -1,4 +1,4 @@
---- remoting/host/security_key/remote_security_key_main.cc.orig	2026-07-01 06:24:19 UTC
+--- remoting/host/security_key/remote_security_key_main.cc.orig	2026-08-13 07:41:05 UTC
 +++ remoting/host/security_key/remote_security_key_main.cc
 @@ -23,7 +23,7 @@
  #include "remoting/host/security_key/security_key_message_handler.h"

@@ -1,4 +1,4 @@
---- chrome/browser/ui/views/frame/browser_frame_view_factory_views.cc.orig	2026-08-31 10:59:09 UTC
+--- chrome/browser/ui/views/frame/browser_frame_view_factory_views.cc.orig	2026-10-31 12:09:36 UTC
 +++ chrome/browser/ui/views/frame/browser_frame_view_factory_views.cc
 @@ -16,7 +16,7 @@
  #include "chrome/browser/ui/views/frame/picture_in_picture_browser_frame_view.h"

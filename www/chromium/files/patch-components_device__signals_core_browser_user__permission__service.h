@@ -1,4 +1,4 @@
---- components/device_signals/core/browser/user_permission_service.h.orig	2023-07-16 15:47:57 UTC
+--- components/device_signals/core/browser/user_permission_service.h.orig	2023-07-21 09:49:17 UTC
 +++ components/device_signals/core/browser/user_permission_service.h
 @@ -57,7 +57,7 @@ class UserPermissionService : public KeyedService {
    // missing.

@@ -1,6 +1,6 @@
---- base/allocator/partition_allocator/partition_alloc.gni.orig	2026-10-26 21:13:14 UTC
+--- base/allocator/partition_allocator/partition_alloc.gni.orig	2026-11-30 23:13:46 UTC
 +++ base/allocator/partition_allocator/partition_alloc.gni
-@@ -110,7 +110,7 @@
+@@ -115,7 +115,7 @@ use_large_empty_slot_span_ring = true
  # TODO(crbug.com/329199197): Clean this up when experiments are complete.
  use_large_empty_slot_span_ring = true
  
@@ -9,7 +9,7 @@
                       !is_hwasan && (is_linux || is_android)
  
  declare_args() {
-@@ -540,7 +540,7 @@
+@@ -553,7 +553,7 @@ is_pkeys_available =
  # dependencies that use partition_allocator are compiled in AOSP against a
  # version of glibc that does not include pkeys syscall numbers.
  is_pkeys_available =

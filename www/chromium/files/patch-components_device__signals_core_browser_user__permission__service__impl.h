@@ -1,4 +1,4 @@
---- components/device_signals/core/browser/user_permission_service_impl.h.orig	2024-07-30 11:12:21 UTC
+--- components/device_signals/core/browser/user_permission_service_impl.h.orig	2024-07-31 14:19:23 UTC
 +++ components/device_signals/core/browser/user_permission_service_impl.h
 @@ -38,7 +38,7 @@ class UserPermissionServiceImpl : public UserPermissio
  

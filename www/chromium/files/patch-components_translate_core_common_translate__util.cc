@@ -1,4 +1,4 @@
---- components/translate/core/common/translate_util.cc.orig	2026-03-13 06:02:14 UTC
+--- components/translate/core/common/translate_util.cc.orig	2026-03-15 18:32:51 UTC
 +++ components/translate/core/common/translate_util.cc
 @@ -44,7 +44,7 @@ bool IsTFLiteLanguageDetectionEnabled() {
  // The feature is explicitly disabled on WebView.
