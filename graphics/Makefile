@@ -479,6 +479,7 @@
     SUBDIR += webp
     SUBDIR += webp-pixbuf-loader
     SUBDIR += wmicons
+    SUBDIR += wuffs
     SUBDIR += ximaging
     SUBDIR += xli
     SUBDIR += xpdf
