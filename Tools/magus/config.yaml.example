@@ -47,3 +47,21 @@ SourceDomainQuad9Check: 0
 SourceDomainQuad9Resolver: 9.9.9.9
 SourceDomainUnfilteredResolver: 9.9.9.10
 SourceDomainDNSTimeout: 2
+# LLM backends used by www/data/magus/auth/llm.cgi and the MCP
+# analyze_build_log tool (mcp.cgi).  Mistral models always go to the Mistral
+# cloud API; every other model goes to the local backend chosen here.
+MistralApiKey:
+# LocalLLMBackend: ollama talks to one Ollama server directly; litellm sends
+# requests to a LiteLLM proxy that load balances several Ollama instances.
+LocalLLMBackend: ollama
+OllamaUrl: http://llm.midnightbsd.org:11434
+# LiteLLM base URL, without /v1.  Each model_name in LiteLLM's model_list
+# must match a model name Magus allows (e.g. qwen2.5-coder:14b).
+LiteLLMUrl: https://llm.midnightbsd.org:4000
+# Sent as "Authorization: Bearer <key>"; leave empty if LiteLLM has no keys.
+LiteLLMApiKey:
+# PEM file holding the self signed certificate (or its CA).  The URL's host
+# name must match the certificate's subjectAltName.  Leave empty to use the
+# system trust store.  Set LiteLLMVerifyTLS to 0 to skip verification.
+LiteLLMCAFile: /usr/local/etc/ssl/litellm.pem
+LiteLLMVerifyTLS: 1
