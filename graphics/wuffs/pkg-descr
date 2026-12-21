@@ -1,0 +1,7 @@
+Wuffs (Wrangling Untrusted File Formats Safely) is a memory-safe programming
+language and a standard library written in that language, transpiled to C,
+for safely parsing and decoding untrusted file formats (such as images,
+compression streams, and other binary formats).
+
+This port installs the single-file C release header/implementation from
+wuffs-mirror-release-c.
