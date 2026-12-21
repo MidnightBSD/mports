@@ -1,0 +1,18 @@
+This library provides fast Unicode functions such as:
+
+ - ASCII, UTF-8, UTF-16LE/BE and UTF-32 validation, with and without
+   error identification
+ - Transcoding between Latin1, UTF-8, UTF-16LE/BE, and UTF-32, with
+   and without validation and error identification
+ - Computing transcoded output sizes for UTF-8, UTF-16LE/BE, and UTF-32
+ - UTF-8 and UTF-16LE/BE character counting
+ - UTF-16 endianness conversion (UTF-16LE/BE to UTF-16BE/LE)
+ - Base64 encoding and decoding
+
+The functions are accelerated using SIMD instructions (e.g., ARM NEON,
+SSE, AVX, AVX-512). When strings contain hundreds of characters,
+transcoding often exceeds a billion characters per second across both
+ASCII and full Unicode text (Chinese, Japanese, Arabic, emojis, etc.).
+
+The library compiles down to a small footprint, and its functions are
+exception-free and non-allocating.
