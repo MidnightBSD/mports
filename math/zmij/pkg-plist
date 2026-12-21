@@ -1,0 +1,5 @@
+include/zmij-to-chars.h
+include/zmij.h
+lib/cmake/zmij/zmij-config-%%CMAKE_BUILD_TYPE%%.cmake
+lib/cmake/zmij/zmij-config.cmake
+lib/libzmij.so

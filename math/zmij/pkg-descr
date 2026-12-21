@@ -1,0 +1,3 @@
+zmij is a fast floating-point to string conversion library implementing
+the zmij algorithm for converting IEEE 754 binary floating-point numbers
+(float and double) to their shortest decimal representation.
