@@ -236,6 +236,7 @@
     SUBDIR += xtensor
     SUBDIR += yices
     SUBDIR += zarray
+    SUBDIR += zmij
     SUBDIR += zn_poly
 
     SUBDIR += py-cmaes
