@@ -1,12 +1,14 @@
 PORTNAME=	xauth
-PORTVERSION=	1.1.4
+PORTVERSION=	1.1.5
 CATEGORIES=	x11
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	X authority file utility
 
-LICENSE=	mit
+LICENSE=	XAUTH_OPEN_GROUP
+LICENSE_NAME=	MIT Open Group variant
 LICENSE_FILE=	${WRKSRC}/COPYING
+LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 TEST_DEPENDS=	cmdtest:devel/py-cmdtest
 
