@@ -60,7 +60,8 @@ OllamaUrl: http://llm.midnightbsd.org:11434
 LiteLLMUrl: https://llm.midnightbsd.org:4000
 # Sent as "Authorization: Bearer <key>"; leave empty if LiteLLM has no keys.
 LiteLLMApiKey:
-# PEM file holding the self signed certificate (or its CA).  The URL's host
+# PEM file holding the self signed certificate (or its CA); the path below is
+# only an example and must exist if set.  The URL's host
 # name must match the certificate's subjectAltName.  Leave empty to use the
 # system trust store.  Set LiteLLMVerifyTLS to 0 to skip verification.
 LiteLLMCAFile: /usr/local/etc/ssl/litellm.pem
