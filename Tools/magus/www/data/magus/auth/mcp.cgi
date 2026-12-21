@@ -47,9 +47,9 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     mistral-small:latest
     llama3.2:3b
     deepseek-coder:6.7b
-    qwen2.5-coder:14b
-    qwen2.5-coder:7b
     qwen3.6:latest
+    qwen4:latest
+    muse-glimmer:latest
 );
 
 my %MISTRAL_MODELS = map { $_ => 1 } qw(
@@ -617,7 +617,7 @@ sub handle_tools_list($id) {
                     },
                     model => {
                         type        => 'string',
-                        description => 'The LLM to use. Default is "qwen2.5-coder:14b". Options: phi4, deepseek-coder:6.7b, llama3.2:3b, qwen2.5-coder:14b, gemma4:latest, mistral-nemo:latest, mistral:7b, gemma3:latest, mistral-small-latest, mistral-medium-latest, mistral-large-latest',
+                        description => 'The LLM to use. Default is "qwen4:latest". Options: qwen4:latest, muse-glimmer:latest, qwen3.6:latest, phi4, deepseek-coder:6.7b, llama3.2:3b, gemma4:latest, mistral-nemo:latest, mistral:7b, gemma3:latest, mistral-small-latest, mistral-medium-latest, mistral-large-latest',
                     },
                 },
                 required => ['port_id'],
@@ -738,7 +738,7 @@ sub tool_analyze_build_log($id, $args) {
         return tool_result($id, "Error: 'port_id' must be a valid integer.", 1);
     }
 
-    my $model = "mistral-small-latest";
+    my $model = "qwen4:latest";
     if (defined $args->{model}) {
         my $requested_model = lc $args->{model};
         # some loose matching since model names are exact in ollama usually
@@ -748,7 +748,7 @@ sub tool_analyze_build_log($id, $args) {
         } elsif ($ALLOWED_MODELS{$args->{model}}) {
              $model = $args->{model};
         } else {
-             return tool_result($id, "Error: Model '$args->{model}' is not supported. Try 'qwen2.5-coder:14b', 'mistral-small-latest', etc.", 1);
+             return tool_result($id, "Error: Model '$args->{model}' is not supported. Try 'qwen4:latest', 'mistral-small-latest', etc.", 1);
         }
     }
 
@@ -780,14 +780,57 @@ sub tool_analyze_build_log($id, $args) {
     $ua->ssl_opts(verify_hostname => 0);
     $ua->timeout(300);
 
+    my $config_path = '/usr/magus/config.yaml';
+    my $config = {};
+    if (-e $config_path) {
+        eval {
+            $config = YAML::Tiny->read($config_path)->[0] || {};
+        };
+    }
+
     my $url;
     my $is_mistral = $MISTRAL_MODELS{$model} || 0;
 
+    # Local models are served either by Ollama directly (native /api/chat)
+    # or through a LiteLLM proxy that load balances several Ollama
+    # instances (OpenAI-compatible /v1/chat/completions).
+    my $local_backend = lc($config->{LocalLLMBackend} // 'ollama');
+    unless ($local_backend eq 'ollama' || $local_backend eq 'litellm') {
+        return tool_result($id, "LocalLLMBackend must be 'ollama' or 'litellm' in $config_path", 1);
+    }
+    my $is_litellm = (!$is_mistral && $local_backend eq 'litellm') ? 1 : 0;
+
     if ($is_mistral) {
         $url = 'https://api.mistral.ai/v1/chat/completions';
+    } elsif ($is_litellm) {
+        my $base = $config->{LiteLLMUrl} // '';
+        $base =~ s{/+$}{};
+        unless ($base =~ m{^https?://}) {
+            return tool_result($id, "LiteLLMUrl not configured in $config_path", 1);
+        }
+        $url = "$base/v1/chat/completions";
+
+        # Verify the LiteLLM certificate against LiteLLMCAFile (a self
+        # signed certificate or the CA that issued it) unless verification
+        # is disabled.
+        if ($config->{LiteLLMVerifyTLS} // 1) {
+            my %ssl = (verify_hostname => 1, SSL_verify_mode => 1);
+            if (my $ca_file = $config->{LiteLLMCAFile}) {
+                unless (-r $ca_file) {
+                    return tool_result($id, "LiteLLMCAFile $ca_file is not readable", 1);
+                }
+                $ssl{SSL_ca_file} = $ca_file;
+            }
+            $ua->ssl_opts(%ssl);
+        } else {
+            $ua->ssl_opts(verify_hostname => 0, SSL_verify_mode => 0);
+        }
     } else {
-        $url = 'http://llm.midnightbsd.org:11434/api/chat';
+        my $base = $config->{OllamaUrl} || 'http://llm.midnightbsd.org:11434';
+        $base =~ s{/+$}{};
+        $url = "$base/api/chat";
     }
+    my $openai_format = ($is_mistral || $is_litellm) ? 1 : 0;
 
     my $payload = {
         model => $model,
@@ -803,21 +846,15 @@ sub tool_analyze_build_log($id, $args) {
     $req->header('Content-Type' => 'application/json');
 
     if ($is_mistral) {
-        # Read configuration for API keys
-        my $config_path = '/usr/magus/config.yaml';
-        my $config = {};
-        if (-e $config_path) {
-            eval {
-                $config = YAML::Tiny->read($config_path)->[0] || {};
-            };
-        }
-
         my $api_key = $config->{MistralApiKey} // '';
         unless ($api_key) {
             return tool_result($id, "Mistral API key not configured in $config_path", 1);
         }
         $req->header('User-Agent' => 'MistralPerlClient/1.0');
         $req->header('Authorization' => "Bearer $api_key");
+    } elsif ($is_litellm) {
+        my $api_key = $config->{LiteLLMApiKey} // '';
+        $req->header('Authorization' => "Bearer $api_key") if $api_key ne '';
     }
 
     $req->content($json_payload);
@@ -832,7 +869,7 @@ sub tool_analyze_build_log($id, $args) {
         }
 
         my $analysis;
-        if ($is_mistral) {
+        if ($openai_format) {
             $analysis = $data->{choices}[0]{message}{content} // "No analysis returned.";
         } else {
             $analysis = $data->{message}{content} // "No analysis returned.";
@@ -841,8 +878,10 @@ sub tool_analyze_build_log($id, $args) {
         tool_result($id, "Analysis of build failure for " . $port->name . " (using model: $model):\n\n" . $analysis, 0);
     } else {
 
-        # Fallback to fetch if https is not supported by LWP
-        if ($response->status_line =~ /Protocol scheme 'https' is not supported/) {
+        # Fallback to fetch if https is not supported by LWP.  Not used
+        # for LiteLLM: it would put the token on fetch's command line and
+        # skip the certificate check, so install p5-LWP-Protocol-https.
+        if (!$is_litellm && $response->status_line =~ /Protocol scheme 'https' is not supported/) {
             my $content = '';
             my $fetch_cmd = '/usr/bin/fetch';
 
@@ -855,13 +894,6 @@ sub tool_analyze_build_log($id, $args) {
             my @args = ($fetch_cmd, '-qo', '-', '--no-verify-peer');
 
             if ($is_mistral) {
-                my $config_path = '/usr/magus/config.yaml';
-                my $config = {};
-                if (-e $config_path) {
-                    eval {
-                        $config = YAML::Tiny->read($config_path)->[0] || {};
-                    };
-                }
                 my $api_key = $config->{MistralApiKey} // '';
                 push @args, '--http-header', "Authorization: Bearer $api_key";
                 push @args, '--http-header', "Content-Type: application/json; charset=utf-8";

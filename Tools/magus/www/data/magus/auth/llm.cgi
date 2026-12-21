@@ -78,9 +78,9 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     mistral-small:latest
     llama3.2:3b
     deepseek-coder:6.7b
-    qwen2.5-coder:14b
-    qwen2.5-coder:7b
     qwen3.6:latest
+    qwen4:latest
+    muse-glimmer:latest
 );
 
 my %MISTRAL_MODELS = map { $_ => 1 } qw(
@@ -92,7 +92,7 @@ my %MISTRAL_MODELS = map { $_ => 1 } qw(
 my %ALLOWED_MODELS = (%OLLAMA_MODELS, %MISTRAL_MODELS);
 
 my $model_param = $cgi->param('model');
-my $model = "qwen2.5-coder:14b"; # Default
+my $model = "qwen4:latest"; # Default
 
 if (defined $model_param && $model_param ne '') {
     my $requested_model = lc $model_param;
@@ -113,10 +113,43 @@ $ua->timeout(300);
 my $url;
 my $is_mistral = $MISTRAL_MODELS{$model} || 0;
 
+# Local models are served either by Ollama directly or through a LiteLLM
+# proxy that load balances several Ollama instances.  Both speak the OpenAI
+# chat completions API.
+my $local_backend = lc($config->{LocalLLMBackend} // 'ollama');
+unless ($local_backend eq 'ollama' || $local_backend eq 'litellm') {
+    print_json_response('500 Internal Error', { error => "LocalLLMBackend must be 'ollama' or 'litellm' in $config_path" });
+}
+my $is_litellm = (!$is_mistral && $local_backend eq 'litellm') ? 1 : 0;
+
 if ($is_mistral) {
     $url = 'https://api.mistral.ai/v1/chat/completions';
+} elsif ($is_litellm) {
+    my $base = $config->{LiteLLMUrl} // '';
+    $base =~ s{/+$}{};
+    unless ($base =~ m{^https?://}) {
+        print_json_response('500 Internal Error', { error => "LiteLLMUrl not configured in $config_path" });
+    }
+    $url = "$base/v1/chat/completions";
+
+    # Verify the LiteLLM certificate against LiteLLMCAFile (a self signed
+    # certificate or the CA that issued it) unless verification is disabled.
+    if ($config->{LiteLLMVerifyTLS} // 1) {
+        my %ssl = (verify_hostname => 1, SSL_verify_mode => 1);
+        if (my $ca_file = $config->{LiteLLMCAFile}) {
+            unless (-r $ca_file) {
+                print_json_response('500 Internal Error', { error => "LiteLLMCAFile $ca_file is not readable" });
+            }
+            $ssl{SSL_ca_file} = $ca_file;
+        }
+        $ua->ssl_opts(%ssl);
+    } else {
+        $ua->ssl_opts(verify_hostname => 0, SSL_verify_mode => 0);
+    }
 } else {
-    $url = 'http://llm.midnightbsd.org:11434/v1/chat/completions';
+    my $base = $config->{OllamaUrl} || 'http://llm.midnightbsd.org:11434';
+    $base =~ s{/+$}{};
+    $url = "$base/v1/chat/completions";
 }
 
 my $payload = {
@@ -140,6 +173,10 @@ if ($is_mistral) {
     }
     $req->header('User-Agent' => 'MistralPerlClient/1.0');
     $req->header('Authorization' => "Bearer $api_key");
+} elsif ($is_litellm) {
+    my $api_key = $config->{LiteLLMApiKey} // '';
+    $req->header('Authorization' => "Bearer $api_key") if $api_key ne '';
+    $req->header( 'Content-Length' => length($json_payload) );
 } else {
     $req->header( 'Content-Length' => length($json_payload) );
 }
@@ -159,8 +196,10 @@ if ($response->is_success) {
         print_json_response('500 Internal Error', { error => "JSON Parsing failed: $@", raw => $raw_content });
     }
 } else {
-    # Fallback to fetch if https is not supported by LWP
-    if ($response->status_line =~ /Protocol scheme 'https' is not supported/) {
+    # Fallback to fetch if https is not supported by LWP.  Not used for
+    # LiteLLM: it would put the token on fetch's command line and skip the
+    # certificate check, so install p5-LWP-Protocol-https instead.
+    if (!$is_litellm && $response->status_line =~ /Protocol scheme 'https' is not supported/) {
         my $content = '';
         my $fetch_cmd = '/usr/bin/fetch';
 
