@@ -34,6 +34,9 @@ NO_TEST=	yes
 
 CARGO_BUILDDEP=	no
 WITHOUT_LTO=	yes
+# V8 builds from source alongside Cargo; unconstrained parallelism exhausts
+# Magus builders before either compilation completes.
+MAKE_JOBS_NUMBER=	2
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	openai
@@ -69,6 +72,7 @@ CARGO_ENV=		OPENSSL_NO_VENDOR=1 \
 			GN=${LOCALBASE}/bin/gn \
 			EXTRA_GN_ARGS="enable_pkeys=false use_allocator_shim=false" \
 			NINJA=${NINJA_CMD} \
+			NUM_JOBS=${MAKE_JOBS_NUMBER} \
 		CLANG_BASE_PATH=${LLVM_PREFIX} \
 		PATH=${LLVM_PREFIX}/bin:${PATH}
 
