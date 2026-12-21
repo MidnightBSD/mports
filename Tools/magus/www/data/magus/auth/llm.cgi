@@ -80,6 +80,7 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     deepseek-coder:6.7b
     qwen3.6:latest
     qwen4:latest
+    muse-glimmer:latest
 );
 
 my %MISTRAL_MODELS = map { $_ => 1 } qw(
