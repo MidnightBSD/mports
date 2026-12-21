@@ -1,0 +1,7 @@
+#!/bin/sh
+# Launcher for codegraph: run the application with the system Node.js,
+# using the same V8 flags as the upstream release bundle launcher.
+CODEGRAPH_HOST_PPID="${CODEGRAPH_HOST_PPID:-$PPID}"
+export CODEGRAPH_HOST_PPID
+exec %%LOCALBASE%%/bin/node --liftoff-only --disable-warning=ExperimentalWarning \
+	--max-semi-space-size=16 %%PREFIX%%/lib/codegraph/dist/bin/codegraph.js "$@"

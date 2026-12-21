@@ -5,6 +5,7 @@
     SUBDIR += claude-code
     SUBDIR += claude-code-legacy
     SUBDIR += clawhub
+    SUBDIR += codegraph
     SUBDIR += codex
     SUBDIR += gemini-cli
     SUBDIR += github-copilot-cli
