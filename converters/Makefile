@@ -68,6 +68,7 @@
     SUBDIR += rubygem-base64
     SUBDIR += rubygem-base6402
     SUBDIR += rubygem-iconv
+    SUBDIR += simdutf
     SUBDIR += trans
     SUBDIR += unix2dos
     SUBDIR += uudeview
