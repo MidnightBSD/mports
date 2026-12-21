@@ -1,5 +1,6 @@
 PORTNAME=	libs-gui
 DISTVERSION=	20260129
+PORTREVISION=	1
 CATEGORIES=	x11-toolkits gnustep
 PKGNAMEPREFIX=	gershwin-
 
