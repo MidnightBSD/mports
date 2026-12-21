@@ -1,6 +1,6 @@
 PORTNAME=	chromaprint
 DISTVERSION=	1.5.1.20221217
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	audio
 #MASTER_SITES=	https://github.com/acoustid/${PORTNAME}/releases/download/v${DISTVERSION}/
 

@@ -1,6 +1,6 @@
 PORTNAME=	palemoon
 PORTVERSION=	35.0.3
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://archive.palemoon.org/palemoon/35.x/${PORTVERSION}/FreeBSD/
 DISTFILES=	palemoon-${PORTVERSION}.freebsd14.4-x86_64-gtk3.tar.xz

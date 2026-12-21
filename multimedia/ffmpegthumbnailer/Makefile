@@ -1,6 +1,7 @@
 PORTNAME=	ffmpegthumbnailer
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2.3.1
+PORTREVISION=	1
 CATEGORIES=	multimedia graphics
 
 MAINTAINER=	ports@MidnightBSD.org
