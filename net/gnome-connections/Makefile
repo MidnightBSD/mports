@@ -20,6 +20,7 @@ LIB_DEPENDS=	libgtk-vnc-2.0.so:net/gtk-vnc \
 
 USES=		desktop-file-utils fuse:3 gettext gnome meson pkgconfig \
 		shared-mime-info tar:xz vala:build
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 gtk30 introspection:build libxml2
 GLIB_SCHEMAS=	org.gnome.Connections.gschema.xml
 INSTALLS_ICONS=	yes

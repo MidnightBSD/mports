@@ -24,6 +24,7 @@ RUN_DEPENDS=	${LOCALBASE}/lib/pam_gnome_keyring.so:security/gnome-keyring \
 		${LOCALBASE}/libexec/unix-selfauth-helper:security/unix-selfauth-helper
 
 USES=		gnome localbase:ldflags meson pkgconfig python shebangfix xorg
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	linuxmint

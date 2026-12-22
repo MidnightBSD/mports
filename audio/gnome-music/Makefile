@@ -27,6 +27,7 @@ PORTSCOUT=	limit:^50\.
 
 USES=		desktop-file-utils gettext gnome gstreamer localbase meson pkgconfig \
 		python shebangfix tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	cairo gtk40 gtk-update-icon-cache introspection libadwaita pygobject3
 USE_GSTREAMER=	mpg123 ogg
 SHEBANG_FILES=	gnome-music.in

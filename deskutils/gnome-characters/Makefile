@@ -21,6 +21,7 @@ LIB_DEPENDS=	libadwaita-1.so:x11-toolkits/libadwaita \
 
 USES=		display:test gettext gnome iconv:wchar_t meson pkgconfig \
 		python:build tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	gtk40 introspection pango gnomedesktop3
 INSTALLS_ICONS=	yes
 BINARY_ALIAS=	python3=${PYTHON_VERSION}

@@ -20,6 +20,7 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	castano
 
 USES=		cmake compiler:c++11-lang jpeg
+USE_LDCONFIG=	yes
 CMAKE_ARGS=	-DNVTT_SHARED=TRUE
 
 CFLAGS+=	-fPIC

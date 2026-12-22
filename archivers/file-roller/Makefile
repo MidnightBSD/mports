@@ -18,6 +18,7 @@ LIB_DEPENDS=	libjson-glib-1.0.so:devel/json-glib
 
 USES=		cpe desktop-file-utils gettext-tools gnome libarchive localbase \
 		meson pkgconfig python:build tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 gtk40 libadwaita
 MESON_ARGS=	-Dpackagekit=false
 BINARY_ALIAS=	python3=${PYTHON_VERSION}

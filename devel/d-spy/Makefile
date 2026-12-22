@@ -14,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 LIB_DEPENDS=	libdex-1.so:devel/libdex
 
 USES=		gettext gnome meson pkgconfig tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	gtk40 libadwaita
 INSTALLS_ICONS=	yes
 GLIB_SCHEMAS=	org.gnome.dspy.gschema.xml

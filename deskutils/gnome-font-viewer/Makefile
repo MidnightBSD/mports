@@ -21,6 +21,7 @@ PORTSCOUT=	limitw:1,even
 
 USES=		compiler:c11 desktop-file-utils gettext gnome localbase meson \
 		pkgconfig tar:xz
+USE_LDCONFIG=	yes
 USES+=	cpe
 CPE_VENDOR=	gnome
 USE_GNOME=	gtk40 libadwaita

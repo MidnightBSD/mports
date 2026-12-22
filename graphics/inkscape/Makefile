@@ -43,6 +43,7 @@ TEST_DEPENDS=	googletest>0:devel/googletest \
 USES=		compiler:c++20-lang cmake:testing cpe desktop-file-utils ghostscript:run \
 		gnome iconv jpeg magick:test pathfix pkgconfig python \
 		readline shebangfix tar:xz xorg
+USE_LDCONFIG=	yes
 USE_GNOME=	cairo gdkpixbuf glibmm gtkmm30 gtksourceview4 libxml2 libxslt
 USE_PYTHON=	cython
 USE_XORG=	sm ice x11 xext

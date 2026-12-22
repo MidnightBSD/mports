@@ -13,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 FAKE_OPTS=	trueprefix
 
 USES=		gmake
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 
 post-install:

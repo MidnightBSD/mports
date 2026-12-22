@@ -15,6 +15,7 @@ LICENSE=	gpl2
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		compiler:c11 gettext-tools gnome meson pkgconfig tar:xz xfce xorg
+USE_LDCONFIG=	yes
 USE_GNOME=	gdkpixbuf glib20 gtk-update-icon-cache gtk30 intltool
 USE_XFCE=	libmenu panel
 USE_XORG=	x11

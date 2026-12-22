@@ -19,6 +19,7 @@ RUN_DEPENDS=	dconf>0:devel/dconf \
 
 USES=		desktop-file-utils gettext gnome localbase meson pkgconfig tar:xz \
 		vala:build
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 gtk30 libxml2:build
 INSTALLS_ICONS=	yes
 

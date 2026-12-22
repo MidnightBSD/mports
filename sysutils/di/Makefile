@@ -24,4 +24,6 @@ NLS_MAKE_ENV_OFF=	DI_NO_NLS=T
 pre-install:
 	@${STRIP_CMD} ${WRKSRC}/C/di
 
+USE_LDCONFIG=	yes
+
 .include <bsd.port.mk>

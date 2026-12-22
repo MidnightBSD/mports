@@ -21,6 +21,7 @@ LIB_DEPENDS=	libgeoclue-2.so:net/geoclue \
 
 USES=		desktop-file-utils gettext gnome localbase meson pkgconfig \
 		tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 gtk40 introspection:build libadwaita
 
 GLIB_SCHEMAS=	org.gnome.Weather.gschema.xml
