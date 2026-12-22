@@ -13,6 +13,7 @@ LICENSE=	bsd3
 LICENSE_FILE=	${WRKSRC}/README
 
 USES=		cpe gmake pkgconfig:build readline ssl
+USE_LDCONFIG=	yes
 CPE_VENDOR=	w1.fi
 CPE_PRODUCT=	wpa_supplicant
 BUILD_WRKSRC=	${WRKSRC}/wpa_supplicant

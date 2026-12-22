@@ -12,6 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		compiler:c++11-lib gl gmake gnome pgsql pkgconfig qmake qt:6 \
 		xorg
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 USE_GNOME=	libxml2
 USE_GL=		gl

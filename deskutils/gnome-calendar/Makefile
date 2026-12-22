@@ -24,6 +24,7 @@ PORTSCOUT=	limit:^51\.
 
 USES=		compiler:c11 desktop-file-utils gettext gnome \
 		localbase:ldflags meson pkgconfig python:build tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	cairo evolutiondataserver3 libadwaita
 BINARY_ALIAS=	python3=${PYTHON_VERSION}
 INSTALLS_ICONS=	yes

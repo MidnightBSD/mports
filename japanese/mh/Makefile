@@ -59,4 +59,6 @@ post-install-DOCS-on:
 	${MKDIR} ${FAKE_DESTDIR}${DOCSDIR}
 	(cd ${WRKSRC}/doc-JP && ${INSTALL_DATA} ${PORTDOCS} ${FAKE_DESTDIR}${DOCSDIR})
 
+USE_LDCONFIG=	yes
+
 .include <bsd.port.mk>

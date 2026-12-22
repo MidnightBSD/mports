@@ -15,6 +15,7 @@ EXTRACT_DEPENDS=	lzip:archivers/lzip
 LIB_DEPENDS=	libpng.so:graphics/png
 
 USES=		localbase
+USE_LDCONFIG=	yes
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	--prefix=${PREFIX} CXXFLAGS="${CXXFLAGS}" CXX="${CXX}" \
 		CPPFLAGS="${CPPFLAGS}" LIBS="${LIBS}"

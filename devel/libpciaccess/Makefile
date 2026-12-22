@@ -14,6 +14,7 @@ RUN_DEPENDS=	${LOCALBASE}/share/pciids/pci.ids:misc/pciids
 
 meson_ARGS=	
 USES=		tar:xz xorg xorg-cat:lib,meson
+USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
 
 .include <bsd.port.mk>

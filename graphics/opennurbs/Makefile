@@ -11,6 +11,7 @@ WWW=		https://www.rhino3d.com/opennurbs
 LICENSE_FILE=	${WRKSRC}/readme.txt
 
 USES=		iconv:build dos2unix gmake zip
+USE_LDCONFIG=	yes
 MAKE_ARGS=	CC="${CC}" CCC="${CXX}"
 
 MAKEFILE=	makefile

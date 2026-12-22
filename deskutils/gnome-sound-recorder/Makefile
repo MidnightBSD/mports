@@ -13,6 +13,7 @@ LICENSE=	gpl2+
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		gettext gnome gstreamer localbase meson pkgconfig python:build tar:xz
+USE_LDCONFIG=	yes
 
 LIB_DEPENDS=	libadwaita-1.so:x11-toolkits/libadwaita \
 		libgjs.so:lang/gjs \

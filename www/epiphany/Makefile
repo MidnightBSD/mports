@@ -34,6 +34,7 @@ RUN_DEPENDS=	gsettings-desktop-schemas>=0:devel/gsettings-desktop-schemas \
 USES=		compiler:c++11-lib cpe desktop-file-utils gettext gnome \
 		gstreamer libarchive localbase:ldflags meson pkgconfig python \
 		sqlite tar:xz
+USE_LDCONFIG=	yes
 
 CPE_VENDOR=	gnome
 USE_GNOME=	cairo gdkpixbuf glib20 gtk40 libadwaita libxml2

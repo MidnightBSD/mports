@@ -14,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 # Until upstream makes a new release disable cpe
 USES=		autoreconf cpe gettext-runtime gmake gnome libtool localbase \
 		ncurses pkgconfig tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20
 
 GNU_CONFIGURE=	yes

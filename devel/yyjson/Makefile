@@ -9,6 +9,7 @@ WWW=		https://github.com/ibireme/yyjson
 LICENSE=	mit
 
 USES=		cmake pathfix
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	ibireme
 
