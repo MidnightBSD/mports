@@ -37,7 +37,7 @@ GNUTLS_LIB_DEPENDS=	libtasn1.so:security/libtasn1 \
 			libgcrypt.so:security/libgcrypt \
 			libgpg-error.so:security/libgpg-error \
 			libgnutls.so:security/gnutls
-H264_DESC=	H.264 encoding support
+H264_DESC=	Build H.264 decoder in shared RFB library
 H264_CMAKE_BOOL=	ENABLE_H264
 H264_LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 			libavutil.so:multimedia/ffmpeg \
