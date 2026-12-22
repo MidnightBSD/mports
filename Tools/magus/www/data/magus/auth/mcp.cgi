@@ -49,7 +49,6 @@ my %OLLAMA_MODELS = map { $_ => 1 } qw(
     deepseek-coder:6.7b
     qwen3.6:latest
     qwen4:latest
-    muse-glimmer:latest
 );
 
 my %MISTRAL_MODELS = map { $_ => 1 } qw(
@@ -617,7 +616,7 @@ sub handle_tools_list($id) {
                     },
                     model => {
                         type        => 'string',
-                        description => 'The LLM to use. Default is "qwen4:latest". Options: qwen4:latest, muse-glimmer:latest, qwen3.6:latest, phi4, deepseek-coder:6.7b, llama3.2:3b, gemma4:latest, mistral-nemo:latest, mistral:7b, gemma3:latest, mistral-small-latest, mistral-medium-latest, mistral-large-latest',
+                        description => 'The LLM to use. Default is "qwen4:latest". Options: qwen4:latest, qwen3.6:latest, phi4, deepseek-coder:6.7b, llama3.2:3b, gemma4:latest, mistral-nemo:latest, mistral:7b, gemma3:latest, mistral-small-latest, mistral-medium-latest, mistral-large-latest',
                     },
                 },
                 required => ['port_id'],

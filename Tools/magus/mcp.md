@@ -225,7 +225,7 @@ Analyze the build log of a failed port to explain the error using a local LLM.
 | Parameter | Type    | Required | Description |
 |-----------|---------|----------|-------------|
 | `port_id` | integer | yes      | Port ID of the failed build (from `lookup_port` or `get_port_details`) |
-| `model`   | string  | no       | The LLM to use. Default is `qwen4:latest`. Options: `qwen4:latest`, `muse-glimmer:latest`, `qwen3.6:latest`, `phi4`, `deepseek-coder:6.7b`, `llama3.2:3b`, `gemma4:latest`, `mistral-nemo:latest`, `mistral:7b`, `gemma3:latest`, `mistral-small-latest`, `mistral-medium-latest`, `mistral-large-latest` |
+| `model`   | string  | no       | The LLM to use. Default is `qwen4:latest`. Options: `qwen4:latest`, `qwen3.6:latest`, `phi4`, `deepseek-coder:6.7b`, `llama3.2:3b`, `gemma4:latest`, `mistral-nemo:latest`, `mistral:7b`, `gemma3:latest`, `mistral-small-latest`, `mistral-medium-latest`, `mistral-large-latest` |
 
 ---
 
