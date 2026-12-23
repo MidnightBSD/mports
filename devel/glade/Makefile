@@ -1,6 +1,6 @@
 PORTNAME=	glade
 PORTVERSION=	3.40.0
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	devel gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -23,6 +23,7 @@ PORTSCOUT=	limitw:1,even
 
 USES=		compiler:c11 desktop-file-utils gettext gnome \
 		localbase:ldflags meson pathfix pkgconfig tar:xz
+USE_LDCONFIG=	yes
 USES+=	cpe
 CPE_VENDOR=	gnome
 CPE_VENDOR=		gnome
