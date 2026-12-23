@@ -1,6 +1,6 @@
 PORTNAME=		fstrm
 DISTVERSION=		0.6.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=		devel
 MASTER_SITES=		https://dl.farsightsecurity.com/dist/${PORTNAME}/ \
 			https://dns.company/downloads/${PORTNAME}/
@@ -15,6 +15,7 @@ LICENSE_FILE=		${WRKSRC}/LICENSE
 LIB_DEPENDS=		libevent.so:devel/libevent
 
 USES=			gmake libtool pkgconfig
+USE_LDCONFIG=		yes
 
 GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
