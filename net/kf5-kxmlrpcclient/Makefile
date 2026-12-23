@@ -1,11 +1,15 @@
 PORTNAME=	kxmlrpcclient
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	net kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	KF5 interaction with XMLRPC services
 
+LICENSE=	lgpl
+
 USES=		cmake compiler:c++11-lib gettext kde:5 kfhack qt:5 tar:xz
+USE_LDCONFIG=	yes
 USE_KDE=	config coreaddons i18n kio service \
 		doctools:build ecm:build
 USE_QT=		concurrent core dbus network xml \
