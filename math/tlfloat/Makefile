@@ -1,7 +1,7 @@
 PORTNAME=	tlfloat
 DISTVERSIONPREFIX=v
 DISTVERSION=	1.15.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	math
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -19,6 +19,7 @@ TEST_DEPENDS=	mpfr>0:math/mpfr
 NO_TEST=	yes
 
 USES=		cmake:testing compiler:c++20-lang pathfix
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	shibatch
