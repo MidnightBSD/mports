@@ -1,5 +1,6 @@
 PORTNAME=	libfido2
 PORTVERSION=	1.16.0
+PORTREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://developers.yubico.com/libfido2/Releases/
 
@@ -14,6 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libcbor.so:devel/libcbor
 
 USES=		cmake:testing compiler:c11 pathfix pkgconfig ssl
+USE_LDCONFIG=	yes
 
 USE_GCC=	yes
 
