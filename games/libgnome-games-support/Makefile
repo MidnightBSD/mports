@@ -1,6 +1,6 @@
 PORTNAME=	libgnome-games-support
 DISTVERSION=	1.8.2
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	games gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -17,6 +17,7 @@ LIB_DEPENDS=	libgee-0.8.so:devel/libgee
 PORTSCOUT=	limitw:1,even
 
 USES=		gettext gnome meson pkgconfig tar:xz vala:build
+USE_LDCONFIG=	yes
 USE_GNOME=	cairo gdkpixbuf gtk30
 
 NO_TEST=	yes
