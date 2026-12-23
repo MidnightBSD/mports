@@ -1,6 +1,6 @@
 PORTNAME=	ibus-anthy
 DISTVERSION=	1.5.17
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	japanese
 MASTER_SITES=	https://github.com/ibus/ibus-anthy/releases/download/${DISTVERSION}/
 PKGNAMEPREFIX=	ja-
@@ -23,6 +23,7 @@ unicode_LIB_DEPENDS=		libanthy-unicode.so:japanese/anthy-unicode
 unicode_CONFLICTS_INSTALL=	${PORTNAME}
 
 USES=		gettext gmake gnome libtool pkgconfig python
+USE_LDCONFIG=	yes
 USE_GNOME=	pygobject3
 GLIB_SCHEMAS=	org.freedesktop.ibus.engine.anthy.gschema.xml
 
