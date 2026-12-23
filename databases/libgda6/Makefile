@@ -1,6 +1,6 @@
 PORTNAME=	libgda
 DISTVERSION=	6.0.1.g${SNAPDATE}
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	databases gnome
 PKGNAMESUFFIX=	6
 DIST_SUBDIR=	gnome
@@ -18,6 +18,7 @@ LIB_DEPENDS=	libjson-glib-1.0.so:devel/json-glib \
 
 USES=		cpe gettext meson gnome pkgconfig python:build shebangfix \
 		sqlite ssl tar:bz2 vala:build
+USE_LDCONFIG=	yes
 CPE_VENDOR=	gnome
 USE_GNOME=	glib20 gtk30 intltool:build introspection:build libxml2 \
 		libxslt
