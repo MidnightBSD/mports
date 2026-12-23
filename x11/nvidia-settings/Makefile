@@ -1,5 +1,6 @@
 PORTNAME=	nvidia-settings
 PORTVERSION=	580.126.09
+PORTREVISION=	1
 CATEGORIES=	x11
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -20,6 +21,7 @@ LIB_DEPENDS=	libfontconfig.so:x11-fonts/fontconfig \
 
 USES=		gl gmake gnome pkgconfig gettext-runtime xorg \
 		desktop-file-utils
+USE_LDCONFIG=	yes
 USE_GNOME=	gtk30 cairo gdkpixbuf
 USE_GL=		gl
 USE_XORG=	x11 xext xv xxf86vm
