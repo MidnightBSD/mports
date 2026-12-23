@@ -1,6 +1,6 @@
 PORTNAME=	libxcvt
 DISTVERSION=	0.1.3
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11
 MASTER_SITES=	XORG/individual/lib
 
@@ -12,5 +12,6 @@ LICENSE=	mit
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		meson tar:xz
+USE_LDCONFIG=	yes
 
 .include <bsd.port.mk>
