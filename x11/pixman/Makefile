@@ -1,5 +1,6 @@
 PORTNAME=	pixman
 DISTVERSION=	0.46.2
+PORTREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	https://cairographics.org/releases/
 
@@ -11,6 +12,7 @@ LICENSE=	mit
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		cpe meson pkgconfig tar:xz
+USE_LDCONFIG=	yes
 MESON_ARGS=	-Dloongson-mmi=disabled \
 		-Dgtk=disabled \
 		-Ddemos=disabled
