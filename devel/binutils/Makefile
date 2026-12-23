@@ -1,6 +1,5 @@
 PORTNAME=	binutils
 DISTVERSION=	2.44
-PORTREVISION?=	1
 CATEGORIES?=	devel
 MASTER_SITES=	GNU \
 		SOURCEWARE/binutils/releases
@@ -24,6 +23,12 @@ FLAVORS=	native aarch64 aarch64_none_elf amd64 arm_gnueabi arm_none_eabi \
 		avr i386 riscv64 \
 		riscv64_none_elf riscv32_unknown_elf
 FLAVOR?=	native
+
+.if ${FLAVOR} == native
+PORTREVISION?=	2
+.else
+PORTREVISION?=	1
+.endif
 
 USES=		bison:alias compiler:env cpe gmake localbase libtool perl5 pkgconfig tar:lz gettext
 CPE_VENDOR=	gnu
@@ -96,6 +101,7 @@ CONFIGURE_ARGS+=	--target=${BUTARGET}
 
 .if ${FLAVOR} == native
 PKGNAMEPREFIX=	native-
+USE_LDCONFIG=	yes
 CONFIGURE_ARGS+=	--enable-shared
 PLIST_SUB+=		SHARED=''
 .else
