@@ -1,6 +1,7 @@
 PORTNAME=	qcoro
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.12.0
+PORTREVISION=	1
 CATEGORIES=	devel kde
 PKGNAMESUFFIX=	-qt6
 
@@ -12,6 +13,7 @@ LICENSE=	mit
 LICENSE_FILE=	${WRKSRC}/LICENSES/MIT.txt
 
 USES=		cmake:testing compiler:c++20-lang gl pkgconfig qt:6
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	danvratil
 USE_GL=		opengl
