@@ -1,5 +1,6 @@
 PORTNAME=	libptytty
 PORTVERSION=	2.0
+PORTREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	http://dist.schmorp.de/libptytty/%SUBDIR%/
 MASTER_SITE_SUBDIR=	. Attic
@@ -11,6 +12,7 @@ WWW=		http://software.schmorp.de/pkg/libptytty.html
 LICENSE=	gpl2
 
 USES=		cmake
+USE_LDCONFIG=	yes
 
 OPTIONS_DEFINE=	DOCS EXAMPLES
 
