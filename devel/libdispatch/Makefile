@@ -1,6 +1,6 @@
 PORTNAME=	libdispatch
 DISTVERSION=	6.1.1
-PORTREVISION=	1
+PORTREVISION=	2
 PORTEPOCH=	1
 CATEGORIES=	devel
 
@@ -25,5 +25,12 @@ GH_TAGNAME=	swift-${DISTVERSION}-RELEASE
 .if (${ARCH} == armv7 || ${ARCH} == i386)
 CFLAGS+=	-Wno-incompatible-function-pointer-types
 .endif
+
+# This focused regression supplements the upstream test suite.
+test-umtx: fake
+	${CC} ${CFLAGS} -std=c11 -pthread -o ${WRKDIR}/umtx-regression \
+		${FILESDIR}/umtx-regression.c
+	/usr/bin/env -u LD_PRELOAD -u LD_LIBRARY_PATH ${WRKDIR}/umtx-regression \
+		${FAKE_DESTDIR}${PREFIX}/lib/libdispatch.so.1
 
 .include <bsd.port.mk>

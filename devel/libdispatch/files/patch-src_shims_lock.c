@@ -81,27 +81,48 @@
  
  #endif
  #pragma mark - wait for address
-@@ -516,6 +543,19 @@ _dispatch_wait_on_address(uint32_t volatile *_address,
+@@ -516,6 +543,35 @@ _dispatch_wait_on_address(uint32_t volatile *_address,
  			? INFINITE : ((nsecs + 1000000) / 1000000);
  	if (dwMilliseconds == 0) return ETIMEDOUT;
  	return WaitOnAddress(address, &value, sizeof(value), dwMilliseconds) == TRUE;
 +#elif defined(__FreeBSD__)
-+	uint64_t usecs = 0;
-+	int rc;
-+	if (nsecs == DISPATCH_TIME_FOREVER) {
-+		return _dispatch_ulock_wait(address, value, 0, flags);
++	(void)flags;
++	for (;;) {
++		struct timespec ts, *tsp = NULL;
++		bool clamped = false;
++		if (nsecs != DISPATCH_TIME_FOREVER) {
++			uint64_t seconds = nsecs / NSEC_PER_SEC;
++			clamped = seconds > INT_MAX;
++			ts.tv_sec = clamped ? INT_MAX : (__typeof__(ts.tv_sec))seconds;
++			ts.tv_nsec = clamped ? 0 : (__typeof__(ts.tv_nsec))(nsecs % NSEC_PER_SEC);
++			tsp = &ts;
++		}
++		if (_umtx_op(address, UMTX_OP_WAIT_UINT_PRIVATE, value, NULL, tsp) == 0) {
++			return 0;
++		}
++		int err = errno;
++		if (err == ETIMEDOUT && clamped && (nsecs = _dispatch_timeout(timeout)) != 0) {
++			continue;
++		}
++		switch (err) {
++		case EINTR:
++		case ETIMEDOUT:
++		case EFAULT:
++		case EWOULDBLOCK:
++			return err;
++		default:
++			DISPATCH_INTERNAL_CRASH(err, "_umtx_op wait failed");
++		}
 +	}
-+	do {
-+		usecs = howmany(nsecs, NSEC_PER_USEC);
-+		if (usecs > UINT32_MAX) usecs = UINT32_MAX;
-+		rc = _dispatch_ulock_wait(address, value, (uint32_t)usecs, flags);
-+	} while (usecs == UINT32_MAX && rc == ETIMEDOUT &&
-+			(nsecs = _dispatch_timeout(timeout)) != 0);
-+	return rc;
  #else
  #error _dispatch_wait_on_address unimplemented for this platform
  #endif
-@@ -606,7 +646,7 @@ _dispatch_unfair_lock_lock_slow(dispatch_unfair_lock_t
+@@ -532,0 +589,4 @@
++#elif defined(__FreeBSD__)
++	if (_umtx_op((void *)address, UMTX_OP_WAKE_PRIVATE, INT_MAX, NULL, NULL) != 0) {
++		DISPATCH_INTERNAL_CRASH(errno, "_umtx_op wake failed");
++	}
+@@ -606,7 +666,7 @@ _dispatch_unfair_lock_lock_slow(dispatch_unfair_lock_t
  		}
  	}
  }
@@ -110,7 +131,7 @@
  void
  _dispatch_unfair_lock_lock_slow(dispatch_unfair_lock_t dul,
  		dispatch_lock_options_t flags)
-@@ -643,7 +683,7 @@ _dispatch_unfair_lock_unlock_slow(dispatch_unfair_lock
+@@ -643,7 +703,7 @@ _dispatch_unfair_lock_unlock_slow(dispatch_unfair_lock
  	if (_dispatch_lock_has_waiters(cur)) {
  		_dispatch_unfair_lock_wake(&dul->dul_lock, 0);
  	}
