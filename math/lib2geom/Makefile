@@ -1,6 +1,6 @@
 PORTNAME=	lib2geom
 DISTVERSION=	1.4
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	math gnome
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -24,6 +24,7 @@ TEST_DEPENDS=	googletest>0:devel/googletest \
 
 USES=		compiler:c++20-lang cmake:testing gettext-runtime gnome localbase:ldflags \
 		pkgconfig python
+USE_LDCONFIG=	yes
 USE_GNOME=	cairo glib20 gtk30
 USE_PYTHON=	cython cython_test
 
