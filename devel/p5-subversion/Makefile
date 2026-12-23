@@ -4,11 +4,15 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Perl bindings for Version control system
 WWW=		https://subversion.apache.org/
 
+LICENSE=	Apache-2.0
+
 USES=		perl5 sqlite:3
 USE_PERL5=	build run
+USE_LDCONFIG=	yes
 
 PORTREVISION_113=	0
-PORTREVISION_LTS=	0
+PORTREVISION_114=	1
+PORTREVISION_LTS=	1
 
 SVN_BUILD_BINDINGS=	yes
 
