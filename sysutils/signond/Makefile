@@ -1,6 +1,6 @@
 PORTNAME=	signon
 DISTVERSION=	8.61
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils kde
 PKGNAMESUFFIX=	-${FLAVOR}
 DIST_SUBDIR=	KDE/${GL_ACCOUNT}
@@ -17,6 +17,7 @@ FLAVOR?=	qt5
 
 USES=		compiler:c++11-lang gettext gl pathfix pkgconfig python qmake \
 		qt:${FLAVOR:S/qt//} tar:bz2
+USE_LDCONFIG=	yes
 USE_GL=		gl
 _USE_QT_qt5=	core dbus gui network sql testlib xml \
 		buildtools:build qmake:build
