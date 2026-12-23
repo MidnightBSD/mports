@@ -1,9 +1,12 @@
 PORTNAME=	ktexteditor
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel kde kde-frameworks
 
 COMMENT=	Full text editor component
 MAINTAINER=	ports@MidnightBSD.org
+
+LICENSE=	lgpl
 
 LIB_DEPENDS=	libeditorconfig.so:editors/editorconfig-core-c
 
@@ -11,6 +14,7 @@ USES=		cmake gettext gl kde:6 kfhack qt:6 tar:xz xorg
 USES+=	cpe
 CPE_VENDOR=	kde
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	archive auth codecs colorscheme completion config \
 		configwidgets coreaddons guiaddons i18n itemviews jobwidgets \
 		kio parts service solid sonnet syntaxhighlighting textwidgets \
