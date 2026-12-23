@@ -1,10 +1,12 @@
 PORTNAME=	kwallet
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	sysutils kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	KF5 secure and unified container for user passwords
+
+LICENSE=	lgpl
 
 DEPRECATED=	has its functionality stripped compared to a kf6 variant
 
@@ -17,6 +19,7 @@ LIB_DEPENDS=	libassuan.so:security/libassuan \
 		libqgpgme.so:security/qgpgme@qt5
 
 USES=		cmake compiler:c++11-lib desktop-file-utils gettext kde:5 kfhack qt:5 tar:xz xorg
+USE_LDCONFIG=	yes
 USE_KDE=	auth codecs config configwidgets coreaddons dbusaddons \
 		i18n iconthemes notifications service \
 		widgetsaddons windowsystem \
