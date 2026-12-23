@@ -244,11 +244,11 @@ Patch file conventions:
 
 | Branch      | Version | FreeBSD base  | Status          |
 |-------------|---------|---------------|-----------------|
-| stable/4.0  | 4.0     | 13-stable     | Current stable  |
-| stable/3.2  | 3.2     | 12.4          | Previous stable |
-| master      | 4.1     | —             | Development     |
+| stable/4.0  | 4.0     | 13-stable     | Previous stable |
+| stable/4.1  | 4.1     | 13-stable     | Current stable  |
+| master      | 4.2     | —             | Development     |
 
-Ports must work on stable/4.0. Support for stable/3.2 is maintained where practical. The master branch (4.1) tracks ongoing development and may have additional capabilities.
+Ports must work on stable/4.1. Support for stable/4.0 is maintained where practical. The master branch (4.2) tracks ongoing development and may have additional capabilities.
 
 MidnightBSD only supports i386 (x86) and amd64 (x86_64) architectures.  We plan to add support for various ARM based architectures and riscv.  Keep patches for ARM platforms, riscv, and Intel/AMD CPUs.  Do not keep sparc64 or powerpc patches.  For LLVM, in addition to the listed architectures, keep mips, web assembly and any GPU specific architectures also. 
 
