@@ -1,6 +1,6 @@
 PORTNAME=	gnustep-base
 DISTVERSION=	1.29.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	lang devel gnustep
 MASTER_SITES=	https://github.com/gnustep/libs-base/releases/download/base-${DISTVERSION:S,.,_,g}/
 
@@ -14,6 +14,7 @@ WWW=		https://www.gnustep.org/
 LICENSE=	gpl lgpl
 LICENSE_COMB=	multi
 
+LIB_DEPENDS+=	libdispatch.so:devel/libdispatch
 LIB_DEPENDS+=	libunwind.so:devel/libunwind
 LIB_DEPENDS+=	libffi.so:devel/libffi
 LIB_DEPENDS+=	libgmp.so:math/gmp
