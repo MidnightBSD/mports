@@ -1,6 +1,6 @@
 PORTNAME=	kpipewire
 DISTVERSION=	${KDE_PLASMA_VERSION}.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	audio kde kde-plasma
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -14,6 +14,7 @@ LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
 		libxkbcommon.so:x11/libxkbcommon
 
 USES=		cmake gettext gl kde:6 pkgconfig qt:6 tar:xz
+USE_LDCONFIG=	yes
 USE_GL=		egl gbm gl opengl
 USE_KDE=	coreaddons i18n \
 		ecm:build plasma-wayland-protocols:build
