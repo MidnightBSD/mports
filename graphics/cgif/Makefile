@@ -1,6 +1,7 @@
 PORTNAME=	cgif
 PORTVERSION=	0.5.0
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -11,6 +12,7 @@ LICENSE=	mit
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 USES=		meson
+USE_LDCONFIG=	yes
 
 MESON_ARGS=	--default-library=both \
 		-Dexamples=false \

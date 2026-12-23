@@ -1,6 +1,6 @@
 PORTNAME=	graphviz
 PORTVERSION=	12.2.1
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	graphics tk
 MASTER_SITES=	https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/${PORTVERSION}/
 
@@ -24,6 +24,7 @@ LIB_DEPENDS=	libltdl.so:devel/libltdl \
 USES=		compiler:c++11-lang cpe pathfix shebangfix gmake bison \
 		pkgconfig libtool:keepla autoreconf localbase:ldflags jpeg \
 		tcl:build
+USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=	${PREFIX}/share
@@ -264,7 +265,7 @@ pre-configure-DOCS-off:
 pre-install-PHP-on:
 	${MKDIR} "${FAKE_DESTDIR}/${PREFIX}/share/php"
 
-post-install: install-ldconfig-file
+post-install:
 	cd ${WRKSRC} && \
 		${INSTALL_DATA} ${FIX_INCLUDE} ${PREFIX}/include/graphviz/
 
