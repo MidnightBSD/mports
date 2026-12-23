@@ -1,5 +1,6 @@
 PORTNAME=	kglobalacceld
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
 
 COMMENT=	Daemon providing Global Keyboard Shortcut (Accelerator) functionality
@@ -11,6 +12,7 @@ LIB_DEPENDS=	libxcb-keysyms.so:x11/xcb-util-keysyms \
 
 USES=		cmake gl kde:6 qt:6 tar:xz xorg
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	config coreaddons crash dbusaddons globalaccel jobwidgets kio \
 		notifications service windowsystem \
 		ecm:build
