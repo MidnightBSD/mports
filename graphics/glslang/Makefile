@@ -1,6 +1,6 @@
 PORTNAME=	glslang
 DISTVERSION=	16.2.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -36,6 +36,7 @@ PORTSCOUT=	limit:^[0-9]+\.	# avoid tags like sdk-candidate-26-jul-2020
 PLIST_SUB=	SHARED="@comment " \
 		STATIC=""
 .else
+USE_LDCONFIG=	yes
 CMAKE_ON+=	BUILD_SHARED_LIBS
 PLIST_SUB=	SHARED="" \
 		STATIC="@comment " \
