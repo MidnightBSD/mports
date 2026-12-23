@@ -2626,6 +2626,7 @@
     SUBDIR += rubygem-platform
     SUBDIR += rubygem-plist
     SUBDIR += rubygem-polyglot
+    SUBDIR += rubygem-power_assert
     SUBDIR += rubygem-pp
     SUBDIR += rubygem-prettyprint
     SUBDIR += rubygem-prometheus-client-mmap
