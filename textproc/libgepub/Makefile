@@ -1,6 +1,6 @@
 PORTNAME=	libgepub
 PORTVERSION=	0.7.3
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	textproc gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome
@@ -16,6 +16,7 @@ LIB_DEPENDS=	libsoup-3.0.so:devel/libsoup3
 
 USES=		compiler:c11 gettext-runtime gnome libarchive meson \
 		pkgconfig tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 introspection:build libxml2
 
 MESON_ARGS=	-Dwidget=false
