@@ -1,5 +1,6 @@
 PORTNAME=	kwin
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11-wm kde kde-plasma
 
 COMMENT=	Easy to use, but flexible, Wayland Compositor
@@ -30,6 +31,7 @@ RUN_DEPENDS=	hwdata>0:misc/hwdata \
 USES=		cmake desktop-file-utils gettext gl kde:6 pkgconfig python qt:6 shebangfix tar:xz \
 		xorg
 USE_GL=		egl gbm gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	auth colorscheme config \
 		coreaddons crash dbusaddons decoration \
 		globalaccel globalacceld guiaddons holidays i18n idletime kcmutils \
