@@ -1,11 +1,15 @@
 PORTNAME=	kdesu
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	security kde kde-frameworks
 
 COMMENT=	User interface for running shell commands with root privileges
 MAINTAINER=	ports@MidnightBSD.org
 
+LICENSE=	lgpl
+
 USES=		cmake gettext kde:6 kfhack qt:6 tar:xz xorg
+USE_LDCONFIG=	yes
 USE_KDE=	config coreaddons i18n pty \
 		ecm:build
 USE_QT=		base
