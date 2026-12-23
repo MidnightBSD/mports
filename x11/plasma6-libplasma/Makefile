@@ -1,5 +1,6 @@
 PORTNAME=	libplasma
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -10,6 +11,7 @@ LIB_DEPENDS=	libwayland-client.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
 
 USES=		cmake gettext gl kde:6 pkgconfig qt:6 tar:xz xorg
+USE_LDCONFIG=	yes
 USE_XORG=	ice sm x11 xcb xext
 USE_GL=		egl gl opengl
 USE_KDE=	activities archive colorscheme completion config configwidgets \
