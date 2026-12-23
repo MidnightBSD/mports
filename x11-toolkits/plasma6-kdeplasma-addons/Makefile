@@ -1,5 +1,6 @@
 PORTNAME=	kdeplasma-addons
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11-toolkits kde kde-plasma
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -9,6 +10,7 @@ LIB_DEPENDS=	libicuuc.so:devel/icu
 
 USES=		cmake gettext gl kde:6 qt:6 tar:xz xorg
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	colorscheme completion config configwidgets coreaddons \
 		globalaccel holidays i18n jobwidgets kcmutils kdeclarative kio \
 		libplasma newstuff notifications package runner \
