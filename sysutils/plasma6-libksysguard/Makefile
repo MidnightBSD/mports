@@ -1,5 +1,6 @@
 PORTNAME=	libksysguard
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	sysutils kde kde-plasma
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -8,6 +9,7 @@ COMMENT=	Library to retrieve information on the current status of computer hardw
 LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon
 
 USES=		cmake gettext gl kde:6 qt:6 tar:xz xorg
+USE_LDCONFIG=	yes
 USE_GL=		gl opengl
 USE_KDE=	auth colorscheme completion config configwidgets coreaddons \
 		globalaccel i18n iconthemes jobwidgets kio newstuff package \
