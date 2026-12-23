@@ -1,6 +1,6 @@
 PORTNAME=	purpose
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	misc kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -17,6 +17,7 @@ LIB_DEPENDS=	libaccounts-qt5.so:net-im/libaccounts-qt@qt5
 USES=		cmake compiler:c++11-lang gettext gnome \
 		kde:5 kfhack pkgconfig qt:5 tar:xz xorg
 USE_GNOME=	intltool
+USE_LDCONFIG=	yes
 USE_KDE=	config completion coreaddons i18n kio \
 		kirigami2 notifications jobwidgets prison service solid \
 		widgetsaddons windowsystem \
