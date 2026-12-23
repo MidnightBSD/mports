@@ -1,5 +1,6 @@
 PORTNAME=	kwayland
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
 
 COMMENT=	Qt-style Client and Server library wrapper for the Wayland libraries
@@ -11,6 +12,7 @@ LIB_DEPENDS=	libwayland-cursor.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon
 
 USES=		cmake gl kde:6 pkgconfig qt:6 tar:xz
+USE_LDCONFIG=	yes
 USE_GL=		gl opengl
 USE_KDE=	ecm:build \
 		plasma-wayland-protocols:build
