@@ -1,6 +1,6 @@
 PORTNAME=	tcl
 DISTVERSION=	${TCL_VERSION}${TCL_RC}
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	lang
 MASTER_SITES=	SF/tcl/Tcl/${TCL_VERSION}
 PKGNAMESUFFIX=	${SHORT_TCL_VER}
@@ -44,7 +44,7 @@ INSTALL_TARGET=	install-libraries \
 		install-msgs \
 		install-private-headers
 
-USE_LDCONFIG=	${PREFIX}/lib/tcl${TCL_VER}
+USE_LDCONFIG=	${PREFIX}/lib ${PREFIX}/lib/tcl${TCL_VER}
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--enable-shared \
 		--enable-man-suffix=.${MAN_SUFFIX} \
@@ -104,6 +104,13 @@ post-patch:
 	${REINPLACE_CMD} \
 		-e '/Target=/s|.$$Section$$Suffix|$$Suffix.$$Section|' \
 		${WRKSRC}/installManPage
+
+post-test:
+	${CC} ${CFLAGS} -fPIC -shared -o ${WRKDIR}/tcl90-force-immediate.so \
+	    ${FILESDIR}/tcl90-force-immediate.c -ldl
+	cd ${WRKSRC} && ${SETENV} LD_LIBRARY_PATH=${WRKSRC} \
+	    LD_PRELOAD=${WRKDIR}/tcl90-force-immediate.so \
+	    ./tcltest ${FILESDIR}/tcl90-immediate-tests.tcl ../tests/socket.test
 
 post-install:
 	${LN} -fs libtcl${TCL_VER}.so ${PREFIX}/lib/libtcl${SHORT_TCL_VER}.so
