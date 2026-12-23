@@ -6,6 +6,8 @@ CATEGORIES=	devel kde kde-frameworks
 COMMENT=	Qt addon library with a collection of non-GUI utilities
 MAINTAINER=	ports@MidnightBSD.org
 
+LICENSE=	lgpl
+
 USES=		cmake kde:6 kfhack qt:6 shared-mime-info tar:xz
 USES+=	cpe
 CPE_VENDOR=	kde
