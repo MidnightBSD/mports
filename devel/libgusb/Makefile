@@ -1,6 +1,6 @@
 PORTNAME=	libgusb
 DISTVERSION=	0.4.9
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/hughsie/${PORTNAME}/releases/download/${DISTVERSION}/
 
@@ -16,6 +16,7 @@ LIB_DEPENDS=	libjson-glib-1.0.so:devel/json-glib
 TEST_DEPENDS=	hwdata>0:misc/hwdata
 
 USES=		gnome meson pkgconfig python:build tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 introspection:build
 
 OPTIONS_DEFINE=		DOCS VAPI
