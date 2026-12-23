@@ -1,5 +1,6 @@
 PORTNAME=	sigar
 PORTVERSION=	1.7.3
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -15,6 +16,7 @@ GH_TAGNAME=	b5af695
 
 GNU_CONFIGURE=	yes
 USES=		autoreconf libtool pkgconfig
+USE_LDCONFIG=	yes
 INSTALL_TARGET=	install-strip
 
 CONFIGURE_TARGET=	${ARCH}-portbld-freebsd11.4
