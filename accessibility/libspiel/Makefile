@@ -1,6 +1,6 @@
 PORTNAME=	libspiel
 DISTVERSION=	1.0.4
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	accessibility
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -12,6 +12,7 @@ LICENSE=	lgpl2.1+
 LIB_DEPENDS=	libspeech-provider-1.0.so:accessibility/libspeechprovider
 
 USES=		gnome gstreamer meson pkgconfig python:build
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 introspection:build
 
 USE_GITHUB=	yes
