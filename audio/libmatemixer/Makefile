@@ -1,6 +1,6 @@
 PORTNAME=	libmatemixer
 PORTVERSION=	1.28.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	audio mate
 MASTER_SITES=	MATE
 DIST_SUBDIR=	mate
@@ -14,6 +14,7 @@ LICENSE=	lgpl2.1
 PORTSCOUT=	limitw:1,even
 
 USES=		gettext gmake gnome libtool pathfix pkgconfig tar:xz
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 intlhack
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-null \
