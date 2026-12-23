@@ -1,12 +1,16 @@
 PORTNAME=	libksysguard
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	sysutils kde kde-plasma
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Plasma5 library to track and control running processes
 WWW=		https://www.kde.org/plasma-desktop
 
+LICENSE=	lgpl
+
 USES=		cmake compiler:c++11-lib gettext kde:5 qt:5 tar:xz xorg
+USE_LDCONFIG=	yes
 USE_KDE=	auth codecs completion config configwidgets coreaddons \
 		globalaccel i18n iconthemes jobwidgets kio newstuff package \
 		service solid widgetsaddons windowsystem \
