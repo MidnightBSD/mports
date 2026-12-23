@@ -1,5 +1,6 @@
 PORTNAME=	networkmanager-shim
 DISTVERSION=	1.52.0
+PORTREVISION=	1
 CATEGORIES=	net-mgmt
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -16,6 +17,7 @@ LIB_DEPENDS=	libdbus-1.so:devel/dbus \
 		libuuid.so:misc/e2fsprogs-libuuid
 
 USES=		gnome meson perl5 pkgconfig
+USE_LDCONFIG=	yes
 
 USE_GNOME=	glib20
 
