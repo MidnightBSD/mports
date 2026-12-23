@@ -1,5 +1,6 @@
 PORTNAME=	highway
 DISTVERSION=	1.2.0
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -11,6 +12,7 @@ LICENSE=	Apache-2.0
 TEST_DEPENDS=	googletest>0:devel/googletest
 
 USES=		cmake:testing compiler:c++11-lib
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	google
 CMAKE_ON=	BUILD_SHARED_LIBS HWY_SYSTEM_GTEST
