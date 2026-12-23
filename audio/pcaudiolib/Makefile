@@ -1,5 +1,6 @@
 PORTNAME=	pcaudiolib
 DISTVERSION=	1.2
+PORTREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	https://github.com/${GH_ACCOUNT}/${PORTNAME}/releases/download/${DISTVERSION}/
 
@@ -11,6 +12,7 @@ LICENSE=	gpl3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		libtool pkgconfig
+USE_LDCONFIG=	yes
 #USE_GITHUB=	yes
 GH_ACCOUNT=	espeak-ng
 GNU_CONFIGURE=	yes
