@@ -2,7 +2,7 @@ PORTNAME=	rttr
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.9.6-16
 DISTVERSIONSUFFIX=	-gb3a131c
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	devel
 
 PATCH_SITES=	https://github.com/rttrorg/rttr/commit/
@@ -18,6 +18,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/rapidjson/rapidjson.h:devel/rapidjson \
 		${LOCALBASE}/include/chaiscript/chaiscript.hpp:lang/chaiscript
 
 USES=		cmake compiler:c++17-lang pkgconfig
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	rttrorg
 
