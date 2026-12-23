@@ -1,5 +1,6 @@
 PORTNAME=	abseil
 PORTVERSION=	20240722.0
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/abseil/abseil-cpp/releases/download/${PORTVERSION}/
 DISTNAME=	${PORTNAME}-cpp-${PORTVERSION}
@@ -11,6 +12,7 @@ WWW=		https://abseil.io/
 LICENSE=	Apache-2.0
 
 USES=		cmake compiler:c++17-lang pathfix
+USE_LDCONFIG=	yes
 CMAKE_ARGS=	-DBUILD_SHARED_LIBS:BOOL=ON \
 		-DCMAKE_CXX_STANDARD=17 # force the same highest C++ standard because of ABI differences: see https://github.com/abseil/abseil-cpp/issues/819
 PATHFIX_CMAKELISTSTXT=	AbseilHelpers.cmake
