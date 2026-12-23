@@ -1,6 +1,7 @@
 PORTNAME=	kImageAnnotator
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.7.1
+PORTREVISION=	1
 CATEGORIES=	graphics kde
 PKGNAMESUFFIX=	-${FLAVOR}
 
@@ -17,6 +18,7 @@ qt5_LIB_DEPENDS=	libkColorPicker-Qt5.so:graphics/kcolorpicker@qt5
 qt6_LIB_DEPENDS=	libkColorPicker-Qt6.so:graphics/kcolorpicker@qt6
 
 USES=		cmake localbase compiler:c++17-lang gl qt:${FLAVOR:S/qt//} xorg
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	ksnip
 _USE_GL_qt5=	# empty
