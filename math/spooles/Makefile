@@ -1,6 +1,6 @@
 PORTNAME=	spooles
 PORTVERSION=	2.2
-PORTREVISION=	17
+PORTREVISION=	18
 CATEGORIES=	math
 MASTER_SITES=	NETLIB/linalg/spooles
 .ifdef WITH_MPI
@@ -21,6 +21,7 @@ LIB_DEPENDS=	libmpich.so:net/mpich
 .endif
 
 USES=		gmake tar:tgz
+USE_LDCONFIG=	yes
 
 .if defined(WITH_MPI)
 CONFLICTS=	spooles-2*
