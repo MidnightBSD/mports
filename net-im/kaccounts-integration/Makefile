@@ -1,5 +1,6 @@
 PORTNAME=	kaccounts-integration
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	net-im kde kde-applications
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -12,6 +13,7 @@ LIB_DEPENDS=	libQCoro6Core.so:devel/qcoro \
 
 USES=		cmake compiler:c++11-lang desktop-file-utils gettext-tools kde:6 pkgconfig qt:6 \
 		tar:xz
+USE_LDCONFIG=	yes
 USE_KDE=	config coreaddons dbusaddons i18n kcmutils kdeclarative kio \
 		service wallet \
 		ecm:build package:build \
