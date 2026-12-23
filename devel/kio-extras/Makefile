@@ -1,5 +1,6 @@
 PORTNAME=	kio-extras
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel kde kde-applications
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -14,6 +15,7 @@ LIB_DEPENDS=	libtag.so:audio/taglib \
 
 USES=		cmake compiler:c++11-lib desktop-file-utils gettext gperf kde:6 pkgconfig qt:6 \
 		shared-mime-info shebangfix tar:xz xorg
+USE_LDCONFIG=	yes
 USE_KDE=	activities activities-stats archive auth bookmarks codecs \
 		completion config configwidgets coreaddons crash dbusaddons \
 		dnssd doctools guiaddons i18n iconthemes itemmodels itemviews \
