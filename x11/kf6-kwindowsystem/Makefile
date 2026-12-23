@@ -1,9 +1,12 @@
 PORTNAME=	kwindowsystem
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-frameworks
 
 COMMENT=	Access to the windowing system
 MAINTAINER=	ports@MidnightBSD.org
+
+LICENSE=	lgpl
 
 BUILD_DEPENDS=	wayland-protocols>0:graphics/wayland-protocols
 LIB_DEPENDS=	libwayland-client.so:graphics/wayland \
@@ -12,6 +15,7 @@ LIB_DEPENDS=	libwayland-client.so:graphics/wayland \
 
 USES=		cmake gl kde:6 pkgconfig kfhack qt:6 tar:xz xorg
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	ecm:build \
 		plasma-wayland-protocols:build
 USE_QT=		base declarative tools wayland
