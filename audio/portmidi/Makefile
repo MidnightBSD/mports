@@ -1,5 +1,6 @@
 PORTNAME=	portmidi
 PORTVERSION=	236
+PORTREVISION=	1
 CATEGORIES=	audio
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -13,6 +14,7 @@ LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 LIB_DEPENDS=	libasound.so:audio/alsa-lib
 
 USES=		cmake dos2unix localbase:ldflags
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	mixxxdj
