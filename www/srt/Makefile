@@ -1,6 +1,7 @@
 PORTNAME=	srt
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.5.4
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -14,6 +15,7 @@ BUILD_DEPENDS=	git:devel/git
 RUN_DEPENDS=	bash:shells/bash
 
 USES=		cmake:testing compiler:c++11-lang shebangfix
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	Haivision
