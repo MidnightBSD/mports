@@ -1,9 +1,12 @@
 PORTNAME=	kwallet
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	sysutils kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Safe desktop-wide storage for passwords
+
+LICENSE=	lgpl
 
 LIB_DEPENDS=	libassuan.so:security/libassuan \
 		libgcrypt.so:security/libgcrypt \
@@ -14,6 +17,7 @@ LIB_DEPENDS=	libassuan.so:security/libassuan \
 
 USES=		cmake desktop-file-utils gettext-tools gl kde:6 kfhack pkgconfig qt:6 tar:xz xorg
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	colorscheme config coreaddons crash dbusaddons i18n \
 		notifications widgetsaddons windowsystem \
 		ecm:build doctools:build
