@@ -1,7 +1,7 @@
 PORTNAME=	libphonenumber
 DISTVERSIONPREFIX=	v
 DISTVERSION=	9.0.21
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -17,6 +17,7 @@ LIB_DEPENDS=	libabsl_strings.so:devel/abseil \
 TEST_DEPENDS=	googletest>=0:devel/googletest
 
 USES=		cmake:testing compiler:c++17-lang pkgconfig
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	google
 
