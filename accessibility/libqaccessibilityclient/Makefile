@@ -1,5 +1,6 @@
 PORTNAME=	libqaccessibilityclient
 DISTVERSION=	0.6.0
+PORTREVISION=	1
 CATEGORIES=	accessibility kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/
 PKGNAMESUFFIX=	-${FLAVOR}
@@ -18,6 +19,7 @@ FLAVOR?=	qt5
 
 USES=		cmake compiler:c++11-lang kde:${FLAVOR:S/qt//} \
 		qt:${FLAVOR:S/qt//} tar:xz
+USE_LDCONFIG=	yes
 CMAKE_ARGS=	-DQT_MAJOR_VERSION=${FLAVOR:S/qt//}
 USE_KDE=	ecm:build
 USE_QT=		${_USE_QT_${FLAVOR}}
