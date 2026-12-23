@@ -17,7 +17,7 @@ LICENSE_COMB=	multi
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}shiboken6-tools>=${PYSIDE6_VERSION}:devel/shiboken6-tools@${PY_FLAVOR}
 
 USES=		cmake compiler:c++17-lang python qt:6 tar:xz
-USE_LDCONFIG=	yes
+USE_LDCONFIG=	${PREFIX}/${PORTNAME} ${PREFIX}/lib
 USE_PYTHON=	flavors
 
 CMAKE_ARGS=	-DCMAKE_CXX_STANDARD_LIBRARIES=-lexecinfo \
