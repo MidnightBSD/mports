@@ -1,11 +1,15 @@
 PORTNAME=	kdnssd
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	dns kde kde-frameworks
 
 COMMENT=	Network service discovery using Zeroconf
 MAINTAINER=	ports@MidnightBSD.org
 
+LICENSE=	lgpl
+
 USES=		cmake kde:6 kfhack qt:6 tar:xz
+USE_LDCONFIG=	yes
 USE_KDE=	ecm:build
 USE_QT=		base tools
 
