@@ -1,5 +1,6 @@
 PORTNAME=	bsddialog
 DISTVERSION=	1.0.1
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -9,6 +10,7 @@ WWW=		https://gitlab.com/alfix/bsddialog
 LICENSE=	bsd2
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+USE_LDCONFIG=	yes
 USE_GITLAB=	yes
 GL_ACCOUNT=	alfix
 
