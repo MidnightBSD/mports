@@ -1,6 +1,6 @@
 PORTNAME=	libbgcode
 DISTVERSION=	0.2.0
-PORTREVISION=   1
+PORTREVISION=	2
 CATEGORIES=	cad
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -13,6 +13,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libboost_nowide.so:devel/boost-libs
 
 USES=	cmake
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	prusa3d
