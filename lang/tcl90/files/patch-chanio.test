@@ -1,0 +1,24 @@
+--- ../tests/chanio.test.orig
++++ ../tests/chanio.test
+@@ -5546,6 +5546,21 @@
+ } -result 1
+ 
+ 
++foreach {name devicePath} {null /dev/null zero /dev/zero} {
++    test chan-io-41.7-$name {Tcl_FileeventCmd: writable special device} \
++            -constraints {fileevent unix specialfiles} -body {
++        set chan [open $devicePath w]
++        set done 0
++        set timer [after 1000 [list set [namespace current]::done timeout]]
++        chan event $chan writable [list set [namespace current]::done 1]
++        vwait [namespace current]::done
++        after cancel $timer
++        close $chan
++        set done
++    } -result 1
++}
++
++
+ test chan-io-41.8 {Tcl_FileeventCmd: symbolic link} -constraints {fileevent unix} -setup {
+     set tempdir [::tcltests::tempdir]
+ } -body {
