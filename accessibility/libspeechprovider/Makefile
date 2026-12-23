@@ -1,6 +1,6 @@
 PORTNAME=	libspeechprovider
 DISTVERSION=	1.0.3
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	accessibility
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -10,6 +10,7 @@ WWW=		https://project-spiel.org/libspeechprovider/
 LICENSE=	Apache-2.0
 
 USES=		gnome gstreamer meson pkgconfig python:build
+USE_LDCONFIG=	yes
 USE_GNOME=	glib20 introspection:build
 
 USE_GITHUB=	yes
