@@ -1,9 +1,12 @@
 PORTNAME=	kio
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel kde kde-frameworks
 
 COMMENT=	Network transparent access to files and data
 MAINTAINER=	ports@MidnightBSD.org
+
+LICENSE=	lgpl
 
 LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon
 
@@ -13,6 +16,7 @@ USES+=	cpe
 CPE_VENDOR=	kde
 USE_GL=		gl opengl
 USE_GNOME=	libxml2 libxslt
+USE_LDCONFIG=	yes
 USE_KDE=	archive auth bookmarks colorscheme completion config \
 		configwidgets coreaddons crash dbusaddons doctools guiaddons \
 		i18n iconthemes itemviews jobwidgets notifications service \
