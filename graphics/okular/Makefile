@@ -1,6 +1,6 @@
 PORTNAME=	okular
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	graphics kde kde-applications
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -25,6 +25,7 @@ LIB_DEPENDS=	libchm.so:misc/chmlib \
 
 USES=		cmake compiler:c++11-lib cpe desktop-file-utils gettext jpeg \
 		kde:6 pkgconfig qt:6 tar:xz xorg
+USE_LDCONFIG=	yes
 CPE_VENDOR=	kde
 CPE_PRODUCT=	okular
 USE_KDE=	activities archive auth bookmarks codecs completion config \
