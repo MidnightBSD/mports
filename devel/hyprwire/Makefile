@@ -1,6 +1,7 @@
 PORTNAME=	hyprwire
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.1
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -15,6 +16,7 @@ LIB_DEPENDS=	libhyprutils.so:devel/hyprutils \
 		libpugixml.so:textproc/pugixml
 
 USES=		cmake:testing compiler:c++11-lib pkgconfig
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	hyprwm
