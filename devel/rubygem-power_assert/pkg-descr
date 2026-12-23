@@ -1,0 +1,2 @@
+Power Assert displays the values of subexpressions in Ruby assertions,
+helping identify why a test condition failed.
