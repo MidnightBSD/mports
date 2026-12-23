@@ -1,6 +1,7 @@
 PORTNAME=	kColorPicker
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.3.1
+PORTREVISION=	1
 CATEGORIES=	graphics kde
 PKGNAMESUFFIX=	-${FLAVOR}
 
@@ -15,6 +16,7 @@ FLAVORS=	qt5 qt6
 FLAVOR?=	${FLAVORS:[1]}
 
 USES=		cmake compiler:c++17-lang gl qt:${FLAVOR:S/qt//}
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	ksnip
 _USE_GL_qt5=	# empty
