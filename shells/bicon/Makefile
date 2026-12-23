@@ -1,5 +1,6 @@
 PORTNAME=	bicon
 PORTVERSION=	0.5
+PORTREVISION=	1
 CATEGORIES=	shells
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -14,7 +15,7 @@ LIB_DEPENDS=	libfribidi.so:converters/fribidi
 USES=		autoreconf libtool pathfix pkgconfig shebangfix
 SHEBANG_FILES=	bin/bicon.in \
 		font/bicon-bdf2psf.pl
-USE_LDCONFIG=	yes
+USE_LDCONFIG=	${PREFIX}/lib/bicon
 
 GNU_CONFIGURE=	yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share

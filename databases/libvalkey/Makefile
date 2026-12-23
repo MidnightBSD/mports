@@ -1,5 +1,6 @@
 PORTNAME=	libvalkey
 DISTVERSION=	0.5.0
+PORTREVISION=	1
 CATEGORIES=	databases
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -10,6 +11,7 @@ LICENSE=	bsd3
 LICENSE_FILE=	${WRKSRC}/COPYING
 
 USES=		gmake
+USE_LDCONFIG=	yes
 USE_GITHUB=	yes
 GH_ACCOUNT=	valkey-io
 

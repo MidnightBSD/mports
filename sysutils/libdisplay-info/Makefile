@@ -1,6 +1,6 @@
 PORTNAME=	libdisplay-info
 DISTVERSION=	0.2.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -14,6 +14,7 @@ BUILD_DEPENDS=	hwdata>0:misc/hwdata
 TEST_DEPENDS=	edid-decode:sysutils/edid-decode
 
 USES=		compiler:c11 meson pkgconfig python:build shebangfix
+USE_LDCONFIG=	yes
 USE_GITLAB=	yes
 GL_SITE=	https://gitlab.freedesktop.org
 GL_ACCOUNT=	emersion
