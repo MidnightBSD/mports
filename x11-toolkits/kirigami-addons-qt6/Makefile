@@ -1,5 +1,6 @@
 PORTNAME=	kirigami-addons
 DISTVERSION=	1.10.0
+PORTREVISION=	1
 CATEGORIES=	x11-toolkits kde
 MASTER_SITES=	KDE/stable/${PORTNAME}/
 DIST_SUBDIR=	KDE
@@ -15,6 +16,7 @@ BUILD_DEPENDS=	${LOCALBASE}/include/vulkan/vulkan.h:graphics/vulkan-headers
 
 USES=		cmake compiler:c++17-lang gettext gl kde:6 qt:6 tar:xz
 USE_GL=		gl
+USE_LDCONFIG=	yes
 USE_KDE=	colorscheme config coreaddons crash globalaccel \
 		guiaddons i18n iconthemes kirigami2 \
 		ecm:build
