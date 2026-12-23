@@ -1,5 +1,6 @@
 PORTNAME=	kcgi
 PORTVERSION=	1.0.1
+PORTREVISION=	1
 CATEGORIES=	www devel
 MASTER_SITES=	http://kristaps.bsd.lv/kcgi/snapshots/
 
@@ -10,6 +11,7 @@ WWW=		https://kristaps.bsd.lv/kcgi/
 LICENSE=	iscl
 
 USES=		compiler:c11 tar:tgz
+USE_LDCONFIG=	yes
 
 OPTIONS_DEFINE=	EXAMPLES
 
