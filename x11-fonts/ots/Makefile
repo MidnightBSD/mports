@@ -1,6 +1,6 @@
 PORTNAME=	ots
 PORTVERSION=	9.1.0
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	x11-fonts
 MASTER_SITES=	https://github.com/khaledhosny/ots/releases/download/v${PORTVERSION}/
 
@@ -23,6 +23,7 @@ LIB_DEPENDS=	libbrotlidec.so:archivers/brotli \
 		libwoff2dec.so:devel/woff2
 
 USES=		compiler:c++14-lang meson pkgconfig tar:xz
+USE_LDCONFIG=	yes
 
 MESON_ARGS=	--default-library=both -Ddebug=false -Dgraphite=true -Dsynthesize-gvar=true
 USE_CXXSTD=	c++14
