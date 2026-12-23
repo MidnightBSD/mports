@@ -1,6 +1,6 @@
 PORTNAME=	black-hole-solver
 DISTVERSION=	1.12.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	games
 MASTER_SITES=	https://fc-solve.shlomifish.org/downloads/fc-solve/
 
@@ -15,6 +15,7 @@ BUILD_DEPENDS=	rinutils>0:devel/rinutils \
 		p5-Path-Tiny>=0:devel/p5-Path-Tiny
 
 USES=		cmake compiler:c11 perl5 python:build tar:xz
+USE_LDCONFIG=	yes
 USE_PERL5=	build
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
