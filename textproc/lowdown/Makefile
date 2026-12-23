@@ -1,5 +1,6 @@
 PORTNAME=	lowdown
 PORTVERSION=	2.0.4
+PORTREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	https://kristaps.bsd.lv/lowdown/snapshots/
 
@@ -12,6 +13,8 @@ LICENSE=	iscl
 BUILD_DEPENDS=	${LOCALBASE}/lib/libdiff.a:textproc/libdiff
 LDFLAGS+=	-lmd
 MAKE_ARGS=	LDFLAGS="${LDFLAGS}" MANDIR=${PREFIX}/share/man
+
+USE_LDCONFIG=	yes
 
 HAS_CONFIGURE=	yes
 CONFIGURE_ARGS=	PREFIX="${PREFIX}"
