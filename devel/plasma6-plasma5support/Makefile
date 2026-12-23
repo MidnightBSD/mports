@@ -1,12 +1,16 @@
 PORTNAME=	plasma5support
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel kde kde-plasma
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Support components for porting from KF5/Qt5 to KF6/Qt6
 
+LICENSE=	lgpl
+
 USES=		cmake gettext gl kde:6 qt:6 tar:xz
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	config coreaddons guiaddons holidays i18n idletime kio \
 		libksysguard libplasma notifications service solid \
 		unitconversion \
