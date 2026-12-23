@@ -1,6 +1,7 @@
 PORTNAME=	libdatachannel
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.19.3
+PORTREVISION=	1
 CATEGORIES=	www
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -13,6 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libsrtp2.so:net/libsrtp2
 
 USES=		cmake compiler:c++17-lang ssl
+USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	paullouisageneau
