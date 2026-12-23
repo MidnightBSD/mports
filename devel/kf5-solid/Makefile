@@ -1,5 +1,6 @@
 PORTNAME=	solid
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -10,6 +11,7 @@ LICENSE=	lgpl2.1+
 RUN_DEPENDS=	bsdisks:sysutils/bsdisks
 
 USES=		bison cmake compiler:c++11-lib kde:5 kfhack qt:5 tar:xz
+USE_LDCONFIG=	yes
 USE_KDE=	ecm:build
 USE_QT=		core dbus declarative gui linguisttools \
 		network xml \
