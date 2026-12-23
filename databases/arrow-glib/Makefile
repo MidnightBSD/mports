@@ -16,7 +16,8 @@ LICENSE_FILE=	${WRKSRC}/../LICENSE.txt
 
 BUILD_DEPENDS=	arrow>=${PORTVERSION}<${PORTVERSION}.99:databases/arrow
 LIB_DEPENDS=	libarrow.so:databases/arrow
-TEST_DEPENDS=	${RUBY}:${RUBY_PORT} \
+TEST_DEPENDS=	${LOCALBASE}/bin/bash:shells/bash \
+		${RUBY}:${RUBY_PORT} \
 		rubygem-gobject-introspection>=0:devel/rubygem-gobject-introspection \
 		rubygem-test-unit>=0:devel/rubygem-test-unit
 
