@@ -1,5 +1,6 @@
 PORTNAME=	plasma-workspace
 DISTVERSION=	${KDE_PLASMA_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-plasma
 
 COMMENT=	KDE Plasma Workspace
@@ -29,6 +30,7 @@ RUN_DEPENDS=	kio-extras>=24.12.3:devel/kio-extras \
 USES=		cmake desktop-file-utils gettext gl kde:6 pkgconfig python \
 		qt:6 shebangfix tar:xz xorg
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	activities activities-stats archive attica auth baloo \
 		bookmarks colorscheme completion config configwidgets \
 		coreaddons crash dbusaddons doctools filemetadata globalaccel \
