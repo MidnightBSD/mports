@@ -1,4 +1,4 @@
-PORTREVISION=	1
+PORTREVISION=	2
 PKGNAMESUFFIX=	-lts
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -8,6 +8,7 @@ WWW=		https://subversion.apache.org/
 CONFLICTS_INSTALL=	subversion
 
 USE_RC_SUBR=	svnserve
+USE_LDCONFIG=	yes
 
 PORTDOCS=	BUGS CHANGES COMMITTERS INSTALL README
 
