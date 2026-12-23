@@ -1,14 +1,17 @@
 PORTNAME=	konqueror
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11-fm www kde kde-applications
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	KDE web browser and file manager
 WWW=		https://konqueror.org/
 
+LICENSE=	lgpl
+
 USES=		cmake compiler:c++11-lang cpe desktop-file-utils gettext kde:6 \
 		localbase:ldflags pkgconfig qt:6 tar:xz xorg
+USE_LDCONFIG=	yes
 CPE_VENDOR=	kde
 USE_KDE=	activities archive auth bookmarks codecs completion config \
 		configwidgets coreaddons crash dbusaddons guiaddons i18n \
