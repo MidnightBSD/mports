@@ -1,10 +1,12 @@
 PORTNAME=	kfilemetadata
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel kde kde-frameworks
 
 COMMENT=	Library for extracting the text and metadata from a number files
 MAINTAINER=	ports@MidnightBSD.org
+
+LICENSE=	lgpl
 
 LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg \
 		libepub.so:textproc/ebook-tools \
@@ -15,6 +17,7 @@ LIB_DEPENDS=	libavutil.so:multimedia/ffmpeg \
 
 USES=		cmake gettext gl kde:6 kfhack pkgconfig qt:6 tar:xz
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	archive config coreaddons i18n codecs\
 		ecm:build
 USE_QT=		base
