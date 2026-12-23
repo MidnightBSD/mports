@@ -1,5 +1,6 @@
 PORTNAME=	kwayland
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	x11 kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -15,6 +16,7 @@ LICENSE_COMB=	dual
 USES=		cmake compiler:c++11-lib gettext gl kde:5 kfhack pkgconfig qt:5 \
 		tar:xz
 USE_GL=		egl
+USE_LDCONFIG=	yes
 USE_KDE=	ecm:build plasma-wayland-protocols:build
 USE_QT=		concurrent core gui wayland \
 		buildtools:build qmake:build testlib:build
