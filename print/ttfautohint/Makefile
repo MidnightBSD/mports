@@ -1,6 +1,6 @@
 PORTNAME=	ttfautohint
 PORTVERSION=	1.8.4
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	print
 MASTER_SITES=	SAVANNAH/freetype \
 		SF/freetype/ttfautohint/${PORTVERSION}
@@ -21,6 +21,7 @@ LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libharfbuzz.so:print/harfbuzz
 
 USES=		compiler:c++11-lang gmake libtool pkgconfig
+USE_LDCONFIG=	yes
 
 CONFIGURE_ARGS=	--with-doc=no --with-qt=no
 GNU_CONFIGURE=	yes
