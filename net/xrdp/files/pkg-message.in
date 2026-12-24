@@ -1,0 +1,20 @@
+[
+{ type: install
+  message: <<EOM
+The following step are required for a complete xrdp setup.
+
+1) Edit the configuration files in "%%ETCDIR%%" and the
+   "%%ETCDIR%%/startwm.sh" script.
+
+2) Install either of the following packages depending on your needs:
+   - mport install xorgxrdp        (for X.Org)
+   - mport install xlibre-xorgxrdp (for XLibre)
+
+3) Enable and start xrdp daemons:
+   - sysrc xrdp_enable="YES"
+   - sysrc xrdp_sesman_enable="YES"
+   - service xrdp allstart
+
+EOM
+}
+]
