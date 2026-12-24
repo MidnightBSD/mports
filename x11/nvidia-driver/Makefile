@@ -11,7 +11,7 @@
 PORTNAME?=	nvidia-driver
 DISTVERSION?=	${NVIDIA_DISTVERSION}
 # Always try to set PORTREVISION as it can be overridden by the slave ports
-PORTREVISION?=	2
+PORTREVISION?=	3
 CATEGORIES=	x11
 MASTER_SITES=	NVIDIA/XFree86/FreeBSD-${ARCH_SUFX}/${DISTVERSION}
 DISTNAME=	NVIDIA-FreeBSD-${ARCH_SUFX}-${DISTVERSION}
@@ -24,6 +24,9 @@ WWW=		https://www.nvidia.com/object/unix.html
 LICENSE_FILE=	${WRKSRC}/doc/license.txt
 .include "${.CURDIR}/../nvidia-driver/Makefile.version"
 .include "${.CURDIR}/../nvidia-driver/Makefile.common"
+
+FLAVORS=	xorg xlibre
+FLAVOR?=	${FLAVORS:[1]}
 
 NO_SHLIB_REQUIRES_GLOB=*:32
 
@@ -61,7 +64,15 @@ CPE_PRODUCT=	gpu_driver
 .if ${NVVERSION} >= 470.04201
 USES+=		tar:xz
 .endif
-USE_XORG=	x11 xorg-server xext
+USE_XORG=	x11 xext
+.if ${FLAVOR} == xlibre
+PKGNAMEPREFIX=	xlibre-
+USES+=		xlibre
+USE_XLIBRE=	xlibre-server
+.else
+USE_XORG+=	xorg-server
+CONFLICTS_BUILD+=	xlibre-server
+.endif
 USE_LDCONFIG=	yes
 
 PIE_UNSAFE=	yes
@@ -71,13 +82,13 @@ GLVND_JSON_PATH=	${PREFIX}/share/glvnd/egl_vendor.d
 VKICD_PATH=		${PREFIX}/share/vulkan/icd.d
 VKLAYERS_PATH=		${PREFIX}/share/vulkan/implicit_layer.d
 MAKE_ENV=	DEBUG_FLAGS=${DEBUG_FLAGS} \
-		EGL_GLVND_JSON_PATH=${GLVND_JSON_PATH} \
-		VKICD_PATH=${VKICD_PATH} \
-		VKLAYERS_PATH=${VKLAYERS_PATH}
+		EGL_GLVND_JSON_PATH=${FAKE_DESTDIR}${GLVND_JSON_PATH} \
+		VKICD_PATH=${FAKE_DESTDIR}${VKICD_PATH} \
+		VKLAYERS_PATH=${FAKE_DESTDIR}${VKLAYERS_PATH}
 .if ${NVVERSION} < 495.02905
-MAKE_ENV+=	EGL_WAYLAND_JSON_PATH=${EGL_JSON_PATH}
+MAKE_ENV+=	EGL_WAYLAND_JSON_PATH=${FAKE_DESTDIR}${EGL_JSON_PATH}
 .else
-MAKE_ENV+=	EGL_EXTERNAL_PLATFORM_JSON_PATH=${EGL_JSON_PATH}
+MAKE_ENV+=	EGL_EXTERNAL_PLATFORM_JSON_PATH=${FAKE_DESTDIR}${EGL_JSON_PATH}
 .endif
 SUB_FILES=	pkg-message
 .if !defined(LIBGLDIR)
@@ -109,7 +120,7 @@ PLIST_SUB+=	EXTENSIONSDIR="@comment "
 PLIST_FILES+=	lib/libnvidia-wayland-client.so.${DISTVERSION}
 .endif
 
-CONFLICTS_INSTALL+=	nvidia-driver*
+CONFLICTS_INSTALL+=	nvidia-driver* xlibre-nvidia-driver*
 
 .include <bsd.port.pre.mk>
 
