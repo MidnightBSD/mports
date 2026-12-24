@@ -1,10 +1,12 @@
 PORTNAME=	baloo
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	sysutils kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	KF5 Framework for searching and managing user metadata
+
+LICENSE=	lgpl
 
 LIB_DEPENDS=	liblmdb.so:databases/lmdb \
 		libinotify.so:devel/libinotify
@@ -12,6 +14,7 @@ LIB_DEPENDS=	liblmdb.so:databases/lmdb \
 DEPRECATED=	has its functionality stripped compared to a kf6 variant
 
 USES=		cmake compiler:c++11-lib gettext kde:5 kfhack pathfix qt:5 tar:xz
+USE_LDCONFIG=	yes
 USE_KDE=	config coreaddons crash dbusaddons \
 		filemetadata i18n idletime kio service \
 		solid \
