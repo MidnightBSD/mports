@@ -1,11 +1,15 @@
 PORTNAME=	kross
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	lang kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	KF5 multi-language application scripting
 
+LICENSE=	lgpl
+
 USES=		cmake compiler:c++11-lib gettext gl kde:5 kfhack qt:5 tar:xz xorg
+USE_LDCONFIG=	yes
 USE_GL=		gl
 USE_KDE=	auth bookmarks codecs completion config configwidgets \
 		coreaddons i18n iconthemes itemviews \
