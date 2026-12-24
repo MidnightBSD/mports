@@ -1,10 +1,13 @@
 PORTNAME=	libkleo
 DISTVERSION=	${KDE_APPLICATIONS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	security kde kde-applications
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Certificate manager for KDE
 WWW=		https://www.kde.org/applications/utilities/kleopatra/
+
+LICENSE=	lgpl
 
 BUILD_DEPENDS=	${LOCALBASE}/include/boost/range/algorithm.hpp:devel/boost-libs
 LIB_DEPENDS=	libassuan.so:security/libassuan \
@@ -15,6 +18,7 @@ LIB_DEPENDS=	libassuan.so:security/libassuan \
 RUN_DEPENDS=	${LOCALBASE}/bin/gmd5sum:sysutils/coreutils
 
 USES=		cmake compiler:c++11-lang gettext kde:6 qt:6 tar:xz
+USE_LDCONFIG=	yes
 USE_KDE=	auth codecs completion config configwidgets coreaddons i18n \
 		itemmodels pimtextedit widgetsaddons windowsystem \
 		ecm:build
