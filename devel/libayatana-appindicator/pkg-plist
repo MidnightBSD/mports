@@ -6,3 +6,5 @@ lib/libayatana-appindicator3.so.1
 lib/libayatana-appindicator3.so.1.0.0
 libdata/pkgconfig/ayatana-appindicator3-0.1.pc
 share/gir-1.0/AyatanaAppIndicator3-0.1.gir
+share/vala/vapi/ayatana-appindicator3-0.1.deps
+share/vala/vapi/ayatana-appindicator3-0.1.vapi

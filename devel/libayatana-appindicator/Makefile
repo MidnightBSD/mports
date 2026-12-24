@@ -1,5 +1,6 @@
 PORTNAME=	libayatana-appindicator
 PORTVERSION=	0.5.94
+PORTREVISION=	1
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -10,7 +11,7 @@ LICENSE=	lgpl3
 
 BUILD_DEPENDS=	lcov>=0:devel/lcov
 
-USES=	cmake localbase:ldflags gnome pkgconfig
+USES=	cmake localbase:ldflags gnome pkgconfig vala:build
 
 LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz \
 		libgtest.so:devel/googletest \
@@ -20,7 +21,6 @@ LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz \
 
 USE_GNOME=	introspection gtk30 glib20 pango atk cairo gdkpixbuf
 CMAKE_OFF=	ENABLE_BINDINGS_MONO \
-		ENABLE_BINDINGS_VALA \
 		ENABLE_GTKDOC \
 		FLAVOUR_GTK2
 
