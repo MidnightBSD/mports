@@ -1,0 +1,19 @@
+--- hw/xfree86/os-support/meson.build.orig
++++ hw/xfree86/os-support/meson.build
+@@ -99,6 +99,7 @@
+         'bsd/bsd_bell.c',
+         'bsd/bsd_init.c',
+         'shared/drm_platform.c',
++        'misc/SlowBcopy.c',
+ 	'shared/pm_noop.c'
+     ]
+ 
+@@ -130,7 +131,7 @@
+         endif
+     endif
+ 
+-    if host_machine.system() == 'freebsd' or host_machine.system() == 'dragonfly'
++    if host_machine.system() in ['freebsd', 'midnightbsd'] or host_machine.system() == 'dragonfly'
+         srcs_xorg_os_support += 'bsd/bsd_kmod.c'
+     else
+         srcs_xorg_os_support += 'shared/kmod_noop.c'

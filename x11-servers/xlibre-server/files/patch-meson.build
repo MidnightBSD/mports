@@ -1,0 +1,33 @@
+--- meson.build.orig
++++ meson.build
+@@ -20,7 +20,7 @@
+ 
+ # workaround for mesa bug causing GLsync to be typedef'ed multiple times
+ # this is breaking -Werror on FreeBSD
+-if host_machine.system() == 'freebsd'
++if host_machine.system() in ['freebsd', 'midnightbsd']
+     add_project_arguments('-Wno-error=typedef-redefinition', language: 'c')
+ endif
+ 
+@@ -504,12 +504,10 @@
+     build_dri2 = get_option('dri2') == 'true'
+ endif
+ 
+-if host_machine.system() in ['freebsd', 'openbsd', 'dragonfly']
++if host_machine.system() in ['freebsd', 'midnightbsd', 'openbsd', 'dragonfly']
+    epoll_dep = dependency('epoll-shim')
+-   epoll_inc = join_paths(epoll_dep.get_variable('prefix'), get_option('includedir'), 'libepoll-shim')
+ else
+    epoll_dep = []
+-   epoll_inc = ''
+ endif
+ 
+ have_eventfd = cc.has_header('sys/eventfd.h', dependencies: epoll_dep)
+@@ -666,7 +664,6 @@
+     'randr',
+     'render',
+     'xfixes',
+-    epoll_inc,
+ )
+ 
+ build_xselinux = false

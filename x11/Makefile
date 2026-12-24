@@ -282,6 +282,8 @@
     SUBDIR += xkbutils
     SUBDIR += xkeyboard-config
     SUBDIR += xkill
+    SUBDIR += xlibre
+    SUBDIR += xlibre-minimal
     SUBDIR += xload
     SUBDIR += xloadimage
     SUBDIR += xlockmore
