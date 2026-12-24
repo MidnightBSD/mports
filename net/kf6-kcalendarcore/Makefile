@@ -1,6 +1,6 @@
 PORTNAME=	kcalendarcore
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -17,6 +17,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}pyside6>0:devel/pyside6@${PY_FLAVOR}
 
 USES=		cmake gl kde:6 python qt:6 tar:xz
 USE_GL=		gl opengl
+USE_LDCONFIG=	yes
 USE_KDE=	ecm:build
 USE_QT=		base declarative tools:build
 
