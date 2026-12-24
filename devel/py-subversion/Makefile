@@ -10,12 +10,13 @@ BUILD_DEPENDS=	${LOCALBASE}/include/py3c.h:devel/py3c
 
 USES=		python
 USE_PYTHON=	flavors py3kplist
+USE_LDCONFIG=	yes
 
 # There is bug in python bindings Makefile
 MAKE_JOBS_UNSAFE=yes
 
-PORTREVISION_LATEST=	0
-PORTREVISION_LTS=		0
+PORTREVISION_114=	1
+PORTREVISION_LTS=	1
 
 SVN_BUILD_BINDINGS=	yes
 
