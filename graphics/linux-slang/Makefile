@@ -1,6 +1,7 @@
 PORTNAME=	slang
 DISTVERSIONPREFIX=	v
 DISTVERSION=	2026.18.2
+PORTREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/shader-slang/slang/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 PKGNAMEPREFIX=	linux-
@@ -30,7 +31,8 @@ NO_WRKSUBDIR=	yes
 
 DISTINFO_FILE=	${.CURDIR}/distinfo.${ARCH}
 
-PLIST_SUB=	ONLY_AMD64=${"${ARCH:Mamd64}" != "":?"":"@comment "}
+PLIST_SUB=	LINUXBASE=${LINUXBASE_REL} \
+		ONLY_AMD64=${"${ARCH:Mamd64}" != "":?"":"@comment "}
 PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS
@@ -42,6 +44,14 @@ do-install:
 	(cd ${WRKSRC}/${dir} && \
 		${COPYTREE_SHARE} . ${PREFIX}/${dir})
 .endfor
+	${MKDIR} ${LINUXBASE}/etc/ld.so.conf.d \
+		${LINUXBASE}/opt/mports-slang/lib
+	${ECHO_CMD} /opt/mports-slang/lib > \
+		${LINUXBASE}/etc/ld.so.conf.d/mports-slang.conf
+	for lib in ${WRKSRC}/lib/*.so*; do \
+		${LN} -s ${TRUE_PREFIX}/lib/$${lib##*/} \
+			${LINUXBASE}/opt/mports-slang/lib/$${lib##*/}; \
+	done
 
 do-install-DOCS-on:
 	${MKDIR} ${FAKE_DESTDIR}${DOCSDIR}
