@@ -1,6 +1,6 @@
 PORTNAME=	toolbox
 PORTVERSION=	0.8
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	deskutils gnustep
 MASTER_SITES=	http://ftp.azc.uam.mx/mirrors/gnu/savannah/files/toolbox/Release.pkg/0.8/ \
 		FREEBSD_LOCAL/dinoex
@@ -15,7 +15,7 @@ LICENSE=        gpl2+
 
 USES=           gnustep
 USE_GNUSTEP=    back build
-USE_LDCONFIG=	${GNUSTEP_LOCAL_LIBRARIES}
+USE_LDCONFIG=	${GNUSTEP_LOCAL_LIBRARIES} ${GNUSTEP_SYSTEM_LIBRARIES}
 
 WRKSRC=		${WRKDIR}/Toolbox/Toolbox
 
