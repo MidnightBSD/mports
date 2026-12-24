@@ -92,7 +92,8 @@ meson_ARGS?=	# empty
 .  elif ${_XLIBRE_BUILDSYS} == autotools
 GNU_CONFIGURE=		yes
 # Several drivers select their OS backend from the host triple and only know
-# about FreeBSD.
+# about FreeBSD.  The version is only a placeholder that they do not check, so
+# it does not need to follow base system updates.
 CONFIGURE_TARGET?=	${ARCH}-portbld-freebsd13.4
 .  else
 # This should not happen
