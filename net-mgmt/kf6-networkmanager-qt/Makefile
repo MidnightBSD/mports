@@ -17,6 +17,8 @@ LICENSE_FILE_gpl3	= ${WRKSRC}/LICENSES/GPL-3.0-only.txt
 LICENSE_FILE_lgpl2.1	= ${WRKSRC}/LICENSES/LGPL-2.1-only.txt
 LICENSE_FILE_lgpl3	= ${WRKSRC}/LICENSES/LGPL-3.0-only.txt
 
+TEST_DEPENDS=	dbus-run-session:devel/dbus
+
 USES=		cmake gettext-runtime kde:6 pkgconfig qt:6 tar:xz
 USE_KDE=	ecm:build
 USE_QT=		base declarative

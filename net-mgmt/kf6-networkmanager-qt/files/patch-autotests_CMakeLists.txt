@@ -1,0 +1,11 @@
+--- autotests/CMakeLists.txt
++++ autotests/CMakeLists.txt
+@@ -11,4 +11,8 @@
+ ecm_add_test(settingstest.cpp LINK_LIBRARIES Qt6::Test KF6NetworkManagerQt_static PkgConfig::NetworkManager fakeNetwork)
+ ecm_add_test(activeconnectiontest.cpp LINK_LIBRARIES Qt6::Test KF6NetworkManagerQt_static PkgConfig::NetworkManager fakeNetwork)
+
++# Each fake NetworkManager must own its own session bus.
++set_property(TARGET managertest settingstest activeconnectiontest
++    PROPERTY TEST_LAUNCHER "dbus-run-session;--")
++
+ add_subdirectory(settings)
