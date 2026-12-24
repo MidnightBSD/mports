@@ -554,6 +554,7 @@
     SUBDIR += x11vnc
     SUBDIR += xmlrpc-c
     SUBDIR += xmlrpc-epi
+    SUBDIR += xrdp
     SUBDIR += yaz
     SUBDIR += zebra
     SUBDIR += zebra-server
