@@ -4,6 +4,17 @@ bin/slang.slang
 bin/slangc
 bin/slangd
 bin/slangi
+%%LINUXBASE%%/etc/ld.so.conf.d/mports-slang.conf
+%%LINUXBASE%%/opt/mports-slang/lib/libgfx.so
+%%LINUXBASE%%/opt/mports-slang/lib/libgfx.so.0.2026.18.2
+%%LINUXBASE%%/opt/mports-slang/lib/libslang-compiler.so
+%%LINUXBASE%%/opt/mports-slang/lib/libslang-compiler.so.0.2026.18.2
+%%LINUXBASE%%/opt/mports-slang/lib/libslang-glsl-module-2026.18.2.so
+%%LINUXBASE%%/opt/mports-slang/lib/libslang-glslang-2026.18.2.so
+%%ONLY_AMD64%%%%LINUXBASE%%/opt/mports-slang/lib/libslang-llvm.so
+%%LINUXBASE%%/opt/mports-slang/lib/libslang-rt.so
+%%LINUXBASE%%/opt/mports-slang/lib/libslang-rt.so.0.2026.18.2
+%%LINUXBASE%%/opt/mports-slang/lib/libslang.so
 include/slang-com-helper.h
 include/slang-com-ptr.h
 include/slang-cpp-host-prelude.h
@@ -93,3 +104,7 @@ libdata/pkgconfig/slang-compiler.pc
 %%DATADIR%%/agent-skills/skills/slang-port-hlsl/references/examples/scalar-vector-one.slang
 %%PORTDOCS%%@dir %%DOCSDIR%%/generated/tests/_meta/remediations
 %%PORTDOCS%%@dir %%DOCSDIR%%/generated/tests/_meta/reviews
+@dir %%LINUXBASE%%/opt/mports-slang/lib
+@dir %%LINUXBASE%%/opt/mports-slang
+@ldconfig-linux %%LINUXBASE%%
+@postunexec %%LINUXBASE%%/sbin/ldconfig
