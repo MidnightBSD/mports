@@ -1,5 +1,6 @@
 PORTNAME=	networkmanager-qt
 DISTVERSION=	${KDE_FRAMEWORKS_VERSION}
+PORTREVISION=	1
 CATEGORIES=	net-mgmt kde kde-frameworks
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -19,6 +20,7 @@ LICENSE_FILE_lgpl3	= ${WRKSRC}/LICENSES/LGPL-3.0-only.txt
 USES=		cmake gettext-runtime kde:6 pkgconfig qt:6 tar:xz
 USE_KDE=	ecm:build
 USE_QT=		base declarative
+USE_LDCONFIG=	yes
 
 CMAKE_ARGS=	-DKF_IGNORE_PLATFORM_CHECK=true
 
