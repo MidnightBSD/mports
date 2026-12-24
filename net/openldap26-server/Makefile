@@ -52,7 +52,7 @@ GNU_CONFIGURE=		yes
 GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 
 PORTREVISION_CLIENT=	0
-PORTREVISION_SERVER=	1
+PORTREVISION_SERVER=	2
 OPENLDAP_SHLIB_MAJOR=	2
 OPENLDAP_SHLIB_MINOR=	0.200
 
@@ -185,6 +185,8 @@ TRACE_DESC=		With Trace overlay
 PBKDF2_DESC=		With PBKDF2 hash password support
 SHA2_DESC=		With SHA2 Password hashes overlay
 SMBPWD_DESC=		With Samba Password hashes overlay
+SMBPWD_BUILD_RUN_DEPENDS=	${HEIMDAL_HOME}/lib/heimdal/libgssapi.so:security/heimdal
+HEIMDAL_HOME?=		${LOCALBASE}
 
 ACCESSLOG_CONFIGURE_ENABLE=	accesslog=mod
 ACI_CONFIGURE_ENABLE=		aci
@@ -224,7 +226,6 @@ RLOOKUPS_CONFIGURE_ENABLE=	rlookups
 RWM_CONFIGURE_ENABLE=		rwm=mod
 SEQMOD_CONFIGURE_ENABLE=	seqmod=mod
 SLAPI_CONFIGURE_ENABLE=		slapi
-SLAPI_USE=			LDCONFIG
 SLP_CONFIGURE_ENABLE=		slp
 SLP_LIB_DEPENDS=		libslp.so:net/openslp
 SOCK_CONFIGURE_ENABLE=		sock=mod
@@ -275,6 +276,9 @@ GROUPS=			ldap
 LDAP_USER?=		ldap
 LDAP_GROUP?=		ldap
 USE_LDCONFIG=		${PREFIX}/libexec/openldap
+.if ${PORT_OPTIONS:MSLAPI}
+USE_LDCONFIG+=		${PREFIX}/lib
+.endif
 SUB_FILES+=		pkg-deinstall
 USE_RC_SUBR=		slapd
 
@@ -411,15 +415,23 @@ pre-configure:
 
 post-build:
 .for module in ${CONTRIB_MODULES}
+.if ${module} == "slapd-modules/smbk5pwd"
+	@(cd ${BUILD_WRKSRC}/contrib/${module} && \
+		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_FLAGS} ${MAKEFILE} \
+		${MAKE_ARGS} prefix="${PREFIX}" \
+		HEIMDAL_INC="-I${HEIMDAL_HOME}/include/heimdal" \
+		HEIMDAL_LIB="-Wl,${HEIMDAL_HOME}/lib/heimdal/libkrb5.so -Wl,${HEIMDAL_HOME}/lib/heimdal/libkadm5srv.so" all)
+.else
 	@(cd ${BUILD_WRKSRC}/contrib/${module} && \
 		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_FLAGS} ${MAKEFILE} \
 		${MAKE_ARGS} prefix="${PREFIX}" all)
+.endif
 .endfor
 .endif
 
 pre-install:
 .if !defined(CLIENT_ONLY)
-	${MKDIR} ${DATABASEDIR}
+	${MKDIR} ${FAKE_DESTDIR}${DATABASEDIR}
 .endif
 
 post-install:
@@ -437,7 +449,7 @@ post-install:
 		${STRIP_CMD} ${PREFIX}/lib/lib$${library}.so.${OPENLDAP_SHLIB_MAJOR}; \
 	done
 .else
-	${MKDIR} ${LDAP_RUN_DIR}
+	${MKDIR} ${FAKE_DESTDIR}${LDAP_RUN_DIR}
 .for module in ${CONTRIB_MODULES}
 	(cd ${WRKSRC}/contrib/${module} && \
 		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_FLAGS} ${MAKEFILE} \
