@@ -1,6 +1,7 @@
 PORTNAME=	mlogind
 PORTVERSION=	1.4.2
 DISTVERSIONPREFIX=	v
+PORTREVISION=	1
 CATEGORIES=	x11
 
 MAINTAINER=	ports@midnightbsd.org
@@ -8,6 +9,13 @@ COMMENT=	MidnightBSD Graphical login manager for X11
 WWW=		https://github.com/MidnightBSD/mlogind
 
 LICENSE=	gpl2
+
+FLAVORS=	xorg xlibre
+FLAVOR?=	${FLAVORS:[1]}
+
+xorg_CONFLICTS_INSTALL=		xlibre-mlogind
+xlibre_PKGNAMEPREFIX=		xlibre-
+xlibre_CONFLICTS_INSTALL=	mlogind
 
 #WRKSRC=		${WRKDIR}/${PORTNAME}-${GH_TAGNAME}
 
@@ -21,8 +29,13 @@ USE_GITHUB=	yes
 GH_PROJECT=	mlogind
 GH_ACCOUNT=	midnightbsd
 USE_GNOME=	librsvg2
-USE_XORG=	ice sm x11 xau xcb xdmcp xext xft xmu xorg-server xrandr \
-		xrender xt
+USE_XORG=	ice sm x11 xau xcb xdmcp xext xft xmu xrandr xrender xt
+.if ${FLAVOR} == xlibre
+USES+=		xlibre
+USE_XLIBRE=	xlibre-server
+.else
+USE_XORG+=	xorg-server
+.endif
 USE_RC_SUBR=	mlogind
 USE_LDCONFIG=	yes
 
