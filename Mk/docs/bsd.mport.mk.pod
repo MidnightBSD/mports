@@ -1026,6 +1026,13 @@ reads a companion variable, for example:
 
 List of X.Org components the port uses, with USES=xorg.
 
+=item USE_XLIBRE
+
+List of XLibre components the port uses, with USES=xlibre: C<xlibre-server>
+or C<xlibre-macros>.  Ports of XLibre itself use USES=xlibre-cat:driver or
+USES=xlibre-cat:server, which sets this along with the GitHub and build system
+defaults.
+
 =item USE_GNOME
 
 List of GNOME components, with USES=gnome.

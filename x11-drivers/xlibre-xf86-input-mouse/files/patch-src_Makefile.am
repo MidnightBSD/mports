@@ -1,0 +1,14 @@
+The BSD backend uses usbhid(3); link it so the module does not depend on
+something else having loaded libusbhid.
+
+--- src/Makefile.am.orig
++++ src/Makefile.am
+@@ -27,7 +27,7 @@
+ # _ladir passes a dummy rpath to libtool so the thing will actually link
+ # TODO: -nostdlib/-Bstatic/-lgcc platform magic, not installing the .a, etc.
+ mouse_drv_la_LTLIBRARIES = mouse_drv.la
+-mouse_drv_la_LDFLAGS = -module -avoid-version
++mouse_drv_la_LDFLAGS = -module -avoid-version -lusbhid
+ mouse_drv_ladir = @inputdir@
+ 
+ # We have to list all the mouse drivers here, even if we don't build them, so
