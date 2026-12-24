@@ -6,7 +6,7 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	XLibre drivers meta-port
 WWW=		https://github.com/X11Libre/
 
-LICENSE=	agg
+LICENSE=	mit
 
 USES=		metaport
 
@@ -64,7 +64,11 @@ QUIRKS=		keyboard:kbd
 # Manual add arch specific drivers so they be added to depend lines.
 .if ${ARCH}==i386 || ${ARCH}==amd64
 INPUT_DRIVERS+=	vmmouse
-VIDEO_DRIVERS+=	amdgpu ati intel vmware
+VIDEO_DRIVERS+=	amdgpu ati intel
+.endif
+
+.if ${ARCH}==amd64
+VIDEO_DRIVERS+=	vmware
 .endif
 
 .for type in input video

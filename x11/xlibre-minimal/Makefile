@@ -7,7 +7,7 @@ COMMENT=	XLibre + X.Org minimal distribution metaport
 WWW=		https://github.com/X11Libre/xserver/ \
 		https://www.x.org/
 
-LICENSE=	agg
+LICENSE=	mit
 
 USES=		metaport
 

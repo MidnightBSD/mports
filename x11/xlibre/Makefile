@@ -7,7 +7,7 @@ COMMENT=	XLibre + X.Org complete distribution metaport
 WWW=		https://github.com/X11Libre/ \
 		https://www.x.org/
 
-LICENSE=	agg
+LICENSE=	mit
 
 USES=		metaport
 
