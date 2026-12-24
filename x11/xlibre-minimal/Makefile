@@ -25,6 +25,10 @@ RUN_DEPENDS+=	${LOCALBASE}/bin/Xorg:x11-servers/xlibre-server \
 		${LOCALBASE}/bin/xauth:x11/xauth \
 		${INPUTDIR}/libinput_drv.so:x11-drivers/xlibre-xf86-input-libinput
 
+.if ${VIDEO_DRIVER} == "nvidia"
+RUN_DEPENDS+=	${LOCALBASE}/lib/xorg/modules/drivers/nvidia_drv.so:x11/nvidia-driver@xlibre
+.else
 RUN_DEPENDS+=	${VIDEODIR}/${VIDEO_DRIVER}_drv.so:x11-drivers/xlibre-xf86-video-${VIDEO_DRIVER}
+.endif
 
 .include <bsd.port.mk>
