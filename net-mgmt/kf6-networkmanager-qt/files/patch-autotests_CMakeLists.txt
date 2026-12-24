@@ -1,6 +1,6 @@
---- autotests/CMakeLists.txt
+--- autotests/CMakeLists.txt.orig	2026-12-24 03:53:33 UTC
 +++ autotests/CMakeLists.txt
-@@ -11,4 +11,8 @@
+@@ -11,4 +11,8 @@ ecm_add_test(activeconnectiontest.cpp LINK_LIBRARIES Q
  ecm_add_test(settingstest.cpp LINK_LIBRARIES Qt6::Test KF6NetworkManagerQt_static PkgConfig::NetworkManager fakeNetwork)
  ecm_add_test(activeconnectiontest.cpp LINK_LIBRARIES Qt6::Test KF6NetworkManagerQt_static PkgConfig::NetworkManager fakeNetwork)
 
