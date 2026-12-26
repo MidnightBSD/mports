@@ -1,6 +1,5 @@
 PORTNAME=	coreutils
-PORTVERSION=	9.7
-PORTREVISION=	0
+PORTVERSION=	9.13
 CATEGORIES=	sysutils textproc
 MASTER_SITES=	GNU
 
@@ -24,7 +23,7 @@ CPPFLAGS+=	"-I${LOCALBASE}/include"
 
 CONFLICTS_INSTALL=	gdu geneweb gexpr rubygem-god # bin/gdu bin/gexpr bin/god bin/gwc
 
-USES=		charsetfix cpe gmake iconv perl5 tar:xz
+USES=		charsetfix cpe gmake iconv perl5 ssl tar:xz
 USE_PERL5=	build # build - required for tests and man page generation
 USE_LDCONFIG=	yes
 PIE_UNSAFE=	yes
@@ -42,7 +41,7 @@ GMP_USES=		localbase:ldflags
 GMP_CONFIGURE_WITH=	libgmp
 
 NLS_USES=	gettext
-NLS_CONFIGURE_ENABLE=   nls
+NLS_CONFIGURE_ENABLE=	nls
 
 NO_TEST=	yes
 
