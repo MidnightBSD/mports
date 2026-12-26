@@ -5,7 +5,6 @@ bin/gbase64
 bin/gbasename
 bin/gbasenc
 bin/gcat
-bin/gchcon
 bin/gchgrp
 bin/gchmod
 bin/gchown
@@ -36,7 +35,6 @@ bin/ghostid
 bin/gid
 bin/ginstall
 bin/gjoin
-bin/gkill
 bin/glink
 bin/gln
 bin/glogname
@@ -66,7 +64,6 @@ bin/greadlink
 bin/grealpath
 bin/grm
 bin/grmdir
-bin/gruncon
 bin/gseq
 bin/gsha1sum
 bin/gsha224sum
@@ -97,7 +94,6 @@ bin/guname
 bin/gunexpand
 bin/guniq
 bin/gunlink
-bin/guptime
 bin/gusers
 bin/gvdir
 bin/gwc
@@ -111,7 +107,6 @@ share/man/man1/gbase64.1.gz
 share/man/man1/gbasename.1.gz
 share/man/man1/gbasenc.1.gz
 share/man/man1/gcat.1.gz
-share/man/man1/gchcon.1.gz
 share/man/man1/gchgrp.1.gz
 share/man/man1/gchmod.1.gz
 share/man/man1/gchown.1.gz
@@ -142,7 +137,6 @@ share/man/man1/ghostid.1.gz
 share/man/man1/gid.1.gz
 share/man/man1/ginstall.1.gz
 share/man/man1/gjoin.1.gz
-share/man/man1/gkill.1.gz
 share/man/man1/glink.1.gz
 share/man/man1/gln.1.gz
 share/man/man1/glogname.1.gz
@@ -172,7 +166,6 @@ share/man/man1/greadlink.1.gz
 share/man/man1/grealpath.1.gz
 share/man/man1/grm.1.gz
 share/man/man1/grmdir.1.gz
-share/man/man1/gruncon.1.gz
 share/man/man1/gseq.1.gz
 share/man/man1/gsha1sum.1.gz
 share/man/man1/gsha224sum.1.gz
@@ -203,7 +196,6 @@ share/man/man1/guname.1.gz
 share/man/man1/gunexpand.1.gz
 share/man/man1/guniq.1.gz
 share/man/man1/gunlink.1.gz
-share/man/man1/guptime.1.gz
 share/man/man1/gusers.1.gz
 share/man/man1/gvdir.1.gz
 share/man/man1/gwc.1.gz
@@ -212,6 +204,8 @@ share/man/man1/gwhoami.1.gz
 share/man/man1/gyes.1.gz
 %%NLS%%share/locale/af/LC_MESSAGES/coreutils.mo
 %%NLS%%share/locale/af/LC_TIME/coreutils.mo
+%%NLS%%share/locale/ar/LC_MESSAGES/coreutils.mo
+%%NLS%%share/locale/ar/LC_TIME/coreutils.mo
 %%NLS%%share/locale/be/LC_MESSAGES/coreutils.mo
 %%NLS%%share/locale/be/LC_TIME/coreutils.mo
 %%NLS%%share/locale/bg/LC_MESSAGES/coreutils.mo
@@ -234,6 +228,8 @@ share/man/man1/gyes.1.gz
 %%NLS%%share/locale/et/LC_TIME/coreutils.mo
 %%NLS%%share/locale/eu/LC_MESSAGES/coreutils.mo
 %%NLS%%share/locale/eu/LC_TIME/coreutils.mo
+%%NLS%%share/locale/fa/LC_MESSAGES/coreutils.mo
+%%NLS%%share/locale/fa/LC_TIME/coreutils.mo
 %%NLS%%share/locale/fi/LC_MESSAGES/coreutils.mo
 %%NLS%%share/locale/fi/LC_TIME/coreutils.mo
 %%NLS%%share/locale/fr/LC_MESSAGES/coreutils.mo
@@ -264,6 +260,8 @@ share/man/man1/gyes.1.gz
 %%NLS%%share/locale/lg/LC_TIME/coreutils.mo
 %%NLS%%share/locale/lt/LC_MESSAGES/coreutils.mo
 %%NLS%%share/locale/lt/LC_TIME/coreutils.mo
+%%NLS%%share/locale/lv/LC_MESSAGES/coreutils.mo
+%%NLS%%share/locale/lv/LC_TIME/coreutils.mo
 %%NLS%%share/locale/ms/LC_MESSAGES/coreutils.mo
 %%NLS%%share/locale/ms/LC_TIME/coreutils.mo
 %%NLS%%share/locale/nb/LC_MESSAGES/coreutils.mo

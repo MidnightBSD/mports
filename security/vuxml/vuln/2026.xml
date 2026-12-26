@@ -1,3 +1,51 @@
+  <vuln vid="09c95a75-2453-4354-b9e1-08295fe07d9f">
+    <topic>GNU coreutils -- out-of-bounds read in uniq</topic>
+    <affects>
+      <package>
+	<name>coreutils</name>
+	<range><ge>9.5</ge><lt>9.12</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The uniq utility miscalculates field lengths in multibyte locales when the -w (--check-chars) option is used. Crafted input can cause it to read beyond its buffer, leading to a crash and potential exposure of adjacent heap memory.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-56391</cvename>
+      <url>https://cert.pl/en/posts/2026/07/CVE-2026-56391</url>
+      <url>https://git.savannah.gnu.org/cgit/coreutils.git/commit/?id=d64e35a8a4c0e4608321433e0d84d917e4e36371</url>
+    </references>
+    <dates>
+      <discovery>2026-07-24</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fda21448-7f95-45c9-8915-7dcee0a9e5ca">
+    <topic>GNU coreutils -- heap buffer under-read in sort</topic>
+    <affects>
+      <package>
+	<name>coreutils</name>
+	<range><ge>7.2</ge><lt>9.8</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The sort utility can read before the start of a heap buffer when run with a crafted key specification that uses the traditional key format. This could lead to a crash or leak sensitive data.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-5278</cvename>
+      <url>https://debbugs.gnu.org/cgi/bugreport.cgi?bug=78507</url>
+      <url>https://git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633</url>
+    </references>
+    <dates>
+      <discovery>2025-05-27</discovery>
+      <entry>2026-12-24</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="351fbc9f-f57b-4113-8208-80818cb9c534">
     <topic>TigerVNC -- x0vncserver shared memory permissions</topic>
     <affects>
