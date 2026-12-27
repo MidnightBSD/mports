@@ -1635,6 +1635,7 @@
     SUBDIR += py-memory-profiler
     SUBDIR += py-mergedeep
     SUBDIR += py-mistralai
+    SUBDIR += py-mistralai-otel-observability
     SUBDIR += py-mock
     SUBDIR += py-molecule
     SUBDIR += py-monotonic
