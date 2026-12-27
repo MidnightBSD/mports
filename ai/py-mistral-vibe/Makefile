@@ -1,5 +1,5 @@
 PORTNAME=	mistral-vibe
-PORTVERSION=	3.1.2
+PORTVERSION=	3.2.9
 CATEGORIES=	ai python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -18,12 +18,13 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}maturin>=1.13.3:devel/py-maturin@${PY_FLAV
 		gn:devel/gn \
 		ninja:devel/ninja
 LIB_DEPENDS=	libonig.so:devel/oniguruma
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=0.11.0:devel/py-agent-client-protocol@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=1.0.0:devel/py-agent-client-protocol@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}annotated-types>=0.7.0:devel/py-annotated-types@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}anyio>=4.5:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}attrs>=0:devel/py-attrs@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}authlib>=1.9.1:security/py-authlib@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}beautifulsoup>=4.9:www/py-beautifulsoup@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}brotli>=0:archivers/py-brotli@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cachetools>=0:devel/py-cachetools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}certifi>=0:security/py-certifi@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cffi>=0:devel/py-cffi@${PY_FLAVOR} \
@@ -32,13 +33,16 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=0.11.0:devel/py-agent
 		${PYTHON_PKGNAMEPREFIX}croniter>=6.2.4:sysutils/py-croniter@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}cryptography>=0:security/py-cryptography@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}eval-type-backport>=0.3.1:devel/py-eval-type-backport@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}filelock>=4.2.1:sysutils/py-filelock@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}gitdb>=0:devel/py-gitdb@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}GitPython>=0:devel/py-gitpython@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}giturlparse>=0.15.0:devel/py-giturlparse@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}google-auth>=0:security/py-google-auth@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}googleapis-common-protos>=0:devel/py-googleapis-common-protos@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}h11>=0:net/py-h11@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}httpcore>=1.0.9:www/py-httpcore@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}httpcore2>=2.16.0:www/py-httpcore2@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}httpx>=0.28.1:www/py-httpx@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}httpx2>=2.16.0:www/py-httpx2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}humanize>=0:devel/py-humanize@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}idna>=0:dns/py-idna@${PY_FLAVOR} \
@@ -56,6 +60,8 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=0.11.0:devel/py-agent
 		${PYTHON_PKGNAMEPREFIX}mcp-types>=2.3.0<2.3.1:misc/py-mcp-types@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}mcp2>=2.3.0:misc/py-mcp2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}mistralai>=3.5.0:devel/py-mistralai@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}mistralai-otel-observability>=0.6.1:devel/py-mistralai-otel-observability@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}mistralai-vibe-harness>=0.1.53<0.1.53.99:ai/py-mistralai-vibe-harness@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}more-itertools>=0:devel/py-more-itertools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opentelemetry-api>=1.45.1:devel/py-opentelemetry-api@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-http-transport>=0.66b1:devel/py-opentelemetry-exporter-http-transport@${PY_FLAVOR} \
@@ -92,7 +98,9 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=0.11.0:devel/py-agent
 		${PYTHON_PKGNAMEPREFIX}soupsieve>=0:www/py-soupsieve@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}sse-starlette>=0:www/py-sse-starlette@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}starlette>=0:www/py-starlette@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}tomli-w>=0:textproc/py-tomli-w@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}structlog>=24.0:devel/py-structlog@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}tenacity>=9.1.4:devel/py-tenacity@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}tomlkit>=0:textproc/py-tomlkit@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}tree-sitter>=0.26.0:devel/py-tree-sitter@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}tree-sitter-bash>=0.25.1:devel/py-tree-sitter-bash@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}truststore>=0:security/py-truststore@${PY_FLAVOR} \
@@ -123,6 +131,8 @@ V8_GN_ARGS=	clang_use_chrome_plugins=false \
 		is_clang=true \
 		use_glib=false \
 		use_sysroot=false
+# aws-lc-sys needs -O0 for jitterentropy; let each crate set its own level.
+CFLAGS:=	${CFLAGS:N-O*}
 MAKE_ENV+=	${CARGO_ENV} MATURIN_NO_INSTALL_RUST=1 \
 		CARGO_BUILD_FLAGS=--no-default-features V8_FROM_SOURCE=1 \
 		GN=${LOCALBASE}/bin/gn NINJA=${LOCALBASE}/bin/ninja \
