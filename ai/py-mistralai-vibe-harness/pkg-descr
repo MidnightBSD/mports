@@ -1,0 +1,3 @@
+Mistral Vibe Harness is the agent runtime behind the Mistral Vibe coding
+assistant. It provides session handling, tool execution and MCP support, with
+a native core that runs tool scripts in an embedded V8 engine.

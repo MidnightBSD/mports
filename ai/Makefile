@@ -74,6 +74,7 @@
     SUBDIR += py-llm
     SUBDIR += py-mistral-common
     SUBDIR += py-mistral-vibe
+    SUBDIR += py-mistralai-vibe-harness
     SUBDIR += py-onnxruntime
     SUBDIR += py-mlflow-skinny
     SUBDIR += py-onnx
