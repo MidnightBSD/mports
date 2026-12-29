@@ -36,7 +36,6 @@
     SUBDIR += grass8
     SUBDIR += hiredis
     SUBDIR += kyotocabinet
-    SUBDIR += ldb25
     SUBDIR += ldb28
     SUBDIR += leveldb
     SUBDIR += libgda5
@@ -476,7 +475,6 @@
     SUBDIR += sqlite2
     SUBDIR += sqlite3
     SUBDIR += tdb
-    SUBDIR += tdb1410
     SUBDIR += tinycdb
     SUBDIR += tuning-primer
     SUBDIR += unixODBC

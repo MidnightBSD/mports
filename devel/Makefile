@@ -2806,7 +2806,6 @@
     SUBDIR += systemc
     SUBDIR += t1lib
     SUBDIR += talloc
-    SUBDIR += talloc1
     SUBDIR += taskflow
     SUBDIR += tbb
     SUBDIR += tcl-memchan

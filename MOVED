@@ -709,3 +709,6 @@ graphics/mesa-gallium-xa||2026-12-06|EOLed upstream
 lang/clover||2026-12-06|EOLed upstream
 www/chromium-bin|www/chromium|2026-12-20|Obsolete FreeBSD Chromium 84 binary port; use www/chromium or www/ungoogled-chromium
 www/firefox-freebsd|www/firefox|2026-12-20|Obsolete FreeBSD 12 Firefox 111 binary port; use www/firefox or www/firefox-esr
+databases/ldb25|databases/ldb28|2026-12-29|Unused; was only needed by the removed Samba 4.16
+databases/tdb1410|databases/tdb|2026-12-29|Unused; use databases/tdb
+devel/talloc1|devel/talloc|2026-12-29|Unused; use devel/talloc
