@@ -1008,6 +1008,7 @@
     SUBDIR += p5-MooseX-Types-Path-Tiny
     SUBDIR += p5-MooseX-Types-Stringlike
     SUBDIR += p5-MooseX-Types-Structured
+    SUBDIR += p5-MooseX-Types-URI
     SUBDIR += p5-Mouse
     SUBDIR += p5-MouseX-Types
     SUBDIR += p5-Net-DBus
