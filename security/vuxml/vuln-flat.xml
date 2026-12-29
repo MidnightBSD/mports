@@ -75,6 +75,68 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="361ea6ab-0334-11f2-ac56-280c50a13ad8">
+    <topic>p5-Net-Netmask -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Net-Netmask</name>
+	<range><lt>3.000</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Net::Netmask 3.000 release notes and CPANSec report:</p>
+	<blockquote cite="https://metacpan.org/release/JMASLAK/Net-Netmask-3.000/changes">
+	  <ul>
+	    <li>CVE-2026-157853: Malformed IPv6 addresses are accepted and matched against network blocks (affects 1.9104 and later)</li>
+	    <li>CVE-2026-157854: contains() does not compare the address family, so IPv4 addresses are reported as contained in IPv6 blocks and the reverse (affects 1.9104 and later)</li>
+	    <li>CVE-2026-157855: contains() reports uppercase IPv6 addresses as outside a block, allowing a deny rule to be bypassed (affects 1.9104 and later)</li>
+	    <li>CVE-2026-157856: IPv6 addresses with a dotted-quad tail are converted to a different address, so match() and findNetblock() give wrong results (affects 1.9104 and later)</li>
+	    <li>CVE-2026-158683: deleteNetblock() called on an invalid block removes the 0.0.0.0/0 entry from a block table (affects 2.0001 and later)</li>
+	    <li>CVE-2026-158684: Memory exhaustion when enumerate() is called on an invalid block</li>
+	    <li>CVE-2026-158685: range2cidrlist() accepts malformed IPv6 addresses and returns blocks that cover unintended addresses (affects 1.9104 and later)</li>
+	    <li>CVE-2026-158686: checkNetblock() reports stored IPv6 blocks as absent, so a deny list check never matches them (affects 1.9104 and later)</li>
+	    <li>CVE-2026-158687: Memory exhaustion because checkNetblock() adds a table entry for each block it does not find</li>
+	    <li>CVE-2026-158688: A malformed hexadecimal netmask creates 0.0.0.0/0</li>
+	    <li>CVE-2026-158689: Addresses and network blocks with a trailing newline are accepted</li>
+	    <li>CVE-2026-158691: IPv4 addresses with trailing dots are accepted in match(), findNetblock() and range2cidrlist()</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-157853</cvename>
+      <cvename>CVE-2026-157854</cvename>
+      <cvename>CVE-2026-157855</cvename>
+      <cvename>CVE-2026-157856</cvename>
+      <cvename>CVE-2026-158683</cvename>
+      <cvename>CVE-2026-158684</cvename>
+      <cvename>CVE-2026-158685</cvename>
+      <cvename>CVE-2026-158686</cvename>
+      <cvename>CVE-2026-158687</cvename>
+      <cvename>CVE-2026-158688</cvename>
+      <cvename>CVE-2026-158689</cvename>
+      <cvename>CVE-2026-158691</cvename>
+      <url>https://metacpan.org/release/JMASLAK/Net-Netmask-3.000/changes</url>
+      <url>https://github.com/advisories/GHSA-89p8-4mxr-7h8w</url>
+      <url>https://github.com/advisories/GHSA-w7g3-m4xv-rr6v</url>
+      <url>https://github.com/advisories/GHSA-9xq4-87p6-6hjj</url>
+      <url>https://github.com/advisories/GHSA-9g9f-xx5v-mwhg</url>
+      <url>https://github.com/advisories/GHSA-j3q4-6hm8-8qjr</url>
+      <url>https://github.com/advisories/GHSA-7qx3-phcq-fr9w</url>
+      <url>https://github.com/advisories/GHSA-7r6q-qqgm-qcrx</url>
+      <url>https://github.com/advisories/GHSA-w6rv-343g-wv38</url>
+      <url>https://github.com/advisories/GHSA-v79v-4jgm-v5wp</url>
+      <url>https://github.com/advisories/GHSA-2c7q-x3r6-6gm4</url>
+      <url>https://github.com/advisories/GHSA-q54r-2q79-h7h4</url>
+      <url>https://github.com/advisories/GHSA-955c-qg46-qh25</url>
+    </references>
+    <dates>
+      <discovery>2026-12-24</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e48d45f1-0332-11f2-ac56-280c50a13ad8">
     <topic>vim -- multiple vulnerabilities</topic>
     <affects>
