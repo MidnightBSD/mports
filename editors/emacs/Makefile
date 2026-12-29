@@ -4,7 +4,6 @@ PORTREVISION=	6
 PORTEPOCH=	3
 CATEGORIES=	editors
 MASTER_SITES=	GNU
-
 PATCH_SITES=	https://github.com/emacs-mirror/emacs/commit/
 PATCHFILES=	205ae0b0583dbfe09e258164adbc49e130645221.patch?full_index=1:-p1 \
 		5bf385dad6e5a2c2a9584252b99484cdbfeae66b.patch?full_index=1:-p1 \
