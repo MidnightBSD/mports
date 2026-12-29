@@ -1,7 +1,8 @@
 PORTNAME=	Cache-Cache
-PORTVERSION=	1.08
+PORTVERSION=	2.00
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:RJBS
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -12,8 +13,7 @@ LICENSE=	artistic gpl+
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Cache>=0:devel/p5-Cache \
-		p5-Digest-SHA1>=2.02:security/p5-Digest-SHA1 \
+RUN_DEPENDS=	p5-Digest-SHA1>=2.02:security/p5-Digest-SHA1 \
 		p5-Error>=0.15:lang/p5-Error \
 		p5-IPC-ShareLite>=0.09:devel/p5-IPC-ShareLite
 
