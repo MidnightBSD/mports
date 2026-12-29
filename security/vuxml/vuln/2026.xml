@@ -32,6 +32,394 @@
     </dates>
   </vuln>
 
+  <vuln vid="251218b4-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.0.M1</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.0-M1</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M1</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<ul>
+	  <li>CVE-2026-137599: Inefficient Algorithmic Complexity vulnerability when normalizing the context path after a call to AsyncContext.dispatch() could trigger a DoS.</li>
+	  <li>CVE-2026-136824: Incomplete Internal State Distinction vulnerability when processing WebSocket messages using permessage-deflate and a message is received for which the application has not configured a handler.</li>
+	  <li>CVE-2026-136450: Insertion of sensitive information into Externally-Accessible file or directory vulnerability due to missing checks in WebDAV COPY and MOVE.</li>
+	  <li>CVE-2026-135329: Inconsistent interpretation of HTTP requests vulnerability in the AJP connector (AJP request smuggling).</li>
+	  <li>CVE-2026-135281: Buffer under-read vulnerability meant that a large non-blocking write could result in the AJP response body being split between the current request and the next request received on that connection, leading most likely to failure of the second request and possibly leakage of data from the first response to the second.</li>
+	  <li>CVE-2026-132614: Missing release of resource after effective lifetime vulnerability enabled DoS via connection exhaustion when HTTP/2 sendfile was used.</li>
+	  <li>CVE-2026-118580: Improper neutralization of whitespace vulnerability allowed the LockOutRealm to be bypassed via leading and/or trailing space.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-137599</cvename>
+      <cvename>CVE-2026-136824</cvename>
+      <cvename>CVE-2026-136450</cvename>
+      <cvename>CVE-2026-135329</cvename>
+      <cvename>CVE-2026-135281</cvename>
+      <cvename>CVE-2026-132614</cvename>
+      <cvename>CVE-2026-118580</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2512ab80-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- TLS-mode cluster accepts unauthenticated channel messages over UDP</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.124</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.62</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.28</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Improper enforcement of message integrity during transmission in a communication channel vulnerability allowed unencrypted cluster messages to be processed when TLS encryption and multicast membership was configured.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-140028</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="25133a53-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- WebDAV trailing slash bypasses exact-path and extension constraints</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.97</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.32</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.1</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Authentication bypass using an alternate path or channel vulnerability: processing requests with a trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses exact-path and extension constraints.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-138046</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2513c3a3-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- HTTP/2 streams reset while queued for execution are never dequeued</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.0.M14</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.0-M1</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M1</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Missing release of memory after effective lifetime vulnerability in HTTP/2 processing.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-137918</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="251451ef-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- AsyncContext.dispatch() connection leak</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.0.M22</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.0-M1</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M1</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Missing release of memory after effective lifetime vulnerability caused by incorrect processing of the request URL during an asynchronous dispatch.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-137115</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2514f083-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- HTTP/2 request/response mix-up on stream close during async processing</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.92</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.27</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M23</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Incorrect object recycling and re-use vulnerability when an HTTP/2 stream is closed during async processing can lead to request/response mix-up.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-136989</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="25158edf-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- HTTP request smuggling due to processing of bare LF</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.89</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.24</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M20</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Inconsistent interpretation of HTTP requests vulnerability due to processing a bare LF.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-136767</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="25163171-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- Remote*Valve invalidAuthenticationWhenDeny authentication bypass</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.0.M1</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.0-M5</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M1</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Incorrect implementation of authentication algorithm vulnerability allowed authentication bypass when invalidAuthenticationWhenDeny was configured on a request filter valve.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-135902</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2516d4fb-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- DoS due to missing timeout waiting for h2c connection preface</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.20</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.0-M1</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M1</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Uncontrolled Resource Consumption vulnerability during parsing of h2c connection preface can lead to a DoS.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-135103</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="251784bf-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- HTTP/2 stream error during async processing leaks StreamProcessor</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.95</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.30</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.0-M26</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Missing release of memory after effective lifetime vulnerability when an HTTP/2 stream error occurs during asynchronous processing leaks the StreamProcessor, leading to potential denial of service.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-133868</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="25180c49-0330-11f2-ac56-280c50a13ad8">
+    <topic>Apache Tomcat -- absolute domain name bypass of strict SNI validation</topic>
+    <affects>
+      <package>
+	<name>tomcat9</name>
+	<range><ge>9.0.121</ge><lt>9.0.125</lt></range>
+      </package>
+      <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.58</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
+	<name>tomcat110</name>
+	<range><ge>11.0.25</ge><lt>11.0.30</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache Tomcat project reports:</p>
+	<p>Improper input validation vulnerability due to incomplete fix for CVE-2026-65637 allowed an absolute domain name to bypass strict SNI validation.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-94232</cvename>
+      <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
+      <url>https://tomcat.apache.org/security-11.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="71213f3c-032f-11f2-ac56-280c50a13ad8">
     <topic>Mojolicious -- multiple vulnerabilities</topic>
     <affects>
@@ -1206,6 +1594,10 @@
 	<range><ge>9.0.124</ge><lt>9.0.125</lt></range>
       </package>
       <package>
+	<name>tomcat101</name>
+	<range><ge>10.1.62</ge><lt>10.1.63</lt></range>
+      </package>
+      <package>
 	<name>tomcat110</name>
 	<range><ge>11.0.28</ge><lt>11.0.30</lt></range>
       </package>
@@ -1220,11 +1612,13 @@
     <references>
       <cvename>CVE-2026-133325</cvename>
       <url>https://tomcat.apache.org/security-9.html</url>
+      <url>https://tomcat.apache.org/security-10.html</url>
       <url>https://tomcat.apache.org/security-11.html</url>
     </references>
     <dates>
       <discovery>2026-11-16</discovery>
       <entry>2026-12-09</entry>
+      <modified>2026-12-29</modified>
     </dates>
   </vuln>
 
