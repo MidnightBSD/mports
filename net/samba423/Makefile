@@ -1,5 +1,5 @@
 PORTNAME=			samba423
-DISTVERSION=			4.23.11
+DISTVERSION=			4.23.15
 CATEGORIES?=			net
 MASTER_SITES=			SAMBA/samba/stable SAMBA/samba/rc
 DISTNAME=			samba-${DISTVERSION:S|.p|pre|:S|.r|rc|:S|.t|tp|:S|.a|alpha|}
@@ -39,7 +39,6 @@ LIB_DEPENDS=			libgnutls.so:security/gnutls \
 				libgcrypt.so:security/libgcrypt \
 				libiconv.so:converters/libiconv \
 				libinotify.so:devel/libinotify \
-				libldb.so:databases/ldb28 \
 				libsunacl.so:sysutils/libsunacl \
 				libreadline.so:devel/readline \
 				libpopt.so:devel/popt \
@@ -245,8 +244,8 @@ BUNDLED_CMOCKA_VARS=			_BUNDLED_LIBS+=cmocka \
 					_BUNDLED_LIB_replace=replace
 BUNDLED_CMOCKA_VARS_OFF=		_BUNDLED_LIBS+=!cmocka
 
-BUNDLED_TALLOC_BUILD_DEPENDS_OFF=	talloc244>=2.4.4:devel/talloc244
-BUNDLED_TALLOC_RUN_DEPENDS_OFF=		talloc244>=2.4.4:devel/talloc244
+BUNDLED_TALLOC_BUILD_DEPENDS_OFF=	talloc260>=2.6.0:devel/talloc260
+BUNDLED_TALLOC_RUN_DEPENDS_OFF=		talloc260>=2.6.0:devel/talloc260
 BUNDLED_TALLOC_CONFLICTS_INSTALL=	talloc-* talloc2*
 BUNDLED_TALLOC_VARS=			_BUNDLED_LIBS+=talloc \
 					_BUNDLED_LIB_replace=replace
@@ -458,18 +457,21 @@ post-install:
 		-type d -print0 | ${XARGS} -0 -n 1 -t ${RM} -r
 	${FIND} ${FAKE_DESTDIR} -type f -empty -delete
 
-.for dir in ${_LOGDIR} ${_RUNDIR} ${_LOCKDIR} ${SAMBA_MODULESDIR}
+# These are outside ${PREFIX}, which fake does not redirect, so they still need
+# ${FAKE_DESTDIR}; ${PREFIX} (and paths derived from it) already includes it here.
+.for dir in ${_LOGDIR} ${_RUNDIR} ${_LOCKDIR}
 	${INSTALL} -d -m 0755 "${FAKE_DESTDIR}${dir}"
 .endfor
 	${INSTALL} -d -m 0750 "${FAKE_DESTDIR}${_BINDDNSDIR}"
 	${INSTALL} -d -m 0750 "${FAKE_DESTDIR}${_PRIVATEDIR}"
+	${INSTALL} -d -m 0755 "${SAMBA_MODULESDIR}"
 .for module_class in ${_MODULE_CLASSES}
-	${INSTALL} -d -m 0755 "${FAKE_DESTDIR}${SAMBA_MODULESDIR}/${module_class}"
+	${INSTALL} -d -m 0755 "${SAMBA_MODULESDIR}/${module_class}"
 .endfor
 .if !defined(WITH_DEBUG)
-	-${FIND} ${FAKE_DESTDIR}${PREFIX}/bin ${FAKE_DESTDIR}${PREFIX}/sbin ${FAKE_DESTDIR}${PREFIX}/libexec \
+	-${FIND} ${PREFIX}/bin ${PREFIX}/sbin ${PREFIX}/libexec \
 		-type f -print0 | ${XARGS} -0 -n 1 -t ${STRIP_CMD}
-	-${FIND} ${FAKE_DESTDIR}${PREFIX}/lib -name '*.so*' \
+	-${FIND} ${PREFIX}/lib -name '*.so*' \
 		-type f -print0 | ${XARGS} -0 -n 1 -t ${STRIP_CMD}
 .endif
 
