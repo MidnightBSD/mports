@@ -1,3 +1,42 @@
+  <vuln vid="444e7263-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-MIME-Lite -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-MIME-Lite</name>
+	<range><lt>3.040</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The MIME::Lite maintainers report:</p>
+	<ul>
+	  <li>CVE-2026-118507: Header injection via line breaks in MIME attributes such as Filename, Type, Id and Disposition. CR and LF were not removed from attribute values, so a line break started a new header line. Fixed in 3.039, which also escapes quotes and backslashes in quoted parameters.</li>
+	  <li>CVE-2026-118506: Multipart boundaries were built from the time, the process id and a counter and were predictable, so text in an unencoded message part could end that part and add MIME parts. Fixed in 3.039, where boundaries are 128 random bits from Crypt::SysRandom.</li>
+	  <li>CVE-2026-118509: When Mail::Address is not used, the built-in address parser took a "&lt;...&gt;" inside a quoted display name as the address, so mail could be sent to an address hidden in the display name. Fixed in 3.039; 3.040 fixes a way around that fix using an escaped quote inside the quoted display name.</li>
+	  <li>CVE-2026-118508: CPU exhaustion via a Type without a "/", which was passed to MIME::Types and compiled into a regular expression. Fixed in 3.039.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-118506</cvename>
+      <cvename>CVE-2026-118507</cvename>
+      <cvename>CVE-2026-118508</cvename>
+      <cvename>CVE-2026-118509</cvename>
+      <url>https://metacpan.org/release/RJBS/MIME-Lite-3.039/changes</url>
+      <url>https://metacpan.org/release/RJBS/MIME-Lite-3.040/changes</url>
+      <url>https://github.com/briandfoy/cpan-security-advisory/blob/master/cpansa/CPANSA-MIME-Lite.yml</url>
+      <url>https://github.com/rjbs/MIME-Lite/commit/d5de92413cccf03acc2937c8d8e9dccc76b16a07</url>
+      <url>https://github.com/rjbs/MIME-Lite/commit/5c23371b29ce20e33f0d7abd3711ed5dcc7da352</url>
+      <url>https://github.com/rjbs/MIME-Lite/commit/e1b68b1b096b1a87120630025dc855f89bbd737b</url>
+      <url>https://github.com/rjbs/MIME-Lite/commit/0c051a2d423f78a24cf19e2fa4cc7eafc6193bc3</url>
+      <url>https://github.com/rjbs/MIME-Lite/commit/166f7a9c4a</url>
+    </references>
+    <dates>
+      <discovery>2026-12-25</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b34b504a-0333-11f2-ac56-280c50a13ad8">
     <topic>p5-Email-MIME -- multiple vulnerabilities</topic>
     <affects>
