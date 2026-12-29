@@ -75,6 +75,36 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="b34bf0f0-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-Simple -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Email-Simple</name>
+	<range><lt>2.219</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Email::Simple 2.219 release notes report:</p>
+	<blockquote cite="https://metacpan.org/release/RJBS/Email-Simple-2.219/changes">
+	  <ul>
+	    <li>CVE-2026-120599: header_set and header_raw_set no longer emit a bare CR or a blank line from a header value, either of which could add header fields or end the header</li>
+	    <li>CVE-2026-120600: a header may have at most $Email::Simple::Header::MAX_FIELDS fields, by default 1000</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120599</cvename>
+      <cvename>CVE-2026-120600</cvename>
+      <url>https://metacpan.org/release/RJBS/Email-Simple-2.219/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b34c4302-0333-11f2-ac56-280c50a13ad8">
     <topic>p5-Email-Address-XS -- address injection via display name</topic>
     <affects>
