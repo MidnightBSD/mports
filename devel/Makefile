@@ -1217,6 +1217,7 @@
     SUBDIR += p5-UNIVERSAL-moniker
     SUBDIR += p5-UNIVERSAL-ref
     SUBDIR += p5-UNIVERSAL-require
+    SUBDIR += p5-UUID
     SUBDIR += p5-UUID-Tiny
     SUBDIR += p5-Validation-Class
     SUBDIR += p5-Variable-Magic
