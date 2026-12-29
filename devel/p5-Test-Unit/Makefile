@@ -1,9 +1,10 @@
 # Created by: Sergey Skvortsov <skv@protey.ru>
 
 PORTNAME=	Test-Unit
-PORTVERSION=	0.27
+PORTVERSION=	0.30
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:RJBS
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -22,6 +23,5 @@ USES=		perl5 shebangfix
 SHEBANG_FILES=	TestLister.pl
 USE_PERL5=	configure
 NO_ARCH=	yes
-NO_TEST=	yes
 
 .include <bsd.port.mk>
