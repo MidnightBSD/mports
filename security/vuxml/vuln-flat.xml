@@ -75,6 +75,40 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="ee3d9ef2-0330-11f2-ac56-280c50a13ad8">
+    <topic>OpenSSH -- Multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openssh-portable</name>
+	<range><lt>10.7.p2,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenSSH project reports:</p>
+	<blockquote cite="https://www.openssh.com/txt/release-10.7">
+	  <ul>
+	    <li>ssh(1): fix a remotely-exploitable client side use-after-free when session multiplexing is enabled in the non-default "-O proxy" mode and a connection is made to a trusted but hostile server.</li>
+	    <li>sshd(8): verify Kerberos 5 account authorisation (krb5_kuserok) and initialise the forwarded credential cache using the principal returned by the KDC rather than the requested principal on both MIT Kerberos and Heimdal paths, avoiding a ticket substitution attack.</li>
+	    <li>ssh(1): (portable) when using the compile-time optional LDNS library, it is easy to misconfigure the combination of OpenSSH and LDNS in a way that allows malicious DNS resolvers or on-path adversaries to forge VerifyHostKeyDNS trust and achieve host impersonation. This release downgrades LDNS integration to experimental.</li>
+	    <li>sshd(8): require MIT Kerberos KDC verification against the host keytab during KerberosAuthentication, preventing login spoofing if the host keytab is missing or lacks the server principal.</li>
+	    <li>sshd(8): close a bypass where a client advertising an older banner triggering SSH_BUG_SIGTYPE could authenticate with RSA/SHA-1 despite PubkeyAcceptedAlgorithms disallowing it (requires an RSA key already authorised for the user).</li>
+	    <li>All: add a compiler barrier in smult_curve25519_ref.c to avoid non-constant time operation.</li>
+	    <li>sshd(8): (portable) treat accounts with LOCKED_PASSWD_PREFIX in /etc/passwd as locked (previously this was only checked in /etc/shadow).</li>
+	  </ul>
+	</blockquote>
+	<p>The release notes list further security fixes of limited impact.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://www.openssh.com/txt/release-10.7</url>
+    </references>
+    <dates>
+      <discovery>2026-12-28</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="251218b4-0330-11f2-ac56-280c50a13ad8">
     <topic>Apache Tomcat -- multiple vulnerabilities</topic>
     <affects>
