@@ -1,5 +1,5 @@
 PORTNAME=	openssh
-DISTVERSION=	10.5p1
+DISTVERSION=	10.7p2
 PORTEPOCH=	1
 CATEGORIES=	security
 MASTER_SITES=	OPENBSD/OpenSSH/portable
@@ -25,6 +25,9 @@ CONFIGURE_ARGS=		--prefix=${PREFIX} \
 			--with-ssl-engine \
 			--with-mantype=man
 
+# The 10.7p2 tarball unpacks into openssh-10.7p1.
+WRKSRC=			${WRKDIR}/openssh-10.7p1
+
 ETCOLD=			${PREFIX}/etc
 
 CPE_VENDOR=		openbsd
@@ -42,7 +45,7 @@ gssapi_PKGNAMESUFFIX=		-portable-gssapi
 OPTIONS_DEFINE=		DOCS PAM TCP_WRAPPERS LIBEDIT BSM \
 			HPN KERB_GSSAPI \
 			LDNS NONECIPHER FIDO_U2F BLACKLISTD
-OPTIONS_DEFAULT=	BLACKLISTD LIBEDIT PAM TCP_WRAPPERS LDNS FIDO_U2F
+OPTIONS_DEFAULT=	BLACKLISTD LIBEDIT PAM TCP_WRAPPERS FIDO_U2F
 .if ${FLAVOR:U} == hpn
 OPTIONS_DEFAULT+=	HPN NONECIPHER
 .endif
@@ -55,7 +58,7 @@ TCP_WRAPPERS_DESC=	tcp_wrappers support
 BSM_DESC=		OpenBSM Auditing
 KERB_GSSAPI_DESC=	Kerberos/GSSAPI patch (req: GSSAPI)
 HPN_DESC=		HPN-SSH patch
-LDNS_DESC=		SSHFP/LDNS support
+LDNS_DESC=		SSHFP/LDNS support (experimental upstream)
 HEIMDAL_DESC=		Heimdal Kerberos (security/heimdal)
 HEIMDAL_BASE_DESC=	Heimdal Kerberos (base)
 MIT_DESC=		MIT Kerberos (security/krb5)
@@ -69,7 +72,9 @@ PAM_EXTRA_PATCHES=	${FILESDIR}/extra-patch-pam-sshd_config
 
 TCP_WRAPPERS_EXTRA_PATCHES=${FILESDIR}/extra-patch-tcpwrappers
 
-LDNS_CONFIGURE_WITH=	ldns=${LOCALBASE}
+# Upstream downgraded LDNS to experimental in 10.7: it is easy to
+# misconfigure in a way that lets VerifyHostKeyDNS trust be forged.
+LDNS_CONFIGURE_WITH=	experimental-ldns=${LOCALBASE}
 LDNS_LIB_DEPENDS=	libldns.so:dns/ldns
 
 HPN_CONFIGURE_WITH=		hpn
