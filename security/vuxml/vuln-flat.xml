@@ -75,6 +75,425 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="8306fbeb-033b-11f2-ac56-280c50a13ad8">
+    <topic>Emacs -- Arbitrary code execution via .dir-locals.el</topic>
+    <affects>
+      <package>
+	<name>emacs</name>
+	<name>emacs-canna</name>
+	<name>emacs-nox</name>
+	<name>emacs-wayland</name>
+	<range><lt>31.1_6,3</lt></range>
+      </package>
+      <package>
+	<name>emacs-devel</name>
+	<name>emacs-devel-nox</name>
+	<range><lt>32.0.50.20261115,3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Emacs validates the major modes named in the auto-mode-alist of a
+	  .dir-locals.el before calling them.  Functions in entries of the form
+	  (REGEXP FUNCTION t) were called without this validation.</p>
+	<p>Visiting a file in a directory tree containing a crafted
+	  .dir-locals.el can execute arbitrary Lisp code with the privileges of
+	  the user running Emacs.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://www.openwall.com/lists/oss-security/2026/11/11/7</url>
+      <url>https://debbugs.gnu.org/82213</url>
+      <url>https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=205ae0b0583dbfe09e258164adbc49e130645221</url>
+    </references>
+    <dates>
+      <discovery>2026-11-10</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b198d600-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-CHI -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-CHI</name>
+	<range><lt>0.630</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CHI 0.62 and 0.63 release notes and CPANSec report:</p>
+	<blockquote cite="https://metacpan.org/release/ASB/CHI-0.63/changes">
+	  <ul>
+	    <li>CVE-2026-140322: CHI::Driver::File can return another key's cached value when forked processes write to the cache concurrently, because forked children generate the same temporary file names (fixed in 0.62)</li>
+	    <li>CVE-2026-140323: expire() and the busy_lock option of get() leave cache entries valid when the key is a reference, contains wide characters or exceeds max_key_length (fixed in 0.62)</li>
+	    <li>CVE-2026-140324: Memory exhaustion in CHI::Driver::Memory and RawMemory via lookups of missing keys in a size-limited cache (fixed in 0.62)</li>
+	    <li>CVE-2026-140325: CHI::Driver::File uses a shared default directory under the system temporary directory, allowing local users to read or plant cached values (fixed in 0.62)</li>
+	    <li>CVE-2026-140326: Different keys can share a cache entry because of inconsistent UTF-8 encoding in transform_key, so a key with a character above 0xFF collides with the Latin-1 string made of its UTF-8 bytes (fixed in 0.63)</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-140322</cvename>
+      <cvename>CVE-2026-140323</cvename>
+      <cvename>CVE-2026-140324</cvename>
+      <cvename>CVE-2026-140325</cvename>
+      <cvename>CVE-2026-140326</cvename>
+      <url>https://metacpan.org/release/ASB/CHI-0.62/changes</url>
+      <url>https://metacpan.org/release/ASB/CHI-0.63/changes</url>
+      <url>https://github.com/advisories/GHSA-c3rg-phw3-cvv3</url>
+      <url>https://github.com/advisories/GHSA-wrv8-364w-22vr</url>
+      <url>https://github.com/advisories/GHSA-r5vq-mrg2-jj8p</url>
+      <url>https://github.com/advisories/GHSA-73pr-wffx-vwwj</url>
+      <url>https://github.com/advisories/GHSA-9rwf-j9ff-xgv5</url>
+    </references>
+    <dates>
+      <discovery>2026-12-22</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="faed2667-0338-11f2-ac56-280c50a13ad8">
+    <topic>p5-CPAN-Meta-YAML -- quadratic-time denial of service when loading long whitespace runs</topic>
+    <affects>
+      <package>
+	<name>p5-CPAN-Meta-YAML</name>
+	<range><lt>0.021</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<blockquote cite="http://www.openwall.com/lists/oss-security/2026/12/09/15">
+	  <p>CPAN::Meta::YAML versions before 0.021 for Perl take quadratic
+	    time to load a value containing a long run of whitespace.</p>
+	  <p>Trailing whitespace is stripped from each scalar value with
+	    s/\s*\z//. Because \s* can match the empty string, the match is
+	    attempted at every offset, and inside a run of whitespace followed
+	    by another character each attempt scans the rest of the run before
+	    failing. The time grows with the square of the run's length.</p>
+	  <p>An attacker who can supply a YAML document can exhaust CPU with a
+	    single long line.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-148636</cvename>
+      <url>http://www.openwall.com/lists/oss-security/2026/12/09/15</url>
+      <url>https://metacpan.org/release/ETHER/CPAN-Meta-YAML-0.021/changes</url>
+      <url>https://github.com/advisories/GHSA-w94x-h36x-8c2p</url>
+    </references>
+    <dates>
+      <discovery>2026-12-09</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b1992793-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-Cache-Cache -- shell command execution via file names in the cache directory</topic>
+    <affects>
+      <package>
+	<name>p5-Cache-Cache</name>
+	<range><lt>2.00</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-151779">
+	  <p>Cache::FileCache versions before 2.00 for Perl allow local users to run shell commands as the cache's user via file names planted in the cache directory. get_keys() lists every file in the namespace directory tree and reads each one with a two-argument open(), so a file name ending in | runs as a shell command. purge() and size() call get_keys(), as does every set() on a Cache::SizeAwareFileCache with a max_size. By default the cache is kept in the system temporary directory, and every directory in it is created world-writable.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151779</cvename>
+      <url>https://metacpan.org/release/RJBS/Cache-Cache-2.00/changes</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/20/3</url>
+      <url>https://github.com/advisories/GHSA-gq8x-37xv-8f42</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b67248a9-0339-11f2-ac56-280c50a13ad8">
+    <topic>p5-Clone -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Clone</name>
+	<range><lt>0.53</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Clone maintainers and CPANSec report:</p>
+	<ul>
+	  <li>CVE-2026-149919: clone copied perl-internal and XS extension magic to the copy, causing memory corruption (use-after-free, double free, out-of-bounds reads and writes) and binding clones of %ENV and %SIG to the process (fixed in 0.52)</li>
+	  <li>CVE-2026-151076: Heap over-read and corrupted keys when cloning a threads::shared hash, or a tied hash past the recursion limit, whose keys contain non-ASCII bytes (affects 0.48_07 and later, fixed in 0.52)</li>
+	  <li>CVE-2026-151077: Data held in threads::shared arrays stays shared with the clone, so writes to the clone change the original, and the clone can read and write a freed shared array</li>
+	  <li>CVE-2026-151078: A tied FETCH that frees data already cloned lets new data reuse its address and receive a stale clone, and can cause reads of freed memory</li>
+	  <li>CVE-2026-151079: Use-after-free when a tied FETCH changes the hash being cloned (affects 0.48_07 and later)</li>
+	  <li>CVE-2026-151080: Memory exhaustion because a scalar held in many slots is copied once per slot past the recursion limit (affects 0.50_01 and later)</li>
+	  <li>CVE-2026-151081: Cloning a threads::shared hash that refers to itself loops until memory is exhausted (affects 0.48_02 and later)</li>
+	  <li>CVE-2026-151082: Memory leak when cloning data with weak reference cycles dies part way (affects 0.48_02 and later)</li>
+	  <li>CVE-2026-154483: Use-after-free when a tied FETCH run during the clone unties the variable being cloned</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-149919</cvename>
+      <cvename>CVE-2026-151076</cvename>
+      <cvename>CVE-2026-151077</cvename>
+      <cvename>CVE-2026-151078</cvename>
+      <cvename>CVE-2026-151079</cvename>
+      <cvename>CVE-2026-151080</cvename>
+      <cvename>CVE-2026-151081</cvename>
+      <cvename>CVE-2026-151082</cvename>
+      <cvename>CVE-2026-154483</cvename>
+      <url>https://metacpan.org/release/ATOOMIC/Clone-0.53/changes</url>
+      <url>https://metacpan.org/release/ATOOMIC/Clone-0.52/changes</url>
+      <url>https://github.com/advisories/GHSA-2xg3-wx6v-w2jp</url>
+      <url>https://github.com/advisories/GHSA-36w8-2fp8-rfpw</url>
+      <url>https://github.com/advisories/GHSA-q3r2-g229-9gcc</url>
+      <url>https://github.com/advisories/GHSA-38q2-qch7-jfhq</url>
+      <url>https://github.com/advisories/GHSA-c6cr-cqg4-78qc</url>
+      <url>https://github.com/advisories/GHSA-rpvp-qxxm-wh63</url>
+      <url>https://github.com/advisories/GHSA-prqp-85pp-54mh</url>
+      <url>https://github.com/advisories/GHSA-3p4v-3rw7-wxw6</url>
+      <url>https://github.com/advisories/GHSA-gq9j-7jp2-c33c</url>
+    </references>
+    <dates>
+      <discovery>2026-12-15</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b199c0aa-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-Config-General -- config hashes are not validated, allowing saved configs to be altered</topic>
+    <affects>
+      <package>
+	<name>p5-Config-General</name>
+	<range><lt>2.68</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Config::General maintainer reports:</p>
+	<blockquote cite="https://codeberg.org/scip/Config-General/issues/9">
+	  <p>The module accepts keys and values in supplied config hashes (-ConfigHash) that contain comment characters, C-style comment markers, here-doc start markers or include statements. When such a config is written with one of the save methods and parsed again, keys are truncated, content is discarded or other files are included. Version 2.68 validates incoming config hashes and forbids comment, here-doc and include markers.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-129820</cvename>
+      <cvename>CVE-2026-129821</cvename>
+      <url>https://codeberg.org/scip/Config-General/issues/9</url>
+      <url>https://codeberg.org/scip/Config-General/issues/10</url>
+      <url>https://metacpan.org/release/TLINDEN/Config-General-2.69/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-11-17</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b19973ab-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-Config-IniFiles -- OS command injection and file overwrite via the -file argument</topic>
+    <affects>
+      <package>
+	<name>p5-Config-IniFiles</name>
+	<range><lt>3.001000</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-11527">
+	  <p>Config::IniFiles versions before 3.001000 for Perl allow OS command injection and file overwrite via a 2-arg open() of the -file argument in _make_filehandle. A filename that begins or ends with a pipe or begins with a redirect is run as a command or redirect rather than opened as a file. Any caller that forwards untrusted input to the -file argument can run an arbitrary command or truncate a file under the process UID.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-11527</cvename>
+      <url>https://metacpan.org/release/SHLOMIF/Config-IniFiles-3.001000/changes</url>
+      <url>https://github.com/shlomif/perl-Config-IniFiles/commit/3e48f9627fbba4dae5de35be1f735cdeb7e47fb8</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/06/14/5</url>
+      <url>https://github.com/advisories/GHSA-2g88-7qc8-9vxv</url>
+    </references>
+    <dates>
+      <discovery>2026-06-14</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b6731ccf-0339-11f2-ac56-280c50a13ad8">
+    <topic>p5-Data-Dump-Streamer -- code injection via unescaped Regexp patterns</topic>
+    <affects>
+      <package>
+	<name>p5-Data-Dump-Streamer</name>
+	<range><lt>3.00</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<p>Data::Dump::Streamer versions before 3.00 for Perl allow code injection via unescaped Regexp patterns in _dump_qr. A Regexp's pattern is written into a qr literal without escaping "$" or "@", so "@{[ ... ]}" and "${\ ... }" in the pattern run as code when the dump is evaluated. An already escaped delimiter gets a second backslash, which leaves the delimiter bare and ends the qr literal early. An attacker who supplies a pattern that an application compiles, dumps and later restores with eval or do can run arbitrary Perl code.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-126673</cvename>
+      <url>https://metacpan.org/release/YVES/Data-Dump-Streamer-3.00/source/Changes</url>
+      <url>https://github.com/advisories/GHSA-h6p6-jc3j-2qf8</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/11/12/2</url>
+    </references>
+    <dates>
+      <discovery>2026-11-12</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b67376b4-0339-11f2-ac56-280c50a13ad8">
+    <topic>p5-Data-Dump -- code interpolation when evaluating dumped regexps</topic>
+    <affects>
+      <package>
+	<name>p5-Data-Dump</name>
+	<range><lt>1.26</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Data::Dump 1.26 release notes report:</p>
+	<p>Sigils in dumped regexps were not quoted, so evaluating a dump could interpolate variables and code embedded in a Regexp's pattern. Data::Dump 1.26 quotes sigils in regexps so that eval'ing the dump does not interpolate.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-133443</cvename>
+      <url>https://metacpan.org/release/GARU/Data-Dump-1.26/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-11-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="49d6a14e-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-Date-Manip -- denial of service parsing long strings</topic>
+    <affects>
+      <package>
+	<name>p5-Date-Manip</name>
+	<range><lt>7.01</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>Date::Manip allows CPU exhaustion via quadratic backtracking in the unanchored time substitution in _parse_time. A caller that passes an untrusted string containing a long run of whitespace to ParseDate(), Date::Manip::Date-&gt;parse() or -&gt;parse_time() can be made to spend unbounded CPU in a single parse.</p>
+	<p>Date::Manip 7.01 adds the Max_Parse_Length configuration variable, which by default limits the length of strings that will be parsed to 256 characters.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-60075</cvename>
+      <url>https://metacpan.org/release/SBECK/Date-Manip-7.01/changes</url>
+      <url>https://github.com/advisories/GHSA-6w78-p685-p2f6</url>
+      <url>http://www.openwall.com/lists/oss-security/2026/07/30/20</url>
+    </references>
+    <dates>
+      <discovery>2026-07-30</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="49d62026-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-DateTime -- denial of service and out-of-bounds read in XS code</topic>
+    <affects>
+      <package>
+	<name>p5-DateTime</name>
+	<range><lt>1.69</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The DateTime 1.69 release notes and upstream security advisories report:</p>
+	<blockquote cite="https://metacpan.org/release/DROLSKY/DateTime-1.69/changes">
+	  <ul>
+	    <li>CVE-2026-161367: Adding or subtracting a very large number of seconds to or from a non-floating datetime took time proportional to the number of seconds in the XS code, so a single call with an untrusted duration could use unbounded CPU time</li>
+	    <li>CVE-2026-161368: Very large years caused integer overflows and out-of-bounds reads in the XS code that turns a day count into a year, month, and day, returning a wrong date with no error</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-161367</cvename>
+      <cvename>CVE-2026-161368</cvename>
+      <url>https://metacpan.org/release/DROLSKY/DateTime-1.69/changes</url>
+      <url>https://github.com/houseabsolute/DateTime.pm/security/advisories/GHSA-3295-3w8j-pg72</url>
+      <url>https://github.com/houseabsolute/DateTime.pm/security/advisories/GHSA-25fc-ffxx-q587</url>
+    </references>
+    <dates>
+      <discovery>2026-12-28</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b672bfcd-0339-11f2-ac56-280c50a13ad8">
+    <topic>p5-Storable -- signed integer overflow when deserializing SX_HOOK records</topic>
+    <affects>
+      <package>
+	<name>p5-Storable</name>
+	<range><lt>3.41</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<p>Storable versions before 3.41 for Perl have a signed integer overflow when deserializing a crafted SX_HOOK record. retrieve_hook_common reads a signed 32-bit item count from an SX_HOOK record and calls av_extend with that count plus one. A count of I32_MAX wraps the addition to a negative value. A crafted blob passed to thaw or retrieve triggers the overflow; av_extend receives the negative count and dies with a panic, terminating the deserialization.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-57433</cvename>
+      <url>https://github.com/Perl/perl5/commit/e4f681784bcdeaa91ff02a2fa4cdcae5c46779d7</url>
+      <url>https://github.com/advisories/GHSA-r969-gf4c-xqf7</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/07/13/7</url>
+    </references>
+    <dates>
+      <discovery>2026-07-13</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="49d66135-033a-11f2-ac56-280c50a13ad8">
+    <topic>p5-TimeDate -- denial of service in Date::Parse</topic>
+    <affects>
+      <package>
+	<name>p5-TimeDate</name>
+	<range><lt>2.37,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The TimeDate security advisories report:</p>
+	<blockquote cite="https://metacpan.org/release/ATOOMIC/TimeDate-2.37/changes">
+	  <ul>
+	    <li>CVE-2026-124547: Date::Parse str2time and strptime take quadratic time stripping nested parenthesised comments, so an attacker who can supply a date string can exhaust CPU</li>
+	    <li>CVE-2026-124548: The Date::Parse day/month regex backtracks quadratically on a number followed by a long run of whitespace, so an attacker who can supply a date string can exhaust CPU</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-124547</cvename>
+      <cvename>CVE-2026-124548</cvename>
+      <url>https://metacpan.org/release/ATOOMIC/TimeDate-2.37/changes</url>
+      <url>https://github.com/cpan-authors/TimeDate/security/advisories/GHSA-g2g8-x385-9cv3</url>
+      <url>https://github.com/cpan-authors/TimeDate/security/advisories/GHSA-7m4f-44h5-c839</url>
+    </references>
+    <dates>
+      <discovery>2026-12-13</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="361ea6ab-0334-11f2-ac56-280c50a13ad8">
     <topic>p5-Net-Netmask -- multiple vulnerabilities</topic>
     <affects>
@@ -6089,7 +6508,7 @@ record.</li>
 	<name>emacs-canna</name>
 	<name>emacs-nox</name>
 	<name>emacs-wayland</name>
-	<range><lt>31.1_3,3</lt></range>
+	<range><lt>31.1_6,3</lt></range>
       </package>
       <package>
 	<name>emacs-devel</name>
@@ -6142,6 +6561,7 @@ record.</li>
     <dates>
       <discovery>2026-08-21</discovery>
       <entry>2026-10-20</entry>
+      <modified>2026-12-29</modified>
     </dates>
   </vuln>
 
