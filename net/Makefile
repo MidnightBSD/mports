@@ -521,6 +521,7 @@
     SUBDIR += rubygem-xmlrpc
     SUBDIR += samba419
     SUBDIR += samba423
+    SUBDIR += samba424
     SUBDIR += sdl_net
     SUBDIR += seaweedfs
     SUBDIR += smbldap-tools
