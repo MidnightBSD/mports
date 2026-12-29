@@ -75,6 +75,38 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="b34ba2a8-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-MIME-ContentType -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Email-MIME-ContentType</name>
+	<range><lt>1.029</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Email::MIME::ContentType 1.029 release notes report:</p>
+	<blockquote cite="https://metacpan.org/release/RJBS/Email-MIME-ContentType-1.029/changes">
+	  <ul>
+	    <li>CVE-2026-120614: checking whether a value is all token characters no longer takes quadratic time; as a side effect, a value ending in a newline is no longer taken as a token</li>
+	    <li>CVE-2026-120617: parsing parameters no longer takes time quadratic in the number of parameters</li>
+	    <li>CVE-2026-120618: parsing a header with more than one boundary parameter, or both plain and RFC 2231 forms of it, now warns; the last, or the RFC 2231 form, is still used</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120614</cvename>
+      <cvename>CVE-2026-120617</cvename>
+      <cvename>CVE-2026-120618</cvename>
+      <url>https://metacpan.org/release/RJBS/Email-MIME-ContentType-1.029/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b34bf0f0-0333-11f2-ac56-280c50a13ad8">
     <topic>p5-Email-Simple -- multiple vulnerabilities</topic>
     <affects>
