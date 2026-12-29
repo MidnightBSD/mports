@@ -1,7 +1,8 @@
 PORTNAME=	B-Utils
-PORTVERSION=	0.27
+PORTVERSION=	0.29
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:ETHER
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -12,6 +13,7 @@ LICENSE=	artistic gpl+
 LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	p5-ExtUtils-Depends>=0.301:devel/p5-ExtUtils-Depends
+RUN_DEPENDS=	p5-Task-Weaken>=0:devel/p5-Task-Weaken
 
 USES=		perl5
 USE_PERL5=	configure
