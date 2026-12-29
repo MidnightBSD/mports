@@ -75,6 +75,35 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="b34c4302-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-Address-XS -- address injection via display name</topic>
+    <affects>
+      <package>
+	<name>p5-Email-Address-XS</name>
+	<range><lt>1.06</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE record reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-120362">
+	  <ul>
+	    <li>Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?". The formatter treats any display name or group name containing "=?" as an RFC 2047 encoded word and writes it without quoting or escaping. An attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120362</cvename>
+      <url>https://metacpan.org/release/PALI/Email-Address-XS-1.06/changes</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/11/30/2</url>
+    </references>
+    <dates>
+      <discovery>2026-11-28</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b3e141d1-0333-11f2-ac56-280c50a13ad8">
     <topic>wolfssl -- multiple vulnerabilities</topic>
     <affects>
