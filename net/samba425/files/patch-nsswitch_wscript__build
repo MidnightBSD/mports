@@ -1,0 +1,31 @@
+MidnightBSD: same host_os normalisation as source3/wscript, so the winbind
+NSS plugins are built.  The install_path hunk is the FreeBSD port's patch.
+
+--- nsswitch/wscript_build.orig
++++ nsswitch/wscript_build
+@@ -2,6 +2,10 @@
+ from waflib import Utils
+ import sys
+ host_os = sys.platform
++# MidnightBSD is FreeBSD-derived, but sys.platform reports midnightbsdN,
++# which none of the freebsd tests below match. Normalise it so they do.
++if host_os.rfind('midnightbsd') > -1:
++    host_os = host_os.replace('midnightbsd', 'freebsd')
+ 
+ bld.SAMBA_BINARY('nsstest',
+ 		 source='nsstest.c',
+@@ -57,12 +61,14 @@
+ 			  source='winbind_nss_linux.c winbind_nss_freebsd.c',
+ 			  deps='wbclient',
+ 			  realname='nss_winbind.so.1',
++			  install_path='${PAMMODULESDIR}',
+ 			  vnum='1')
+ 
+ 	bld.SAMBA3_PLUGIN('nss_wins',
+ 			  source='wins.c wins_freebsd.c',
+ 			  deps='''wbclient''',
+ 			  realname='nss_wins.so.1',
++			  install_path='${PAMMODULESDIR}',
+ 			  vnum='1')
+ 
+ elif (host_os.rfind('netbsd') > -1):
