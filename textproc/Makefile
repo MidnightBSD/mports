@@ -273,6 +273,7 @@
     SUBDIR += p5-XML-SAX-Expat
     SUBDIR += p5-XML-SAX-Writer
     SUBDIR += p5-XML-SemanticDiff
+    SUBDIR += p5-XML-Sig
     SUBDIR += p5-XML-Simple
     SUBDIR += p5-XML-Stream
     SUBDIR += p5-XML-TreePP
