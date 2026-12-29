@@ -1,6 +1,5 @@
 PORTNAME=			tevent
-DISTVERSION=			0.15.0
-PORTREVISION=			1
+DISTVERSION=			0.17.4
 PORTEPOCH=			0
 CATEGORIES=			devel
 MASTER_SITES=			SAMBA
@@ -11,8 +10,8 @@ WWW=				https://tevent.samba.org/
 
 LICENSE=			lgpl3
 
-BUILD_DEPENDS=			talloc>=2.3.4:devel/talloc
-RUN_DEPENDS=			talloc>=2.3.4:devel/talloc
+BUILD_DEPENDS=			talloc>=2.6.0:devel/talloc
+RUN_DEPENDS=			talloc>=2.6.0:devel/talloc
 
 USES=				compiler pkgconfig shebangfix waf
 USE_LDCONFIG=			yes
