@@ -200,6 +200,7 @@
     SUBDIR += p5-Digest-SHA3
     SUBDIR += p5-GSSAPI
     SUBDIR += p5-IO-Socket-SSL
+    SUBDIR += p5-Net-SAML2
     SUBDIR += p5-Net-SSLeay
     SUBDIR += p5-POE-Component-SSLify
     SUBDIR += p5-URN-OASIS-SAML2
