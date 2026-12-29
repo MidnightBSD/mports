@@ -1,5 +1,5 @@
 PORTNAME=	rsync
-DISTVERSION=	3.5.0
+DISTVERSION=	3.5.3
 CATEGORIES=	net
 MASTER_SITES=	https://www.mirrorservice.org/sites/rsync.samba.org/src/ \
 		http://rsync.mirror.garr.it/src/ \
@@ -23,7 +23,7 @@ CPE_PRODUCT=	rsync
 PYTHON_NO_DEPENDS=	yes
 USE_RC_SUBR=	rsyncd
 
-SHEBANG_FILES=	runtests.py support/rrsync
+SHEBANG_FILES=	support/rrsync testsuite/runtests.py
 
 GNU_CONFIGURE=		yes
 CONFIGURE_TARGET=	${ARCH}-portbld-freebsd13.4
@@ -34,6 +34,7 @@ INSTALL_TARGET=	install-strip
 TEST_TARGET=	check
 
 CONFIGURE_ARGS=	--disable-debug \
+		--disable-md2man \
 		--enable-ipv6 \
 		--with-rsyncd-conf=${ETCDIR}/rsyncd.conf
 CPPFLAGS+=	-I${LOCALBASE}/include
@@ -44,7 +45,7 @@ SUB_LIST=	NAME=rsyncd
 PORTDOCS=	NEWS.md README.md csprotocol.txt tech_report.tex
 
 # define options
-OPTIONS_DEFINE=		DOCS ICONV POPT_PORT SSH ZLIB_BASE
+OPTIONS_DEFINE=		DOCS ICONV IDN POPT_PORT SSH ZLIB_BASE
 OPTIONS_DEFAULT=	ICONV SSH ZLIB_BASE
 OPTIONS_RADIO=		PTS
 
@@ -57,6 +58,9 @@ ZLIB_BASE_DESC=	Use zlib from base instead of bundled one
 
 ICONV_USES=		iconv:translit
 ICONV_CONFIGURE_ENABLE=	iconv iconv-open
+
+IDN_LIB_DEPENDS=	libidn2.so:dns/libidn2
+IDN_CONFIGURE_ENABLE=	idn
 
 POPT_PORT_LIB_DEPENDS=		libpopt.so:devel/popt
 POPT_PORT_CONFIGURE_OFF=	--with-included-popt
@@ -73,7 +77,8 @@ CONFIGURE_ARGS+=	ac_cv_search_libiconv_open=no
 .endif
 
 post-patch:
-	@${REINPLACE_CMD} -e 's:/etc/r{1,2}sync:${ETCDIR}/:g' \
+	@${REINPLACE_CMD} -e 's:/etc/rsync/:${ETCDIR}/:g' \
+					  -e 's:/etc/rsyncd:${ETCDIR}/rsyncd:g' \
 					  -e 's:/etc/letsencrypt:${PREFIX}/etc/letsencrypt:g' \
 					  ${WRKSRC}/rsync.1 ${WRKSRC}/rsyncd.conf.5
 	@${REINPLACE_CMD} -e 's|/usr/bin/rsync|${PREFIX}/bin/rsync|g' ${WRKSRC}/support/rrsync

@@ -75,6 +75,64 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="bfd7e1c1-0326-11f2-ac56-280c50a13ad8">
+    <topic>rsync -- daemon auth users group rule bypass</topic>
+    <affects>
+      <package>
+	<name>rsync</name>
+	<range><lt>3.5.3</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The rsync project reports:</p>
+	<blockquote cite="https://download.samba.org/pub/rsync/NEWS#3.5.3">
+	  <ul>
+	    <li>CVE-2026-155834 (MEDIUM): A daemon user could skip their own deny or ro rule in auth users by changing the case of their username. Rsync matches usernames exactly but the system's account lookup may ignore case.</li>
+	    <li>CVE-2026-155835 (MEDIUM): Daemon @group rules could check the groups of the wrong account when accounts share a UID. A user could gain access given to the other account or skip a deny or ro rule for their own group.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-155834</cvename>
+      <cvename>CVE-2026-155835</cvename>
+      <url>https://download.samba.org/pub/rsync/NEWS#3.5.3</url>
+    </references>
+    <dates>
+      <discovery>2026-12-29</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="bfd830df-0326-11f2-ac56-280c50a13ad8">
+    <topic>rsync -- denial of service in the delta-transfer sender</topic>
+    <affects>
+      <package>
+	<name>rsync</name>
+	<range><lt>3.5.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>VulnCheck reports:</p>
+	<blockquote cite="https://www.vulncheck.com/advisories/rsync-through-3.5.1-denial-of-service-via-hash-search-checksum-collisions">
+	  <p>rsync through 3.5.1 contains a denial of service vulnerability in the delta-transfer sender's hash_search() in match.c that allows malicious receivers to trigger unbounded strong-checksum work at consecutive offsets. Unauthenticated attackers pulling from a public daemon module can supply weak checksums colliding with consecutive rolling windows plus non-matching strong checksums, exhausting sender CPU across concurrent connections.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-119741</cvename>
+      <url>https://www.vulncheck.com/advisories/rsync-through-3.5.1-denial-of-service-via-hash-search-checksum-collisions</url>
+      <url>https://github.com/RsyncProject/rsync/commit/a7404a9a633cff28ee1602f328b9c3fa69cdbd04</url>
+      <url>https://download.samba.org/pub/rsync/NEWS#3.5.2</url>
+    </references>
+    <dates>
+      <discovery>2026-11-03</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="09c95a75-2453-4354-b9e1-08295fe07d9f">
     <topic>GNU coreutils -- out-of-bounds read in uniq</topic>
     <affects>

@@ -1,6 +1,6 @@
---- lib/sysxattrs.c.orig	2026-08-13 00:02:58 UTC
+--- lib/sysxattrs.c.orig	2026-12-28 00:00:00 UTC
 +++ lib/sysxattrs.c
-@@ -185,10 +185,7 @@
+@@ -226,10 +226,7 @@
 -	for (off = 0; off < len; off += keylen + 1) {
 -		keylen = ((unsigned char*)list)[off];
 -		if (off + keylen >= len) {
