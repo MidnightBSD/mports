@@ -1,3 +1,3 @@
-TIMESTAMP = 1795317520
-SHA256 (ansible_lint-26.9.0.tar.gz) = cb3265888f30815de0dcf0964d34768b45c98bb4361eea7eb42c0342e81b51b4
-SIZE (ansible_lint-26.9.0.tar.gz) = 826447
+TIMESTAMP = 1798126277
+SHA256 (ansible_lint-26.11.1.tar.gz) = 4264fcad6c1e9eb4f1d8ee369302d0d908e9397338f3fb20814071cae5ad2d4f
+SIZE (ansible_lint-26.11.1.tar.gz) = 878370
