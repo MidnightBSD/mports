@@ -1,3 +1,86 @@
+  <vuln vid="708274f9-032e-11f2-ac56-280c50a13ad8">
+    <topic>Template Toolkit -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Template-Toolkit</name>
+	<range><lt>3.107</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Template Toolkit project reports:</p>
+	<blockquote cite="https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes">
+	  <ul>
+	    <li>Hardened the Perl code generated for templates: quoted strings, BLOCK names, CONSTANTS values, file names and variable names can no longer inject Perl code.</li>
+	    <li>Templates can no longer reach Template::Context, Template::Document or plugin internals to run Perl when EVAL_PERL and LOAD_PERL are off.</li>
+	    <li>Enforced the private-member rule in hash slices, hash virtual methods, package-qualified method names and imported data, and stopped stash and filter state from carrying over between requests.</li>
+	    <li>Fixed memory safety issues (use-after-free, heap over-read, stack underflow) in the XS stash, virtual methods and the String plugin.</li>
+	    <li>Tightened path checks in the redirect filter, RELATIVE on Windows and COMPILE_DIR file names, and bounded the provider's not-found cache.</li>
+	    <li>Fixed XSS in the Image plugin tag() and hardened ttree --preserve and --link.</li>
+	  </ul>
+	</blockquote>
+	<p>Upstream published 58 security advisories for versions up to 3.106, all fixed in 3.107. Compiled templates written by older versions keep their generated Perl code and should be removed from COMPILE_DIR after upgrading.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-155034</cvename>
+      <cvename>CVE-2026-155035</cvename>
+      <cvename>CVE-2026-155036</cvename>
+      <cvename>CVE-2026-155037</cvename>
+      <cvename>CVE-2026-155039</cvename>
+      <cvename>CVE-2026-155040</cvename>
+      <cvename>CVE-2026-155041</cvename>
+      <cvename>CVE-2026-155042</cvename>
+      <cvename>CVE-2026-155043</cvename>
+      <cvename>CVE-2026-155044</cvename>
+      <cvename>CVE-2026-155045</cvename>
+      <cvename>CVE-2026-155046</cvename>
+      <cvename>CVE-2026-155543</cvename>
+      <cvename>CVE-2026-155545</cvename>
+      <cvename>CVE-2026-155546</cvename>
+      <cvename>CVE-2026-155547</cvename>
+      <cvename>CVE-2026-155548</cvename>
+      <cvename>CVE-2026-155549</cvename>
+      <cvename>CVE-2026-155550</cvename>
+      <cvename>CVE-2026-155551</cvename>
+      <cvename>CVE-2026-155552</cvename>
+      <cvename>CVE-2026-155553</cvename>
+      <cvename>CVE-2026-155554</cvename>
+      <cvename>CVE-2026-155556</cvename>
+      <cvename>CVE-2026-155557</cvename>
+      <cvename>CVE-2026-155560</cvename>
+      <cvename>CVE-2026-155564</cvename>
+      <cvename>CVE-2026-155567</cvename>
+      <cvename>CVE-2026-155600</cvename>
+      <cvename>CVE-2026-155601</cvename>
+      <cvename>CVE-2026-155602</cvename>
+      <cvename>CVE-2026-155603</cvename>
+      <cvename>CVE-2026-155605</cvename>
+      <cvename>CVE-2026-155606</cvename>
+      <cvename>CVE-2026-155607</cvename>
+      <cvename>CVE-2026-155608</cvename>
+      <cvename>CVE-2026-155609</cvename>
+      <cvename>CVE-2026-155611</cvename>
+      <cvename>CVE-2026-155612</cvename>
+      <cvename>CVE-2026-155613</cvename>
+      <cvename>CVE-2026-155614</cvename>
+      <cvename>CVE-2026-155615</cvename>
+      <cvename>CVE-2026-155616</cvename>
+      <cvename>CVE-2026-155617</cvename>
+      <cvename>CVE-2026-155618</cvename>
+      <cvename>CVE-2026-155620</cvename>
+      <cvename>CVE-2026-155623</cvename>
+      <cvename>CVE-2026-155624</cvename>
+      <cvename>CVE-2026-155684</cvename>
+      <url>https://github.com/abw/Template2/security/advisories</url>
+      <url>https://metacpan.org/release/ATOOMIC/Template-Toolkit-3.107/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="66464b69-032d-11f2-ac56-280c50a13ad8">
     <topic>Apache ActiveMQ -- unauthenticated remote code execution via WebSocket subprotocol handling</topic>
     <affects>
