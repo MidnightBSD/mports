@@ -1,0 +1,18 @@
+MidnightBSD (releases before the efun(3) removal from libutil): libutil.h
+declares easprintf()/evasprintf(), which roken.h redefines to rk_* with
+different prototypes.  Include libutil.h first so the later heimdal includes
+of it are no-ops and the declarations do not clash.
+
+--- third_party/heimdal/lib/roken/roken.h.in.orig
++++ third_party/heimdal/lib/roken/roken.h.in
+@@ -37,6 +37,10 @@
+ #  define _CRT_RAND_S
+ #  define HAVE_WIN32_RAND_S 1
+ # endif
++
++#if defined(__MidnightBSD__)
++#include <libutil.h>
++#endif
+ 
+ #include <stdio.h>
+ #include <stdlib.h>
