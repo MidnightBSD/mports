@@ -1,0 +1,5 @@
+Params::SomeUtil provides a basic set of importable functions that make
+checking parameters easier. It is a fork of Params::Util that keeps the
+same interface (_STRING, _IDENTIFIER, _CLASS, _ARRAY, _HASH, _CODE,
+_INSTANCE, _INVOCANT and friends), with an XS implementation and a pure
+Perl fallback.
