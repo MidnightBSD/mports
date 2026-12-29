@@ -75,6 +75,72 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="e48d45f1-0332-11f2-ac56-280c50a13ad8">
+    <topic>vim -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>vim</name>
+	<name>vim-gtk2</name>
+	<name>vim-gtk3</name>
+	<name>vim-motif</name>
+	<name>vim-x11</name>
+	<name>vim-tiny</name>
+	<range><lt>9.2.1611</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Vim project reports:</p>
+	<blockquote cite="https://github.com/vim/vim/security/advisories">
+	  <ul>
+	    <li>CVE-2026-154491: Arbitrary Ex Command Execution via File Names in C Omni-Completion (fixed in 9.2.1540)</li>
+	    <li>CVE-2026-155334: Out-of-bounds Read in Terminal OSC String Handling (fixed in 9.2.1541)</li>
+	    <li>CVE-2026-155335: Out-of-bounds Read via Shared Node Reference in Spell File (fixed in 9.2.1542)</li>
+	    <li>CVE-2026-155336: Out-of-bounds Read and Untrusted Pointer Dereference via Spell File Prefix Tree (fixed in 9.2.1543)</li>
+	    <li>CVE-2026-155337: Arbitrary Code Execution via Netrw Menu Construction (fixed in 9.2.1544)</li>
+	    <li>CVE-2026-155333: Arbitrary Command Execution via Directory Name in Hare Filetype Detection (fixed in 9.2.1545)</li>
+	    <li>CVE-2026-160590: Arbitrary Command Execution via Directory Name in Ruby Filetype Plugin (fixed in 9.2.1606)</li>
+	    <li>CVE-2026-160589: Arbitrary Command Execution via Directory Name in Cucumber Filetype Plugin (fixed in 9.2.1607)</li>
+	    <li>CVE-2026-160591: Arbitrary Command Execution via Key Codes Set from a Modeline (fixed in 9.2.1608)</li>
+	    <li>CVE-2026-160592: Arbitrary command execution when opening a file below a directory with backticks (fixed in 9.2.1609)</li>
+	    <li>CVE-2026-160593: Code injection via crafted file names in netrw (fixed in 9.2.1610)</li>
+	    <li>CVE-2026-160641: Code execution via gf on a crafted Vim import line (fixed in 9.2.1611)</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-154491</cvename>
+      <cvename>CVE-2026-155334</cvename>
+      <cvename>CVE-2026-155335</cvename>
+      <cvename>CVE-2026-155336</cvename>
+      <cvename>CVE-2026-155337</cvename>
+      <cvename>CVE-2026-155333</cvename>
+      <cvename>CVE-2026-160590</cvename>
+      <cvename>CVE-2026-160589</cvename>
+      <cvename>CVE-2026-160591</cvename>
+      <cvename>CVE-2026-160592</cvename>
+      <cvename>CVE-2026-160593</cvename>
+      <cvename>CVE-2026-160641</cvename>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-hrrc-wp6p-3mc7</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-2x85-p3fc-4wmv</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-f3v7-jmv2-27hx</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-p5j4-cw3q-3rm2</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-32ch-fj3c-5m5h</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-vm8h-xq7x-9f6x</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-7xr8-23mp-36rv</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-jph8-cmhh-37fc</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-jjw7-3x6c-rj82</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-fp5m-83jm-j4j8</url>
+      <url>https://github.com/vim/vim/security/advisories/GHSA-5q3g-mrj2-w34q</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="18cdc9e7-0332-11f2-ac56-280c50a13ad8">
     <topic>p5-SQL-Abstract -- multiple vulnerabilities</topic>
     <affects>
