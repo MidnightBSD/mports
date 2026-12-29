@@ -1,3 +1,303 @@
+  <vuln vid="ceefb806-033f-11f2-ac56-280c50a13ad8">
+    <topic>samba -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>samba423</name>
+	<range><lt>4.23.15</lt></range>
+      </package>
+      <package>
+	<name>samba419</name>
+	<range><ge>4.19.0</ge></range>
+      </package>
+      <package>
+	<name>talloc</name>
+	<name>talloc1</name>
+	<range><lt>2.6.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Samba Team reports:</p>
+	<blockquote cite="https://www.samba.org/samba/history/samba-4.23.15.html">
+	  <ul>
+	    <li>CVE-2026-151236: Code that passes a count above 4G to the
+	      talloc array functions gets a much smaller array than requested,
+	      which can lead to heap overflows in the calling code.</li>
+	    <li>CVE-2026-135115: A local unprivileged user can get a DCE/RPC
+	      session as NT AUTHORITY\SYSTEM over Samba's local RPC sockets.
+	      On an AD DC this allows taking over the domain.</li>
+	    <li>CVE-2026-125632: An anonymous client can read up to 8 KiB of
+	      server memory per request through the svcctl
+	      QueryServiceStatusEx call. Reporters used this to steal password
+	      hashes, the domain controller's machine password and other
+	      users' SMB session keys.</li>
+	    <li>CVE-2026-125636: A userAccountControl value with a leading
+	      zero passes the permission checks of the Samba AD DC as a
+	      decimal number, but is stored as an octal number with different
+	      bits. A user who can create a computer object, e.g. any computer
+	      account, can create a domain controller account and take over
+	      the domain.</li>
+	    <li>CVE-2026-135112: An LDAP modify request with several replace
+	      operations on primaryGroupID is checked with the first value,
+	      but the last value is stored. A user who can write
+	      primaryGroupID of an account can make it a member of Domain
+	      Admins.</li>
+	    <li>CVE-2026-142144: An LDAP add request that names an attribute
+	      both by its name and by its numeric OID reaches the Samba AD DC
+	      modules with two elements of the same attribute. Any
+	      authenticated user can use this to bypass checks on objectClass,
+	      forge a security principal and take over the domain.</li>
+	    <li>CVE-2026-142146: A paged LDAP search whose filter names an
+	      attribute by its numeric OID keeps a filter that refers to
+	      memory of the first request. The following pages compare
+	      directory data against freed memory, which allows any
+	      authenticated user to disclose memory of the LDAP server
+	      process.</li>
+	    <li>CVE-2026-142145: An LDAP modify request that deletes a DN
+	      value given as &lt;SID=...&gt; matching more than two objects,
+	      including deleted ones, makes the Samba AD DC free the state of
+	      a search that is still running. If such objects exist, any
+	      authenticated user can trigger this use-after-free in the LDAP
+	      server.</li>
+	    <li>CVE-2026-142149: An unauthenticated client can make the LDAP
+	      server of an Active Directory Domain Controller free memory
+	      twice with a single search request against the RootDSE. This
+	      crashes the LDAP server process and may allow the execution of
+	      code as root.</li>
+	    <li>CVE-2026-120375: The length of an incoming message on the TCP
+	      ports of the KDC, kpasswd and other services of an Active
+	      Directory Domain Controller was not limited. An unauthenticated
+	      client can make the server allocate up to 256 MB per connection,
+	      which can exhaust the memory of the server (denial of
+	      service).</li>
+	    <li>CVE-2026-135113: An unauthenticated client can write data of
+	      its choice behind the end of a heap buffer in the LDAP server of
+	      an Active Directory Domain Controller, which may allow the
+	      execution of code as root.</li>
+	    <li>CVE-2026-142147: A crafted transited field in a ticket makes
+	      the embedded Heimdal KDC of a Samba AD DC copy a huge amount of
+	      memory into a zero-sized heap buffer. Any account that knows its
+	      own key, e.g. a computer account, can trigger this with an
+	      S4U2Proxy request.</li>
+	    <li>CVE-2026-154253: An unauthenticated attacker can make the
+	      embedded Heimdal KDC of a Samba AD DC with PKINIT enabled write
+	      behind the end of a heap buffer, with a crafted certificate in a
+	      PKINIT request.</li>
+	    <li>CVE-2026-154254: An authenticated user can crash the embedded
+	      Heimdal KDC of a Samba AD DC and use it as a memory oracle, with
+	      crafted addresses in a Kerberos request.</li>
+	    <li>CVE-2026-154252: A man in the middle can change the service of
+	      a Windows 2000 style PKINIT request to the embedded Heimdal KDC
+	      of a Samba AD DC with PKINIT enabled, and get a ticket of the
+	      user for a service whose key it holds.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151236</cvename>
+      <cvename>CVE-2026-135115</cvename>
+      <cvename>CVE-2026-125632</cvename>
+      <cvename>CVE-2026-125636</cvename>
+      <cvename>CVE-2026-135112</cvename>
+      <cvename>CVE-2026-142144</cvename>
+      <cvename>CVE-2026-142146</cvename>
+      <cvename>CVE-2026-142145</cvename>
+      <cvename>CVE-2026-142149</cvename>
+      <cvename>CVE-2026-120375</cvename>
+      <cvename>CVE-2026-135113</cvename>
+      <cvename>CVE-2026-142147</cvename>
+      <cvename>CVE-2026-154253</cvename>
+      <cvename>CVE-2026-154254</cvename>
+      <cvename>CVE-2026-154252</cvename>
+      <url>https://www.samba.org/samba/history/samba-4.23.15.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-151236.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-135115.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-125632.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-125636.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-135112.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-142144.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-142146.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-142145.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-142149.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-120375.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-135113.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-142147.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-154253.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-154254.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-154252.html</url>
+    </references>
+    <dates>
+      <discovery>2026-12-17</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ceef802b-033f-11f2-ac56-280c50a13ad8">
+    <topic>samba -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>samba423</name>
+	<range><lt>4.23.14</lt></range>
+      </package>
+      <package>
+	<name>samba419</name>
+	<range><ge>4.19.0</ge></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Samba Team reports:</p>
+	<blockquote cite="https://www.samba.org/samba/history/samba-4.23.14.html">
+	  <ul>
+	    <li>CVE-2026-110538: Samba AD low-privilege authenticated LDAP
+	      access allows modification to internal LDB special DNs, which
+	      permits a domain takeover.</li>
+	    <li>CVE-2026-120972: A client can reauthenticate an existing SMB
+	      session as a different user while keeping the signing and
+	      encryption keys of the original authentication. Together with a
+	      captured or relayed authentication of another user this allows
+	      to act as that user. An anonymous session is enough, so no
+	      credentials are needed.</li>
+	    <li>CVE-2026-126983: AES-128-GMAC signing reuses nonces on SMB3
+	      session binds (multichannel) and in signed SESSION_SETUP error
+	      responses. This allows an attacker in a man-in-the-middle
+	      position to forge signed SMB requests and responses of a
+	      session. AES-128-GMAC signing was removed.</li>
+	    <li>CVE-2026-120378: A name lookup reply of a domain controller
+	      with a user or computer without a domain makes winbindd read far
+	      behind the end of an array, which crashes the main winbindd
+	      process.</li>
+	    <li>CVE-2026-125627: AD DC: by-value VLV search with a missing
+	      sort attribute crashes the LDAP worker.</li>
+	    <li>CVE-2026-125628: Pre-auth crash of the AD DC LDAP server via
+	      an ExtendedResponse type confusion.</li>
+	    <li>CVE-2026-125635: LDAP bitwise matching rules disclose
+	      protected attribute values.</li>
+	    <li>CVE-2026-135111: The smbd parent counts a failed fork() as a
+	      child, so the "max smbd processes" limit gets exhausted.</li>
+	    <li>CVE-2026-120377: pdb_ldap user deletion LDAP filter injection
+	      via an unescaped username, this only affects deprecated NT4 DC
+	      or standalone setups with the pdb_ldap backend.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-110538</cvename>
+      <cvename>CVE-2026-120972</cvename>
+      <cvename>CVE-2026-126983</cvename>
+      <cvename>CVE-2026-120378</cvename>
+      <cvename>CVE-2026-125627</cvename>
+      <cvename>CVE-2026-125628</cvename>
+      <cvename>CVE-2026-125635</cvename>
+      <cvename>CVE-2026-135111</cvename>
+      <cvename>CVE-2026-120377</cvename>
+      <url>https://www.samba.org/samba/history/samba-4.23.14.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-110538.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-120972.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-126983.html</url>
+      <url>https://www.samba.org/samba/security/CVE-2026-120378.html</url>
+      <url>https://bugzilla.samba.org/show_bug.cgi?id=16169</url>
+    </references>
+    <dates>
+      <discovery>2026-12-10</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2d73e3ff-0342-11f2-ac56-280c50a13ad8">
+    <topic>rsyslog -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>rsyslog</name>
+	<range><lt>8.2612.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The rsyslog 8.2612.0 and 8.2612.1 release notes and security advisories report:</p>
+	<blockquote cite="https://github.com/rsyslog/rsyslog/blob/v8.2612.1/ChangeLog">
+	  <ul>
+	    <li>CVE-2026-129829: imuxsock: out-of-bounds write in the system-timestamp message rewrite, reachable by a local sender when the special parser and UseSysTimeStamp are enabled (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-129830: imuxsock: TAG parsing can read one byte past the received message after a short timestamp (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-129836: imdtls: a remote client can stall the listener with an incomplete handshake or idle session, and a CA-signed client can bypass the tls.permittedpeer check (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-129837: Out-of-bounds read crashes rsyslogd when a template formats a crafted low-year RFC 5424 timestamp as a weekday name; reachable by a remote, unauthenticated sender (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-129839: Templates with option.json emit malformed JSON for field values consisting only of double quotes or backslashes (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-132145: omdtls: the name and fingerprint authentication modes do not verify the DTLS server identity, so forwarded logs can be sent to any receiver with a certificate from the configured CA (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-146717: Messages that rsyslog rejects (UDP sender ACL with hostname or wildcard entries, parser errors) are still processed and written, allowing forged log entries and an out-of-bounds access that can crash rsyslogd (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-146718: GnuTLS driver: the x509/name check can accept a certificate that has no matching Common Name, letting a peer with a certificate from a trusted CA authenticate as any permitted peer (fixed in 8.2612.0)</li>
+	    <li>CVE-2026-146723: imklog trusts a second &lt;PRI&gt; inside kernel log text, letting a local user choose the facility and severity of kernel messages or have them dropped (fixed in 8.2612.1)</li>
+	    <li>CVE-2026-146724: imklog passes control characters from kernel log text unescaped, allowing terminal escape sequences to reach log files and terminals (fixed in 8.2612.1)</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-129829</cvename>
+      <cvename>CVE-2026-129830</cvename>
+      <cvename>CVE-2026-129836</cvename>
+      <cvename>CVE-2026-129837</cvename>
+      <cvename>CVE-2026-129839</cvename>
+      <cvename>CVE-2026-132145</cvename>
+      <cvename>CVE-2026-146717</cvename>
+      <cvename>CVE-2026-146718</cvename>
+      <cvename>CVE-2026-146723</cvename>
+      <cvename>CVE-2026-146724</cvename>
+      <url>https://github.com/rsyslog/rsyslog/blob/v8.2612.1/ChangeLog</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-xrxr-7942-54fr</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-jcrj-xmp8-8hqf</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-4chq-f2r9-5jp8</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-5pc2-f2v7-5w5p</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-cg8j-rwxh-vrg3</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-85fj-w7cw-38fv</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-gp9m-f4cv-wxvg</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-2j6x-gq6h-q426</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-vj8g-x55g-mp3x</url>
+      <url>https://github.com/rsyslog/rsyslog/security/advisories/GHSA-pw82-9r22-hjqg</url>
+    </references>
+    <dates>
+      <discovery>2026-11-17</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="cc1b1059-0341-11f2-ac56-280c50a13ad8">
+    <topic>p5-XML-Parser -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-XML-Parser</name>
+	<range><lt>2.61</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The XML::Parser maintainers and CPANSec report:</p>
+	<ul>
+	  <li>CVE-2006-10002: Heap buffer overflow in parse_stream when the input filehandle has a :utf8 PerlIO layer, because read() counts decoded characters while the UTF-8 bytes copied can exceed the pre-allocated buffer (fixed in 2.48)</li>
+	  <li>CVE-2006-10003: Off-by-one heap buffer overflow in the st_serial_stack growth check when parsing a document with very deep element nesting (fixed in 2.48)</li>
+	  <li>CVE-2026-149992: Out-of-bounds heap read in convert_to_unicode when a document names an encoding whose crafted .enc map is found in the current working directory, which was part of the default @Encoding_Path; the process can crash or heap memory can be returned as parsed character data (fixed in 2.61)</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2006-10002</cvename>
+      <cvename>CVE-2006-10003</cvename>
+      <cvename>CVE-2026-149992</cvename>
+      <url>https://metacpan.org/release/TODDR/XML-Parser-2.61/changes</url>
+      <url>https://github.com/advisories/GHSA-h943-hrx6-86cq</url>
+      <url>https://github.com/advisories/GHSA-x2wr-f89p-cqwh</url>
+      <url>https://github.com/advisories/GHSA-grm5-xq4c-rw33</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/03/19/1</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/03/19/2</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/12/12/1</url>
+    </references>
+    <dates>
+      <discovery>2026-03-19</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="8306fbeb-033b-11f2-ac56-280c50a13ad8">
     <topic>Emacs -- Arbitrary code execution via .dir-locals.el</topic>
     <affects>
