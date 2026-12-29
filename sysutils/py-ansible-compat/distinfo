@@ -1,3 +1,3 @@
-TIMESTAMP = 1794803807
-SHA256 (ansible_compat-26.9.0.tar.gz) = e101649196e4fffc810c3f9f4f185107cc1e5be0ef26d38ad9c4abfa22b0b183
-SIZE (ansible_compat-26.9.0.tar.gz) = 256824
+TIMESTAMP = 1798126277
+SHA256 (ansible_compat-26.11.1.tar.gz) = d22e0a48d8d79e727b0f56db3573b02bde2189b5bfbef067230a34c0bcbff94a
+SIZE (ansible_compat-26.11.1.tar.gz) = 305831

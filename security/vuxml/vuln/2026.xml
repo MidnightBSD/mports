@@ -1,3 +1,117 @@
+  <vuln vid="ed9e284e-032d-11f2-ac56-280c50a13ad8">
+    <topic>ansible-core -- path traversal in ansible-galaxy collection install</topic>
+    <affects>
+      <package>
+	<name>py310-ansible-core</name>
+	<range><lt>2.20.12</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.7</lt></range>
+      </package>
+      <package>
+	<name>py311-ansible-core</name>
+	<range><lt>2.20.12</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.7</lt></range>
+      </package>
+      <package>
+	<name>py312-ansible-core</name>
+	<range><lt>2.20.12</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.7</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>When installing a collection with ansible-galaxy collection install, the install destination directory is derived from the namespace and name fields declared inside the collection artifact's own metadata, which are not validated as well-formed collection identifiers or checked for path containment. A malicious collection artifact can use a crafted name value to redirect the install destination outside the configured collections path, causing ansible-galaxy to delete an existing directory writable by the invoking user and then write attacker-controlled files to that location.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-130644</cvename>
+      <url>https://www.cve.org/CVERecord?id=CVE-2026-130644</url>
+    </references>
+    <dates>
+      <discovery>2026-11-18</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ed9f1519-032d-11f2-ac56-280c50a13ad8">
+    <topic>ansible-core -- file writes outside the install path in ansible-galaxy</topic>
+    <affects>
+      <package>
+	<name>py310-ansible-core</name>
+	<range><lt>2.19.15</lt></range>
+	<range><ge>2.20.0</ge><lt>2.20.11</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.6</lt></range>
+      </package>
+      <package>
+	<name>py311-ansible-core</name>
+	<range><lt>2.19.15</lt></range>
+	<range><ge>2.20.0</ge><lt>2.20.11</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.6</lt></range>
+      </package>
+      <package>
+	<name>py312-ansible-core</name>
+	<range><lt>2.19.15</lt></range>
+	<range><ge>2.20.0</ge><lt>2.20.11</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.6</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CVE-2026-89091: When installing a collection with ansible-galaxy collection install, the archive extractor validates member paths without resolving symbolic links and performs no containment check on symlink-typed directory members. A crafted collection tarball can cause a file to be written outside the intended destination directory, leading to code execution on the control node.</p>
+	<p>CVE-2026-105929: An explicit role name taken from a role's meta/requirements.yml is used to construct the installation path without validating that the destination stays within the selected roles directory. A malicious role publisher can cause files to be written outside the chosen roles directory when the operator installs the role.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-89091</cvename>
+      <url>https://www.cve.org/CVERecord?id=CVE-2026-89091</url>
+      <cvename>CVE-2026-105929</cvename>
+      <url>https://www.cve.org/CVERecord?id=CVE-2026-105929</url>
+    </references>
+    <dates>
+      <discovery>2026-10-08</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="ed9fe23f-032d-11f2-ac56-280c50a13ad8">
+    <topic>ansible-core -- git argument injection in ansible-galaxy role install</topic>
+    <affects>
+      <package>
+	<name>py310-ansible-core</name>
+	<range><lt>2.18.18</lt></range>
+	<range><ge>2.19.0</ge><lt>2.19.11</lt></range>
+	<range><ge>2.20.0</ge><lt>2.20.7</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.1</lt></range>
+      </package>
+      <package>
+	<name>py311-ansible-core</name>
+	<range><lt>2.18.18</lt></range>
+	<range><ge>2.19.0</ge><lt>2.19.11</lt></range>
+	<range><ge>2.20.0</ge><lt>2.20.7</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.1</lt></range>
+      </package>
+      <package>
+	<name>py312-ansible-core</name>
+	<range><lt>2.18.18</lt></range>
+	<range><ge>2.19.0</ge><lt>2.19.11</lt></range>
+	<range><ge>2.20.0</ge><lt>2.20.7</lt></range>
+	<range><ge>2.21.0</ge><lt>2.21.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The ansible-galaxy role install command processes dependency specifications from a role's meta/requirements.yml file. Due to improper neutralization of argument delimiters, a malicious role author can inject arbitrary git configuration flags through the src field. This allows arbitrary code execution on the machine of a user who installs the role.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-11332</cvename>
+      <url>https://www.cve.org/CVERecord?id=CVE-2026-11332</url>
+    </references>
+    <dates>
+      <discovery>2026-06-05</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="708274f9-032e-11f2-ac56-280c50a13ad8">
     <topic>Template Toolkit -- multiple vulnerabilities</topic>
     <affects>
