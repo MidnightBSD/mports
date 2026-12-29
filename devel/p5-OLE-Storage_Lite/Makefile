@@ -1,7 +1,8 @@
 PORTNAME=	OLE-Storage_Lite
-PORTVERSION=	0.22
+PORTVERSION=	0.24
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:JMCNAMARA
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -17,6 +18,5 @@ USES=		dos2unix perl5
 USE_PERL5=	configure
 
 NO_ARCH=	yes
-NO_TEST=	yes
 
 .include <bsd.port.mk>
