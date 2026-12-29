@@ -1,5 +1,5 @@
 PORTNAME=	libatomic_ops
-DISTVERSION=	7.10.0
+DISTVERSION=	7.10.2
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/bdwgc/libatomic_ops/releases/download/v${DISTVERSION}/
 
