@@ -1,6 +1,6 @@
 PORTNAME=	uv
 DISTVERSION=	0.11.16
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	devel
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -34,9 +34,11 @@ OPENSSLLIB=	/usr/lib
 RUSTFLAGS+=	-C link-args=-Wl,-rpath=${LOCALBASE}/lib
 CARGO_INSTALL=	no
 
+# bin/uv-build is the PEP 517 backend helper and belongs to devel/py-uv-build,
+# which is versioned independently of uv; installing it here made the two
+# packages overwrite each other's file.
 PROGS=		uv \
 		uvx \
-		uv-build \
 		uv-globfilter
 
 PLIST_FILES=	${PROGS:S/^/bin\//}
