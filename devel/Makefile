@@ -1001,6 +1001,7 @@
     SUBDIR += p5-MooseX-Traits
     SUBDIR += p5-MooseX-Types
     SUBDIR += p5-MooseX-Types-Common
+    SUBDIR += p5-MooseX-Types-DateTime
     SUBDIR += p5-MooseX-Types-JSON
     SUBDIR += p5-MooseX-Types-LoadableClass
     SUBDIR += p5-MooseX-Types-Path-Class
