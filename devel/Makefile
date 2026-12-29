@@ -1035,6 +1035,7 @@
     SUBDIR += p5-Parallel-ForkManager
     SUBDIR += p5-Params-Classify
     SUBDIR += p5-Params-Coerce
+    SUBDIR += p5-Params-SomeUtil
     SUBDIR += p5-Params-Util
     SUBDIR += p5-Params-Validate
     SUBDIR += p5-Params-ValidationCompiler
@@ -1216,6 +1217,7 @@
     SUBDIR += p5-UNIVERSAL-moniker
     SUBDIR += p5-UNIVERSAL-ref
     SUBDIR += p5-UNIVERSAL-require
+    SUBDIR += p5-UUID
     SUBDIR += p5-UUID-Tiny
     SUBDIR += p5-Validation-Class
     SUBDIR += p5-Variable-Magic
