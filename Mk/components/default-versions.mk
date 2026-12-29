@@ -111,7 +111,7 @@ PYTHON2_DEFAULT?=	2.7
 RUBY_DEFAULT?=		3.3
 RUST_DEFAULT?=		rust
 # Possible values: 4.16, 4.19, ... 
-SAMBA_DEFAULT?=		4.19
+SAMBA_DEFAULT?=		4.23
 # When updating this, please also update the same list in ssl.mk and the
 # checks for USES=ssl in qa.sh!
 # Possible values: base, openssl, openssl36, libressl, aws-lc

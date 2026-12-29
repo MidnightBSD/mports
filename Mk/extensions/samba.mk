@@ -19,13 +19,13 @@ samba_ARGS=	build run
 IGNORE=		USES=samba has invalid arguments: ${samba_ARGS:Nbuild:Nenv:Nlib:Nself:Nrun}
 .  endif
 
-_SAMBA_VALID_VERSIONS=	4.19 4.23 4.24 4.25
+_SAMBA_VALID_VERSIONS=	4.23 4.24 4.25
 
 .  if ${_SAMBA_VALID_VERSIONS:M${SAMBA_DEFAULT}} == ""
 IGNORE=		Invalid version of samba: ${SAMBA_DEFAULT}
 .  endif
 
-# E.g., "419".
+# E.g., "423".
 SAMBA_SUFFIX=	${SAMBA_DEFAULT:S/.//}
 # _SAMBA_BASE is the directory where Samba is installed. For Samba
 # consumers that is LOCALBASE, while it is PREFIX for Samba itself.
@@ -42,17 +42,18 @@ SAMBA_IDMAP_MODULESDIR=	${SAMBA_MODULESDIR}/idmap
 SAMBA_LDB_MODULESDIR=	${_SAMBA_BASE}/lib/shared-modules/ldb
 
 ### Port names
-SAMBA_PORT_419=		net/samba419
-SAMBA_LDB_PORT_419=	databases/ldb28
-SAMBA_TALLOC_PORT_419=	devel/talloc
-SAMBA_TDB_PORT_419=	databases/tdb
-SAMBA_TEVENT_PORT_419=	devel/tevent
 SAMBA_PORT_423=		net/samba423
-SAMBA_TALLOC_PORT_423=	devel/talloc243
-SAMBA_TDB_PORT_423=	databases/tdb1
-SAMBA_TEVENT_PORT_423=	devel/tevent017
+SAMBA_TALLOC_PORT_423=	devel/talloc
+SAMBA_TDB_PORT_423=	databases/tdb
+SAMBA_TEVENT_PORT_423=	devel/tevent
 SAMBA_PORT_424=		net/samba424
+SAMBA_TALLOC_PORT_424=	devel/talloc
+SAMBA_TDB_PORT_424=	databases/tdb
+SAMBA_TEVENT_PORT_424=	devel/tevent
 SAMBA_PORT_425=		net/samba425
+SAMBA_TALLOC_PORT_425=	devel/talloc
+SAMBA_TDB_PORT_425=	databases/tdb
+SAMBA_TEVENT_PORT_425=	devel/tevent
 
 SAMBA_PORT=		${SAMBA_PORT_${SAMBA_SUFFIX}}
 # Only define SAMBA_LDB_PORT if SAMBA_LDB_PORT_${SAMBA_SUFFIX} is set. Samba

@@ -36,7 +36,6 @@
     SUBDIR += grass8
     SUBDIR += hiredis
     SUBDIR += kyotocabinet
-    SUBDIR += ldb28
     SUBDIR += leveldb
     SUBDIR += libgda5
     SUBDIR += libgda5-bdb
