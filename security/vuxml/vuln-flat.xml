@@ -75,6 +75,118 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="66464b69-032d-11f2-ac56-280c50a13ad8">
+    <topic>Apache ActiveMQ -- unauthenticated remote code execution via WebSocket subprotocol handling</topic>
+    <affects>
+      <package>
+	<name>activemq</name>
+	<range><ge>5.14.0</ge><lt>5.19.13</lt></range>
+	<range><ge>6.0.0</ge><lt>6.4.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache ActiveMQ project reports:</p>
+	<blockquote cite="https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq">
+	  <p>Apache ActiveMQ does not sufficiently restrict transport-factory selection during WebSocket subprotocol negotiation. A remote, unauthenticated attacker with access to an enabled WebSocket (WS or WSS) connector can submit a crafted HTTP upgrade request that causes the broker to invoke unintended transport factories and load attacker-controlled broker configuration. This may lead to arbitrary code execution with the privileges of the broker process.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-149118</cvename>
+      <url>https://activemq.apache.org/components/classic/security</url>
+      <url>https://lists.apache.org/thread/6lfpmrkq32xy9k93md6k12jyjo7fnltq</url>
+    </references>
+    <dates>
+      <discovery>2026-12-25</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="66468977-032d-11f2-ac56-280c50a13ad8">
+    <topic>Apache ActiveMQ -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>activemq</name>
+	<range><lt>5.19.13</lt></range>
+	<range><ge>6.0.0</ge><lt>6.4.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache ActiveMQ project reports:</p>
+	<blockquote cite="https://activemq.apache.org/components/classic/security">
+	  <ul>
+	    <li>CVE-2026-142467: Remote denial of service via multibyte durable subscription identifiers</li>
+	    <li>CVE-2026-147401: Unbounded OpenWire Throwable cause-chain recursion before authentication</li>
+	    <li>CVE-2026-148904: KahaDB durable subscription key collisions allow unauthorized subscription deletion and message disclosure</li>
+	    <li>CVE-2026-148953: Deserialization allowlist bypass via dynamic proxy interfaces</li>
+	    <li>CVE-2026-148989: TLS client authentication bypass following an initial handshake failure</li>
+	    <li>CVE-2026-149112: LDAP authentication bypass when the user search filter is missing or empty</li>
+	    <li>CVE-2026-149146: Read authorization bypass in wildcard durable topic subscriptions</li>
+	    <li>CVE-2026-153094: Incorrect write authorization for wildcard destinations</li>
+	    <li>CVE-2026-154346: Write authorization bypass for composite destinations with SimpleAuthorizationMap</li>
+	    <li>CVE-2026-155805: A producer can keep writing to a destination after its write permission was withdrawn</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-142467</cvename>
+      <cvename>CVE-2026-147401</cvename>
+      <cvename>CVE-2026-148904</cvename>
+      <cvename>CVE-2026-148953</cvename>
+      <cvename>CVE-2026-148989</cvename>
+      <cvename>CVE-2026-149112</cvename>
+      <cvename>CVE-2026-149146</cvename>
+      <cvename>CVE-2026-153094</cvename>
+      <cvename>CVE-2026-154346</cvename>
+      <cvename>CVE-2026-155805</cvename>
+      <url>https://activemq.apache.org/components/classic/security</url>
+    </references>
+    <dates>
+      <discovery>2026-12-25</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="6646d109-032d-11f2-ac56-280c50a13ad8">
+    <topic>Apache ActiveMQ -- transaction and connection handling vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>activemq</name>
+	<range><lt>5.19.13</lt></range>
+	<range><ge>6.4.0</ge><lt>6.4.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Apache ActiveMQ project reports:</p>
+	<blockquote cite="https://activemq.apache.org/components/classic/security">
+	  <ul>
+	    <li>CVE-2026-151796: Unlimited open transactions may exhaust the broker heap</li>
+	    <li>CVE-2026-151800: Authenticated user can resolve other users' prepared XA transactions</li>
+	    <li>CVE-2026-151882: Local transaction ids are not bound to the owning connection</li>
+	    <li>CVE-2026-154292: Blocking I/O transport does not enforce needClientAuth</li>
+	    <li>CVE-2026-158212: ConnectionId takeover kills connections before authentication completes</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-151796</cvename>
+      <cvename>CVE-2026-151800</cvename>
+      <cvename>CVE-2026-151882</cvename>
+      <cvename>CVE-2026-154292</cvename>
+      <cvename>CVE-2026-158212</cvename>
+      <url>https://activemq.apache.org/components/classic/security</url>
+    </references>
+    <dates>
+      <discovery>2026-12-25</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="bfd7e1c1-0326-11f2-ac56-280c50a13ad8">
     <topic>rsync -- daemon auth users group rule bypass</topic>
     <affects>
