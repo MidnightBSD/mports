@@ -1,3 +1,45 @@
+  <vuln vid="71213f3c-032f-11f2-ac56-280c50a13ad8">
+    <topic>Mojolicious -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Mojolicious</name>
+	<range><lt>9.56</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Mojolicious project and CPANSec report:</p>
+	<blockquote cite="https://metacpan.org/release/SRI/Mojolicious-9.56/changes">
+	  <ul>
+	    <li>Mojo::UserAgent before 9.54 accepts truncated responses as complete when the connection is closed early (CVE-2026-136273).</li>
+	    <li>Mojo::DOM before 9.55 allows CPU exhaustion via deeply nested HTML and via large documents matched against :nth-child, :has and sibling selectors (CVE-2026-146559, CVE-2026-146560, CVE-2026-146563, CVE-2026-146564).</li>
+	    <li>Mojo::Content::MultiPart before 9.55 allows memory exhaustion via multipart bodies with many small parts (CVE-2026-146562).</li>
+	    <li>9.56 fixes HTTP request smuggling through malformed headers, invalid Content-Length, unsupported Transfer-Encoding and malformed chunks, and discards trailing headers of chunked messages.</li>
+	    <li>9.56 fixes access check bypasses through escaped, double-decoded or unnormalized request paths, partial route matches, and static file paths with empty segments.</li>
+	    <li>9.56 fixes cookie and header injection, encrypted cookies not being bound to their name, and Mojo::UserAgent leaking proxy credentials and cookies.</li>
+	    <li>9.56 fixes numerous memory and CPU exhaustion issues in the HTTP, WebSocket, TLS handshake, JSON, DOM, routing and validation code.</li>
+	  </ul>
+	</blockquote>
+	<p>The 9.56 release notes list 53 security fixes that have no CVE identifiers assigned yet. The fix for encrypted cookies invalidates all existing encrypted cookies.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-136273</cvename>
+      <cvename>CVE-2026-146559</cvename>
+      <cvename>CVE-2026-146560</cvename>
+      <cvename>CVE-2026-146562</cvename>
+      <cvename>CVE-2026-146563</cvename>
+      <cvename>CVE-2026-146564</cvename>
+      <url>https://metacpan.org/release/SRI/Mojolicious-9.54/changes</url>
+      <url>https://metacpan.org/release/SRI/Mojolicious-9.55/changes</url>
+      <url>https://metacpan.org/release/SRI/Mojolicious-9.56/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-26</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ed9e284e-032d-11f2-ac56-280c50a13ad8">
     <topic>ansible-core -- path traversal in ansible-galaxy collection install</topic>
     <affects>
