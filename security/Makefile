@@ -202,6 +202,7 @@
     SUBDIR += p5-IO-Socket-SSL
     SUBDIR += p5-Net-SSLeay
     SUBDIR += p5-POE-Component-SSLify
+    SUBDIR += p5-URN-OASIS-SAML2
     SUBDIR += pam_google_authenticator
     SUBDIR += pam_helper
     SUBDIR += pam_ldap
