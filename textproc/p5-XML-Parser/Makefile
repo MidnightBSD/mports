@@ -1,19 +1,25 @@
 PORTNAME=	XML-Parser
-PORTVERSION=	2.47
+PORTVERSION=	2.61
 CATEGORIES=	textproc perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:TODDR
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Perl extension interface to James Clark's XML parser, expat
 WWW=		https://metacpan.org/release/XML-Parser
 
-LICENSE=	artistic2
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	artistic gpl+
+LICENSE_COMB=	dual
 
+BUILD_DEPENDS=	p5-File-ShareDir-Install>=0.06:devel/p5-File-ShareDir-Install
 LIB_DEPENDS=	libexpat.so:textproc/expat2
+RUN_DEPENDS=	p5-File-ShareDir>=0:devel/p5-File-ShareDir
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	toddr
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
 USE_PERL5=	configure
 
 CONFIGURE_ARGS=	EXPATINCPATH=${LOCALBASE}/include EXPATLIBPATH=${LOCALBASE}/lib
@@ -39,33 +45,33 @@ SJIS_JISX0221_USE=	PERL5=patch
 SJIS_UNICODE_USE=	PERL5=patch
 
 pre-patch-EUCJP_JISX0221-on:
-	@cd ${WRKSRC}/Parser/Encodings && ${CONV_ENC} euc-jp x-euc-jp-jisx0221.enc > euc-jp.enc
-	@${ECHO_CMD} Parser/Encodings/euc-jp.enc >> ${WRKSRC}/MANIFEST
+	@cd ${WRKSRC}/share && ${CONV_ENC} euc-jp x-euc-jp-jisx0221.enc > euc-jp.enc
+	@${ECHO_CMD} share/euc-jp.enc >> ${WRKSRC}/MANIFEST
 
 pre-patch-EUCJP_UNICODE-on:
-	@cd ${WRKSRC}/Parser/Encodings && ${CONV_ENC} euc-jp x-euc-jp-unicode.enc > euc-jp.enc
-	@${ECHO_CMD} Parser/Encodings/euc-jp.enc >> ${WRKSRC}/MANIFEST
+	@cd ${WRKSRC}/share && ${CONV_ENC} euc-jp x-euc-jp-unicode.enc > euc-jp.enc
+	@${ECHO_CMD} share/euc-jp.enc >> ${WRKSRC}/MANIFEST
 
 pre-patch-SJIS_CP932-on:
-	@cd ${WRKSRC}/Parser/Encodings && ${CONV_ENC} shift_jis x-sjis-cp932.enc > shift_jis.enc
-	@${ECHO_CMD} Parser/Encodings/shift_jis.enc >> ${WRKSRC}/MANIFEST
+	@cd ${WRKSRC}/share && ${CONV_ENC} shift_jis x-sjis-cp932.enc > shift_jis.enc
+	@${ECHO_CMD} share/shift_jis.enc >> ${WRKSRC}/MANIFEST
 
 pre-patch-SJIS_JDK117-on:
-	@cd ${WRKSRC}/Parser/Encodings && ${CONV_ENC} shift_jis x-sjis-jdk117.enc > shift_jis.enc
-	@${ECHO_CMD} Parser/Encodings/shift_jis.enc >> ${WRKSRC}/MANIFEST
+	@cd ${WRKSRC}/share && ${CONV_ENC} shift_jis x-sjis-jdk117.enc > shift_jis.enc
+	@${ECHO_CMD} share/shift_jis.enc >> ${WRKSRC}/MANIFEST
 
 pre-patch-SJIS_JISX0221-on:
-	@cd ${WRKSRC}/Parser/Encodings && ${CONV_ENC} shift_jis x-sjis-jisx0221.enc > shift_jis.enc
-	@${ECHO_CMD} Parser/Encodings/shift_jis.enc >> ${WRKSRC}/MANIFEST
+	@cd ${WRKSRC}/share && ${CONV_ENC} shift_jis x-sjis-jisx0221.enc > shift_jis.enc
+	@${ECHO_CMD} share/shift_jis.enc >> ${WRKSRC}/MANIFEST
 
 pre-patch-SJIS_UNICODE-on:
-	@cd ${WRKSRC}/Parser/Encodings && ${CONV_ENC} shift_jis x-sjis-unicode.enc > shift_jis.enc
-	@${ECHO_CMD} Parser/Encodings/shift_jis.enc >> ${WRKSRC}/MANIFEST
+	@cd ${WRKSRC}/share && ${CONV_ENC} shift_jis x-sjis-unicode.enc > shift_jis.enc
+	@${ECHO_CMD} share/shift_jis.enc >> ${WRKSRC}/MANIFEST
 
 post-patch:
-	@${CP} ${FILESDIR}/*.enc ${WRKSRC}/Parser/Encodings/
-.for e in 1 6 10 11 13 14 15
-	@${ECHO_CMD} Parser/Encodings/iso-8859-${e}.enc >> ${WRKSRC}/MANIFEST
+	@${CP} ${FILESDIR}/*.enc ${WRKSRC}/share/
+.for e in 1 6 10 11 13 14
+	@${ECHO_CMD} share/iso-8859-${e}.enc >> ${WRKSRC}/MANIFEST
 .endfor
 
 post-configure:
@@ -81,7 +87,7 @@ post-install:
 # require: p5-XML-Encoding
 
 build-encodings:
-.for e in 1 6 10 11 13 14 15
+.for e in 1 6 10 11 13 14
 	${MAKE_CMD} -C ${.CURDIR}/../p5-XML-Encoding patch
 	cd `${MAKE_CMD} -C ${.CURDIR}/../p5-XML-Encoding -V WRKSRC` && ${PERL} bin/compile_encoding -o ${FILESDIR}/iso-8859-${e}.enc maps/iso-8859-${e}.xml
 	${MAKE_CMD} -C ${.CURDIR}/../p5-XML-Encoding do-clean
