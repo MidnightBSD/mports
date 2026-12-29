@@ -1,16 +1,21 @@
 PORTNAME=	Time-modules
-PORTVERSION=	2013.0912
+PORTVERSION=	2026.033
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:BPS
 PKGNAMEPREFIX=	p5-
+DISTNAME=	Time-ParseDate-${PORTVERSION}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Set of modules for time manipulation
-WWW=		https://metacpan.org/release/MUIR/Time-modules-2013.0912
+WWW=		https://metacpan.org/dist/Time-ParseDate
 
-LICENSE=	publicdom
+LICENSE=	artistic gpl+
+LICENSE_COMB=	dual
 
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>
