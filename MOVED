@@ -712,3 +712,5 @@ www/firefox-freebsd|www/firefox|2026-12-20|Obsolete FreeBSD 12 Firefox 111 binar
 databases/ldb25|databases/ldb28|2026-12-29|Unused; was only needed by the removed Samba 4.16
 databases/tdb1410|databases/tdb|2026-12-29|Unused; use databases/tdb
 devel/talloc1|devel/talloc|2026-12-29|Unused; use devel/talloc
+net/samba419|net/samba423|2026-12-29|Samba 4.19 is end-of-life upstream and has unfixed vulnerabilities; use samba423 or later
+databases/ldb28|net/samba423|2026-12-29|Only needed by Samba 4.19; ldb is bundled with Samba since 4.22

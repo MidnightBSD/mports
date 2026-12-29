@@ -519,7 +519,6 @@
     SUBDIR += rubygem-whois
     SUBDIR += rubygem-x
     SUBDIR += rubygem-xmlrpc
-    SUBDIR += samba419
     SUBDIR += samba423
     SUBDIR += samba424
     SUBDIR += samba425

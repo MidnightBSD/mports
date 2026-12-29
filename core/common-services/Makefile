@@ -1,5 +1,6 @@
 PORTNAME=	common-services
 PORTVERSION=	1.9
+PORTREVISION=	1
 CATEGORIES=	core
 MASTER_SITES=	# none
 DISTFILES=	# none
