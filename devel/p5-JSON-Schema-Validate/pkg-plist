@@ -1,0 +1,4 @@
+%%SITE_PERL%%/JSON/Schema/Validate.pm
+%%SITE_PERL%%/JSON/Schema/Validate/Error.pod
+%%PERL5_MAN3%%/JSON::Schema::Validate.3.gz
+%%PERL5_MAN3%%/JSON::Schema::Validate::Error.3.gz
