@@ -75,6 +75,55 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="b34b504a-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-MIME -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Email-MIME</name>
+	<range><lt>1.955</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Email::MIME 1.955 release notes report:</p>
+	<blockquote cite="https://metacpan.org/release/RJBS/Email-MIME-1.955/changes">
+	  <ul>
+	    <li>CVE-2026-120363: require Email::Address::XS 1.06, which quotes display names containing "=?", so that a decoded phrase can't add addresses when reused in a new header</li>
+	    <li>CVE-2026-120603: Content-Type and Content-Disposition are parsed from their folded text, so a folded parameter like a boundary or a filename keeps the whitespace at the fold instead of having it collapsed to one space</li>
+	    <li>CVE-2026-120604: a part with no headers is no longer parsed as though its body were its header</li>
+	    <li>CVE-2026-120605: decoding an address's display name no longer makes an invalid address valid</li>
+	    <li>CVE-2026-120606: header_str values with long runs of whitespace no longer take quadratic time to encode</li>
+	    <li>CVE-2026-120607: filename(1) no longer returns a name invented for another, freed, part</li>
+	    <li>CVE-2026-120608: Content-Type, Content-Transfer-Encoding, and other structured headers are no longer RFC 2047 decoded before use, including by body_str_set</li>
+	    <li>CVE-2026-120609: multipart delimiters may be padded only with space and tab, not other whitespace</li>
+	    <li>CVE-2026-120610: parsing deeply nested parts uses less memory</li>
+	    <li>CVE-2026-120615: multipart delimiters are recognized after every line ending Email::Simple accepts, including a bare CR and LFCR</li>
+	    <li>CVE-2026-120616: $MAX_PARTS now limits the parts in the whole message, not in each branch of it</li>
+	  </ul>
+	</blockquote>
+	<p>The issues allow message parts to be hidden from filters based on Email::MIME, addresses to be added to or wrongly validated in headers, and CPU or memory exhaustion when parsing or building messages.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120363</cvename>
+      <cvename>CVE-2026-120603</cvename>
+      <cvename>CVE-2026-120604</cvename>
+      <cvename>CVE-2026-120605</cvename>
+      <cvename>CVE-2026-120606</cvename>
+      <cvename>CVE-2026-120607</cvename>
+      <cvename>CVE-2026-120608</cvename>
+      <cvename>CVE-2026-120609</cvename>
+      <cvename>CVE-2026-120610</cvename>
+      <cvename>CVE-2026-120615</cvename>
+      <cvename>CVE-2026-120616</cvename>
+      <url>https://metacpan.org/release/RJBS/Email-MIME-1.955/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-26</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="b34ba2a8-0333-11f2-ac56-280c50a13ad8">
     <topic>p5-Email-MIME-ContentType -- multiple vulnerabilities</topic>
     <affects>
