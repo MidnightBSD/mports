@@ -114,6 +114,202 @@ Notes:
     </dates>
   </vuln>
 
+  <vuln vid="b34b504a-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-MIME -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Email-MIME</name>
+	<range><lt>1.955</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Email::MIME 1.955 release notes report:</p>
+	<blockquote cite="https://metacpan.org/release/RJBS/Email-MIME-1.955/changes">
+	  <ul>
+	    <li>CVE-2026-120363: require Email::Address::XS 1.06, which quotes display names containing "=?", so that a decoded phrase can't add addresses when reused in a new header</li>
+	    <li>CVE-2026-120603: Content-Type and Content-Disposition are parsed from their folded text, so a folded parameter like a boundary or a filename keeps the whitespace at the fold instead of having it collapsed to one space</li>
+	    <li>CVE-2026-120604: a part with no headers is no longer parsed as though its body were its header</li>
+	    <li>CVE-2026-120605: decoding an address's display name no longer makes an invalid address valid</li>
+	    <li>CVE-2026-120606: header_str values with long runs of whitespace no longer take quadratic time to encode</li>
+	    <li>CVE-2026-120607: filename(1) no longer returns a name invented for another, freed, part</li>
+	    <li>CVE-2026-120608: Content-Type, Content-Transfer-Encoding, and other structured headers are no longer RFC 2047 decoded before use, including by body_str_set</li>
+	    <li>CVE-2026-120609: multipart delimiters may be padded only with space and tab, not other whitespace</li>
+	    <li>CVE-2026-120610: parsing deeply nested parts uses less memory</li>
+	    <li>CVE-2026-120615: multipart delimiters are recognized after every line ending Email::Simple accepts, including a bare CR and LFCR</li>
+	    <li>CVE-2026-120616: $MAX_PARTS now limits the parts in the whole message, not in each branch of it</li>
+	  </ul>
+	</blockquote>
+	<p>The issues allow message parts to be hidden from filters based on Email::MIME, addresses to be added to or wrongly validated in headers, and CPU or memory exhaustion when parsing or building messages.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120363</cvename>
+      <cvename>CVE-2026-120603</cvename>
+      <cvename>CVE-2026-120604</cvename>
+      <cvename>CVE-2026-120605</cvename>
+      <cvename>CVE-2026-120606</cvename>
+      <cvename>CVE-2026-120607</cvename>
+      <cvename>CVE-2026-120608</cvename>
+      <cvename>CVE-2026-120609</cvename>
+      <cvename>CVE-2026-120610</cvename>
+      <cvename>CVE-2026-120615</cvename>
+      <cvename>CVE-2026-120616</cvename>
+      <url>https://metacpan.org/release/RJBS/Email-MIME-1.955/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-26</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b34ba2a8-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-MIME-ContentType -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Email-MIME-ContentType</name>
+	<range><lt>1.029</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Email::MIME::ContentType 1.029 release notes report:</p>
+	<blockquote cite="https://metacpan.org/release/RJBS/Email-MIME-ContentType-1.029/changes">
+	  <ul>
+	    <li>CVE-2026-120614: checking whether a value is all token characters no longer takes quadratic time; as a side effect, a value ending in a newline is no longer taken as a token</li>
+	    <li>CVE-2026-120617: parsing parameters no longer takes time quadratic in the number of parameters</li>
+	    <li>CVE-2026-120618: parsing a header with more than one boundary parameter, or both plain and RFC 2231 forms of it, now warns; the last, or the RFC 2231 form, is still used</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120614</cvename>
+      <cvename>CVE-2026-120617</cvename>
+      <cvename>CVE-2026-120618</cvename>
+      <url>https://metacpan.org/release/RJBS/Email-MIME-ContentType-1.029/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b34bf0f0-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-Simple -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-Email-Simple</name>
+	<range><lt>2.219</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Email::Simple 2.219 release notes report:</p>
+	<blockquote cite="https://metacpan.org/release/RJBS/Email-Simple-2.219/changes">
+	  <ul>
+	    <li>CVE-2026-120599: header_set and header_raw_set no longer emit a bare CR or a blank line from a header value, either of which could add header fields or end the header</li>
+	    <li>CVE-2026-120600: a header may have at most $Email::Simple::Header::MAX_FIELDS fields, by default 1000</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120599</cvename>
+      <cvename>CVE-2026-120600</cvename>
+      <url>https://metacpan.org/release/RJBS/Email-Simple-2.219/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b34c4302-0333-11f2-ac56-280c50a13ad8">
+    <topic>p5-Email-Address-XS -- address injection via display name</topic>
+    <affects>
+      <package>
+	<name>p5-Email-Address-XS</name>
+	<range><lt>1.06</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE record reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-120362">
+	  <ul>
+	    <li>Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?". The formatter treats any display name or group name containing "=?" as an RFC 2047 encoded word and writes it without quoting or escaping. An attacker who controls a display name passed to format_email_addresses or format can add recipients to the formatted address list.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-120362</cvename>
+      <url>https://metacpan.org/release/PALI/Email-Address-XS-1.06/changes</url>
+      <url>https://www.openwall.com/lists/oss-security/2026/11/30/2</url>
+    </references>
+    <dates>
+      <discovery>2026-11-28</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="b3e141d1-0333-11f2-ac56-280c50a13ad8">
+    <topic>wolfssl -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>wolfssl</name>
+	<range><lt>5.9.6</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The wolfSSL 5.9.6 release notes list, among others:</p>
+	<blockquote cite="https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable">
+	  <ul>
+	    <li>CVE-2026-150191: wolfSSL_X509_verify_cert() could leave a temporary CA loaded, letting a forged leaf certificate verify under a real intermediate (OpenSSL compatibility builds, direct callers only; 5.8.4 through 5.9.4).</li>
+	    <li>CVE-2026-150192: wolfSSL_clear() left the previous peer certificate public key in place, so the next handshake on a reused WOLFSSL object could accept a peer that does not hold the key for its certificate.</li>
+	    <li>CVE-2026-154341: With alternate certificate chains enabled, earlier verification errors were cleared, so SSL_get_verify_result() could return X509_V_OK incorrectly.</li>
+	    <li>CVE-2026-118098: The portable software AES implementation used table lookups whose memory access pattern depends on secret data, a timing side channel.</li>
+	    <li>CVE-2026-154324: wc_PKCS7_VerifySignedData() could return success for a detached PKCS#7/CMS signature without verifying any signature.</li>
+	    <li>CVE-2026-151701: PKCS#7/CMS SignedData verification ignored caller-supplied content when the bundle carried embedded content (5.7.0 through 5.9.4).</li>
+	    <li>CVE-2026-154343: Incomplete reset of session-ticket resumption state on server connections reused through wolfSSL_clear() allowed forged resumption.</li>
+	    <li>CVE-2026-154342: Client-certificate authentication could be bypassed on session resumption, because a cached session was not tied to a specific WOLFSSL_CTX.</li>
+	    <li>CVE-2026-154296: wolfSSL_X509_check_email() ignored rfc822Name subject alternative names.</li>
+	    <li>CVE-2026-154295: The TLS 1.2 secure-renegotiation check compared only a hash of the subject name, so a peer could switch keys mid-session.</li>
+	    <li>CVE-2026-154291: PKCS7 verification with NOVERIFY and NOINTERN accepted a bundle signed by an untrusted signer.</li>
+	    <li>CVE-2026-121726: A signed PKCS#7 SignedData message could have unsigned bytes appended to its content and still verify.</li>
+	    <li>CVE-2026-154344: With the fixed-point ECC cache and custom curves both enabled, cached points were looked up without checking their curve.</li>
+	    <li>CVE-2026-151872: A TLS 1.2 or DTLS 1.2 client accepted a server Certificate message in an anonymous (DH_anon) cipher suite.</li>
+	  </ul>
+	</blockquote>
+	<p>Several of these apply only to builds with PKCS#7, alternate
+	  certificate chains or other non-default features enabled.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150191</cvename>
+      <cvename>CVE-2026-150192</cvename>
+      <cvename>CVE-2026-154341</cvename>
+      <cvename>CVE-2026-118098</cvename>
+      <cvename>CVE-2026-154324</cvename>
+      <cvename>CVE-2026-151701</cvename>
+      <cvename>CVE-2026-154343</cvename>
+      <cvename>CVE-2026-154342</cvename>
+      <cvename>CVE-2026-154296</cvename>
+      <cvename>CVE-2026-154295</cvename>
+      <cvename>CVE-2026-154291</cvename>
+      <cvename>CVE-2026-121726</cvename>
+      <cvename>CVE-2026-154344</cvename>
+      <cvename>CVE-2026-151872</cvename>
+      <url>https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e48d45f1-0332-11f2-ac56-280c50a13ad8">
     <topic>vim -- multiple vulnerabilities</topic>
     <affects>
