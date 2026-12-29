@@ -1,5 +1,5 @@
 PORTNAME=	B-C
-PORTVERSION=	1.57
+PORTVERSION=	1.58
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:RURBAN
@@ -14,10 +14,8 @@ LICENSE_COMB=	dual
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-B-Flags>=0.15:devel/p5-B-Flags \
-		p5-Opcodes>=0:devel/p5-Opcodes \
+		p5-Opcodes>=0.18:devel/p5-Opcodes \
 		p5-IPC-Run>=0:devel/p5-IPC-Run
-
-PORTSCOUT=	limit:^[0-9\.]*$$
 
 USES=		perl5
 USE_PERL5=	configure
@@ -25,6 +23,8 @@ MAKE_JOBS_UNSAFE=	yes
 PERL_INC_STAGE=	${FAKE_DESTDIR}${TRUE_PREFIX}/lib/perl5/${PERL_VER}/${PERL_ARCH}/CORE
 MAKE_ENV+=	PERL_INC_STAGE=${PERL_INC_STAGE}
 PLIST_SUB+=	PERL_ARCH=${PERL_ARCH}
+
+PORTSCOUT=	limit:^[0-9\.]*$$
 
 NO_TEST=	yes
 
