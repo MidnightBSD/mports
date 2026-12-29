@@ -1,0 +1,8 @@
+JSON::Schema::Validate is a compact, dependency-light validator for JSON
+Schema draft 2020-12. It focuses on correctness and recursion safety
+($ref, $dynamicRef, $anchor, $dynamicAnchor), draft 2020-12 evaluation
+semantics including unevaluatedItems and unevaluatedProperties with
+annotation tracking, and a practical Perl API. It ships builtin validators
+for common formats (date, time, email, hostname, ip, uri, uuid, JSON
+Pointer) and can optionally generate JavaScript to run a subset of the
+schema client-side.

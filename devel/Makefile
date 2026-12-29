@@ -945,6 +945,7 @@
     SUBDIR += p5-Inline-Files
     SUBDIR += p5-JSON-Parse
     SUBDIR += p5-JSON-RPC
+    SUBDIR += p5-JSON-Schema-Validate
     SUBDIR += p5-Lexical-SealRequireHints
     SUBDIR += p5-Lexical-Var
     SUBDIR += p5-List-AllUtils
