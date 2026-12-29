@@ -257,6 +257,7 @@
     SUBDIR += p5-XML-DOM
     SUBDIR += p5-XML-Dumper
     SUBDIR += p5-XML-Filter-BufferText
+    SUBDIR += p5-XML-Generator
     SUBDIR += p5-XML-Grove
     SUBDIR += p5-XML-Handler-YAWriter
     SUBDIR += p5-XML-LibXML
