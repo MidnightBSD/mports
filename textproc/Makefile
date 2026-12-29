@@ -256,6 +256,7 @@
     SUBDIR += p5-Unicode-LineBreak
     SUBDIR += p5-XML-DOM
     SUBDIR += p5-XML-Dumper
+    SUBDIR += p5-XML-Enc
     SUBDIR += p5-XML-Filter-BufferText
     SUBDIR += p5-XML-Generator
     SUBDIR += p5-XML-Grove
