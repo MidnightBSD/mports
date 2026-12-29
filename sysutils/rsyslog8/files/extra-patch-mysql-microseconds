@@ -1,21 +1,21 @@
---- ./runtime/datetime.c.orig	2010-05-04 18:57:25.588028725 -0400
-+++ ./runtime/datetime.c	2010-05-04 18:59:12.390680038 -0400
-@@ -644,18 +644,30 @@
- 	pBuf[1] = (ts->year / 100) % 10 + '0';
- 	pBuf[2] = (ts->year / 10) % 10 + '0';
- 	pBuf[3] = ts->year % 10 + '0';
--	pBuf[4] = (ts->month / 10) % 10 + '0';
--	pBuf[5] = ts->month % 10 + '0';
--	pBuf[6] = (ts->day / 10) % 10 + '0';
--	pBuf[7] = ts->day % 10 + '0';
--	pBuf[8] = (ts->hour / 10) % 10 + '0';
--	pBuf[9] = ts->hour % 10 + '0';
--	pBuf[10] = (ts->minute / 10) % 10 + '0';
--	pBuf[11] = ts->minute % 10 + '0';
--	pBuf[12] = (ts->second / 10) % 10 + '0';
--	pBuf[13] = ts->second % 10 + '0';
--	pBuf[14] = '\0';
--	return 15;
+--- runtime/datetime.c.orig
++++ runtime/datetime.c
+@@ -792,18 +792,30 @@
+     pBuf[1] = (ts->year / 100) % 10 + '0';
+     pBuf[2] = (ts->year / 10) % 10 + '0';
+     pBuf[3] = ts->year % 10 + '0';
+-    pBuf[4] = (ts->month / 10) % 10 + '0';
+-    pBuf[5] = ts->month % 10 + '0';
+-    pBuf[6] = (ts->day / 10) % 10 + '0';
+-    pBuf[7] = ts->day % 10 + '0';
+-    pBuf[8] = (ts->hour / 10) % 10 + '0';
+-    pBuf[9] = ts->hour % 10 + '0';
+-    pBuf[10] = (ts->minute / 10) % 10 + '0';
+-    pBuf[11] = ts->minute % 10 + '0';
+-    pBuf[12] = (ts->second / 10) % 10 + '0';
+-    pBuf[13] = ts->second % 10 + '0';
+-    pBuf[14] = '\0';
+-    return 15;
 +    pBuf[4] = '-';
 +    pBuf[5] = (ts->month / 10) % 10 + '0';
 +    pBuf[6] = ts->month % 10 + '0';
@@ -39,18 +39,36 @@
 +    pBuf[24] = (ts->secfrac / 10) % 10 + '0';
 +    pBuf[25] = ts->secfrac % 10 + '0';
 +    pBuf[26] = '\0';
-+	return 26;
- 
++    return 27;
  }
  
---- ./runtime/msg.c.orig	2010-05-04 19:00:20.241528788 -0400
-+++ ./runtime/msg.c	2010-05-04 19:00:06.136349680 -0400
-@@ -1293,7 +1293,7 @@
- 	case tplFmtMySQLDate:
- 		MsgLock(pM);
- 		if(pM->pszTIMESTAMP_MySQL == NULL) {
--			if((pM->pszTIMESTAMP_MySQL = MALLOC(15)) == NULL) {
-+			if((pM->pszTIMESTAMP_MySQL = MALLOC(26)) == NULL) {
- 				MsgUnlock(pM);
- 				return "";
- 			}
+ static int formatTimestampToPgSQL(struct syslogTime *ts, char *pBuf) {
+--- runtime/msg.c.orig
++++ runtime/msg.c
+@@ -1671,7 +1671,7 @@
+             MsgUnlock(pM);
+             return (pM->pszTIMESTAMP3164);
+         case tplFmtMySQLDate: /* YYYYMMDDhhmmss */
+-            return msgCachedTimeText(pM, &pM->tTIMESTAMP, &pM->pszTIMESTAMP_MySQL, 15, datetime.formatTimestampToMySQL);
++            return msgCachedTimeText(pM, &pM->tTIMESTAMP, &pM->pszTIMESTAMP_MySQL, 27, datetime.formatTimestampToMySQL);
+         case tplFmtPgSQLDate: /* YYYY-MM-DD hh:mm:ss */
+             return msgCachedTimeText(pM, &pM->tTIMESTAMP, &pM->pszTIMESTAMP_PgSQL, 21, datetime.formatTimestampToPgSQL);
+         case tplFmtRFC3339Date:
+@@ -1753,7 +1753,7 @@
+             }
+             break;
+         case tplFmtMySQLDate:
+-            if ((retbuf = malloc(15)) != NULL) {
++            if ((retbuf = malloc(27)) != NULL) {
+                 datetime.formatTimestampToMySQL(pTm, retbuf);
+             }
+             break;
+@@ -1861,7 +1861,7 @@
+             MsgUnlock(pM);
+             return (pM->pszRcvdAt3164);
+         case tplFmtMySQLDate: /* YYYYMMDDhhmmss */
+-            return msgCachedTimeText(pM, pTm, &pM->pszRcvdAt_MySQL, 15, datetime.formatTimestampToMySQL);
++            return msgCachedTimeText(pM, pTm, &pM->pszRcvdAt_MySQL, 27, datetime.formatTimestampToMySQL);
+         case tplFmtPgSQLDate: /* YYYY-MM-DD hh:mm:ss */
+             return msgCachedTimeText(pM, pTm, &pM->pszRcvdAt_PgSQL, 21, datetime.formatTimestampToPgSQL);
+         case tplFmtRFC3164Date:

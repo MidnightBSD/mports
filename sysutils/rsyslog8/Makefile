@@ -1,5 +1,5 @@
 PORTNAME=	rsyslog
-PORTVERSION=	8.2610.0
+PORTVERSION=	8.2612.1
 CATEGORIES=	sysutils
 MASTER_SITES=	http://www.rsyslog.com/files/download/rsyslog/
 
@@ -9,6 +9,9 @@ WWW=		https://www.rsyslog.com/
 
 LICENSE=	gpl3 lgpl3 Apache-2.0
 LICENSE_COMB=	multi
+LICENSE_FILE_gpl3=	${WRKSRC}/COPYING
+LICENSE_FILE_Apache-2.0=	${WRKSRC}/COPYING.ASL20
+LICENSE_FILE_lgpl3=	${WRKSRC}/COPYING.LESSER
 
 LIB_DEPENDS=	libestr.so:devel/libestr \
 		libfastjson.so:devel/libfastjson \
@@ -119,10 +122,6 @@ SNMP_PLIST_FILES=	lib/rsyslog/omsnmp.so
 
 .ifdef WITH_MYSQL_MICROSECONDS
 EXTRA_PATCHES+=	${FILESDIR}/extra-patch-mysql-microseconds
-.endif
-
-.ifdef WITH_SANE_HOSTNAME
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-sane-hostname
 .endif
 
 CFLAGS+=	-I${LOCALBASE}/include
