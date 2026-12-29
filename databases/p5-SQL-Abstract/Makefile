@@ -1,8 +1,8 @@
 PORTNAME=	SQL-Abstract
-PORTVERSION=	2.000001
-PORTREVISION=	1
+PORTVERSION=	2.000004
 CATEGORIES=	databases perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:GETTY
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -19,11 +19,13 @@ RUN_DEPENDS=	p5-Hash-Merge>=0.12:textproc/p5-Hash-Merge \
 		p5-MRO-Compat>=0.12:devel/p5-MRO-Compat \
 		p5-Sub-Quote>=2.000001:devel/p5-Sub-Quote \
 		p5-Test-Deep>=0.101:devel/p5-Test-Deep
+TEST_DEPENDS=	p5-Data-Dumper-Concise>=0:devel/p5-Data-Dumper-Concise \
+		p5-Test-Exception>=0.31:devel/p5-Test-Exception \
+		p5-Test-Warn>=0:devel/p5-Test-Warn
 
-NO_ARCH=	yes
-NO_TEST=	yes
-# circular depends with dbix class
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

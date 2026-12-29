@@ -1,3 +1,43 @@
+  <vuln vid="18cdc9e7-0332-11f2-ac56-280c50a13ad8">
+    <topic>p5-SQL-Abstract -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>p5-SQL-Abstract</name>
+	<range><lt>2.000004</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The SQL::Abstract maintainers report:</p>
+	<ul>
+	  <li>CVE-2026-159183: SQL injection via a hashref column value in insert() and update(). A hashref column value was expanded as an SQL expression instead of being bound, so a decoded JSON object such as {&quot;-literal&quot;:[&quot;(SELECT ...)&quot;]} could reach the SQL text. Fixed in 2.000004.</li>
+	  <li>CVE-2026-121265: SQL injection via an arrayref column value in insert(), update(), values() and generate(). With array_datatypes off, which was the default, the first element of the arrayref went into the SQL text unescaped. Fixed in 2.000003.</li>
+	  <li>CVE-2026-121007: SQL injection via the where, having and set values of a nested statement in an identifier position (select list, ORDER BY, GROUP BY, RETURNING, FROM and JOIN), which went into the SQL text instead of the bind list. Fixed in 2.000001_04.</li>
+	  <li>CVE-2026-121008: Cross-site scripting in the html profile of SQL::Abstract::Tree, which did not HTML-escape the SQL text or the bind values it fills in. Fixed in 2.000001_04.</li>
+	  <li>CVE-2026-121009: The injection_guard check was skipped for function names given with the explicit -func form, allowing SQL injection where an application relied on it. Fixed in 2.000001_04.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-159183</cvename>
+      <cvename>CVE-2026-121265</cvename>
+      <cvename>CVE-2026-121007</cvename>
+      <cvename>CVE-2026-121008</cvename>
+      <cvename>CVE-2026-121009</cvename>
+      <url>https://metacpan.org/release/GETTY/SQL-Abstract-2.000004/changes</url>
+      <url>https://github.com/briandfoy/cpan-security-advisory/blob/master/cpansa/CPANSA-SQL-Abstract.yml</url>
+      <url>https://github.com/dbsrgits/sql-abstract/commit/538f23c6ea8d60e9799b9526c59257f344fa12f2</url>
+      <url>https://github.com/advisories/GHSA-929q-6qm3-gx8h</url>
+      <url>https://github.com/advisories/GHSA-24q3-fp2q-x646</url>
+      <url>https://github.com/advisories/GHSA-fcg4-533h-9xx3</url>
+      <url>https://github.com/advisories/GHSA-c656-phfm-x7g8</url>
+    </references>
+    <dates>
+      <discovery>2026-11-04</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ee3d9ef2-0330-11f2-ac56-280c50a13ad8">
     <topic>OpenSSH -- Multiple vulnerabilities</topic>
     <affects>
