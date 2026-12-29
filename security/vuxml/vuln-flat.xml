@@ -166,6 +166,62 @@ Notes:
     </dates>
   </vuln>
 
+  <vuln vid="b3e141d1-0333-11f2-ac56-280c50a13ad8">
+    <topic>wolfssl -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>wolfssl</name>
+	<range><lt>5.9.6</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The wolfSSL 5.9.6 release notes list, among others:</p>
+	<blockquote cite="https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable">
+	  <ul>
+	    <li>CVE-2026-150191: wolfSSL_X509_verify_cert() could leave a temporary CA loaded, letting a forged leaf certificate verify under a real intermediate (OpenSSL compatibility builds, direct callers only; 5.8.4 through 5.9.4).</li>
+	    <li>CVE-2026-150192: wolfSSL_clear() left the previous peer certificate public key in place, so the next handshake on a reused WOLFSSL object could accept a peer that does not hold the key for its certificate.</li>
+	    <li>CVE-2026-154341: With alternate certificate chains enabled, earlier verification errors were cleared, so SSL_get_verify_result() could return X509_V_OK incorrectly.</li>
+	    <li>CVE-2026-118098: The portable software AES implementation used table lookups whose memory access pattern depends on secret data, a timing side channel.</li>
+	    <li>CVE-2026-154324: wc_PKCS7_VerifySignedData() could return success for a detached PKCS#7/CMS signature without verifying any signature.</li>
+	    <li>CVE-2026-151701: PKCS#7/CMS SignedData verification ignored caller-supplied content when the bundle carried embedded content (5.7.0 through 5.9.4).</li>
+	    <li>CVE-2026-154343: Incomplete reset of session-ticket resumption state on server connections reused through wolfSSL_clear() allowed forged resumption.</li>
+	    <li>CVE-2026-154342: Client-certificate authentication could be bypassed on session resumption, because a cached session was not tied to a specific WOLFSSL_CTX.</li>
+	    <li>CVE-2026-154296: wolfSSL_X509_check_email() ignored rfc822Name subject alternative names.</li>
+	    <li>CVE-2026-154295: The TLS 1.2 secure-renegotiation check compared only a hash of the subject name, so a peer could switch keys mid-session.</li>
+	    <li>CVE-2026-154291: PKCS7 verification with NOVERIFY and NOINTERN accepted a bundle signed by an untrusted signer.</li>
+	    <li>CVE-2026-121726: A signed PKCS#7 SignedData message could have unsigned bytes appended to its content and still verify.</li>
+	    <li>CVE-2026-154344: With the fixed-point ECC cache and custom curves both enabled, cached points were looked up without checking their curve.</li>
+	    <li>CVE-2026-151872: A TLS 1.2 or DTLS 1.2 client accepted a server Certificate message in an anonymous (DH_anon) cipher suite.</li>
+	  </ul>
+	</blockquote>
+	<p>Several of these apply only to builds with PKCS#7, alternate
+	  certificate chains or other non-default features enabled.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-150191</cvename>
+      <cvename>CVE-2026-150192</cvename>
+      <cvename>CVE-2026-154341</cvename>
+      <cvename>CVE-2026-118098</cvename>
+      <cvename>CVE-2026-154324</cvename>
+      <cvename>CVE-2026-151701</cvename>
+      <cvename>CVE-2026-154343</cvename>
+      <cvename>CVE-2026-154342</cvename>
+      <cvename>CVE-2026-154296</cvename>
+      <cvename>CVE-2026-154295</cvename>
+      <cvename>CVE-2026-154291</cvename>
+      <cvename>CVE-2026-121726</cvename>
+      <cvename>CVE-2026-154344</cvename>
+      <cvename>CVE-2026-151872</cvename>
+      <url>https://github.com/wolfSSL/wolfssl/releases/tag/v5.9.6-stable</url>
+    </references>
+    <dates>
+      <discovery>2026-12-20</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="e48d45f1-0332-11f2-ac56-280c50a13ad8">
     <topic>vim -- multiple vulnerabilities</topic>
     <affects>
