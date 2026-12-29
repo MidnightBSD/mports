@@ -1,7 +1,8 @@
 PORTNAME=	DateTime-Format-ISO8601
-PORTVERSION=	0.17
+PORTVERSION=	0.19
 CATEGORIES=	devel perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:TIMLEGGE
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -18,12 +19,12 @@ RUN_DEPENDS=	p5-DateTime>=1.45:devel/p5-DateTime \
 		p5-Params-ValidationCompiler>=0.26:devel/p5-Params-ValidationCompiler \
 		p5-Specio>=0.18:devel/p5-Specio \
 		p5-namespace-autoclean>=0:devel/p5-namespace-autoclean
+TEST_DEPENDS=	p5-Test-Simple>=1.302200:devel/p5-Test-Simple
 
 USES=		perl5
 USE_PERL5=	configure
 
 NO_ARCH=	yes
-NO_TEST=	yes
 
 PORTSCOUT=	skipv:0.0401,0.0402,0.0403
 
