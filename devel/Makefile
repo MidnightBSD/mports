@@ -997,6 +997,7 @@
     SUBDIR += p5-MooseX-Role-Parameterized
     SUBDIR += p5-MooseX-SimpleConfig
     SUBDIR += p5-MooseX-StrictConstructor
+    SUBDIR += p5-MooseX-Test-Role
     SUBDIR += p5-MooseX-Traits
     SUBDIR += p5-MooseX-Types
     SUBDIR += p5-MooseX-Types-Common
