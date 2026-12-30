@@ -1,0 +1,8 @@
+Donnatella is a web browser with a rendering engine written from scratch in
+Rust.  It does not use Blink, WebKit, Gecko or any other existing engine.
+
+It renders HTML 4, HTML 5 and XHTML with CSS, runs ECMAScript, and paints
+with cairo and pango.  Its own network stack speaks HTTP/1.x, HTTP/2 and
+HTTP/3 over QUIC.  The package contains a GTK 4 browser, donnatella-browser,
+and donnatella-dump, a command line tool that prints the DOM tree of a page
+or renders it to a PNG file without a display.
