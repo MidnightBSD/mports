@@ -75,6 +75,44 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="f6a52fde-03f3-11f2-ac56-280c50a13ad8">
+    <topic>p5-IO-Socket-SSL -- code injection and missing integrity check in public suffix list updater</topic>
+    <affects>
+      <package>
+	<name>p5-IO-Socket-SSL</name>
+	<range><lt>2.100</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-129891">
+	  <ul>
+	    <li>CVE-2026-129891: IO::Socket::SSL::PublicSuffix versions
+	      before 2.100 let an on-path attacker choose the installed
+	      public suffix list because update_self_from_url fetches it
+	      over cleartext HTTP with no integrity check.</li>
+	    <li>CVE-2026-129892: IO::Socket::SSL::PublicSuffix versions
+	      before 2.100 allow code injection via a fetched list line
+	      that closes the built-in data heredoc when
+	      update_self_from_url rewrites the module's source.</li>
+	  </ul>
+	</blockquote>
+	<p>Both require update_self_from_url to be run.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-129891</cvename>
+      <cvename>CVE-2026-129892</cvename>
+      <url>https://metacpan.org/release/SULLR/IO-Socket-SSL-2.100/changes</url>
+      <url>https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78</url>
+    </references>
+    <dates>
+      <discovery>2026-11-17</discovery>
+      <entry>2026-12-29</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="ceefb806-033f-11f2-ac56-280c50a13ad8">
     <topic>samba -- multiple vulnerabilities</topic>
     <affects>
