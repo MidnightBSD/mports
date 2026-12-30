@@ -9,7 +9,7 @@
     <description>
       <body xmlns="http://www.w3.org/1999/xhtml">
 	<p>CPANSec reports:</p>
-	<blockquote cite="https://metacpan.org/release/SULLR/IO-Socket-SSL-2.100/changes">
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-129891">
 	  <ul>
 	    <li>CVE-2026-129891: IO::Socket::SSL::PublicSuffix versions
 	      before 2.100 let an on-path attacker choose the installed
