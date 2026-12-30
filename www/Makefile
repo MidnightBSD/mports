@@ -35,6 +35,7 @@
     SUBDIR += corepack
     SUBDIR += dillo2
     SUBDIR += dojo
+    SUBDIR += donnatella
     SUBDIR += drupal10
     SUBDIR += epiphany
     SUBDIR += fcgi
