@@ -1,3 +1,213 @@
+  <vuln vid="0601a1d1-04ba-11f2-ac56-280c50a13ad8">
+    <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
+    <affects>
+      <package>
+	<name>erlang-runtime21</name>
+	<name>erlang-runtime22</name>
+	<name>erlang-runtime24</name>
+	<name>erlang-runtime25</name>
+	<name>erlang-runtime26</name>
+	<range><lt>27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records from the Erlang Ecosystem Foundation list these
+	  release branches as affected.  Fixed releases are listed only for
+	  OTP 27 and later.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-42789</cvename>
+      <cvename>CVE-2026-42790</cvename>
+      <cvename>CVE-2026-42792</cvename>
+      <cvename>CVE-2026-48856</cvename>
+      <cvename>CVE-2026-55951</cvename>
+      <cvename>CVE-2026-55953</cvename>
+      <cvename>CVE-2026-59250</cvename>
+      <cvename>CVE-2026-59696</cvename>
+      <cvename>CVE-2026-65634</cvename>
+      <cvename>CVE-2026-66357</cvename>
+      <cvename>CVE-2026-66835</cvename>
+      <cvename>CVE-2026-68956</cvename>
+      <cvename>CVE-2026-69664</cvename>
+      <cvename>CVE-2026-70399</cvename>
+      <cvename>CVE-2026-70405</cvename>
+      <cvename>CVE-2026-70409</cvename>
+      <cvename>CVE-2026-71380</cvename>
+      <cvename>CVE-2026-71562</cvename>
+      <cvename>CVE-2026-73270</cvename>
+      <cvename>CVE-2026-73812</cvename>
+      <cvename>CVE-2026-74835</cvename>
+      <cvename>CVE-2026-74994</cvename>
+      <cvename>CVE-2026-75538</cvename>
+      <cvename>CVE-2026-105236</cvename>
+      <cvename>CVE-2026-116225</cvename>
+      <cvename>CVE-2026-116293</cvename>
+      <cvename>CVE-2026-116295</cvename>
+      <cvename>CVE-2026-116382</cvename>
+      <cvename>CVE-2026-116963</cvename>
+      <cvename>CVE-2026-117642</cvename>
+      <cvename>CVE-2026-119443</cvename>
+      <cvename>CVE-2026-120961</cvename>
+      <cvename>CVE-2026-124286</cvename>
+      <cvename>CVE-2026-129343</cvename>
+      <url>https://github.com/erlang/otp/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2026-05-27</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0601a4a8-04ba-11f2-ac56-280c50a13ad8">
+    <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
+    <affects>
+      <package>
+	<name>erlang</name>
+	<range><lt>27,4</lt></range>
+      </package>
+      <package>
+	<name>erlang-runtime21</name>
+	<name>erlang-runtime22</name>
+	<name>erlang-runtime24</name>
+	<name>erlang-runtime25</name>
+	<name>erlang-runtime26</name>
+	<range><lt>27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records from the Erlang Ecosystem Foundation list these
+	  release branches as affected.  Fixed releases are listed only for
+	  OTP 27 and later.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-48855</cvename>
+      <cvename>CVE-2026-48858</cvename>
+      <cvename>CVE-2026-49759</cvename>
+      <cvename>CVE-2026-49760</cvename>
+      <url>https://github.com/erlang/otp/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2026-06-10</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0601a5cd-04ba-11f2-ac56-280c50a13ad8">
+    <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
+    <affects>
+      <package>
+	<name>erlang-runtime24</name>
+	<name>erlang-runtime25</name>
+	<name>erlang-runtime26</name>
+	<range><lt>27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records from the Erlang Ecosystem Foundation list these
+	  release branches as affected.  Fixed releases are listed only for
+	  OTP 27 and later.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-58227</cvename>
+      <cvename>CVE-2026-94200</cvename>
+      <cvename>CVE-2026-125415</cvename>
+      <cvename>CVE-2026-130425</cvename>
+      <url>https://github.com/erlang/otp/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2026-07-27</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0601a678-04ba-11f2-ac56-280c50a13ad8">
+    <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
+    <affects>
+      <package>
+	<name>erlang-runtime26</name>
+	<range><lt>27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records from the Erlang Ecosystem Foundation list these
+	  release branches as affected.  Fixed releases are listed only for
+	  OTP 27 and later.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-48860</cvename>
+      <cvename>CVE-2026-59251</cvename>
+      <cvename>CVE-2026-133560</cvename>
+      <url>https://github.com/erlang/otp/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2026-06-10</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0601a6fc-04ba-11f2-ac56-280c50a13ad8">
+    <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
+    <affects>
+      <package>
+	<name>erlang-runtime22</name>
+	<name>erlang-runtime24</name>
+	<name>erlang-runtime25</name>
+	<name>erlang-runtime26</name>
+	<range><lt>27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records from the Erlang Ecosystem Foundation list these
+	  release branches as affected.  Fixed releases are listed only for
+	  OTP 27 and later.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-73276</cvename>
+      <cvename>CVE-2026-89422</cvename>
+      <url>https://github.com/erlang/otp/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2026-09-01</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="0601a78f-04ba-11f2-ac56-280c50a13ad8">
+    <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
+    <affects>
+      <package>
+	<name>erlang-runtime25</name>
+	<name>erlang-runtime26</name>
+	<range><lt>27</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records from the Erlang Ecosystem Foundation list these
+	  release branches as affected.  Fixed releases are listed only for
+	  OTP 27 and later.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-55737</cvename>
+      <url>https://github.com/erlang/otp/security/advisories</url>
+    </references>
+    <dates>
+      <discovery>2026-07-27</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="415e0274-04b9-11f2-ac56-280c50a13ad8">
     <topic>OpenSSL 1.1.1 -- multiple vulnerabilities</topic>
     <affects>
@@ -68,7 +278,7 @@
   </vuln>
 
   <vuln vid="2dc0d9c1-fbbd-11f1-b82b-372ed34b7ed8">
-    <topic>Drupal -- security vulnerability</topic>
+    <topic>Drupal -- information disclosure</topic>
     <affects>
       <package>
 	<name>drupal10</name>
@@ -77,21 +287,17 @@
     </affects>
     <description>
       <body xmlns="http://www.w3.org/1999/xhtml">
-	<p>Drupal core before 10.6.24 is affected by CVE-2026-154269.</p>
+	<p>The Drupal security team reports an incorrect authorization
+	  vulnerability in Drupal core before 10.6.24 that allows forceful
+	  browsing and information disclosure.</p>
       </body>
     </description>
     <references>
       <cvename>CVE-2026-154269</cvename>
       <url>https://www.drupal.org/sa-core-2026-020</url>
-      <url>https://www.drupal.org/sa-core-2026-019</url>
-      <url>https://www.drupal.org/sa-core-2026-018</url>
-      <url>https://www.drupal.org/sa-core-2026-017</url>
-      <url>https://www.drupal.org/sa-core-2026-016</url>
-      <url>https://www.drupal.org/sa-core-2026-015</url>
-      <url>https://www.drupal.org/sa-core-2026-013</url>
     </references>
     <dates>
-      <discovery>2026-09-16</discovery>
+      <discovery>2026-12-16</discovery>
       <entry>2026-12-30</entry>
     </dates>
   </vuln>
@@ -5071,7 +5277,13 @@ evidence of exploitation in the wild.</p>
     <affects>
       <package>
 	<name>xorg-server</name>
+	<name>xephyr</name>
+	<name>xorg-vfbserver</name>
 	<range><lt>21.1.26,1</lt></range>
+      </package>
+      <package>
+	<name>xorg-nestserver</name>
+	<range><lt>21.1.26,2</lt></range>
       </package>
       <package>
 	<name>xwayland</name>
@@ -6971,7 +7183,7 @@ evidence of exploitation in the wild.</p>
     <affects>
       <package>
 	<name>libressl</name>
-	<range><le>4.4.0</le></range>
+	<range><le>4.4.1</le></range>
       </package>
     </affects>
     <description>
@@ -7197,7 +7409,7 @@ evidence of exploitation in the wild.</p>
 	<name>phpMyAdmin5-php84</name>
 	<name>phpMyAdmin5-php85</name>
 	<name>phpMyAdmin5-php86</name>
-	<range><le>5.2.3</le></range>
+	<range><ge>0</ge></range>
       </package>
     </affects>
     <description>
