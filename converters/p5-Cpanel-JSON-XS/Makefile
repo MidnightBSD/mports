@@ -1,5 +1,6 @@
 PORTNAME=	Cpanel-JSON-XS
 PORTVERSION=	4.86
+PORTREVISION=	1
 CATEGORIES=	converters perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:RURBAN
@@ -20,7 +21,10 @@ TEST_DEPENDS=	p5-JSON>=0:converters/p5-JSON \
 PORTSCOUT=	limit:^[0-9\.]*$$
 
 NO_TEST=	yes
-USES=		perl5
+CPE_VENDOR=	rurban
+CPE_PRODUCT=	${PORTNAME:tl:S/-/\\:\\:/g}
+CPE_TARGET_SW=	perl
+USES=		cpe perl5
 USE_PERL5=	configure
 
 PORTSCOUT=	limit:^[0-9\.]*$$
