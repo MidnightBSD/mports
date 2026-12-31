@@ -1,6 +1,6 @@
 [
 { type: upgrade
-  maximum_version: "4.0.4"
+  maximum_version: "4.0.4_1"
   message: <<EOM
 The FIPS option is now off by default, because the FIPS provider built by
 this port is not FIPS 140-3 validated. This upgrade removes
