@@ -4992,7 +4992,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1q,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1q,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -5018,6 +5018,7 @@
     <dates>
       <discovery>2022-07-05</discovery>
       <entry>2022-07-05</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -5250,7 +5251,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1p,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1p,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -5278,6 +5279,7 @@
     <dates>
       <discovery>2022-06-21</discovery>
       <entry>2022-06-22</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -6221,7 +6223,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1o,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1o,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -6271,7 +6273,7 @@
     <dates>
       <discovery>2022-05-03</discovery>
       <entry>2022-05-04</entry>
-      <modified>2022-05-05</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -7995,7 +7997,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1n,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1n,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -8065,7 +8067,7 @@
     <dates>
       <discovery>2022-03-15</discovery>
       <entry>2022-03-16</entry>
-      <modified>2022-03-16</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -9161,7 +9163,7 @@
     <affects>
       <package>
 	<name>xrdp</name>
-	<range><ge>0.9.17,1</ge><lt>0.9.18.1,1</lt></range>
+	<range><ge>0.9.17</ge><lt>0.9.18.1</lt></range>
       </package>
       <package>
 	<name>xrdp-devel</name>
@@ -9184,7 +9186,7 @@
     <dates>
       <discovery>2022-01-23</discovery>
       <entry>2022-02-08</entry>
-      <modified>2022-02-15</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -9558,7 +9560,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1m,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1m,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -9597,6 +9599,7 @@
     <dates>
       <discovery>2022-01-28</discovery>
       <entry>2022-01-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

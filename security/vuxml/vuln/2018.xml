@@ -6531,7 +6531,7 @@ ed by aCaB.</li>
       </package>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2o_4,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2o_4,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -6558,7 +6558,7 @@ ed by aCaB.</li>
     <dates>
       <discovery>2018-06-12</discovery>
       <entry>2018-06-12</entry>
-      <modified>2018-07-24</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -8055,7 +8055,7 @@ ed by aCaB.</li>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2o_2,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2o_2,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -8080,6 +8080,7 @@ ed by aCaB.</li>
     <dates>
       <discovery>2018-04-16</discovery>
       <entry>2018-04-16</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -8721,7 +8722,7 @@ ed by aCaB.</li>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2o,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2o,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -8756,6 +8757,7 @@ ed by aCaB.</li>
     <dates>
       <discovery>2018-03-27</discovery>
       <entry>2018-03-27</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

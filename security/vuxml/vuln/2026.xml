@@ -17538,7 +17538,8 @@ record.</li>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.5.9,1</lt></range>
+	<range><lt>3.5.9</lt></range>
+	<range><ge>0,1</ge><lt>3.5.9,1</lt></range>
       </package>
       <package>
 	<name>openssl30</name>
@@ -17608,7 +17609,7 @@ record.</li>
     <dates>
       <discovery>2026-09-29</discovery>
       <entry>2026-09-30</entry>
-      <modified>2026-09-30</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -18273,7 +18274,7 @@ record.</li>
     <affects>
     <package>
 	<name>popt</name>
-	<range><le>1.19_2,1</le></range>
+	<range><le>1.19_2</le></range>
     </package>
     </affects>
     <description>
@@ -18296,6 +18297,7 @@ record.</li>
     <dates>
       <discovery>2026-08-04</discovery>
       <entry>2026-09-23</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -18304,7 +18306,7 @@ record.</li>
     <affects>
     <package>
 	<name>popt</name>
-	<range><le>1.19_2,1</le></range>
+	<range><le>1.19_2</le></range>
     </package>
     </affects>
     <description>
@@ -18328,6 +18330,7 @@ record.</li>
     <dates>
       <discovery>2026-09-01</discovery>
       <entry>2026-09-23</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -21445,7 +21448,8 @@ record.</li>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.22,1</lt></range>
+	<range><lt>3.0.22</lt></range>
+	<range><ge>0,1</ge><lt>3.0.22,1</lt></range>
       </package>
       <package>
 	<name>openssl34</name>
@@ -21502,7 +21506,7 @@ record.</li>
     <dates>
       <discovery>2026-08-25</discovery>
       <entry>2026-08-25</entry>
-      <modified>2026-08-26</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -26324,7 +26328,7 @@ record.</li>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.12,2</lt></range>
+	<range><lt>140.12,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -26352,6 +26356,7 @@ record.</li>
     <dates>
       <discovery>2026-07-21</discovery>
       <entry>2026-07-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -26364,7 +26369,7 @@ record.</li>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.13,2</lt></range>
+	<range><lt>140.13,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -26392,6 +26397,7 @@ record.</li>
     <dates>
       <discovery>2026-07-21</discovery>
       <entry>2026-07-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -27731,7 +27737,7 @@ record.</li>
     <affects>
       <package>
 	<name>xrdp</name>
-	<range><lt>0.10.6.1.r.1,1</lt></range>
+	<range><lt>0.10.6.1.r.1</lt></range>
       </package>
       <package>
 	<name>xrdp-devel</name>
@@ -27763,6 +27769,7 @@ record.</li>
     <dates>
       <discovery>2026-07-06</discovery>
       <entry>2026-07-06</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -31110,7 +31117,8 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.21,1</lt></range>
+	<range><lt>3.0.21</lt></range>
+	<range><ge>0,1</ge><lt>3.0.21,1</lt></range>
       </package>
       <package>
 	<name>openssl34</name>
@@ -31173,7 +31181,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <dates>
       <discovery>2026-06-09</discovery>
       <entry>2026-06-10</entry>
-      <modified>2026-08-26</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -35041,7 +35049,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <affects>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.2,2</lt></range>
+	<range><lt>140.10.2,1</lt></range>
     </package>
     </affects>
     <description>
@@ -35059,6 +35067,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <dates>
       <discovery>2026-05-07</discovery>
       <entry>2026-05-08</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -35102,7 +35111,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.2,2</lt></range>
+	<range><lt>140.10.2,1</lt></range>
     </package>
     </affects>
     <description>
@@ -35125,6 +35134,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <dates>
       <discovery>2026-05-07</discovery>
       <entry>2026-05-08</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -35137,7 +35147,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.1,2</lt></range>
+	<range><lt>140.10.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -35162,6 +35172,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <dates>
       <discovery>2026-05-07</discovery>
       <entry>2026-05-08</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -35174,7 +35185,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.2,2</lt></range>
+	<range><lt>140.10.2,1</lt></range>
     </package>
     </affects>
     <description>
@@ -35192,6 +35203,7 @@ vulnerability is fixed in crate versions: 36.0.7, 42.0.2, and 43.0.1.</p>
     <dates>
       <discovery>2026-05-07</discovery>
       <entry>2026-05-08</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -35644,7 +35656,7 @@ filepath can use ../ to reach a parent directory.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.1,2</lt></range>
+	<range><lt>140.10.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -35671,6 +35683,7 @@ filepath can use ../ to reach a parent directory.</p>
     <dates>
       <discovery>2026-04-28</discovery>
       <entry>2026-05-03</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -35997,7 +36010,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.1,2</lt></range>
+	<range><lt>140.10.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36022,6 +36035,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-28</discovery>
       <entry>2026-04-29</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36034,7 +36048,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     </affects>
     <description>
@@ -36057,6 +36071,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-28</discovery>
       <entry>2026-04-29</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36069,7 +36084,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.1,2</lt></range>
+	<range><lt>140.10.1,1</lt></range>
     </package>
     </affects>
     <description>
@@ -36090,6 +36105,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-28</discovery>
       <entry>2026-04-29</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36133,7 +36149,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.1,2</lt></range>
+	<range><lt>140.10.1,1</lt></range>
     </package>
     </affects>
     <description>
@@ -36154,6 +36170,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-28</discovery>
       <entry>2026-04-29</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36166,7 +36183,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36193,6 +36210,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36205,7 +36223,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36232,6 +36250,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36464,7 +36483,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36489,6 +36508,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36594,7 +36614,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36619,6 +36639,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36631,7 +36652,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36653,6 +36674,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36665,7 +36687,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36687,6 +36709,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36699,7 +36722,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36721,6 +36744,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36733,7 +36757,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36755,6 +36779,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36767,7 +36792,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36789,6 +36814,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36801,7 +36827,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36826,6 +36852,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36838,7 +36865,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36860,6 +36887,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36872,7 +36900,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36897,6 +36925,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36909,7 +36938,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36931,6 +36960,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36943,7 +36973,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36965,6 +36995,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -36977,7 +37008,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -36999,6 +37030,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37041,7 +37073,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37063,6 +37095,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37105,7 +37138,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37127,6 +37160,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37169,7 +37203,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37191,6 +37225,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37203,7 +37238,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37225,6 +37260,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37237,7 +37273,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37259,6 +37295,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37271,7 +37308,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37295,6 +37332,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37307,7 +37345,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37329,6 +37367,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37341,7 +37380,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37366,6 +37405,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37378,7 +37418,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37403,6 +37443,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37415,7 +37456,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37437,6 +37478,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37449,7 +37491,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.10.0,2</lt></range>
+	<range><lt>140.10.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37471,6 +37513,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-21</discovery>
       <entry>2026-04-28</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37727,7 +37770,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.8.0,2</lt></range>
+	<range><lt>140.8.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -37749,6 +37792,7 @@ affected.</p>
     <dates>
       <discovery>2026-02-24</discovery>
       <entry>2026-04-21</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37858,7 +37902,7 @@ affected.</p>
     <affects>
     <package>
       <name>xrdp</name>
-      <range><lt>0.10.6,1</lt></range>
+      <range><lt>0.10.6</lt></range>
     </package>
     </affects>
     <description>
@@ -37892,6 +37936,7 @@ affected.</p>
     <dates>
       <discovery>2026-03-03</discovery>
       <entry>2026-04-18</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -37974,7 +38019,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.9.1,2</lt></range>
+	<range><lt>140.9.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -38006,6 +38051,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-07</discovery>
       <entry>2026-04-17</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -38761,7 +38807,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.9.1,2</lt></range>
+	<range><lt>140.9.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -38789,6 +38835,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-07</discovery>
       <entry>2026-04-09</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -38834,7 +38881,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.9.1,2</lt></range>
+	<range><lt>140.9.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -38863,6 +38910,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-07</discovery>
       <entry>2026-04-09</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -38922,7 +38970,8 @@ affected.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.20,1</lt></range>
+	<range><lt>3.0.20</lt></range>
+	<range><ge>0,1</ge><lt>3.0.20,1</lt></range>
       </package>
       <package>
 	<name>openssl34</name>
@@ -38963,6 +39012,7 @@ affected.</p>
     <dates>
       <discovery>2026-04-07</discovery>
       <entry>2026-04-07</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -39457,7 +39507,7 @@ affected.</p>
       </package>
       <package>
 	<name>firefox-esr</name>
-	<range><lt>140.9.0,2</lt></range>
+	<range><lt>140.9.0,1</lt></range>
       </package>
       <package>
 	<name>thunderbird</name>
@@ -39523,6 +39573,7 @@ affected.</p>
     <dates>
       <discovery>2026-03-24</discovery>
       <entry>2026-03-26</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -40186,7 +40237,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.8.0,2</lt></range>
+	<range><lt>140.8.0,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -40208,6 +40259,7 @@ affected.</p>
     <dates>
       <discovery>2026-02-24</discovery>
       <entry>2026-03-12</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -40488,7 +40540,7 @@ affected.</p>
       </package>
       <package>
       <name>firefox-esr</name>
-      <range><lt>140.8.0,2</lt></range>
+      <range><lt>140.8.0,1</lt></range>
       </package>
       <package>
       <name>thunderbird</name>
@@ -40508,6 +40560,7 @@ affected.</p>
     <dates>
       <discovery>2026-02-24</discovery>
       <entry>2026-02-26</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -40830,7 +40883,7 @@ affected.</p>
     </package>
     <package>
 	<name>firefox-esr</name>
-	<range><lt>140.7.1,2</lt></range>
+	<range><lt>140.7.1,1</lt></range>
     </package>
     <package>
 	<name>thunderbird</name>
@@ -40852,6 +40905,7 @@ affected.</p>
     <dates>
       <discovery>2026-02-16</discovery>
       <entry>2026-02-20</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -41584,7 +41638,7 @@ affected.</p>
     <affects>
       <package>
 	<name>xrdp</name>
-	<range><lt>0.10.5,1</lt></range>
+	<range><lt>0.10.5</lt></range>
       </package>
     </affects>
     <description>
@@ -41602,6 +41656,7 @@ affected.</p>
     <dates>
       <discovery>2025-12-06</discovery>
       <entry>2026-01-27</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -41740,7 +41795,8 @@ affected.</p>
       </package>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.19,1</lt></range>
+	<range><lt>3.0.19</lt></range>
+	<range><ge>0,1</ge><lt>3.0.19,1</lt></range>
       </package>
       <package>
 	<name>openssl33</name>
@@ -41799,7 +41855,7 @@ affected.</p>
     <dates>
       <discovery>2026-01-27</discovery>
       <entry>2026-01-27</entry>
-      <modified>2026-01-28</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -42074,7 +42130,7 @@ issue has been fixed in version 0.46.2.</p>
       </package>
       <package>
 	<name>firefox-esr</name>
-	<range><lt>140.7.0,2</lt></range>
+	<range><lt>140.7.0,1</lt></range>
       </package>
       <package>
 	<name>thunderbird</name>
@@ -42108,6 +42164,7 @@ issue has been fixed in version 0.46.2.</p>
     <dates>
       <discovery>2026-01-13</discovery>
       <entry>2026-01-15</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -42120,7 +42177,7 @@ issue has been fixed in version 0.46.2.</p>
       </package>
       <package>
 	<name>firefox-esr</name>
-	<range><lt>140.7.0,2</lt></range>
+	<range><lt>140.7.0,1</lt></range>
       </package>
       <package>
 	<name>thunderbird</name>
@@ -42149,6 +42206,7 @@ issue has been fixed in version 0.46.2.</p>
     <dates>
       <discovery>2026-01-13</discovery>
       <entry>2026-01-15</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

@@ -2111,7 +2111,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2m,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2m,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -2147,6 +2147,7 @@
     <dates>
       <discovery>2017-11-02</discovery>
       <entry>2017-11-02</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -11334,7 +11335,7 @@ maliciously crafted GET request to the Horde server.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2k,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2k,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -11378,7 +11379,7 @@ maliciously crafted GET request to the Horde server.</p>
     <dates>
       <discovery>2017-01-26</discovery>
       <entry>2017-01-26</entry>
-      <modified>2017-05-26</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
