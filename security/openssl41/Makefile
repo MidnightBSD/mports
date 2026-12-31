@@ -137,8 +137,7 @@ FIPS-JITTER_BUILD_DEPENDS=	${LOCALBASE}/lib/libjitterentropy.a:devel/libjitteren
 I386_CONFIGURE_ON=	386
 KTLS_BROKEN=		KTLS patch update for 4.0 pending
 LEGACY_VARS=		shlibs+=lib/ossl-modules/legacy.so
-MAN3_EXTRA_PATCHES_OFF=	${FILESDIR}/extra-patch-util_find-doc-nits \
-			${FILESDIR}/extra-patch-MAN3_OFF
+MAN3_EXTRA_PATCHES_OFF=	${FILESDIR}/extra-patch-util_find-doc-nits
 SHARED_MAKE_ENV=	SHLIBVER=${OPENSSL_SHLIBVER}
 SHARED_PLIST_SUB=	SHLIBVER=${OPENSSL_SHLIBVER}
 SHARED_USE=		ldconfig=yes
@@ -193,6 +192,10 @@ post-install-SHARED-off:
 
 post-install:
 	${STRIP_CMD} ${PREFIX}/bin/openssl
+
+post-install-MAN3-off:
+	${FIND} ${FAKE_DESTDIR}${PREFIX}/share/man/man3 \
+		${FAKE_DESTDIR}${PREFIX}/share/man/man7 -name '*ossl*' -delete
 
 post-install-MAN3-on:
 	( cd ${FAKE_DESTDIR}/${PREFIX} ; find share/man/man3 -not -type d ; \
