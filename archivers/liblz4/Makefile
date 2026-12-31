@@ -1,6 +1,5 @@
 PORTNAME=	lz4
-PORTVERSION=	1.10.0
-PORTREVISION=	1
+PORTVERSION=	1.12.0
 PORTEPOCH=	1
 CATEGORIES=	archivers
 MASTER_SITES=	https://github.com/lz4/lz4/releases/download/v${PORTVERSION}/
@@ -35,6 +34,9 @@ MESON_ARGS=	--default-library=both \
 		-Dunstable=false \
 		-Duser-memory-functions=false
 USE_LDCONFIG=	yes
+
+# muon drops -pthread when linking the multithreaded shared library
+LDFLAGS+=	-pthread
 WRKSRC_SUBDIR=	build/meson
 ALL_TARGET=
 
