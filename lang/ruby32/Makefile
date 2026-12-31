@@ -10,6 +10,9 @@ MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Object-oriented interpreted scripting language
 WWW=		https://www.ruby-lang.org/en/
 
+DEPRECATED=	Ruby 3.2 is end-of-life upstream, use lang/ruby33 or newer
+EXPIRATION_DATE=	2027-03-31
+
 LICENSE=	bsd2 ruby
 LICENSE_COMB=	dual
 LICENSE_FILE_bsd2=	${WRKSRC}/BSDL
