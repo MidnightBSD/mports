@@ -1,6 +1,7 @@
     COMMENT = peer-to-peer network applications
 
     SUBDIR += ctorrent
+    SUBDIR += freenet
     SUBDIR += libktorrent
     SUBDIR += libtorrent
     SUBDIR += libtorrent-rasterbar

@@ -1,0 +1,53 @@
+[
+{ type: install
+  message: <<EOM
+To start the Freenet node at boot:
+
+  sysrc freenet_enable="YES"
+  service freenet start
+
+The node runs as the user "freenet" and joins the public Freenet network.
+Its configuration and data are in /var/db/freenet and its logs are in
+/var/log/freenet.
+
+Updating
+  The built-in auto-updater is disabled and "freenet update" does not work on
+  MidnightBSD.  Update with mport(1), and do so promptly: the network moves
+  quickly, and peers reject nodes running old releases.
+
+  Do not use "freenet service", which is not supported here, or
+  "freenet uninstall", which deletes files that belong to this package.
+
+Firewall
+  The node uses one UDP port for peer traffic.  Unless one is configured, a
+  port is picked on first start and saved in
+  /var/db/freenet/config/config.toml.  To choose it yourself:
+
+  sysrc freenet_args="--network-port 31337"
+
+Client API
+  Applications connect to the node over HTTP and WebSocket on TCP port 7509,
+  on the loopback address by default.  Passing --ws-api-address or
+  --allowed-source-cidrs makes it reachable from other hosts.  It gives control of your node and the
+  data it holds for you.  Do not expose it to other hosts unless you
+  understand the consequences.
+
+Resource use
+  By default a node that is not a gateway or hosted server uses at most 5 GiB
+  of disk for hosted contracts, and no more than half of the space available
+  to it; see --max-hosting-disk and --hosting-disk-pct.  Logs are pruned at
+  512 MiB; see the FREENET_LOG_DIR_MAX_BYTES environment variable.  Such a
+  node sends at most 1 MB/s by default; see --total-bandwidth-limit and the
+  connection limits in "freenet network --help".
+
+UDP buffers
+  The node asks for 16 MiB socket buffers and settles for less when
+  kern.ipc.maxsockbuf does not allow that.  A busy node may drop fewer packets
+  with a larger limit:
+
+  sysctl kern.ipc.maxsockbuf=18874368
+
+Telemetry is off by default.
+EOM
+}
+]

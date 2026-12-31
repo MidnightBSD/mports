@@ -1,0 +1,53 @@
+#!/bin/sh
+
+# PROVIDE: freenet
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf to enable freenet:
+#
+# freenet_enable="YES"
+#
+# freenet_args="--network-port 31337"	# extra arguments for "freenet network"
+# freenet_runas="freenet"		# user to run the node as
+# freenet_dir="/var/db/freenet"		# home, configuration and data
+# freenet_logdir="/var/log/freenet"	# node log files
+
+. /etc/rc.subr
+
+name=freenet
+rcvar=freenet_enable
+
+load_rc_config $name
+
+: ${freenet_enable:="NO"}
+: ${freenet_args:=""}
+: ${freenet_runas:="freenet"}
+: ${freenet_dir:="/var/db/freenet"}
+: ${freenet_logdir:="/var/log/freenet"}
+
+# The pidfile is the daemon(8) supervisor, so that "stop" is not undone by a
+# restart of the node.
+pidfile="/var/run/${name}.pid"
+procname="/usr/sbin/daemon"
+command="/usr/sbin/daemon"
+command_args="-r -R 10 -P ${pidfile} -u ${freenet_runas} -S -T ${name} \
+	/usr/bin/env HOME=${freenet_dir} %%PREFIX%%/bin/freenet network \
+	--disable-auto-update \
+	--config-dir ${freenet_dir}/config \
+	--data-dir ${freenet_dir}/data \
+	--log-dir ${freenet_logdir} \
+	${freenet_args}"
+
+start_precmd="freenet_precmd"
+
+freenet_precmd()
+{
+	install -d -o ${freenet_runas} -m 750 ${freenet_dir} ${freenet_logdir}
+	# The node does not create a missing --config-dir.  Create these as the
+	# node's user: root must not follow a link planted in a directory it owns.
+	/usr/bin/su -m ${freenet_runas} -c \
+		"/bin/mkdir -p -m 750 ${freenet_dir}/config ${freenet_dir}/data"
+}
+
+run_rc_command "$1"
