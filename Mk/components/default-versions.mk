@@ -114,7 +114,7 @@ RUST_DEFAULT?=		rust
 SAMBA_DEFAULT?=		4.23
 # When updating this, please also update the same list in ssl.mk and the
 # checks for USES=ssl in qa.sh!
-# Possible values: base, openssl, openssl36, libressl, aws-lc
+# Possible values: base, openssl, libressl, aws-lc
 .if !defined(SSL_DEFAULT)
 #	If no preference was set, check for an installed base version
 #	but give an installed port preference over it.

@@ -1,6 +1,12 @@
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261230:
+	security/openssl36 has been removed because OpenSSL 3.6 is out of
+	support. Users of DEFAULT_VERSIONS+=ssl=openssl36 must change it to
+	ssl=openssl (3.5 LTS) and rebuild all ports that depend on OpenSSL,
+	as libcrypto.so.18 goes away.
+
 20261024:
 	textproc/quickwit has been updated from 0.8.2 to 0.9.3. Before
 	starting 0.9, back up the metastore and stop all 0.8.x nodes;
