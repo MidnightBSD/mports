@@ -10,7 +10,7 @@ WWW=		https://www.openssl.org/
 LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-CONFLICTS_INSTALL=	boringssl libressl libressl-devel openssl111 openssl3[0-9] openssl*-quictls
+CONFLICTS_INSTALL=	boringssl libressl libressl-devel openssl111 openssl3[0-9] openssl4[0-9] openssl*-quictls
 
 HAS_CONFIGURE=	yes
 CONFIGURE_SCRIPT=	config

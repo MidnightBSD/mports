@@ -156,6 +156,7 @@
     SUBDIR += openssh-portable
     SUBDIR += openssl
     SUBDIR += openssl40
+    SUBDIR += openssl41
     SUBDIR += openvas
     SUBDIR += openvpn
     SUBDIR += osv-scanner
