@@ -1,8 +1,8 @@
 PORTNAME=	PPI
-PORTVERSION=	1.291
+PORTVERSION=	1.298
 CATEGORIES=	textproc perl5
 MASTER_SITES=	CPAN
-MASTER_SITE_SUBDIR=	CPAN:OALDERS
+MASTER_SITE_SUBDIR=	CPAN:MITHALDU
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -15,7 +15,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${RUN_DEPENDS}
 RUN_DEPENDS=	p5-Clone>=0.30:devel/p5-Clone \
-		p5-Params-Util>=1.00:devel/p5-Params-Util \
+		p5-Params-SomeUtil>=1.08:devel/p5-Params-SomeUtil \
 		p5-Safe-Isa>=0:devel/p5-Safe-Isa \
 		p5-Task-Weaken>=0:devel/p5-Task-Weaken \
 		p5-YAML-PP>=0:textproc/p5-YAML-PP
