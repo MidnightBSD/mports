@@ -142,9 +142,9 @@ post-install:
 	${INSTALL_DATA} ${WRKSRC}/doc/config/vhosts.d/vhosts.template \
 		${ETCDIR}/vhosts.d/vhosts.template
 	@${MKDIR} ${WWWDIR}
-	@${MKDIR} -m 0700 ${CACHEDIR}
-	@${MKDIR} -m 0700 ${HOMEDIR}/sockets
-	@${MKDIR} -m 0700 ${LOGDIR}
+	@${MKDIR} -m 0700 ${FAKE_DESTDIR}${CACHEDIR}
+	@${MKDIR} -m 0700 ${FAKE_DESTDIR}${HOMEDIR}/sockets
+	@${MKDIR} -m 0700 ${FAKE_DESTDIR}${LOGDIR}
 
 post-install-DOCS-on:
 	@${MKDIR} ${FAKE_DESTDIR}${DOCSDIR}
