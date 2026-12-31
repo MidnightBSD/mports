@@ -12,6 +12,8 @@ LICENSE=	Apache-2.0 gpl+
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+CONFLICTS_INSTALL=	mbedtls
+
 USES=		cmake:testing python:build,test shebangfix tar:bz2
 USE_LDCONFIG=	yes
 

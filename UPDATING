@@ -2,6 +2,11 @@ You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
 20261230:
+	multimedia/librist now uses security/mbedtls3, which cannot be installed
+	together with the deprecated security/mbedtls. If security/mbedtls is
+	installed, move anything else that needs it and remove it before
+	upgrading librist.
+
 	security/openssl36 has been removed because OpenSSL 3.6 is out of
 	support. Users of DEFAULT_VERSIONS+=ssl=openssl36 must change it to
 	ssl=openssl (3.5 LTS) and rebuild all ports that depend on OpenSSL,

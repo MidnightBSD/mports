@@ -18,6 +18,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 FAKE_OPTS=	trueprefix
 NO_TEST=	yes
 
+CONFLICTS_INSTALL=	mbedtls3
+
 USES=		gmake python:test shebangfix
 SHEBANG_FILES=	scripts/*.py tests/scripts/*.py
 
