@@ -1,5 +1,6 @@
 PORTNAME=	IO-Socket-SSL
 PORTVERSION=	2.100
+PORTREVISION=	1
 CATEGORIES=	security perl5
 MASTER_SITES=	CPAN
 MASTER_SITE_SUBDIR=	CPAN:SULLR
@@ -18,7 +19,9 @@ RUN_DEPENDS=	p5-Net-SSLeay>=1.59:security/p5-Net-SSLeay \
 		p5-Mozilla-CA>=20130114:www/p5-Mozilla-CA
 
 NO_ARCH=	yes
-USES=		perl5 shebangfix
+CPE_VENDOR=	io-socket-ssl
+CPE_TARGET_SW=	perl
+USES=		cpe perl5 shebangfix
 USE_PERL5=	configure
 
 CONFIGURE_ENV=	NO_NETWORK_TESTING=yes
