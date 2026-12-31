@@ -75,6 +75,138 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="c00f1986-04b4-11f2-ac56-280c50a13ad8">
+    <topic>p5-Cpanel-JSON-XS -- multiple vulnerabilities fixed in 4.83</topic>
+    <affects>
+      <package>
+	<name>p5-Cpanel-JSON-XS</name>
+	<range><lt>4.83</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Cpanel::JSON::XS 4.83 release notes report memory leaks:</p>
+	<blockquote cite="https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.86/changes">
+	  <ul>
+	    <li>CVE-2026-134876: decoding input that starts with a UTF-16 or UTF-32 BOM leaks a scalar</li>
+	    <li>CVE-2026-134877: with allow_tags, a THAW method that dies leaks the enclosing arrays and hashes</li>
+	    <li>CVE-2026-134878: a filter callback or THAW method that dies leaks the keys of enclosing objects</li>
+	    <li>CVE-2026-134879: encoding malformed UTF-8 from an overloaded object leaks memory</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-134876</cvename>
+      <cvename>CVE-2026-134877</cvename>
+      <cvename>CVE-2026-134878</cvename>
+      <cvename>CVE-2026-134879</cvename>
+      <url>https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.83/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-11-23</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c00f710a-04b4-11f2-ac56-280c50a13ad8">
+    <topic>p5-Cpanel-JSON-XS -- multiple vulnerabilities fixed in 4.82</topic>
+    <affects>
+      <package>
+	<name>p5-Cpanel-JSON-XS</name>
+	<range><lt>4.82</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Cpanel::JSON::XS 4.82 release notes report crashes, buffer overflows and memory exhaustion:</p>
+	<blockquote cite="https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.86/changes">
+	  <ul>
+	    <li>CVE-2026-130881: out-of-bounds writes in incr_parse after incr_skip</li>
+	    <li>CVE-2026-130882: buffer overflow encoding an integer as JSON_TYPE_FLOAT with allow_bignum</li>
+	    <li>CVE-2026-130883: crash encoding a reference as JSON_TYPE_BOOL</li>
+	    <li>CVE-2026-131931: undefined behaviour decoding the smallest 64-bit integer</li>
+	    <li>CVE-2026-131932: memory leak when a filter callback dies</li>
+	    <li>CVE-2026-131934: memory leak of partial strings on decode errors</li>
+	    <li>CVE-2026-131937: a NUL byte between values stalls incr_parse while the buffer grows</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-130881</cvename>
+      <cvename>CVE-2026-130882</cvename>
+      <cvename>CVE-2026-130883</cvename>
+      <cvename>CVE-2026-131931</cvename>
+      <cvename>CVE-2026-131932</cvename>
+      <cvename>CVE-2026-131934</cvename>
+      <cvename>CVE-2026-131937</cvename>
+      <url>https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.82/changes</url>
+    </references>
+    <dates>
+      <discovery>2026-11-16</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="c00fc44d-04b4-11f2-ac56-280c50a13ad8">
+    <topic>p5-Cpanel-JSON-XS -- multiple vulnerabilities fixed in 4.80</topic>
+    <affects>
+      <package>
+	<name>p5-Cpanel-JSON-XS</name>
+	<range><lt>4.80</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Cpanel::JSON::XS 4.80 release notes and CPANSec report crashes, out-of-bounds writes, use-after-free, leaks and resource exhaustion:</p>
+	<blockquote cite="https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.86/changes">
+	  <ul>
+	    <li>CVE-2026-110672: memory leak on duplicate keys or a missing colon</li>
+	    <li>CVE-2026-110673: stack exhaustion through nested tagged values with allow_tags</li>
+	    <li>CVE-2026-110674: duplicate non-ASCII bare keys cause type confusion (4.33 and later)</li>
+	    <li>CVE-2026-110675: malformed UTF-8 accepted in bare hash keys (4.33 and later)</li>
+	    <li>CVE-2026-110676: memory exhaustion encoding huge exponents with allow_bignum</li>
+	    <li>CVE-2026-110677: memory leak with dupkeys_as_arrayref (4.28 and later)</li>
+	    <li>CVE-2026-110678: incr_parse buffers input past max_size</li>
+	    <li>CVE-2026-110680: out-of-bounds write canonically encoding a growing tied or shared hash (4.20 and later)</li>
+	    <li>CVE-2026-110681: parser objects cloned into a new ithread use the parent's scalars</li>
+	    <li>CVE-2026-110682: chunking changes decoded top-level numbers in incr_parse (4.42 and later)</li>
+	    <li>CVE-2026-110684: memory leak stringifying overloaded objects (3.0202 and later)</li>
+	    <li>CVE-2026-110685: memory leak when a THAW method dies</li>
+	    <li>CVE-2026-110686: use-after-free when a filter removes itself during decoding</li>
+	    <li>CVE-2026-110687: byte-string keys misordered by canonical encoding (4.43 and later)</li>
+	    <li>CVE-2026-110688: quadratic CPU use in incr_parse (4.51 and later)</li>
+	  </ul>
+	</blockquote>
+	<p>Release 4.84 contains further security hardening without CVE identifiers.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-110672</cvename>
+      <cvename>CVE-2026-110673</cvename>
+      <cvename>CVE-2026-110674</cvename>
+      <cvename>CVE-2026-110675</cvename>
+      <cvename>CVE-2026-110676</cvename>
+      <cvename>CVE-2026-110677</cvename>
+      <cvename>CVE-2026-110678</cvename>
+      <cvename>CVE-2026-110680</cvename>
+      <cvename>CVE-2026-110681</cvename>
+      <cvename>CVE-2026-110682</cvename>
+      <cvename>CVE-2026-110684</cvename>
+      <cvename>CVE-2026-110685</cvename>
+      <cvename>CVE-2026-110686</cvename>
+      <cvename>CVE-2026-110687</cvename>
+      <cvename>CVE-2026-110688</cvename>
+      <url>https://metacpan.org/release/RURBAN/Cpanel-JSON-XS-4.80/changes</url>
+      <url>https://github.com/briandfoy/cpan-security-advisory/blob/master/cpansa/CPANSA-Cpanel-JSON-XS.yml</url>
+    </references>
+    <dates>
+      <discovery>2026-10-14</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="f6a52fde-03f3-11f2-ac56-280c50a13ad8">
     <topic>p5-IO-Socket-SSL -- code injection and missing integrity check in public suffix list updater</topic>
     <affects>
