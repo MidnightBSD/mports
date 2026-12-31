@@ -128,12 +128,14 @@ Notes:
 	    <li>CVE-2026-131931: undefined behaviour decoding the smallest 64-bit integer</li>
 	    <li>CVE-2026-131932: memory leak when a filter callback dies</li>
 	    <li>CVE-2026-131934: memory leak of partial strings on decode errors</li>
+	    <li>CVE-2026-110676: the 4.80 fix was incomplete; convert_blessed still expanded huge Math::BigFloat exponents</li>
 	    <li>CVE-2026-131937: a NUL byte between values stalls incr_parse while the buffer grows</li>
 	  </ul>
 	</blockquote>
       </body>
     </description>
     <references>
+      <cvename>CVE-2026-110676</cvename>
       <cvename>CVE-2026-130881</cvename>
       <cvename>CVE-2026-130882</cvename>
       <cvename>CVE-2026-130883</cvename>
