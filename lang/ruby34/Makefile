@@ -129,9 +129,6 @@ INSTALLED_MANUALS=	ruby
 
 EXTDOCS=	ripper/README stringio/README.md
 
-post-extract-DOCS-on:
-	${MV} ${WRKSRC}/ChangeLog ${WRKSRC}/doc/ChangeLog
-
 # Macros to change variables in rbconfig.rb
 RB_SET_CONF_VAR=	${SH} -c \
 			'${REINPLACE_CMD} -E -e "s,(CONFIG\[\"$$0\"\][[:space:]]*=[[:space:]]*)(\(?)(.*)(\)?),\1\2$$1\4," ${WRKSRC}/rbconfig.rb' \
