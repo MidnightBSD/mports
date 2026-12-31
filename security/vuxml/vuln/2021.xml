@@ -4361,7 +4361,7 @@ The string hashing algorithm has been replaced with a better one, and now also u
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1l,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1l,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -4393,7 +4393,7 @@ The string hashing algorithm has been replaced with a better one, and now also u
     <dates>
       <discovery>2021-08-24</discovery>
       <entry>2021-08-24</entry>
-      <modified>2021-08-25</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -9735,7 +9735,7 @@ In limited circumstances it was possible for users to authenticate using variati
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1k,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1k,1</lt></range>
       </package>
       <package>
 	<name>FreeBSD</name>
@@ -9770,7 +9770,7 @@ In limited circumstances it was possible for users to authenticate using variati
     <dates>
       <discovery>2021-03-25</discovery>
       <entry>2021-03-26</entry>
-      <modified>2021-04-07</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -11038,7 +11038,7 @@ raptor_xml_writer_start_element_common.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1j,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1j,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -11084,7 +11084,7 @@ raptor_xml_writer_start_element_common.</p>
     <dates>
       <discovery>2021-02-16</discovery>
       <entry>2021-02-16</entry>
-      <modified>2021-08-25</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

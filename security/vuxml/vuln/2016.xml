@@ -2997,7 +2997,7 @@
       </package>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2i,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2i,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -3034,7 +3034,7 @@
     <dates>
       <discovery>2016-11-02</discovery>
       <entry>2016-11-02</entry>
-      <modified>2017-02-22</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -4557,7 +4557,7 @@ and CVE-2013-0155.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2j,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2j,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -4596,7 +4596,7 @@ and CVE-2013-0155.</p>
     <dates>
       <discovery>2016-09-26</discovery>
       <entry>2016-09-26</entry>
-      <modified>2016-10-10</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -4609,7 +4609,7 @@ and CVE-2013-0155.</p>
       </package>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2i,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2i,1</lt></range>
       </package>
       <package>
 	<name>linux-c6-openssl</name>
@@ -4666,7 +4666,7 @@ and CVE-2013-0155.</p>
     <dates>
       <discovery>2016-09-22</discovery>
       <entry>2016-09-22</entry>
-      <modified>2016-10-11</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

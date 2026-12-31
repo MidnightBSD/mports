@@ -1332,7 +1332,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.12_1,1</lt></range>
+	<range><ge>0,1</ge><lt>3.0.12_1,1</lt></range>
       </package>
       <package>
 	<name>openssl111</name>
@@ -1370,6 +1370,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-11-08</discovery>
       <entry>2023-11-08</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -1839,7 +1840,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.12,1</lt></range>
+	<range><ge>0,1</ge><lt>3.0.12,1</lt></range>
       </package>
       <package>
 	<name>openssl31</name>
@@ -1868,6 +1869,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-10-24</discovery>
       <entry>2023-10-24</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -6051,7 +6053,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1u_1,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1u_1,1</lt></range>
       </package>
       <package>
 	<name>openssl30</name>
@@ -6078,6 +6080,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-07-31</discovery>
       <entry>2023-07-31</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -7758,7 +7761,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1u,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1u,1</lt></range>
       </package>
       <package>
 	<name>openssl30</name>
@@ -7789,6 +7792,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-05-30</discovery>
       <entry>2023-05-31</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -10907,7 +10911,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1t,1_2</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1t_2,1</lt></range>
       </package>
       <package>
 	<name>openssl30</name>
@@ -10945,6 +10949,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-03-28</discovery>
       <entry>2023-03-29</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -11089,7 +11094,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1t,1_1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1t_1,1</lt></range>
       </package>
       <package>
 	<name>openssl30</name>
@@ -11129,7 +11134,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-03-23</discovery>
       <entry>2023-03-24</entry>
-      <modified>2023-07-19</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -13252,7 +13257,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.1.1t,1</lt></range>
+	<range><ge>0,1</ge><lt>1.1.1t,1</lt></range>
       </package>
       <package>
 	<name>openssl-devel</name>
@@ -13340,6 +13345,7 @@ Reported by Niccolo Belli and WIPocket (Github #400, #417).
     <dates>
       <discovery>2023-02-07</discovery>
       <entry>2023-02-07</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

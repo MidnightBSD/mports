@@ -330,7 +330,7 @@
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2u,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2u,1</lt></range>
       </package>
     </affects>
     <description>
@@ -357,6 +357,7 @@
     <dates>
       <discovery>2019-12-06</discovery>
       <entry>2019-12-20</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -2988,7 +2989,7 @@ execution seems to be possible.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2t,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2t,1</lt></range>
       </package>
       <package>
 	<name>openssl111</name>
@@ -3013,6 +3014,7 @@ execution seems to be possible.</p>
     <dates>
       <discovery>2019-09-10</discovery>
       <entry>2019-09-11</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -9788,7 +9790,7 @@ much harder.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>1.0.2r,1</lt></range>
+	<range><ge>0,1</ge><lt>1.0.2r,1</lt></range>
       </package>
       <package>
 	<name>linux-c6-openssl</name>
@@ -9818,7 +9820,7 @@ much harder.</p>
     <dates>
       <discovery>2019-02-19</discovery>
       <entry>2019-02-20</entry>
-      <modified>2019-03-07</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 

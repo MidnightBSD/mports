@@ -5024,7 +5024,8 @@ This issue has been patched in version 2.25.2.</p>
     <affects>
       <package>
 	<name>openssl</name>
-	<range><lt>3.0.18,1</lt></range>
+	<range><lt>3.0.18</lt></range>
+	<range><ge>0,1</ge><lt>3.0.18,1</lt></range>
       </package>
       <package>
 	<name>openssl32</name>
@@ -5071,7 +5072,7 @@ This issue has been patched in version 2.25.2.</p>
     <dates>
       <discovery>2025-09-30</discovery>
       <entry>2025-10-01</entry>
-      <modified>2025-10-03</modified>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
