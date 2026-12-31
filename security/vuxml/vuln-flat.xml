@@ -75,6 +75,35 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="c2c525eb-751b-4dde-8a86-af01fdde9fdd">
+    <topic>p5-Plack -- denial of service in HTTP::Server::PSGI</topic>
+    <affects>
+      <package>
+	<name>p5-Plack</name>
+	<range><lt>1.0056</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>CPANSec reports:</p>
+	<blockquote cite="https://www.cve.org/CVERecord?id=CVE-2026-115825">
+	  <p>HTTP::Server::PSGI versions before 1.0056 for Perl allow a single
+	    request to crash the server by declaring a large
+	    Content-Length.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-115825</cvename>
+      <url>https://metacpan.org/release/MIYAGAWA/Plack-1.0056/changes</url>
+      <url>https://github.com/plack/Plack/commit/11545871cadc5df1b744cebb429cfeb4ebc1069a</url>
+    </references>
+    <dates>
+      <discovery>2026-10-25</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="c00f1986-04b4-11f2-ac56-280c50a13ad8">
     <topic>p5-Cpanel-JSON-XS -- multiple vulnerabilities fixed in 4.83</topic>
     <affects>
@@ -1811,9 +1840,10 @@ Notes:
 	    <li>9.56 fixes access check bypasses through escaped, double-decoded or unnormalized request paths, partial route matches, and static file paths with empty segments.</li>
 	    <li>9.56 fixes cookie and header injection, encrypted cookies not being bound to their name, and Mojo::UserAgent leaking proxy credentials and cookies.</li>
 	    <li>9.56 fixes numerous memory and CPU exhaustion issues in the HTTP, WebSocket, TLS handshake, JSON, DOM, routing and validation code.</li>
+	    <li>Mojo::JSON before 9.56 allows memory exhaustion via long strings in the pure-Perl decoder (CVE-2026-160439).</li>
 	  </ul>
 	</blockquote>
-	<p>The 9.56 release notes list 53 security fixes that have no CVE identifiers assigned yet. The fix for encrypted cookies invalidates all existing encrypted cookies.</p>
+	<p>The 9.56 release notes list 53 security fixes that had no CVE identifiers assigned at release. The fix for encrypted cookies invalidates all existing encrypted cookies.</p>
       </body>
     </description>
     <references>
@@ -1823,6 +1853,7 @@ Notes:
       <cvename>CVE-2026-146562</cvename>
       <cvename>CVE-2026-146563</cvename>
       <cvename>CVE-2026-146564</cvename>
+      <cvename>CVE-2026-160439</cvename>
       <url>https://metacpan.org/release/SRI/Mojolicious-9.54/changes</url>
       <url>https://metacpan.org/release/SRI/Mojolicious-9.55/changes</url>
       <url>https://metacpan.org/release/SRI/Mojolicious-9.56/changes</url>
@@ -1830,6 +1861,7 @@ Notes:
     <dates>
       <discovery>2026-12-26</discovery>
       <entry>2026-12-29</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
