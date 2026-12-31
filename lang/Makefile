@@ -132,6 +132,7 @@
     SUBDIR += ruby33
     SUBDIR += ruby34
     SUBDIR += ruby40
+    SUBDIR += ruby41
     SUBDIR += rust
     SUBDIR += rust-nightly-bun
     SUBDIR += rust-bootstrap
