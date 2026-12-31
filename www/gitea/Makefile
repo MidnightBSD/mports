@@ -1,12 +1,10 @@
 PORTNAME=	gitea
 DISTVERSIONPREFIX=	v
-DISTVERSION=	28.2.0
+DISTVERSION=	29.0.0
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/go-gitea/gitea/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/ \
 		https://dl.gitea.io/gitea/${DISTVERSION}/
 DISTNAME=	gitea-src-${DISTVERSION}
-DISTFILES=	${DISTNAME}${EXTRACT_SUFX}
-EXTRACT_ONLY=	${DISTNAME}${EXTRACT_SUFX}
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	Compact self-hosted Git service
@@ -19,12 +17,6 @@ RUN_DEPENDS=	git:devel/git
 
 USES=		cpe gmake go:1.27+,no_targets
 USE_RC_SUBR=	gitea
-
-# CVE-2026-111497: andybalholm/brotli before 1.2.7 mishandles invalid block
-# switches.  Replace the vendored copy (v1.2.1) with the fixed release; see
-# post-extract.
-USE_GITHUB=	nodefault
-GH_TUPLE=	andybalholm:brotli:v1.2.7:brotli
 
 EXTRACT_AFTER_ARGS=	--strip-components 1 # since 1.17.0, archive includes gitea-src-VERSION directory
 SUB_FILES+=	app.ini.sample pkg-message
@@ -61,26 +53,12 @@ SUB_LIST+=	DAEMONARGS="${DAEMONARGS}"
 SSP_UNSAFE=	true
 LDFLAGS+=	"'-X "gitea.dev/modules/setting.CustomPath=${PREFIX}/etc/gitea"'"
 LDFLAGS+=	"'-X "gitea.dev/modules/setting.AppWorkPath=${PREFIX}/share/gitea"'"
-# Default LDFLAGS are incompatible with build
-MAKE_ENV=	LDFLAGS="${LDFLAGS} ${EXTRA_LDFLAGS}"
+# Default LDFLAGS are incompatible with build.
+# GOTOOLCHAIN=local keeps go from downloading the toolchain named in go.mod.
+MAKE_ENV=	LDFLAGS="${LDFLAGS} ${EXTRA_LDFLAGS}" GOTOOLCHAIN=local
 MAKE_ARGS=	GOPATH=${WRKDIR} TAGS="${GO_TAGS}" GOFLAGS="-buildvcs=false"
 ALL_TARGET=	backend
 MAKE_JOBS_UNSAFE=	yes
-
-post-extract:
-	${RM} -r ${WRKSRC}/vendor/github.com/andybalholm/brotli
-	${MKDIR} ${WRKSRC}/vendor/github.com/andybalholm/brotli
-	${TAR} -xf ${DISTDIR}/${DIST_SUBDIR}/${DISTFILE_brotli} \
-		-C ${WRKSRC}/vendor/github.com/andybalholm/brotli \
-		--strip-components 1 --exclude '*_test.go' \
-		--exclude '*/corpus-test' --exclude '*/testdata' \
-		--exclude '*/go.mod' --exclude '*/go.sum'
-	${REINPLACE_CMD} -e 's|github.com/andybalholm/brotli v1\.2\.1|github.com/andybalholm/brotli v1.2.7|' \
-		${WRKSRC}/go.mod ${WRKSRC}/vendor/modules.txt
-	${REINPLACE_CMD} \
-		-e 's|^github.com/andybalholm/brotli v1\.2\.1 h1:.*|github.com/andybalholm/brotli v1.2.7 h1:UgafRPGMam5ySHfRkhthMqOFA6IFoeF3D7mWIDLjG5A=|' \
-		-e 's|^github.com/andybalholm/brotli v1\.2\.1/go.mod h1:.*|github.com/andybalholm/brotli v1.2.7/go.mod h1:rzTDkvFWvIrjDXZHkuS16NPggd91W3kUSvPlQ1pLaKY=|' \
-		${WRKSRC}/go.sum
 
 post-patch:
 	${ECHO_CMD} ${DISTVERSION} >${WRKSRC}/VERSION
