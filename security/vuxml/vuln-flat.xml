@@ -75,6 +75,342 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="fe0223dc-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.1.6</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><ge>3.1.0</ge><lt>3.1.6</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>(GHSA-m88g-pjc7-xfhv): Integer overflow in the scanline
+	  chunk-table size (ImfScanLineInputFile.cpp) allows unbounded
+	  memory allocation from a 285-byte EXR</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-m88g-pjc7-xfhv</url>
+    </references>
+    <dates>
+      <discovery>2026-10-05</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fe022679-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.4.6</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.4.6</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>CVE-2026-27622 (GHSA-cr4v-6jm6-4963): CompositeDeepScanLine
+	  integer-overflow leads to heap OOB write</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-27622</cvename>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-cr4v-6jm6-4963</url>
+    </references>
+    <dates>
+      <discovery>2026-03-02</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fe022b5c-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.4.13</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.4.13</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>CVE-2026-55373 (GHSA-mff9-68x3-h8rh): OpenEXRUtil
+	  SampleCountChannel endEdit() can loop forever on UINT_MAX sample
+	  counts</li>
+	  <li>CVE-2026-54920 (GHSA-fp75-87pr-8329): Integer Overflow and Use
+	  of Uninitialized Pointer leading to Invalid Delete in
+	  OpenEXRUtil Image Resize</li>
+	  <li>CVE-2026-55059 (GHSA-54cp-3rq6-7mq8): OpenEXRUtil
+	  SampleCountChannel row setter heap out-of-bounds write</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-55373</cvename>
+      <cvename>CVE-2026-54920</cvename>
+      <cvename>CVE-2026-55059</cvename>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-mff9-68x3-h8rh</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-fp75-87pr-8329</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-54cp-3rq6-7mq8</url>
+    </references>
+    <dates>
+      <discovery>2026-06-23</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fe023ef1-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.4.14</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.4.14</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>(GHSA-prr3-4q3r-hmf3): Compressed deep-scanline zero-length
+	  sample-count table causes heap UMR in OpenEXRCore</li>
+	  <li>(GHSA-9c7r-mp54-x46f): Missing packed_size == unpacked_size
+	  guard in uncompressed deep scanline reader — incomplete fix of
+	  PR #2162</li>
+	  <li>(GHSA-m5cq-cx25-qw53): Missing INT_MAX cap on
+	  sample_count_table_size enables ILP32 heap overflow in deep EXR
+	  decode</li>
+	  <li>(GHSA-7828-c4f6-7v6p): Core ySampling ZIP compact FrameBuffer
+	  stale row disclosure</li>
+	  <li>(GHSA-cx6p-vjc6-3php): DWA UNKNOWN declared short uninitialized
+	  pixel disclosure</li>
+	  <li>(GHSA-r24r-74rc-588f): exrmultipart convert ILP32 channelstore
+	  heap buffer overflow</li>
+	  <li>(GHSA-wrw5-mm52-r3h8): exrmaketiled ILP32 ImageChannel
+	  dataWindow heap buffer overflow</li>
+	  <li>(GHSA-h56j-j82x-w3fp): exrmakepreview ILP32 Array2D dataWindow
+	  heap buffer overflow</li>
+	  <li>(GHSA-wwx8-2v36-rhr8): DWA RLE short raw uninitialized pixel
+	  disclosure</li>
+	  <li>(GHSA-38j8-88v6-jrm7): Use of Uninitialized Resource and
+	  Exposure of Sensitive Information to an Unauthorized Actor in
+	  openexr</li>
+	  <li>(GHSA-r864-gwqv-q2hp): ZIP short inflate uninitialized pixel
+	  disclosure</li>
+	  <li>(GHSA-fwhm-jj7c-mx7v): deep NO_COMPRESSION scanline short sample
+	  data disclosure</li>
+	  <li>(GHSA-7hgm-jxjc-6hgg): NO_COMPRESSION scanline short chunk
+	  uninitialized pixel disclosure</li>
+	  <li>CVE-2026-68515 (GHSA-gjf7-wjjw-xq56): exrmultiview subsampled
+	  union heap OOB write</li>
+	  <li>(GHSA-fhfq-mv64-6q4j): OpenEXR rawPixelDataToBuffer negative
+	  size heap OOB write</li>
+	  <li>(GHSA-mqmw-xv8w-5jh4): OpenEXRCore channel-list setters accept
+	  NULL entries with nonzero channel count</li>
+	  <li>(GHSA-29q6-4p2c-77qq): OpenEXRCore exr_attr_set_preview()
+	  accepts NULL rgba for nonzero preview size</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-68515</cvename>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-prr3-4q3r-hmf3</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-9c7r-mp54-x46f</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-m5cq-cx25-qw53</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-7828-c4f6-7v6p</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-cx6p-vjc6-3php</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-r24r-74rc-588f</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-wrw5-mm52-r3h8</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-h56j-j82x-w3fp</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-wwx8-2v36-rhr8</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-38j8-88v6-jrm7</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-r864-gwqv-q2hp</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-fwhm-jj7c-mx7v</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-7hgm-jxjc-6hgg</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-gjf7-wjjw-xq56</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-fhfq-mv64-6q4j</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-mqmw-xv8w-5jh4</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-29q6-4p2c-77qq</url>
+    </references>
+    <dates>
+      <discovery>2026-08-07</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fe0241fd-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.4.15</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.4.15</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>(GHSA-rmgv-rm47-38g3): Unvalidated manifestEntries count in
+	  IDManifest::init causes unbounded memory allocation</li>
+	  <li>(GHSA-5j5m-22wr-mhc6): Unvalidated _uncompressedDataSize in
+	  IDManifest allows unbounded memory allocation from a 343-byte
+	  file</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-rmgv-rm47-38g3</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-5j5m-22wr-mhc6</url>
+    </references>
+    <dates>
+      <discovery>2026-09-03</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fe0243e4-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.4.17</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.4.17</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>(GHSA-fp76-2fh4-4xww): Uncontrolled Resource Consumption and
+	  O(N^2) Processing Overhead via Unbounded Multipart Header
+	  Parsing</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-fp76-2fh4-4xww</url>
+    </references>
+    <dates>
+      <discovery>2026-10-31</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="fe024594-053a-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- vulnerabilities fixed in 3.5.2</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.5.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>(GHSA-7qg8-w3rj-qxx9): OpenEXR tiled EXR output-size wrap causes
+	  out-of-bounds read in unpack_32bit</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-7qg8-w3rj-qxx9</url>
+    </references>
+    <dates>
+      <discovery>2026-10-05</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8d25ee99-0533-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- header parser and RgbaLut vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><lt>3.5.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>GHSA-v9wm-q6j9-rv98: attribute validation failures in the
+	  OpenEXRCore header parser leave the parser misaligned, letting a
+	  crafted file override required attributes while exr_start_read
+	  reports success.</li>
+	  <li>GHSA-3x49-wv37-9m4h: signed integer overflow of the data window
+	  origin in RgbaLut::apply.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-v9wm-q6j9-rv98</url>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-3x49-wv37-9m4h</url>
+    </references>
+    <dates>
+      <discovery>2026-11-24</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8d25f29b-0533-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- DWA encoder heap data disclosure</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><ge>3.1.8</ge><lt>3.5.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>GHSA-rc74-xjxc-8gfq: the DWA encoder Huffman fallback copies the
+	  buffer capacity instead of the data length, leaking stale heap
+	  bytes into output files.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-rc74-xjxc-8gfq</url>
+    </references>
+    <dates>
+      <discovery>2026-11-24</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8d25f59a-0533-11f2-ac56-280c50a13ad8">
+    <topic>OpenEXR -- deep scanline sample count heap out-of-bounds read</topic>
+    <affects>
+      <package>
+	<name>openexr</name>
+	<range><ge>3.3.0</ge><lt>3.5.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The OpenEXR project reports:</p>
+	<ul>
+	  <li>GHSA-54mf-6gmg-pr4v: an integer overflow in the deep scanline
+	  sample count copy causes a heap out-of-bounds read.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-54mf-6gmg-pr4v</url>
+    </references>
+    <dates>
+      <discovery>2026-11-24</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="5344faab-0534-11f2-ac56-280c50a13ad8">
     <topic>libsndfile -- multiple vulnerabilities</topic>
     <affects>

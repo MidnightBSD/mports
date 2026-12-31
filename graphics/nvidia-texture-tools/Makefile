@@ -1,5 +1,6 @@
 PORTNAME=	nvidia-texture-tools
 PORTVERSION=	2.1.2
+PORTREVISION=	1
 CATEGORIES=	graphics
 
 MAINTAINER=	ports@MidnightBSD.org
