@@ -7,6 +7,11 @@ you update your ports collection, before attempting any port upgrades.
 	ssl=openssl (3.5 LTS) and rebuild all ports that depend on OpenSSL,
 	as libcrypto.so.18 goes away.
 
+	The FIPS option of security/openssl40 is now off by default, because the
+	provider it builds is not FIPS 140-3 validated. If you use the FIPS
+	provider, rebuild the port with FIPS enabled before upgrading your
+	package.
+
 20261024:
 	textproc/quickwit has been updated from 0.8.2 to 0.9.3. Before
 	starting 0.9, back up the metastore and stop all 0.8.x nodes;
