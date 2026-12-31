@@ -1,6 +1,5 @@
 PORTNAME=	mbedtls
-DISTVERSION=	3.6.3
-PORTREVISION=	1
+DISTVERSION=	3.6.8
 CATEGORIES=	security devel
 MASTER_SITES=	https://github.com/Mbed-TLS/${PORTNAME}/releases/download/${DISTNAME}/
 PKGNAMESUFFIX=	3
