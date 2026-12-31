@@ -1,6 +1,5 @@
 PORTNAME=	wolfssh
-PORTVERSION=	1.4.18
-PORTREVISION=	2
+PORTVERSION=	1.7.0
 CATEGORIES=	security
 MASTER_SITES=	https://www.wolfssl.com/
 

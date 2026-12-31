@@ -6,6 +6,7 @@ include/wolfssh/error.h
 include/wolfssh/keygen.h
 include/wolfssh/log.h
 include/wolfssh/misc.h
+include/wolfssh/pbkdf-bcrypt.h
 include/wolfssh/port.h
 include/wolfssh/settings.h
 include/wolfssh/ssh.h
@@ -16,5 +17,5 @@ include/wolfssh/wolfscp.h
 include/wolfssh/wolfsftp.h
 lib/libwolfssh.a
 lib/libwolfssh.so
-lib/libwolfssh.so.7
-lib/libwolfssh.so.7.10.0
+lib/libwolfssh.so.18
+lib/libwolfssh.so.18.4.0
