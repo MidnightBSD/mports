@@ -15142,10 +15142,8 @@ share/man/man1/ruby%%RUBY_SUFFIX%%.1.gz
 @dir include/ruby-%%RUBY_VER%%
 @dir %%RUBY_VENDORARCHLIBDIR%%
 @dir %%RUBY_VENDORLIBDIR%%
-@dir lib/ruby/vendor_ruby
 @dir %%RUBY_SITEARCHLIBDIR%%
 @dir %%RUBY_SITELIBDIR%%
-@dir lib/ruby/site_ruby
 @dir %%RUBY_LIBDIR%%/io/console
 @dir %%RUBY_LIBDIR%%/io
 @dir %%RUBY_LIBDIR%%/syntax_suggest/capture
@@ -15249,7 +15247,6 @@ share/man/man1/ruby%%RUBY_SUFFIX%%.1.gz
 @dir %%RUBY_LIBDIR%%/did_you_mean/core_ext
 @dir %%RUBY_LIBDIR%%/did_you_mean
 @dir %%RUBY_LIBDIR%%
-@dir lib/ruby
 %%DOCS%%@dir %%RUBY_DOCDIR%%/contributing
 %%DOCS%%@dir %%RUBY_DOCDIR%%/matchdata
 %%DOCS%%@dir %%RUBY_DOCDIR%%/string
@@ -16569,4 +16566,3 @@ share/man/man1/ruby%%RUBY_SUFFIX%%.1.gz
 %%RDOC%%@dir %%RUBY_RIDIR%%
 %%RDOC%%@dir %%RUBY_SITERIDIR%%
 %%RDOC%%@dir share/ri/%%RUBY_VER%%
-%%RDOC%%@dir share/ri

@@ -207,6 +207,6 @@ post-install-EXAMPLES-on:
 	(cd ${WRKSRC}/sample/ && ${COPYTREE_SHARE} . ${FAKE_DESTDIR}${RUBY_EXAMPLESDIR}/)
 
 do-test:
-	cd ${WRKSRC} && ${MAKE_CMD} test
+	cd ${WRKSRC} && ${MAKE_CMD} ${MAKE_ARGS} test
 
 .include <bsd.port.post.mk>
