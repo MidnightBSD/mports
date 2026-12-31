@@ -10,4 +10,16 @@ Most users will use the signatures from the OWASP Core Rule Set (CRS).
 For configuration instructions, see %%DOCSDIR%%/README.
 EOM
 }
+{ type: upgrade
+  maximum_version: "2.9.16"
+  message: <<EOM
+ModSecurity 2.9.17 is a security release which changes how requests are
+parsed, and some multipart and XML requests accepted before are now
+rejected.  Several of the fixes are only enforced by rules in
+modsecurity.conf-recommended (for example 200005 and 200016).  An existing
+%%ETCDIR%%/modsecurity.conf is not modified, so compare it with
+%%ETCDIR%%/modsecurity.conf.sample and merge the changes.
+See https://github.com/owasp-modsecurity/ModSecurity/blob/v2.9.17/CHANGES
+EOM
+}
 ]

@@ -19,7 +19,7 @@ OWASP CRS repository right now is to use Git. Let's make a directory
 for all our ModSecurity related stuff, and clone the CRS repository
 under it.
 
-  pkg install git
+  mport install git
   cd %%ETCDIR%%
   git clone https://github.com/coreruleset/coreruleset.git
   cp coreruleset/crs-setup.conf.example \

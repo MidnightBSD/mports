@@ -75,6 +75,210 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="acf8e49b-0532-11f2-ac56-280c50a13ad8">
+    <topic>ModSecurity -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>ap24-mod_security</name>
+	<range><lt>2.9.17</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The ModSecurity project reports:</p>
+	<blockquote cite="https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.17">
+	  <ul>
+	    <li>Many ways to bypass rules through the multipart, XML, JSON and cookie parsers and through transformation functions.</li>
+	    <li>Remotely triggerable excessive CPU and memory use, leading to denial of service.</li>
+	    <li>Out of bounds memory access and disclosure of uninitialised memory through t:base64DecodeExt, t:sqlHexDecode and FULL_REQUEST.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-2292-qq94-gv8r</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-28fm-c3cp-5cjf</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-2x73-pmqm-jpgv</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-44j9-r678-m47c</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-4678-fgqf-c58f</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-4mh4-w2xj-wwww</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-5cpf-29xh-23wq</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-6g2j-2436-v8x8</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-6wxm-vhjj-458r</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-6xv7-6fhc-jqxq</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-7fm7-grqq-f9x2</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-7q3j-r64m-8gqp</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-7r28-pqff-qxvx</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-7wg3-v37m-47p2</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-82g5-vc3j-xfr5</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-872r-g866-gv4x</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-8rq3-g9vg-2xpf</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-8xhq-p394-q6fp</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-925v-h679-9fj7</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-96jg-6hw7-88gr</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-9cv2-877h-9hmm</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-9rc3-6x6f-c8qw</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-c443-868w-r7xf</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-f2wv-xwh6-49f2</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-fh6q-524m-g494</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-g2cc-j69w-g935</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-g6w5-g5v7-94m5</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-g946-5f24-9jg5</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-gcgf-7qg8-hwjx</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-h65g-m8gh-93gx</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-hjm5-7qww-m57w</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-m5gx-rm2g-vhx4</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-m9rq-hfm2-6m49</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-mm72-hhwm-8428</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-p5fg-5854-5gfr</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-q89h-47fr-hq24</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-q9c9-2475-2qhx</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-qgf7-g997-9888</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-r2fc-q8vq-3p5r</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-rc8j-45h6-f49q</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-rgrg-m6jp-jjcg</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-rhcj-369w-cjx7</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-v36c-6mp3-f3p9</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-vf79-45vc-rm83</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-vfrh-2w66-6rp2</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-wmv5-gp2j-p998</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-wwwj-74pc-mqg6</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-x7fw-2fmw-2rgh</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-xwvh-5rj8-3772</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-xxww-r6jm-qh9p</url>
+    </references>
+    <dates>
+      <discovery>2026-12-21</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="acf8e784-0532-11f2-ac56-280c50a13ad8">
+    <topic>ModSecurity -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>ap24-mod_security</name>
+	<range><lt>2.9.16</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The ModSecurity project reports:</p>
+	<blockquote cite="https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v2.9.16">
+	  <ul>
+	    <li>Use-after-free, out of bounds memory access, double free and NULL pointer dereference errors allowing remote crashes of Apache processes.</li>
+	    <li>Disclosure of variables and environment through redirect targets which are macro expanded twice.</li>
+	    <li>Rule bypasses and remotely triggerable excessive CPU and memory use.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-269h-m99f-jggq</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-2wgm-6fw5-w2jj</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-367x-ppw2-2mrv</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-3968-x6q8-p2hf</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-3p8c-f4gh-qmr2</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-3pxc-86jm-rhmj</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-4hvv-h853-6gpm</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-577v-7m83-pq35</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-686g-x7hq-qvqf</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-6x99-5c86-65vm</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-9qx2-v93v-6hh8</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-c6wv-j462-v962</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-cp56-gqwv-m4vq</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-fh6q-9qf9-qj72</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-gqr8-pcqh-5qrg</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-gxgv-4gmx-22mh</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-hhp7-5f32-7h29</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-hp3h-r9fj-3r97</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-j87m-vm3f-93p4</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-jfmr-g9mh-q72j</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-jwhj-jp4f-rq9j</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-m2x3-5856-wpc4</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-p2ph-88xv-4v43</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-pcw6-96vh-8cj4</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-q75x-f9fj-wfrh</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-q8jp-jrgg-wq7w</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-qj4c-fqw9-v2fj</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-vcj8-7765-996h</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-vqfv-73j7-qw33</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-w2c5-99hf-xvc4</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-w3r8-946w-f7c2</url>
+    </references>
+    <dates>
+      <discovery>2026-12-14</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="acf8e934-0532-11f2-ac56-280c50a13ad8">
+    <topic>ModSecurity -- rule bypass and TLS verification vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>ap24-mod_security</name>
+	<range><lt>2.9.15</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The ModSecurity project reports:</p>
+	<blockquote cite="https://github.com/owasp-modsecurity/ModSecurity/blob/v2.9.15/CHANGES">
+	  <ul>
+	    <li>CVE-2026-61812: t:htmlEntityDecode does not decode all ASCII named HTML entities.</li>
+	    <li>CVE-2026-159001: t:base64DecodeExt discards the whole value on malformed padding.</li>
+	    <li>CVE-2026-104259: t:removeComments fails to strip adjacent comments.</li>
+	    <li>CVE-2026-104269: the multipart filename* parameter bypasses file name rules.</li>
+	    <li>CVE-2026-61813: incorrect TLS host name verification when downloading remote rules.</li>
+	  </ul>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-61812</cvename>
+      <cvename>CVE-2026-159001</cvename>
+      <cvename>CVE-2026-104259</cvename>
+      <cvename>CVE-2026-104269</cvename>
+      <cvename>CVE-2026-61813</cvename>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-cxqf-vgrr-xxrv</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-4j47-8qcr-jf59</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-qrch-pjfr-9g47</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-5pww-8rfg-9crf</url>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-2vqc-36qp-ccmw</url>
+    </references>
+    <dates>
+      <discovery>2026-09-30</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="acf8e9fe-0532-11f2-ac56-280c50a13ad8">
+    <topic>ModSecurity -- cross site scripting and source code disclosure</topic>
+    <affects>
+      <package>
+	<name>ap24-mod_security</name>
+	<range><lt>2.9.12</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The ModSecurity project reports:</p>
+	<blockquote cite="https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-cg44-9m43-3f9v">
+	  <p>Insufficient handling of return values can lead to cross site
+	  scripting and source code disclosure.</p>
+	</blockquote>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-54571</cvename>
+      <url>https://github.com/owasp-modsecurity/ModSecurity/security/advisories/GHSA-cg44-9m43-3f9v</url>
+    </references>
+    <dates>
+      <discovery>2025-08-05</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="5e489224-f96d-495e-88d7-2a9e9b4a08ae">
     <topic>ruby -- multiple vulnerabilities in the resolv gem</topic>
     <affects>

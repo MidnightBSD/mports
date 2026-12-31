@@ -1,6 +1,5 @@
 PORTNAME=	mod_security
-PORTVERSION=	2.9.10
-PORTREVISION=	2
+PORTVERSION=	2.9.17
 DISTVERSIONPREFIX=	v
 CATEGORIES=	www security
 PKGNAMEPREFIX=	${APACHE_PKGNAMEPREFIX}
@@ -20,13 +19,17 @@ LIB_DEPENDS+=	libpcre2-8.so:devel/pcre2 \
 		libgdbm.so:databases/gdbm \
 		libexpat.so:textproc/expat2
 
-USES=		apache bdb:18 gnome perl5 pkgconfig shebangfix autoreconf libtool:build
+USES=		apache bdb:18 cpe gnome perl5 pkgconfig shebangfix autoreconf libtool:build
 USE_GITHUB=	yes
 GH_ACCOUNT=	owasp-modsecurity
 GH_PROJECT=	ModSecurity
+GH_TUPLE=	libinjection:libinjection:40946c5:libinjection/apache2/others/libinjection
 USE_GNOME=	libxml2
 GNU_CONFIGURE=	yes
 SHEBANG_FILES=	tools/rules-updater.pl.in mlogc/mlogc-batch-load.pl.in
+CPE_VENDOR=	owasp
+CPE_PRODUCT=	modsecurity
+
 perl_OLD_CMD=	@PERL@
 
 CONFIGURE_TARGET=	${ARCH}-portbld-freebsd12.4
