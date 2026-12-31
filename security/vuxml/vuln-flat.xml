@@ -75,6 +75,68 @@ Notes:
   * Do not forget port variants (linux-f10-libxml2, libxml2, etc.)
 -->
 <vuxml xmlns="http://www.vuxml.org/apps/vuxml-1">
+  <vuln vid="5344faab-0534-11f2-ac56-280c50a13ad8">
+    <topic>libsndfile -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>libsndfile</name>
+	<range><lt>1.2.2.20261224</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The CVE records and libsndfile upstream describe the following
+	  issues:</p>
+	<ul>
+	  <li>CVE-2024-50612: An out-of-bounds read when closing an Ogg
+	    Vorbis file opened for writing, because a header write error was
+	    not checked.</li>
+	  <li>CVE-2024-50613: A reachable assertion when encoding non-finite
+	    or out-of-range floating point samples to MP3.</li>
+	  <li>CVE-2025-52194: An undefined float to integer conversion of the
+	    sample rate in IRCAM headers. It was reported as a buffer
+	    overflow; upstream found no memory corruption.</li>
+	  <li>CVE-2025-56226: A memory leak in the MP3 encoder
+	    initialization.</li>
+	  <li>CVE-2026-37555: An integer overflow of the frame count in the
+	    IMA ADPCM codec for WAV and W64 files.</li>
+	  <li>CVE-2026-88372: An integer overflow when parsing MAT4
+	    headers.</li>
+	  <li>CVE-2026-88386: Misaligned memory accesses when parsing
+	    headers, such as the WAV fmt chunk.</li>
+	  <li>CVE-2026-109828: A short WAV labl chunk copies uninitialized
+	    stack memory into a cue point name.</li>
+	  <li>CVE-2026-159355: A division by zero when a CAF file with zero
+	    channels is opened for reading and writing.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2024-50612</cvename>
+      <cvename>CVE-2024-50613</cvename>
+      <cvename>CVE-2025-52194</cvename>
+      <cvename>CVE-2025-56226</cvename>
+      <cvename>CVE-2026-37555</cvename>
+      <cvename>CVE-2026-88372</cvename>
+      <cvename>CVE-2026-88386</cvename>
+      <cvename>CVE-2026-109828</cvename>
+      <cvename>CVE-2026-159355</cvename>
+      <url>https://github.com/libsndfile/libsndfile/commit/4755f5bd</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/ecbccc2f</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/7ff854d1</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/d9a35ea0</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/3d63704f</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/c3faa5bb</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/474e4d32</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/1ccd2a18</url>
+      <url>https://github.com/libsndfile/libsndfile/commit/36198b8e</url>
+    </references>
+    <dates>
+      <discovery>2024-10-27</discovery>
+      <entry>2026-12-31</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="acf8e49b-0532-11f2-ac56-280c50a13ad8">
     <topic>ModSecurity -- multiple vulnerabilities</topic>
     <affects>
