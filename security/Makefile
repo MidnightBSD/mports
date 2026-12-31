@@ -140,6 +140,7 @@
     SUBDIR += mhash
     SUBDIR += mate-pam-helper
     SUBDIR += minisign
+    SUBDIR += mullvad-vpn
     SUBDIR += munge
     SUBDIR += nebula
     SUBDIR += nettle

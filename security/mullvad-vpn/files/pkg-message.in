@@ -1,0 +1,66 @@
+[
+{ type: install
+  message: <<EOM
+This port has not yet been tested for traffic leaks on MidnightBSD. Do not
+rely on it where a leak would put you at risk.
+
+Enable and start the service, then log in and connect:
+
+  sysrc mullvad_daemon_enable=YES
+  service mullvad_daemon start
+  mullvad account login
+  mullvad connect
+
+While connected, all other traffic is blocked, including the local network
+and SSH sessions from there. To allow the local network, run:
+
+  mullvad lan set allow
+
+To start a program outside the tunnel, run:
+
+  mullvad-exclude program
+
+This does not work for programs that are already running, and ping(8) is
+blocked for excluded programs.
+
+If you use pf(4), add this line to pf.conf(5) in front of all other filter
+rules:
+
+  anchor "mullvad"
+
+Without it, the kill switch is open for up to one second whenever your rules
+are reloaded, and during boot until the daemon is running.
+
+The kill switch does not cover interfaces with "set skip", and traffic that
+matches a "nat pass" or "rdr pass" rule.
+
+The daemon changes the configuration of the running system:
+
+  - It loads and enables pf(4), and adds its anchor in front of the filter
+    rules that are loaded.
+  - If the rules cannot be extended, it replaces all filter rules with the
+    anchor. /etc/pf.conf is loaded again when you disconnect. Rules that
+    were only loaded at run time are lost.
+  - It adds a routing table (net.fibs) for mullvad-exclude, which stays until
+    the system is restarted.
+  - It sets the DNS servers with resolvconf(8).
+
+The leak checker of the daemon, which tests for leaks while connected, is not
+implemented on MidnightBSD. It never reports anything.
+
+Tunnel interfaces of the daemon are in the interface group "mullvad-vpn".
+Do not add other interfaces to that group, the daemon destroys them.
+EOM
+}
+{ type: remove
+  message: <<EOM
+If traffic is still blocked, restart the system or run:
+
+  pfctl -a mullvad -F rules
+
+If your own pf(4) rules are missing, load them again with "service pf reload".
+
+The settings and the login remain in %%PREFIX%%/etc/mullvad-vpn.
+EOM
+}
+]
