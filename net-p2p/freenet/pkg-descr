@@ -1,0 +1,7 @@
+Freenet is a peer-to-peer platform for decentralized, censorship-resistant
+applications.  This port provides freenet-core, the node written in Rust, which
+runs WebAssembly contracts and delegates and exposes a local HTTP/WebSocket
+client API for applications.
+
+This is not the Java software formerly called Freenet, which is now developed
+as Hyphanet.  The two are unrelated networks and cannot talk to each other.
