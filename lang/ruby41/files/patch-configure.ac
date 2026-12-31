@@ -1,0 +1,88 @@
+--- configure.ac.orig
++++ configure.ac
+@@ -1497,7 +1497,7 @@
+ AC_CHECK_HEADERS(stdckdint.h)
+ AC_CHECK_HEADERS(stdatomic.h)
+ 
+-AS_CASE("$target_cpu", [x64|x86_64|[i[3-6]86*]], [
++AS_CASE("$target_cpu", [amd64|x64|x86_64|[i[3-6]86*]], [
+   AC_CHECK_HEADERS(x86intrin.h)
+ ])
+ RUBY_UNIVERSAL_CHECK_HEADER([x86_64, i386], x86intrin.h)
+@@ -2786,13 +2786,13 @@
+         [loongarch64-linux*], [
+             coroutine_type=loongarch64
+         ],
+-        [x86_64-freebsd*], [
++        [x86_64-freebsd*|x86_64-midnightbsd*|amd64-midnightbsd*], [
+             coroutine_type=amd64
+         ],
+-        [i386-freebsd*], [
++        [i386-freebsd*|i386-midnightbsd*], [
+             coroutine_type=x86
+         ],
+-        [aarch64-freebsd*], [
++        [aarch64-freebsd*|aarch64-midnightbsd*], [
+             coroutine_type=arm64
+         ],
+         [powerpc64-freebsd*], [
+@@ -2801,7 +2801,7 @@
+         [powerpc64le-freebsd*], [
+             coroutine_type=ppc64le
+         ],
+-        [riscv64-freebsd*], [
++        [riscv64-freebsd*|riscv64-midnightbsd*], [
+             coroutine_type=riscv64
+         ],
+         [arm*-freebsd*], [
+@@ -3196,10 +3196,10 @@
+ 			    LDFLAGS="$LDFLAGS -Wl,-export-dynamic"
+ 			])
+ 			rb_cv_dlopen=yes],
+-	[freebsd*|dragonfly*], [
++	[freebsd*|dragonfly*|midnightbsd*], [
+ 			: ${LDSHARED='$(CC) -shared'}
+ 			LDFLAGS="$LDFLAGS -rdynamic"
+-			DLDFLAGS="$DLDFLAGS "'-Wl,-soname,$@'
++			DLDFLAGS="$DLDFLAGS "'-Wl,-E'
+ 			rb_cv_dlopen=yes],
+ 	[openbsd*], [	: ${LDSHARED='$(CC) -shared ${CCDLFLAGS}'}
+ 			LDFLAGS="$LDFLAGS -Wl,-E"
+@@ -3644,9 +3644,10 @@
+ 	    LIBRUBY_RELATIVE=yes
+ 	])
+ 	],
+-    [freebsd*|dragonfly*], [
++    [freebsd*|dragonfly*|midnightbsd*], [
+ 	LIBRUBY_SO='lib$(RUBY_SO_NAME).$(SOEXT).$(MAJOR)$(MINOR)'
+ 	LIBRUBY_SONAME='$(LIBRUBY_SO)'
++	RUBY_APPEND_OPTIONS(LIBRUBY_DLDFLAGS, ['-Wl,-soname,${LIBRUBY_SO}'])
+ 	AS_IF([test "$load_relative" = yes], [
+ 	    libprefix="'\$\$ORIGIN${relative_libprefix}'"
+ 	    LIBRUBY_RPATHFLAGS="-Wl,-rpath,${libprefix}"
+@@ -3905,7 +3906,7 @@
+     AC_MSG_CHECKING([whether ${RUSTC} works for YJIT])
+     AS_CASE(["$target_cpu"],
+         [arm64|aarch64], [JIT_TARGET_ARCH=aarch64],
+-        [x86_64], [JIT_TARGET_ARCH=x86_64],
++        [amd64|x86_64], [JIT_TARGET_ARCH=x86_64],
+     )
+     dnl Fails in case rustc target doesn't match ruby target.
+     dnl Can happen on Rosetta, for example.
+@@ -3930,7 +3931,7 @@
+         [arm64-*linux*|aarch64-*linux*|x86_64-*linux*], [
+             JIT_TARGET_OK=yes
+         ],
+-        [arm64-*bsd*|aarch64-*bsd*|x86_64-*bsd*], [
++        [arm64-*bsd*|aarch64-*bsd*|amd64-*bsd*|x86_64-*bsd*], [
+             JIT_TARGET_OK=yes
+         ]
+     )
+@@ -4543,6 +4544,7 @@
+         arch="${target_cpu}-mingw-ucrt"
+     ], [
+         arch="${target_cpu}-${target_os}"
++	AS_CASE(["$target_cpu-$target_os"], [x86_64-freebsd*],[arch=amd64-${target_os}])
+     ])
+     AC_DEFINE_UNQUOTED(RUBY_PLATFORM, "$arch")
+ 
