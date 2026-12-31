@@ -623,7 +623,6 @@ proxydeps_suggest_uses() {
 	# When updating this, please also update the versions list in
 	# default-versions.mk and ssl.mk!
 	elif [ ${pkg} = "security/openssl" \
-	  -o ${pkg} = "security/openssl36" \
 	  -o ${pkg} = "security/libressl" \
 	  ]; then
 		warn "you need USES=ssl"
