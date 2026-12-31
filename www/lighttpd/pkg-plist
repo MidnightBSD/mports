@@ -51,7 +51,7 @@ lib/lighttpd/mod_webdav.so
 lib/lighttpd/mod_wstunnel.so
 %%WOLFSSL%%lib/lighttpd/mod_wolfssl.so
 share/man/man8/lighttpd.8.gz
-%%KRB5%%share/man/man8/lighttpd-angel.8.gz
+share/man/man8/lighttpd-angel.8.gz
 sbin/lighttpd
 sbin/lighttpd-angel
 @dir %%WWWDIR%%
