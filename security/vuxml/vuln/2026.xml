@@ -1,3 +1,728 @@
+  <vuln vid="5e489224-f96d-495e-88d7-2a9e9b4a08ae">
+    <topic>ruby -- multiple vulnerabilities in the resolv gem</topic>
+    <affects>
+      <package>
+	<name>ruby</name>
+	<range><lt>3.3.13,1</lt></range>
+	<range><ge>3.4.0,1</ge><lt>3.4.11,1</lt></range>
+	<range><ge>4.0.0,1</ge><lt>4.0.7,1</lt></range>
+      </package>
+      <package>
+	<name>ruby32</name>
+	<range><lt>3.3,1</lt></range>
+      </package>
+      <package>
+	<name>ruby33</name>
+	<range><lt>3.3.13,1</lt></range>
+      </package>
+      <package>
+	<name>ruby34</name>
+	<range><lt>3.4.11,1</lt></range>
+      </package>
+      <package>
+	<name>ruby40</name>
+	<range><lt>4.0.7,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Ruby project reports vulnerabilities in the resolv
+	library bundled with Ruby:</p>
+	<ul>
+	  <li>CVE-2026-80212: decoding DNS responses with unknown record
+	  types or SvcParamKeys permanently creates new classes, so a
+	  malicious or spoofed server can exhaust memory.</li>
+	  <li>CVE-2026-80213: label lengths are not checked when
+	  encoding a query, so an over-long hostname can be sent as a
+	  different name than the one an application validated.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-80212</cvename>
+      <cvename>CVE-2026-80213</cvename>
+      <url>https://www.ruby-lang.org/en/news/2026/08/27/multiple-vulnerabilities-in-resolv/</url>
+    </references>
+    <dates>
+      <discovery>2026-08-27</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2bab2b72-0d88-4b1e-98d5-04182ef30f28">
+    <topic>ruby -- ERB deserialization guard bypass</topic>
+    <affects>
+      <package>
+	<name>ruby</name>
+	<range><lt>3.3.12,1</lt></range>
+	<range><ge>3.4.0,1</ge><lt>3.4.10,1</lt></range>
+	<range><ge>4.0.0,1</ge><lt>4.0.3,1</lt></range>
+      </package>
+      <package>
+	<name>ruby32</name>
+	<range><lt>3.3,1</lt></range>
+      </package>
+      <package>
+	<name>ruby33</name>
+	<range><lt>3.3.12,1</lt></range>
+      </package>
+      <package>
+	<name>ruby34</name>
+	<range><lt>3.4.10,1</lt></range>
+      </package>
+      <package>
+	<name>ruby40</name>
+	<range><lt>4.0.3,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Ruby project reports that ERB#def_method, ERB#def_module
+	and ERB#def_class in the bundled erb library evaluate template
+	source without the guard against deserialized objects. An
+	application that calls Marshal.load on untrusted data with erb
+	and ActiveSupport loaded is open to arbitrary code
+	execution.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-41316</cvename>
+      <url>https://www.ruby-lang.org/en/news/2026/04/21/erb-cve-2026-41316/</url>
+      <url>https://github.com/ruby/erb/security/advisories/GHSA-q339-8rmv-2mhv</url>
+    </references>
+    <dates>
+      <discovery>2026-04-21</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="60030bf6-f425-46aa-8a2b-e2e41d355cb8">
+    <topic>ruby -- buffer overflow in Zlib::GzipReader</topic>
+    <affects>
+      <package>
+	<name>ruby</name>
+	<range><lt>3.2.11,1</lt></range>
+	<range><ge>3.3.0,1</ge><lt>3.3.11,1</lt></range>
+	<range><ge>3.4.0,1</ge><lt>3.4.9,1</lt></range>
+	<range><ge>4.0.0,1</ge><lt>4.0.2,1</lt></range>
+      </package>
+      <package>
+	<name>ruby32</name>
+	<range><lt>3.2.11,1</lt></range>
+      </package>
+      <package>
+	<name>ruby33</name>
+	<range><lt>3.3.11,1</lt></range>
+      </package>
+      <package>
+	<name>ruby34</name>
+	<range><lt>3.4.9,1</lt></range>
+      </package>
+      <package>
+	<name>ruby40</name>
+	<range><lt>4.0.2,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Ruby project reports that the zstream_buffer_ungets
+	function in the bundled zlib library does not ensure enough
+	capacity before moving existing data, which can corrupt
+	memory.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-27820</cvename>
+      <url>https://www.ruby-lang.org/en/news/2026/03/05/buffer-overflow-zlib-cve-2026-27820/</url>
+    </references>
+    <dates>
+      <discovery>2026-03-05</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="46593928-a284-40e5-a8bf-28407c01a8fb">
+    <topic>ruby -- use-after-free in getaddrinfo timeout handling</topic>
+    <affects>
+      <package>
+	<name>ruby</name>
+	<range><ge>4.0.0,1</ge><lt>4.0.5,1</lt></range>
+      </package>
+      <package>
+	<name>ruby40</name>
+	<range><lt>4.0.5,1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Ruby project reports a race condition in the timeout
+	cancellation path of getaddrinfo. A remote attacker who can
+	delay DNS responses near the timeout may cause the Ruby process
+	to use freed memory and crash.</p>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-46727</cvename>
+      <url>https://www.ruby-lang.org/en/news/2026/05/20/getaddrinfo-cve-2026-46727/</url>
+    </references>
+    <dates>
+      <discovery>2026-05-20</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="31f588a7-fec5-469a-9090-ab55e8ef9227">
+    <topic>mbedtls3 -- multiple vulnerabilities fixed in 3.6.4</topic>
+    <affects>
+      <package>
+	<name>mbedtls3</name>
+	<range><lt>3.6.4</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Mbed TLS security advisories report:</p>
+	<ul>
+	  <li>Race condition in AESNI support detection
+	  (CVE-2025-52496)</li>
+	  <li>Heap buffer under-read when parsing PEM-encrypted material
+	  (CVE-2025-52497)</li>
+	  <li>Unchecked return value in LMS verification allows
+	  signature bypass (CVE-2025-49600)</li>
+	  <li>Out-of-bounds read in mbedtls_lms_import_public_key()
+	  (CVE-2025-49601)</li>
+	  <li>Timing side-channel in block cipher decryption with PKCS#7
+	  padding (CVE-2025-49087)</li>
+	  <li>NULL pointer dereference after using
+	  mbedtls_asn1_store_named_data() (CVE-2025-48965)</li>
+	  <li>Misleading memory management in
+	  mbedtls_x509_string_to_names() (CVE-2025-47917)</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-52496</cvename>
+      <cvename>CVE-2025-52497</cvename>
+      <cvename>CVE-2025-49600</cvename>
+      <cvename>CVE-2025-49601</cvename>
+      <cvename>CVE-2025-49087</cvename>
+      <cvename>CVE-2025-48965</cvename>
+      <cvename>CVE-2025-47917</cvename>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-1/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-2/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-3/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-4/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-5/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-6/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-7/</url>
+    </references>
+    <dates>
+      <discovery>2025-06-30</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="61179361-8368-473d-8e07-faee978ca87d">
+    <topic>mbedtls3 -- multiple vulnerabilities fixed in 3.6.5</topic>
+    <affects>
+      <package>
+	<name>mbedtls3</name>
+	<range><lt>3.6.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Mbed TLS security advisories report:</p>
+	<ul>
+	  <li>Padding oracle through timing of cipher error reporting
+	  (CVE-2025-59438)</li>
+	  <li>Side channel in RSA key generation and operations
+	  (SSBleed, M-Step) (CVE-2025-54764)</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-59438</cvename>
+      <cvename>CVE-2025-54764</cvename>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-10-invalid-padding-error/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-10-ssbleed-mstep/</url>
+    </references>
+    <dates>
+      <discovery>2025-10-15</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="4d42aac9-f6c3-43e6-b71f-33dff12d51e3">
+    <topic>mbedtls3 -- multiple vulnerabilities fixed in 3.6.7</topic>
+    <affects>
+      <package>
+	<name>mbedtls3</name>
+	<range><lt>3.6.7</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Mbed TLS security advisories report:</p>
+	<ul>
+	  <li>ChaCha20 counter overflow can reuse keystream
+	  (CVE-2026-50584)</li>
+	  <li>Side channel leak in ECC optimized modp
+	  (CVE-2026-54435)</li>
+	  <li>Extended master secret calculation failure ignored
+	  (CVE-2026-50581)</li>
+	  <li>Heap corruption with early renegotiation after corrupted
+	  record in DTLS (CVE-2026-50713)</li>
+	  <li>Ignored TLS 1.3 resumption secret derivation error
+	  (CVE-2026-50640)</li>
+	  <li>PKCS7 signed data verification accepts weak hash
+	  algorithms (no CVE assigned)</li>
+	  <li>Possible buffer overflow in mbedtls_ecdh_calc_secret()
+	  (CVE-2026-35336)</li>
+	  <li>A random generator fault can compromise TLS data integrity
+	  (CVE-2026-73064)</li>
+	  <li>Timing side-channel in RSA PKCS#1 v1.5 decryption
+	  (CVE-2026-50587)</li>
+	  <li>Signature algorithm restrictions not enforced on
+	  certificate chain (CVE-2026-54441)</li>
+	  <li>Incomplete context reset in mbedtls_ssl_session_reset()
+	  (CVE-2026-50585)</li>
+	  <li>Remote buffer overflow in TLS 1.2 ECDHE-PSK client
+	  handshake (CVE-2026-50580)</li>
+	  <li>Out-of-bounds read in TLS 1.2 EC J-PAKE ServerKeyExchange
+	  parsing (CVE-2026-50588)</li>
+	  <li>Information disclosure in TLS 1.2 NewSessionTicket
+	  (CVE-2026-50586)</li>
+	  <li>TLS 1.3 early data integrity failure due to buffered
+	  plaintext across key change (CVE-2026-73096)</li>
+	  <li>TLS 1.3 client accepts HelloRetryRequest selecting an
+	  unadvertised group (CVE-2026-25832)</li>
+	  <li>Use-after-free in mbedtls_pkcs7_free() when reusing a
+	  PKCS7 context (CVE-2026-50579)</li>
+	  <li>X.509 CA bit forgery via invalid basicConstraints
+	  extension (CVE-2026-49300)</li>
+	  <li>Out-of-bounds read when parsing a zero-length ECC public
+	  key (CVE-2026-50583)</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-50584</cvename>
+      <cvename>CVE-2026-54435</cvename>
+      <cvename>CVE-2026-50581</cvename>
+      <cvename>CVE-2026-50713</cvename>
+      <cvename>CVE-2026-50640</cvename>
+      <cvename>CVE-2026-35336</cvename>
+      <cvename>CVE-2026-73064</cvename>
+      <cvename>CVE-2026-50587</cvename>
+      <cvename>CVE-2026-54441</cvename>
+      <cvename>CVE-2026-50585</cvename>
+      <cvename>CVE-2026-50580</cvename>
+      <cvename>CVE-2026-50588</cvename>
+      <cvename>CVE-2026-50586</cvename>
+      <cvename>CVE-2026-73096</cvename>
+      <cvename>CVE-2026-25832</cvename>
+      <cvename>CVE-2026-50579</cvename>
+      <cvename>CVE-2026-49300</cvename>
+      <cvename>CVE-2026-50583</cvename>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-chacha20-counter-overflow-keystream-reuse/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-ecc-optimized-modp-side-channel/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-extended-master-secret-calculation-failure-ignored/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-heap-corruption-early-renegotiation-corrupted-dtls-record/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-ignored-tls13-resumption-secret-derivation-error/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-pkcs7-weak-hash-algorithms-accepted/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-possible-buffer-overflow-ecdh-calc-secret/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-random-generator-fault-tls-integrity/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-rsa-pkcs1-v15-decryption-timing-side-channel/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-signature-algorithm-restrictions-certificate-chain/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-ssl-session-reset-incomplete-context-reset/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls12-ecdhe-psk-client-buffer-overflow/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls12-ecjpake-serverkeyexchange-oob-read/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls12-newsessionticket-information-disclosure/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls13-early-data-integrity-failure-key-change/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls13-hrr-unadvertised-group/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-use-after-free-pkcs7-free-reused-context/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-x509-ca-bit-forgery-invalid-basicconstraints/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-zero-length-ecc-public-key-oob-read/</url>
+    </references>
+    <dates>
+      <discovery>2026-07-07</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8c9f7284-45ef-4d92-903f-87e881e836af">
+    <topic>mbedtls3 -- multiple vulnerabilities fixed in 3.6.8</topic>
+    <affects>
+      <package>
+	<name>mbedtls3</name>
+	<range><lt>3.6.8</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Mbed TLS security advisories report:</p>
+	<ul>
+	  <li>CRL append allocation failure can invalidate trusted
+	  revocation state (CVE-2026-90475)</li>
+	  <li>ECJPAKE serialization can write beyond undersized output
+	  buffers (CVE-2026-90469)</li>
+	  <li>Non-null-terminated output from mbedtls_x509_dn_gets
+	  (CVE-2026-115489)</li>
+	  <li>Secret-dependent branches in p256-m P-256 arithmetic
+	  (CVE-2026-93845)</li>
+	  <li>Unbounded iteration count in PKCS5/PKCS12
+	  (CVE-2026-50582)</li>
+	  <li>TLS 1.2 renegotiation can disclose memory during output
+	  buffer resize (CVE-2026-115488)</li>
+	  <li>Client-authentication bypass through cross-SNI session
+	  resumption (CVE-2026-93776)</li>
+	  <li>Spectre-PHT bypass of hardware AES and GCM
+	  (CVE-2026-115493)</li>
+	  <li>Spectre-PHT side channel in the cipher module
+	  (CVE-2026-93833)</li>
+	  <li>Spectre-PHT side channel in ECDSA (CVE-2026-93835)</li>
+	  <li>Spectre-PHT side channel in PSA ECC operations
+	  (CVE-2026-93842)</li>
+	  <li>TLS 1.3 HRR can bypass SNI-based client authentication
+	  (CVE-2026-116375)</li>
+	  <li>TLS client completes a TLS 1.3 handshake without secret
+	  keying material (CVE-2026-115490)</li>
+	  <li>Client impersonation using a TLS 1.3 ticket in TLS 1.2
+	  session resumption (CVE-2026-93831)</li>
+	  <li>TLS 1.2 server accepts client CertificateVerify algorithms
+	  outside configured sig_algs (CVE-2026-93777)</li>
+	  <li>TLS 1.3 session ticket rejection resource leak
+	  (CVE-2026-115491)</li>
+	  <li>TLS 1.3 transform setup resource leak
+	  (CVE-2026-93843)</li>
+	  <li>Use-after-free in TLS 1.2 clients in renegotiation with
+	  variable buffer length (CVE-2026-93844)</li>
+	  <li>Subject Alternative Name type confusion in certificate
+	  verification (CVE-2026-90470)</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2026-90475</cvename>
+      <cvename>CVE-2026-90469</cvename>
+      <cvename>CVE-2026-115489</cvename>
+      <cvename>CVE-2026-93845</cvename>
+      <cvename>CVE-2026-50582</cvename>
+      <cvename>CVE-2026-115488</cvename>
+      <cvename>CVE-2026-93776</cvename>
+      <cvename>CVE-2026-115493</cvename>
+      <cvename>CVE-2026-93833</cvename>
+      <cvename>CVE-2026-93835</cvename>
+      <cvename>CVE-2026-93842</cvename>
+      <cvename>CVE-2026-116375</cvename>
+      <cvename>CVE-2026-115490</cvename>
+      <cvename>CVE-2026-93831</cvename>
+      <cvename>CVE-2026-93777</cvename>
+      <cvename>CVE-2026-115491</cvename>
+      <cvename>CVE-2026-93843</cvename>
+      <cvename>CVE-2026-93844</cvename>
+      <cvename>CVE-2026-90470</cvename>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-crl-append-allocation-failure/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-ecjpake-buffer-overflow/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-mbedtls_x509_dn_gets-empty-sequence/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-p256m-secret-dependent-borrow-branches/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-pkcs5-pkcs12-iteration-count/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-resize-heartbleed/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-sni-session-resumption-authentication-bypass/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-aes-gcm/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-cipher-ccm/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-ecdsa/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-psa-load/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls-1-3-hrr-can-bypass-sni/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls-version-confusion/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls12-resumption-with-tls13-ticket/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls12-server-accepts-disallowed-certificate-verify-algorithms/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls13-session-ticket-memory-leak/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls13-transform-resource-leak/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-vbl_buffer_resize/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-wildcard-type-confusion/</url>
+    </references>
+    <dates>
+      <discovery>2026-11-16</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="56e8da9e-56c0-4d06-b966-aeaa02f8aca4">
+    <topic>mbedtls -- multiple vulnerabilities in the unsupported 2.28 branch</topic>
+    <affects>
+      <package>
+	<name>mbedtls</name>
+	<range><lt>3.0.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Mbed TLS security advisories list the 2.28 branch among
+	the affected versions for the following issues. That branch has
+	reached its end of life and has no fixed release for them.</p>
+	<ul>
+	  <li>Race condition in AESNI support detection
+	  (CVE-2025-52496)</li>
+	  <li>Heap buffer under-read when parsing PEM-encrypted material
+	  (CVE-2025-52497)</li>
+	  <li>NULL pointer dereference after using
+	  mbedtls_asn1_store_named_data() (CVE-2025-48965)</li>
+	  <li>Misleading memory management in
+	  mbedtls_x509_string_to_names() (CVE-2025-47917)</li>
+	  <li>Padding oracle through timing of cipher error reporting
+	  (CVE-2025-59438)</li>
+	  <li>Side channel in RSA key generation and operations
+	  (SSBleed, M-Step) (CVE-2025-54764)</li>
+	  <li>ChaCha20 counter overflow can reuse keystream
+	  (CVE-2026-50584)</li>
+	  <li>Side channel leak in ECC optimized modp
+	  (CVE-2026-54435)</li>
+	  <li>Extended master secret calculation failure ignored
+	  (CVE-2026-50581)</li>
+	  <li>Possible buffer overflow in mbedtls_ecdh_calc_secret()
+	  (CVE-2026-35336)</li>
+	  <li>Timing side-channel in RSA PKCS#1 v1.5 decryption
+	  (CVE-2026-50587)</li>
+	  <li>Signature algorithm restrictions not enforced on
+	  certificate chain (CVE-2026-54441)</li>
+	  <li>Incomplete context reset in mbedtls_ssl_session_reset()
+	  (CVE-2026-50585)</li>
+	  <li>Remote buffer overflow in TLS 1.2 ECDHE-PSK client
+	  handshake (CVE-2026-50580)</li>
+	  <li>Information disclosure in TLS 1.2 NewSessionTicket
+	  (CVE-2026-50586)</li>
+	  <li>X.509 CA bit forgery via invalid basicConstraints
+	  extension (CVE-2026-49300)</li>
+	  <li>CRL append allocation failure can invalidate trusted
+	  revocation state (CVE-2026-90475)</li>
+	  <li>Non-null-terminated output from mbedtls_x509_dn_gets
+	  (CVE-2026-115489)</li>
+	  <li>Unbounded iteration count in PKCS5/PKCS12
+	  (CVE-2026-50582)</li>
+	  <li>TLS 1.2 renegotiation can disclose memory during output
+	  buffer resize (CVE-2026-115488)</li>
+	  <li>Client-authentication bypass through cross-SNI session
+	  resumption (CVE-2026-93776)</li>
+	  <li>Spectre-PHT bypass of hardware AES and GCM
+	  (CVE-2026-115493)</li>
+	  <li>Spectre-PHT side channel in the cipher module
+	  (CVE-2026-93833)</li>
+	  <li>Spectre-PHT side channel in ECDSA (CVE-2026-93835)</li>
+	  <li>Spectre-PHT side channel in PSA ECC operations
+	  (CVE-2026-93842)</li>
+	  <li>TLS 1.2 server accepts client CertificateVerify algorithms
+	  outside configured sig_algs (CVE-2026-93777)</li>
+	  <li>Use-after-free in TLS 1.2 clients in renegotiation with
+	  variable buffer length (CVE-2026-93844)</li>
+	  <li>Subject Alternative Name type confusion in certificate
+	  verification (CVE-2026-90470)</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-52496</cvename>
+      <cvename>CVE-2025-52497</cvename>
+      <cvename>CVE-2025-48965</cvename>
+      <cvename>CVE-2025-47917</cvename>
+      <cvename>CVE-2025-59438</cvename>
+      <cvename>CVE-2025-54764</cvename>
+      <cvename>CVE-2026-50584</cvename>
+      <cvename>CVE-2026-54435</cvename>
+      <cvename>CVE-2026-50581</cvename>
+      <cvename>CVE-2026-35336</cvename>
+      <cvename>CVE-2026-50587</cvename>
+      <cvename>CVE-2026-54441</cvename>
+      <cvename>CVE-2026-50585</cvename>
+      <cvename>CVE-2026-50580</cvename>
+      <cvename>CVE-2026-50586</cvename>
+      <cvename>CVE-2026-49300</cvename>
+      <cvename>CVE-2026-90475</cvename>
+      <cvename>CVE-2026-115489</cvename>
+      <cvename>CVE-2026-50582</cvename>
+      <cvename>CVE-2026-115488</cvename>
+      <cvename>CVE-2026-93776</cvename>
+      <cvename>CVE-2026-115493</cvename>
+      <cvename>CVE-2026-93833</cvename>
+      <cvename>CVE-2026-93835</cvename>
+      <cvename>CVE-2026-93842</cvename>
+      <cvename>CVE-2026-93777</cvename>
+      <cvename>CVE-2026-93844</cvename>
+      <cvename>CVE-2026-90470</cvename>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-1/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-2/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-6/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-06-7/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-10-invalid-padding-error/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2025-10-ssbleed-mstep/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-chacha20-counter-overflow-keystream-reuse/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-ecc-optimized-modp-side-channel/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-extended-master-secret-calculation-failure-ignored/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-possible-buffer-overflow-ecdh-calc-secret/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-rsa-pkcs1-v15-decryption-timing-side-channel/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-signature-algorithm-restrictions-certificate-chain/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-ssl-session-reset-incomplete-context-reset/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls12-ecdhe-psk-client-buffer-overflow/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-tls12-newsessionticket-information-disclosure/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-07-x509-ca-bit-forgery-invalid-basicconstraints/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-crl-append-allocation-failure/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-mbedtls_x509_dn_gets-empty-sequence/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-pkcs5-pkcs12-iteration-count/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-resize-heartbleed/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-sni-session-resumption-authentication-bypass/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-aes-gcm/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-cipher-ccm/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-ecdsa/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-spectre-psa-load/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-tls12-server-accepts-disallowed-certificate-verify-algorithms/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-vbl_buffer_resize/</url>
+      <url>https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-wildcard-type-confusion/</url>
+    </references>
+    <dates>
+      <discovery>2025-06-30</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="d9c06baa-0a4c-4bb8-95d2-8ed503f87db5">
+    <topic>wolfssh -- host verification bypass and stack overflow</topic>
+    <affects>
+      <package>
+	<name>wolfssh</name>
+	<range><lt>1.4.21</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>wolfSSL reports:</p>
+	<ul>
+	  <li>CVE-2025-11625 (Critical): a malicious server can bypass
+	  the client's host verification and obtain the client's
+	  credentials.</li>
+	  <li>CVE-2025-11624 (Medium): a crafted SFTP read, write or set
+	  state packet can make the SFTP server write past a stack
+	  buffer.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-11625</cvename>
+      <cvename>CVE-2025-11624</cvename>
+      <url>https://github.com/wolfSSL/wolfssh/releases/tag/v1.4.21-stable</url>
+    </references>
+    <dates>
+      <discovery>2025-10-21</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="8074501c-ccbc-4bb7-90f9-43bdcfa6de76">
+    <topic>wolfssh -- authentication bypass and buffer over-read</topic>
+    <affects>
+      <package>
+	<name>wolfssh</name>
+	<range><lt>1.4.22</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>wolfSSL reports:</p>
+	<ul>
+	  <li>CVE-2025-14942 (Critical): the key exchange state machine
+	  can be manipulated to leak the client's password in the clear,
+	  send a bogus signature, or skip user authentication.</li>
+	  <li>CVE-2025-15382 (Medium): the path cleanup function used by
+	  SCP handling in servers may read one byte out of bounds.</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <cvename>CVE-2025-14942</cvename>
+      <cvename>CVE-2025-15382</cvename>
+      <url>https://github.com/wolfSSL/wolfssh/releases/tag/v1.4.22-stable</url>
+    </references>
+    <dates>
+      <discovery>2026-01-06</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="3729b582-eb7f-4bac-90ec-5a8bf2552d48">
+    <topic>wolfssh -- ECDSA host key accepted as RSA key</topic>
+    <affects>
+      <package>
+	<name>wolfssh</name>
+	<range><lt>1.7.0</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>wolfSSL reports that the client accepted an ECDSA host key as
+	an RSA key, which could let an attacker impersonate the
+	server.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/wolfSSL/wolfssh/releases/tag/v1.7.0-stable</url>
+      <url>https://github.com/wolfSSL/wolfssh/pull/1320</url>
+    </references>
+    <dates>
+      <discovery>2026-12-30</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="dc224921-1709-4a9d-be85-d50a7c0dc126">
+    <topic>rabbitmq-c -- use-after-free of client properties</topic>
+    <affects>
+      <package>
+	<name>rabbitmq-c</name>
+	<range><lt>0.18.2</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The rabbitmq-c project reports a use-after-free of the client
+	properties returned by amqp_get_client_properties() after login.
+	The memory could be freed or overwritten with data controlled by
+	the peer.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/alanxz/rabbitmq-c/security/advisories/GHSA-qv9g-3wm2-q8f5</url>
+      <url>https://github.com/alanxz/rabbitmq-c/releases/tag/v0.18.2</url>
+    </references>
+    <dates>
+      <discovery>2026-12-22</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
+  <vuln vid="2b61a66a-00b9-4d08-97ea-d1627c29b643">
+    <topic>rabbitmq-c -- heap buffer over-read</topic>
+    <affects>
+      <package>
+	<name>rabbitmq-c</name>
+	<range><lt>0.18.1</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The rabbitmq-c project reports a heap buffer over-read in
+	amqp_read_message() when a content header frame with a non-basic
+	class id is received.</p>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/alanxz/rabbitmq-c/releases/tag/v0.18.1</url>
+    </references>
+    <dates>
+      <discovery>2026-10-12</discovery>
+      <entry>2026-12-30</entry>
+    </dates>
+  </vuln>
+
   <vuln vid="0601a1d1-04ba-11f2-ac56-280c50a13ad8">
     <topic>Erlang/OTP -- vulnerabilities in release branches before 27</topic>
     <affects>
@@ -4074,11 +4799,17 @@ evidence of exploitation in the wild.</p>
   </vuln>
 
   <vuln vid="cb0b8278-b308-4b8d-82b3-4e8235a7aaa2">
-    <topic>ruby -- heap-based buffer overflow</topic>
+    <topic>ruby -- multiple vulnerabilities in Regexp and String case conversion</topic>
     <affects>
       <package>
 	<name>ruby</name>
 	<range><lt>3.3.14,1</lt></range>
+	<range><ge>3.4.0,1</ge><lt>3.4.13,1</lt></range>
+	<range><ge>4.0.0,1</ge><lt>4.0.10,1</lt></range>
+      </package>
+      <package>
+	<name>ruby32</name>
+	<range><lt>3.3,1</lt></range>
       </package>
       <package>
 	<name>ruby33</name>
@@ -4088,6 +4819,10 @@ evidence of exploitation in the wild.</p>
 	<name>ruby34</name>
 	<range><ge>3.4.0,1</ge><lt>3.4.13,1</lt></range>
       </package>
+      <package>
+	<name>ruby40</name>
+	<range><ge>4.0.0,1</ge><lt>4.0.10,1</lt></range>
+      </package>
     </affects>
     <description>
       <body xmlns="http://www.w3.org/1999/xhtml">
@@ -4095,15 +4830,40 @@ evidence of exploitation in the wild.</p>
 	  based buffer overflow during case conversion. One byte can be
 	  written outside a buffer for, for example, ISO-8859-1 or
 	  Windows-1252.</p>
+	<p>The Ruby project also reports, with no CVE identifiers
+	assigned yet:</p>
+	<ul>
+	  <li>GHSA-7x2q-68qv-6p8x: Double free in regular expression
+	  compilation</li>
+	  <li>GHSA-87fm-7w84-j2px: Integer overflow in case conversion
+	  of strings</li>
+	  <li>GHSA-wpqw-5qxg-m68r: Out-of-bounds read in
+	  case-insensitive regular expression matching</li>
+	  <li>GHSA-3p8q-wmhx-vm2w: Heap buffer overflow in regular
+	  expression compilation</li>
+	  <li>GHSA-7whj-cfh7-xgm4: Heap buffer overflow in
+	  Regexp#to_s</li>
+	  <li>GHSA-pvgc-g7gj-pv6h: Out-of-bounds read in
+	  case-insensitive backreference matching</li>
+	</ul>
       </body>
     </description>
     <references>
       <cvename>CVE-2026-132825</cvename>
       <url>https://nvd.nist.gov/vuln/detail/CVE-2026-132825</url>
+      <url>https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-34m4-m9fh-gqp5</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-7x2q-68qv-6p8x</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-87fm-7w84-j2px</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-wpqw-5qxg-m68r</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-3p8q-wmhx-vm2w</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-7whj-cfh7-xgm4</url>
+      <url>https://github.com/ruby/ruby/security/advisories/GHSA-pvgc-g7gj-pv6h</url>
     </references>
     <dates>
       <discovery>2026-11-19</discovery>
       <entry>2026-11-23</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
@@ -4112,12 +4872,25 @@ evidence of exploitation in the wild.</p>
     <affects>
       <package>
 	<name>ruby</name>
+	<range><lt>3.3.13,1</lt></range>
+	<range><ge>3.4.0,1</ge><lt>3.4.12,1</lt></range>
+	<range><ge>4.0.0,1</ge><lt>4.0.9,1</lt></range>
+      </package>
+      <package>
+	<name>ruby32</name>
+	<range><lt>3.3,1</lt></range>
+      </package>
+      <package>
 	<name>ruby33</name>
 	<range><lt>3.3.13,1</lt></range>
       </package>
       <package>
 	<name>ruby34</name>
 	<range><lt>3.4.12,1</lt></range>
+      </package>
+      <package>
+	<name>ruby40</name>
+	<range><lt>4.0.9,1</lt></range>
       </package>
     </affects>
     <description>
@@ -4143,6 +4916,7 @@ evidence of exploitation in the wild.</p>
     <dates>
       <discovery>2026-10-23</discovery>
       <entry>2026-11-23</entry>
+      <modified>2026-12-30</modified>
     </dates>
   </vuln>
 
