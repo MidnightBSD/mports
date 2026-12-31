@@ -1,5 +1,26 @@
 [
 { type: upgrade
+  maximum_version: 28.99
+  message: <<EOM
+Gitea 29 has breaking changes.  Stop gitea and back up the database,
+%%PREFIX%%/etc/gitea and /var/db/gitea first.  The first start runs
+database migrations that cannot be undone.
+
+- Git 2.43 or newer is required (not 2.43.1).
+- Tokens in the "token" and "access_token" query parameters are ignored;
+  send them in the Authorization header.
+- The mysql, postgres, couchbase and memcache session providers are gone.
+  Set [session] PROVIDER to db, redis or file before upgrading.
+- All users have to sign in again.
+- DSA SSH keys and OpenID 2.0 sign-in are removed, as are repository
+  adoption, migration from local paths and dumb HTTP.
+- Duplicate team names within an organization are renamed.
+
+See https://blog.gitea.com/release-of-29.0.0/ for the full list.
+EOM
+}
+{ type: upgrade
+  maximum_version: 1.99.99
   message: <<EOM
 Gitea 28.x is a large jump from the 1.18 series previously in mports.
 Before starting it for the first time:

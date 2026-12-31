@@ -12,6 +12,15 @@ you update your ports collection, before attempting any port upgrades.
 	If you use the FIPS provider, rebuild the port with FIPS enabled before
 	upgrading your package.
 
+	www/gitea has been updated from 28.2.0 to 29.0.0, which fixes many
+	security issues and has breaking changes. Before upgrading, stop
+	gitea and back up the database, etc/gitea and /var/db/gitea; the
+	database migrations on first start cannot be undone. Git 2.43 or
+	newer is required. Access tokens in URL query parameters are now
+	ignored, and the mysql, postgres, couchbase and memcache session
+	providers are removed. Users have to sign in again. Review
+	https://blog.gitea.com/release-of-29.0.0/ against your app.ini.
+
 20261024:
 	textproc/quickwit has been updated from 0.8.2 to 0.9.3. Before
 	starting 0.9, back up the metastore and stop all 0.8.x nodes;
