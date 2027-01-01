@@ -1,0 +1,41 @@
+  <vuln vid="56090d2e-0606-11f2-ac56-280c50a13ad8">
+    <topic>rspamd -- multiple vulnerabilities</topic>
+    <affects>
+      <package>
+	<name>rspamd</name>
+	<range><lt>4.3.5</lt></range>
+      </package>
+    </affects>
+    <description>
+      <body xmlns="http://www.w3.org/1999/xhtml">
+	<p>The Rspamd project reports fixes for several security problems,
+	  including:</p>
+	<ul>
+	  <li>before 4.1.2, nested message/rfc822 parts bypass the nesting
+	    limit, which lets a remote attacker crash workers (GHSA-rvhj-v3g2-423q)</li>
+	  <li>before 4.2.1, memory-safety bugs, including an HTTP heap
+	    overflow from a huge chunk size or Content-Length sent by a
+	    peer</li>
+	  <li>before 4.3.2, a read of freed memory and out-of-bounds reads
+	    before authentication in HTTP parsing</li>
+	  <li>before 4.3.4, a forged request to a loopback scanner could read
+	    local files when file and shm inputs were allowed</li>
+	  <li>before 4.3.5, web pages from other sites could reach a controller
+	    that had no password or relied on secure_ip, and the read-only
+	    password was enough for operations that should require the enable
+	    password</li>
+	</ul>
+      </body>
+    </description>
+    <references>
+      <url>https://github.com/rspamd/rspamd/security/advisories/GHSA-rvhj-v3g2-423q</url>
+      <url>https://github.com/rspamd/rspamd/releases/tag/4.2.1</url>
+      <url>https://github.com/rspamd/rspamd/releases/tag/4.3.2</url>
+      <url>https://github.com/rspamd/rspamd/releases/tag/4.3.4</url>
+      <url>https://github.com/rspamd/rspamd/releases/tag/4.3.5</url>
+    </references>
+    <dates>
+      <discovery>2026-07-21</discovery>
+      <entry>2027-01-01</entry>
+    </dates>
+  </vuln>
