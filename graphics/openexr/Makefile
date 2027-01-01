@@ -1,12 +1,17 @@
 PORTNAME=	openexr
 PORTVERSION=	3.5.5
+PORTREVISION=	1
 CATEGORIES=	graphics devel
 
 MAINTAINER=	ports@MidnightBSD.org
 COMMENT=	High dynamic-range (HDR) image file format
 WWW=		https://openexr.com/
 
-LICENSE=	bsd3
+# bsd2 covers the bundled OpenJPH
+LICENSE=	bsd3 bsd2
+LICENSE_COMB=	multi
+LICENSE_FILE_bsd3=	${WRKSRC}/LICENSE.md
+LICENSE_FILE_bsd2=	${WRKSRC}/external/OpenJPH/LICENSE
 
 # exact libImath version required to avoid hard-to-debug issues
 LIB_DEPENDS=	libImath-3_1.so.29:math/Imath \
