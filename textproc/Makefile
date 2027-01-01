@@ -89,6 +89,7 @@
     SUBDIR += gitlab-zoekt-indexer
     SUBDIR += gnugrep
     SUBDIR += go-md2man
+    SUBDIR += go-yq
     SUBDIR += groff
     SUBDIR += gsed
     SUBDIR += gspell
