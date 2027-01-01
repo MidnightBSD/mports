@@ -1,6 +1,21 @@
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20270101:
+	mail/rspamd has been updated from 4.1.0 to 4.3.5, which fixes several
+	security problems.  Review these changes in behaviour before
+	upgrading:
+
+	- The controller now requires the enable password to sign, train or
+	  learn, and restricts browser access without a password.
+	- HTTP parsing is strict, and File, Path and Shm arguments are only
+	  accepted as request headers.
+	- Dynamic scores and actions move to dynconf; the old dynamic
+	  configuration is imported once and the file renamed.
+	- Workers that lose heartbeats are now terminated.
+
+	See the upstream release notes for 4.2.0 through 4.3.5.
+
 20261230:
 	multimedia/librist now uses security/mbedtls3, which cannot be installed
 	together with the deprecated security/mbedtls. If security/mbedtls is
