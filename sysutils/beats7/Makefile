@@ -1,7 +1,7 @@
 PORTNAME=	beats
 DISTVERSIONPREFIX=	v
 DISTVERSION=	7.17.29
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	sysutils
 PKGNAMESUFFIX?=	7
 
@@ -13,7 +13,7 @@ LICENSE=	Apache-2.0
 
 BUILD_DEPENDS=	${LOCALBASE}/bin/mage:devel/mage
 
-USES=		go:1.23,modules
+USES=		go:modules
 USE_GITHUB=	yes
 
 GH_ACCOUNT=	elastic
@@ -83,7 +83,7 @@ do-build:
 do-install:
 	${MKDIR} ${ETCDIR}
 .for BEATMOD in ${GO_TARGETS}
-	${MKDIR} /var/db/beats/${BEATMOD}
+	${MKDIR} ${FAKE_DESTDIR}/var/db/beats/${BEATMOD}
 	${INSTALL_PROGRAM} ${GO_WRKSRC}/${BEATMOD}/${BEATMOD} \
 		${PREFIX}/sbin
 	${INSTALL_DATA} ${WRKSRC}/${BEATMOD}/${BEATMOD}.yml \
