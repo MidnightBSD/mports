@@ -15,8 +15,8 @@ LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>=0:devel/py-hatchling@${PY_FLAVOR}
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp-proto-grpc>=${PORTVERSION}=${PORTVERSION}:devel/py-opentelemetry-exporter-otlp-proto-grpc@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp-proto-http>=${PORTVERSION}=${PORTVERSION}:devel/py-opentelemetry-exporter-otlp-proto-http@${PY_FLAVOR}
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp-proto-grpc>=${PORTVERSION}<${PORTVERSION}.99:devel/py-opentelemetry-exporter-otlp-proto-grpc@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-otlp-proto-http>=${PORTVERSION}<${PORTVERSION}.99:devel/py-opentelemetry-exporter-otlp-proto-http@${PY_FLAVOR}
 
 USES=		python
 USE_PYTHON=	autoplist concurrent pep517
