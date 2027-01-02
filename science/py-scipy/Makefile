@@ -60,7 +60,7 @@ PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS
 
-DOCS_BUILD_DEPENDS=	unzip:archivers/unzip
+DOCS_BUILD_DEPENDS=	${UNZIP_CMD}:archivers/unzip
 
 post-patch:
 	@${REINPLACE_CMD} \
