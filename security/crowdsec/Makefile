@@ -1,7 +1,7 @@
 PORTNAME=	crowdsec
 DISTVERSIONPREFIX=	v
 DISTVERSION=	1.6.3
-PORTREVISION=	0
+PORTREVISION=	1
 CATEGORIES=	security
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -16,7 +16,7 @@ LIB_DEPENDS=	libabsl_base.so:devel/abseil \
 
 NO_TEST=	yes
 
-USES=		go:1.23,modules pkgconfig
+USES=		go:modules pkgconfig
 _COMMIT=	4851945a
 _BUILD_DATE=	$$(date -u "+%F_%T")
 USE_RC_SUBR=	crowdsec
@@ -141,8 +141,8 @@ do-install:
 
 	@${MKDIR} ${ETCDIR}/hub
 	@${MKDIR} ${ETCDIR}/acquis.d
-	@${MKDIR} /var/db/crowdsec/data
-	@${MKDIR} /var/db/crowdsec/data/trace
+	@${MKDIR} ${FAKE_DESTDIR}/var/db/crowdsec/data
+	@${MKDIR} ${FAKE_DESTDIR}/var/db/crowdsec/data/trace
 
 	#
 	# Cron
