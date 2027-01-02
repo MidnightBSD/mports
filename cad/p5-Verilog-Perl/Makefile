@@ -14,6 +14,8 @@ LICENSE_FILE_ART20=	${WRKSRC}/COPYING
 
 USES=		bison:wrapper gmake perl5
 USE_PERL5=	configure
+# Parser/Makefile races VParseBison.o against the rename to VParseBison.cpp
+MAKE_JOBS_UNSAFE=	yes
 CONFIGURE_ENV=	CXX=${CXX}\
 		CPP=${CPP}\
 		CC=${CC}
