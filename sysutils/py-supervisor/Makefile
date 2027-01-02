@@ -49,13 +49,13 @@ post-patch:
 		${WRKSRC}/supervisor/tests/test_options.py
 
 post-install:
-	${INSTALL_DATA} ${FILESDIR}/supervisord.conf.sample ${STAGEDIR}${PREFIX}/etc
-	${INSTALL} -d ${STAGEDIR}${PIDDIR}
+	${INSTALL_DATA} ${FILESDIR}/supervisord.conf.sample ${PREFIX}/etc
+	${INSTALL} -d ${FAKE_DESTDIR}${PIDDIR}
 
 post-install-DOCS-on:
-	${MKDIR} ${STAGEDIR}${DOCSDIR}
+	${MKDIR} ${FAKE_DESTDIR}${DOCSDIR}
 .for i in ${PORTDOCS}
-	${INSTALL_DATA} ${WRKSRC}/${i} ${STAGEDIR}${DOCSDIR}/
+	${INSTALL_DATA} ${WRKSRC}/${i} ${FAKE_DESTDIR}${DOCSDIR}/
 .endfor
 
 do-test:
