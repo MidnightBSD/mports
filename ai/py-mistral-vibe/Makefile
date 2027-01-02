@@ -1,5 +1,5 @@
 PORTNAME=	mistral-vibe
-PORTVERSION=	3.2.9
+PORTVERSION=	3.2.10
 CATEGORIES=	ai python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -18,7 +18,7 @@ BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}maturin>=1.13.3:devel/py-maturin@${PY_FLAV
 		gn:devel/gn \
 		ninja:devel/ninja
 LIB_DEPENDS=	libonig.so:devel/oniguruma
-RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=1.0.0:devel/py-agent-client-protocol@${PY_FLAVOR} \
+RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=1.1.0:devel/py-agent-client-protocol@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}annotated-types>=0.7.0:devel/py-annotated-types@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}anyio>=4.5:devel/py-anyio@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}attrs>=0:devel/py-attrs@${PY_FLAVOR} \
@@ -61,7 +61,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=1.0.0:devel/py-agent-
 		${PYTHON_PKGNAMEPREFIX}mcp2>=2.3.0:misc/py-mcp2@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}mistralai>=3.5.0:devel/py-mistralai@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}mistralai-otel-observability>=0.6.1:devel/py-mistralai-otel-observability@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}mistralai-vibe-harness>=0.1.53<0.1.53.99:ai/py-mistralai-vibe-harness@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}mistralai-vibe-harness>=0.1.55<0.1.55.99:ai/py-mistralai-vibe-harness@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}more-itertools>=0:devel/py-more-itertools@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opentelemetry-api>=1.45.1:devel/py-opentelemetry-api@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}opentelemetry-exporter-http-transport>=0.66b1:devel/py-opentelemetry-exporter-http-transport@${PY_FLAVOR} \
