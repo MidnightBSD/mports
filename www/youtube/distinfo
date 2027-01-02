@@ -1,5 +1,5 @@
-TIMESTAMP = 1746744251
-SHA256 (go/www_youtube/youtube-v2.10.4/v2.10.4.mod) = a7c9caede906479bb1ace136cde4c6bc6cd97170070a456af65eb8668c2f3264
-SIZE (go/www_youtube/youtube-v2.10.4/v2.10.4.mod) = 1941
-SHA256 (go/www_youtube/youtube-v2.10.4/v2.10.4.zip) = 4fd31a998bd54172f024e455f9fe69f24421dcca1fe161070a467cdc37bc82a1
-SIZE (go/www_youtube/youtube-v2.10.4/v2.10.4.zip) = 61289
+TIMESTAMP = 1798859867
+SHA256 (go/www_youtube/youtube-v2.12.0/v2.12.0.mod) = ed36353b7f8cf45fea246288a3b7631999369e0cb38bde477ea8fd1e2acc7c58
+SIZE (go/www_youtube/youtube-v2.12.0/v2.12.0.mod) = 1918
+SHA256 (go/www_youtube/youtube-v2.12.0/v2.12.0.zip) = 77b9383dce3a64de866f69568ea2cf189e24403c926d7b333eda2e41d75ff994
+SIZE (go/www_youtube/youtube-v2.12.0/v2.12.0.zip) = 164681
