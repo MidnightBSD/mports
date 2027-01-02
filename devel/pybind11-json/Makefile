@@ -1,6 +1,6 @@
 PORTNAME=	pybind11-json
 DISTVERSION=	0.2.15
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel python
 
 MAINTAINER=	ports@MidnightBSD.org
@@ -12,7 +12,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	pybind11>0:devel/pybind11 \
 		nlohmann-json>0:devel/nlohmann-json
-RUN_DEPENDS=	pybind11>:devel/pybind11 \
+RUN_DEPENDS=	pybind11>0:devel/pybind11 \
 		nlohmann-json>0:devel/nlohmann-json
 TEST_DEPENDS=	googletest>0:devel/googletest
 
