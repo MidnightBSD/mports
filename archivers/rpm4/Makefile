@@ -61,10 +61,10 @@ CONFLICTS_INSTALL=	rpm2cpio rpm4 rpm4-noopenmp
 
 BINARY_ALIAS=	sed=${LOCALBASE}/bin/gsed
 
-# rpm derives its platform directory names from the configure host triplet,
-# which carries the OS major version (midnightbsd4).  This has to track that
-# for every 4.x release, not just 4.1.
-RPM_OPSYS=	${OPSYS:tl}${OSREL:R}
+# rpm names its platform directories after the OS part of the configure build
+# triplet with a dotted version removed: midnightbsd4.1 gives "midnightbsd",
+# midnightbsd4 stays "midnightbsd4".  Apply the same rule as configure.ac.
+RPM_OPSYS=	${CONFIGURE_TARGET:C/^.*-portbld-//:C/[0-9]*\..*$//}
 
 PLIST_SUB=	OPSYS=${RPM_OPSYS} \
 		VERSION=${PORTVERSION}
