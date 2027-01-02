@@ -164,7 +164,7 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/__pycache__/__init__%%PYTHON_TAG%%.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/__pycache__/Coverage%%PYTHON_TAG%%.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/__pycache__/Debugging%%PYTHON_TAG%%.opt-1.pyc
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Utils%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Utils%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Coverage.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tests/TestCythonUtils.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tests/TestJediTyper.py
@@ -381,29 +381,29 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/__pycache__/TypeInference%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/__pycache__/PyrexTypes%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/FlowControl.pxd
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Parsing%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Parsing%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Code.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Visitor.pxd
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/CmdLine.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/UFuncs.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/DebugFlags.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/FusedNode%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/FusedNode%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Parsing.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Lexicon.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Dataclass.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/PyrexTypes.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/LineTable%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/LineTable%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/UtilNodes.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/StringEncoding.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/TypeSlots.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Annotate.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Pythran.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/ExprNodes.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Visitor%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Visitor%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/TypeInference.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/UtilityCode.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Errors.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Code%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Code%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Scanning.pxd
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/CythonScope.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Naming.py
@@ -468,7 +468,7 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/__init__.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Visitor.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/ParseTreeTransforms.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/FlowControl%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/FlowControl%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Parsing.pxd
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/LineTable.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/TreeFragment.py
@@ -484,7 +484,7 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/AutoDocTransforms.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/ModuleNode.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Pipeline.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Scanning%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Scanning%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/CodeGeneration.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Version.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Compiler/Nodes.py
@@ -492,7 +492,7 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/CodeWriter.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Shadow.pyi
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Regexps.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Machines%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Machines%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Actions.pxd
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/DFA.pxd
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Scanners.pxd
@@ -501,14 +501,14 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Lexicons.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/DFA.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Machines.pxd
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Transitions%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Transitions%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Transitions.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Actions%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Actions%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Errors.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Transitions.pxd
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Scanners%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Scanners%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/Machines.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/DFA%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/DFA%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/__pycache__/Scanners%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Plex/__pycache__/Transitions%%PYTHON_TAG%%.pyc
@@ -560,11 +560,11 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Debugger/Tests/__init__.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Debugging.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/py.typed
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/StringIOTree%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/StringIOTree%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Runtime/__pycache__/__init__%%PYTHON_TAG%%.opt-1.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Runtime/__pycache__/__init__%%PYTHON_TAG%%.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Runtime/__init__.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Runtime/refnanny%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Runtime/refnanny%%PYTHON_SOABI%%.so
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Runtime/refnanny.pyx
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/StringIOTree.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Distutils/extension.py
@@ -588,7 +588,7 @@
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tempita/__pycache__/_tempita%%PYTHON_TAG%%.pyc
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tempita/_looper.py
 %%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tempita/__init__.py
-%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tempita/_tempita%%PYTHON_SOABI%%.so
+%%COMPILED%%%%PYTHON_LIBDIR%%/mports-cython/32/Cython/Tempita/_tempita%%PYTHON_SOABI%%.so
 @dir %%PYTHON_LIBDIR%%/mports-cython/32/Cython-3.2.0.dist-info
 @dir %%PYTHON_LIBDIR%%/mports-cython/32/__pycache__
 @dir %%PYTHON_LIBDIR%%/mports-cython/32/bin
