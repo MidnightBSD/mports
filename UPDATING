@@ -2,6 +2,15 @@ You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
 20270101:
+	databases/mongodb80 has been updated from 8.0.12 to 8.0.38 and is now
+	built with Bazel.
+
+	The SASL option is gone, so SASL (GSSAPI) support that 8.0.12 enabled
+	by default is no longer built. The armv80a flavor is also gone; the
+	port is now amd64 only.
+
+	Back up the database before upgrading.
+
 	mail/rspamd has been updated from 4.1.0 to 4.3.5, which fixes several
 	security problems.  Review these changes in behaviour before
 	upgrading:
