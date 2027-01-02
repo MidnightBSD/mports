@@ -12,7 +12,7 @@ WWW=		https://github.com/SpamScope/mail-parser
 LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>=1.27<1.32:devel/py-hatchling@${PY_FLAVOR}
+BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}hatchling>=1.27:devel/py-hatchling@${PY_FLAVOR}
 RUN_DEPENDS=	msgconvert:mail/p5-Email-Outlook-Message
 USES=		python:3.9+
 USE_PYTHON=	autoplist concurrent pep517
