@@ -2,6 +2,12 @@ You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
 20270101:
+	lang/go123, lang/go124 and lang/go125 have reached end of life and have
+	been removed. If you set GO_DEFAULT or DEFAULT_VERSIONS=go= to 1.23,
+	1.24 or 1.25, change it to 1.26 or 1.27, or remove the setting. Installed
+	packages can be replaced with lang/go127.
+
+20270101:
 	databases/mongodb80 has been updated from 8.0.12 to 8.0.38 and is now
 	built with Bazel.
 

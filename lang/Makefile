@@ -46,9 +46,6 @@
     SUBDIR += gnustep-base
     SUBDIR += go
     SUBDIR += go-devel
-    SUBDIR += go123
-    SUBDIR += go124
-    SUBDIR += go125
     SUBDIR += go126
     SUBDIR += go127
     SUBDIR += groovy

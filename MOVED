@@ -715,3 +715,6 @@ devel/talloc1|devel/talloc|2026-12-29|Unused; use devel/talloc
 net/samba419|net/samba423|2026-12-29|Samba 4.19 is end-of-life upstream and has unfixed vulnerabilities; use samba423 or later
 databases/ldb28|net/samba423|2026-12-29|Only needed by Samba 4.19; ldb is bundled with Samba since 4.22
 security/openssl36|security/openssl|2026-12-30|OpenSSL 3.6 is out of support. security/openssl is the 3.5 LTS branch
+lang/go123|lang/go127|2027-01-01|Has reached EOL. Use lang/go127 instead.
+lang/go124|lang/go127|2027-01-01|Has reached EOL. Use lang/go127 instead.
+lang/go125|lang/go127|2027-01-01|Has reached EOL. Use lang/go127 instead.
