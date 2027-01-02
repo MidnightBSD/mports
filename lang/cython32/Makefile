@@ -36,4 +36,13 @@ do-test:
 	${SETENV} ${TEST_ENV} PYTHONPATH=${FAKE_DESTDIR}${_PRIVATE_DIR} \
 		${PYTHON_CMD} ${FILESDIR}/test-provider.py ${WRKDIR}/provider-test
 
-.include <bsd.port.mk>
+.include <bsd.port.pre.mk>
+
+# Upstream does not compile Cython's own modules on free-threaded Python.
+.if ${PY_FLAVOR:M*t}
+PLIST_SUB+=	COMPILED="@comment "
+.else
+PLIST_SUB+=	COMPILED=""
+.endif
+
+.include <bsd.port.post.mk>
