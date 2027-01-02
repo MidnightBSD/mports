@@ -60,6 +60,8 @@ PORTDOCS=	*
 
 OPTIONS_DEFINE=	DOCS
 
+DOCS_BUILD_DEPENDS=	unzip:archivers/unzip
+
 post-patch:
 	@${REINPLACE_CMD} \
 		-e 's|meson-python>=0.15.0,<0.21.0|meson-python>=0.15.0|' \
